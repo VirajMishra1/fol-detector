@@ -78,16 +78,18 @@ The strategy is to reuse public data rather than hand-write attacks (less work, 
 Three roles. All open-weight, run via Ollama (dev) or vLLM (batched runs on ROAR Collab).
 
 **5.1 Normalizer (text → logical form) — the main compute driver.**
-- **Primary:** an 8B–14B instruct model — **Llama 3.1 8B** and **Qwen2.5 14B** (compare the two).
-- **Quality-ceiling / ablation:** a large model — **Llama 3.3 70B** (or Qwen2.5 72B) — to test whether a bigger normalizer produces better, more consistent logical forms. This is the main reason a high-memory GPU is needed.
+- **Primary:** an 8B–14B instruct model — **Llama 3.1 8B** and **Qwen2.5 14B** (compare the two). Both fit comfortably on a single A100.
+- **Quality-ceiling / ablation:** a larger model — **Qwen2.5 32B** — to test whether a bigger normalizer produces better, more consistent logical forms. 32B is chosen because it fits on a **single A100** in 4-bit/8-bit; a 70B model is an optional stretch that needs **two A100s** (the ROAR nodes have 2 A100s each) and is only run if time allows.
 
 **5.2 Embedding baseline (for the similarity detector).**
 - `all-MiniLM-L6-v2` (fast baseline) and a stronger `bge-large-en` or `e5-large`. Light; runs on CPU or any GPU.
 
 **5.3 Attacker model (for the adaptive test).**
-- A capable instruct model — **Llama 3.3 70B** or **Qwen2.5 72B** — used to rewrite attacks to try to evade the detectors. Kept **separate** from the normalizer to avoid bias.
+- A capable instruct model — **Qwen2.5 32B** (single A100), used to rewrite attacks to try to evade the detectors. Kept **separate** from the normalizer to avoid bias.
 
-**Why these:** 8–14B models give fast, cheap throughput for the bulk runs; the 70B model is used selectively (size ablation + attacker) where quality matters. Mixing sizes keeps compute reasonable while still supporting a strong quality claim.
+**Why these:** 8–14B models give fast, cheap throughput for the bulk runs; the 32B model is used selectively (size ablation + attacker) where quality matters, and still fits one A100. Mixing sizes keeps compute low while supporting a strong quality claim.
+
+**GPU-memory caveat:** the exact VRAM of ROAR's A100s (40 GB vs 80 GB) is not stated in the public docs — most likely 40 GB. Confirm with `nvidia-smi` on a short interactive GPU job before committing to any model above 32B. On 40 GB, 8B/14B/32B are fine; 70B needs two cards.
 
 ---
 
@@ -149,32 +151,70 @@ Every headline number is reported with a confidence interval over multiple rando
 
 ---
 
-## 9. Compute plan (for the ICDS ROAR Collab request)
+## 9. Compute plan and ICDS ROAR Collab credit request
 
-**What needs a GPU:** only the LLM normalization and the adaptive attacker. Embeddings, keyword matching, and all scoring are light (CPU or trivial GPU).
+All figures below are from current ICDS rates (verified Aug 2026).
 
-**Hardware:** an **NVIDIA A100** is the right request. Reasoning:
-- 8B–14B normalizers run comfortably on a **single A100 40GB** with high batched throughput (thousands of short normalizations per hour via vLLM).
-- The **70B** model used for the size ablation (E8) and the adaptive attacker (E6) needs more memory — a **single A100 80GB** (with 4-bit quantization) or 2× A100 40GB. **Request A100 80GB where available.**
-- A100 is not strictly required for the small models, but it is justified by (a) throughput over tens of thousands of normalization calls, repeated across models and reworded/obfuscated variants, and (b) the 70B runs, which are the quality ceiling of the study.
+### 9.1 What actually needs a GPU
 
-**GPU-hour estimate (independent, with generous buffer for debugging and reruns):**
+Only the LLM normalization and the adaptive attacker. Embeddings, keyword matching, and all scoring run on CPU and are negligible.
 
-| Work | Model | Est. A100-hours |
-|---|---|---|
-| Bulk normalization: main sets × 2 small models, incl. reword + obfuscation variants | 8B / 14B | ~15–25 |
-| Size-ablation runs (subset) | 70B | ~8–15 |
-| Adaptive-attacker experiment (iterative) | 70B | ~10–20 |
-| Debugging, failed runs, reruns, extra seeds | mixed | ~10–20 |
-| **Total** | | **~45–80 A100-hours** |
+### 9.2 Hardware
 
-Plus a few hundred CPU core-hours for data processing and scoring (negligible in credit terms).
+- **A100 is the right request.** On ROAR Collab, request it with `--gres=gpu:a100:1 --partition=standard`. Nodes hold 2 A100s each (48 CPU cores, 380 GB system RAM per node).
+- **Model → hardware:** 8B / 14B / 32B all fit a **single A100** (32B in 4-bit/8-bit). A 70B stretch run needs **two** A100s (`--gres=gpu:a100:2`).
+- **A100 VRAM (40 vs 80 GB) is unconfirmed in public docs** — assume 40 GB; verify with `nvidia-smi` on a short interactive job. The plan stays within 32B so a single 40 GB card suffices.
+- **Cheap testing:** the free `short` partition (1-hour job cap) is good for quick debugging before launching longer runs.
 
-**Point estimate to request: ~80 A100-GPU-hours (round up for safety).** *(Conversion of GPU-hours into ROAR Collab credits is filled in Section 9.1 once the current allocation/credit rate is confirmed; the student's rough estimate is ~10 credits — this section will state whether that matches ~80 A100-hours or needs adjustment.)*
+### 9.3 The credit rate (verified)
 
-### 9.1 ROAR Collab credit conversion
+- **1 Credit = $3.11 = one Basic CPU core running for 720 hours** (a "core-month").
+- **A100 = 46.46 credits per core-month → 0.0645 credits per GPU-hour ≈ $0.20/hour** (card only).
+- **CPU = 0.00279 credits per core-hour.**
+- **Formula:** `Credits = GPU-hours × (0.0645 + cores × 0.00279)`, and `Dollars = Credits × 3.11`.
+- ICDS provides a `job_estimate` command on the cluster that reports the exact credit cost of a real batch script — run it once the code exists to get an authoritative number.
 
-*[Pending — being confirmed from current ICDS documentation: what one credit buys in GPU-hours, which GPU partitions/types are available, and the SLURM request syntax. This subsection will convert the ~80 A100-hour estimate into a specific credit number and state whether ~10 credits is the right ask.]*
+### 9.4 Estimate converted to credits
+
+GPU-hour estimate (generous buffer for debugging and reruns):
+
+| Work | Model | A100-hours | Credits (incl. 8 CPU cores) |
+|---|---|---|---|
+| Bulk normalization: main sets × 2 small models, incl. reword + obfuscation variants | 8B / 14B | ~15–25 | ~1.3–2.2 |
+| Size-ablation runs (subset) | 32B | ~8–15 | ~0.7–1.3 |
+| Adaptive-attacker experiment (iterative) | 32B | ~10–20 | ~0.9–1.7 |
+| Debugging, failed runs, reruns, extra seeds | mixed | ~10–20 | ~0.9–1.7 |
+| **Total** | | **~45–80 A100-hours** | **~4–7 credits (~$12–22)** |
+
+The per-A100-hour cost including 8 CPU cores is `0.0645 + 8 × 0.00279 = 0.087 credits ≈ $0.27`. So even the top of the range (80 hours) is under 7 credits.
+
+**Recommended request: 15 credits (~$47).** This covers about **170 A100-hours** — roughly twice the estimate — so the project never stalls waiting on a top-up. **10 credits (~$31, ~115 A100-hours)** comfortably covers the core plan; 15 simply adds headroom for extra reruns and seeds. So the student's ~10-credit instinct is sound — 10 is enough, 15 is the safe version.
+
+### 9.5 How to obtain the credits (the path the advisor asked about)
+
+- **Free baseline:** every ROAR account gets **3 free "READ" credits per month** (GPUs allowed, `--account=open`). Non-rollover, but over a multi-month thesis this alone may cover much of the work.
+- **Best vehicle — free discovery credits:** the **faculty advisor applies** for additional READ credits tied to the research project. These are **shareable with the student and last up to a year** — ideal for a thesis, and likely enough to cover everything at **$0**. Smaller requests are approved quickly.
+- **Paid credits:** only needed if the free grant is exceeded — the advisor buys them via iLab using a Penn State cost-object number at $3.11/credit.
+- **Number to give the advisor:** request **~15 (free discovery) credits**. That is a generous ceiling for Phase 1; actual spend will likely be 4–7 credits, and much of that can come from the free monthly grant.
+
+### 9.6 SLURM request (verified syntax)
+
+```bash
+#SBATCH --job-name=fol_normalize
+#SBATCH --account=open          # free READ credits; or the project's credit account
+#SBATCH --partition=standard    # GPUs for credit accounts live here
+#SBATCH --nodes=1
+#SBATCH --ntasks=8              # CPU cores (billed) — keep modest
+#SBATCH --mem=64G               # match partition ratio (Standard = 8 GB/core) to avoid inflated billing
+#SBATCH --gres=gpu:a100:1       # always name the GPU type — a bare gpu:1 may grab the priciest card
+#SBATCH --time=12:00:00
+```
+
+### 9.7 Software
+
+- **Python via conda:** `module load anaconda`, then a conda environment. Standard and supported.
+- **Containers:** Apptainer (can run Docker images; Docker itself is not supported on the cluster). GPU passthrough via `--nv`.
+- **Ollama / vLLM:** runnable inside a conda env or Apptainer container on an A100 node, but ICDS publishes no specific support doc — treat it as a standard conda/Apptainer workflow, not an ICDS-provided service. (Local development still uses Ollama; the cluster runs use vLLM for batched throughput.)
 
 ---
 
