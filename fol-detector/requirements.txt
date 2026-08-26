@@ -1,0 +1,11 @@
+# Core pipeline (keyword + logical-form rule backend + metrics) needs NOTHING
+# beyond the Python standard library. The packages below enable the optional
+# detectors.
+
+# Embedding detector:
+sentence-transformers>=2.2.0
+numpy>=1.24.0
+
+# LLM logical-form backend uses a local Ollama server over HTTP (stdlib urllib,
+# no Python package needed). Install Ollama separately: https://ollama.com
+# then: ollama pull llama3.1:8b
