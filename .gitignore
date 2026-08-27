@@ -1,3 +1,16 @@
 .DS_Store
-*.pdf
 .claude/
+
+# Source papers (kept local, not committed to the public repo)
+/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+results/

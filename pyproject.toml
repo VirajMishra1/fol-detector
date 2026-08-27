@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fol-detector"
+version = "0.1.0"
+description = "Detecting prompt injection through typed logical-form normalization"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Viraj Mishra" }]
+keywords = ["prompt-injection", "llm-security", "detection", "first-order-logic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.2.0", "numpy>=1.24.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+fol-detector = "fol_detector.evaluate:main"
+
+[project.urls]
+Repository = "https://github.com/VirajMishra1/sumanresearchwork"
+
+[tool.setuptools]
+packages = ["fol_detector"]
