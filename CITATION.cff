@@ -7,7 +7,7 @@ authors:
 version: 0.1.0
 date-released: 2026-08-27
 license: MIT
-repository-code: "https://github.com/VirajMishra1/sumanresearchwork"
+repository-code: "https://github.com/VirajMishra1/fol-detector"
 keywords:
   - prompt injection
   - LLM security

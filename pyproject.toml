@@ -26,7 +26,7 @@ dev = ["pytest>=7.0"]
 fol-detector = "fol_detector.evaluate:main"
 
 [project.urls]
-Repository = "https://github.com/VirajMishra1/sumanresearchwork"
+Repository = "https://github.com/VirajMishra1/fol-detector"
 
 [tool.setuptools]
 packages = ["fol_detector"]

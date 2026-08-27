@@ -10,8 +10,8 @@ especially under paraphrase and adaptive rewording — compared with keyword and
 embedding baselines.
 
 This is the code and research artifact for an undergraduate honors thesis in
-Computer Science and Engineering at The Pennsylvania State University. The full
-research proposal is in **[docs/proposal.pdf](docs/proposal.pdf)**.
+Computer Science at The Pennsylvania State University. The full research proposal
+is in **[docs/proposal.pdf](docs/proposal.pdf)**.
 
 ## Motivation
 
@@ -49,8 +49,8 @@ rule-based logical-form detectors use only the Python standard library and a
 built-in sample dataset.
 
 ```bash
-git clone https://github.com/VirajMishra1/sumanresearchwork.git
-cd sumanresearchwork
+git clone https://github.com/VirajMishra1/fol-detector.git
+cd fol-detector
 python -m fol_detector.evaluate
 ```
 
@@ -133,4 +133,3 @@ Released under the [MIT License](LICENSE).
 ## Acknowledgements
 
 Developed as honors thesis research at The Pennsylvania State University.
-Cluster experiments are planned on the Penn State ICDS ROAR Collab system.
