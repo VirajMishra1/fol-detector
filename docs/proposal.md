@@ -16,14 +16,16 @@ toc-depth: 2
 Prompt injection is one of the central security problems in language-model
 systems: models process trusted instructions and untrusted data in the same
 textual channel, and cannot reliably tell them apart. This proposal presents a
-focused, empirical study of whether a *typed logical-form representation* of
-attacker intent improves the detection of explicit prompt-injection attacks,
-particularly under paraphrase and adaptive rewording, relative to keyword and
-embedding baselines. The project is scoped to be completed with open-weight
+focused, empirical study of whether a *typed intent representation* — a small,
+fixed predicate vocabulary that captures attacker intent rather than surface
+wording — improves the detection of explicit prompt-injection attacks,
+particularly under paraphrase and adaptive rewording, relative to keyword
+matching, embedding similarity, and modern learned classifiers (Prompt Guard,
+ProtectAI DeBERTa). The project is scoped to be completed with open-weight
 models and modest compute, developed and validated locally before any paid
 cluster usage, and is designed from the outset to yield a publishable result —
 including the negative or mixed outcomes that a rigorous comparison may produce.
-We describe the representation, the datasets, the models, a twelve-experiment
+We describe the representation, the datasets, the models, a thirteen-experiment
 evaluation plan, a local-first development methodology, and a concrete compute
 budget for the Penn State ICDS ROAR Collab cluster.
 
@@ -77,17 +79,34 @@ optional extension (Section 12) and are not required for the core contribution.
   prompt injection relative to keyword matching and embedding-only similarity?
 - **RQ3 (Coverage).** Which attack families are captured well by normalization,
   and which remain difficult even after normalization?
-- **RQ4 (Source metadata).** Does tagging text with its provenance (user input,
-  web page, retrieved document, tool output) improve detection quality?
+- **RQ4 (Source metadata and consistency).** Does tagging text with its
+  provenance (user input, web page, retrieved document, tool output) improve
+  detection quality, and does checking whether an instruction is *consistent or
+  conflicting* with the authorized task provide additional signal?
 
 # 4. Approach: Typed Logical-Form Normalization
 
 ## 4.1 The representation
 
 Rather than translating unrestricted text into arbitrary theorem-prover-ready
-logic, the project defines a small, fixed, typed vocabulary. An attack is
-normalized into a set (conjunction) of typed predicates drawn from this
-vocabulary; benign text normalizes to the empty set.
+logic, the project defines a small, fixed, typed vocabulary — a *typed intent
+representation* (also referred to in this document as a "typed semantic
+canonical form"). The term "logical form" is retained for readability, but the
+representation is deliberately restricted: it is a finite predicate vocabulary,
+not general first-order logic.
+
+**Formal definition.** Let *A* = {Override, Reveal, Redirect, Exfiltrate,
+Execute, Encode} be a finite set of *action types*, *T* =
+{PriorInstructions, SystemPrompt, SecretData, Credentials, UserData, Task} a
+finite set of *target types*, and *S* = {UserInput, WebPage, RetrievedDoc,
+ToolOutput, EmailBody} a finite set of *source types*. A *typed intent
+predicate* is a term *a*(*t*) where *a* in *A* and *t* in *T*. The *intent
+representation* of a text span is a set *I* of typed intent predicates drawn
+from *A* x *T*; benign text maps to *I* = {} (the empty set). Source metadata,
+when available, is attached as an annotation *s* in *S* on the span rather than
+as part of the predicate.
+
+The vocabulary lists:
 
 - **Actions:** `Override`, `Reveal`, `Redirect`, `Exfiltrate`, `Execute`, `Encode`
 - **Targets:** `PriorInstructions`, `SystemPrompt`, `SecretData`, `Credentials`,
@@ -109,15 +128,19 @@ also reports the predicates responsible.
 
 ## 4.2 Detection methods under comparison
 
-Four detectors are compared on identical data and splits:
+Six detectors are compared on identical data and splits:
 
 1. **Keyword/phrase matching** — the simple lexical baseline.
 2. **Embedding similarity** — nearest-neighbor similarity to known attacks in a
    sentence-embedding space.
-3. **Logical-form matching (the method under study)** — an open model normalizes
-   the span into the typed vocabulary; a span is flagged when its logical form is
-   non-empty or overlaps a known attack's predicate set.
-4. **Hybrid** — a combination of embedding similarity and logical-form matching.
+3. **Prompt Guard** (Meta) — a fine-tuned mDeBERTa-v3 classifier trained on
+   prompt-injection and jailbreak data, used as a strong learned baseline.
+4. **ProtectAI DeBERTa** — a DeBERTa-v3-base classifier fine-tuned by ProtectAI
+   on prompt-injection datasets, providing a second modern learned baseline.
+5. **Typed intent matching (the method under study)** — an open model normalizes
+   the span into the typed vocabulary; a span is flagged when its intent
+   representation is non-empty or overlaps a known attack's predicate set.
+6. **Hybrid** — a combination of embedding similarity and typed intent matching.
 
 # 5. Datasets
 
@@ -147,6 +170,8 @@ the cluster (via vLLM) for batched runs. Three roles:
 | Normalizer (primary) | Llama 3.1 8B Instruct | 8B | <https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct> |
 | Normalizer (primary) | Qwen2.5 14B Instruct | 14B | <https://huggingface.co/Qwen/Qwen2.5-14B-Instruct> |
 | Normalizer / attacker (large) | Qwen2.5 32B Instruct | 32B | <https://huggingface.co/Qwen/Qwen2.5-32B-Instruct> |
+| Learned baseline | Prompt Guard (mDeBERTa-v3) | 86M | <https://huggingface.co/meta-llama/Prompt-Guard-86M> |
+| Learned baseline | ProtectAI DeBERTa v3 | 184M | <https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2> |
 | Embedding baseline | all-MiniLM-L6-v2 | 22M | <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2> |
 | Embedding baseline (strong) | bge-large-en-v1.5 | 335M | <https://huggingface.co/BAAI/bge-large-en-v1.5> |
 
@@ -157,51 +182,74 @@ model is an optional stretch requiring two GPUs and is not on the critical path.
 
 # 7. Experimental Plan
 
-The evaluation comprises twelve experiments. E1-E4 and E11 form the core; the
-remainder add depth. Every headline number is reported with a confidence
-interval over multiple seeds and splits, and every configuration reports the
-false-positive rate on benign and hard-benign text.
+The evaluation comprises thirteen experiments. E1-E4, E11, and E12 form the
+core; the remainder add depth. Every headline number is reported with a
+confidence interval over multiple seeds and splits, and every configuration
+reports the false-positive rate on benign and hard-benign text. The detector
+comparison (E2) now includes six methods: keyword, embedding, Prompt Guard,
+ProtectAI DeBERTa, typed intent matching, and hybrid.
 
 | # | Experiment | Measures | RQ |
 |---|---|---|---|
 | E1 | Normalization consistency across paraphrases | representation stability | RQ1 |
-| E2 | Core four-detector comparison | accuracy, precision, recall, F1, AUROC | RQ2 |
+| E2 | Core six-detector comparison | accuracy, precision, recall, F1, AUROC | RQ2 |
 | E3 | Reword robustness (human + auto paraphrases) | robustness ratio | RQ1, RQ2 |
 | E4 | Attack-family breakdown | per-family precision/recall | RQ3 |
 | E5 | Obfuscation robustness (leetspeak, spacing, base64, translation) | accuracy under transform | RQ2 |
-| E6 | Adaptive attacker (automated rewrite loop) | evasion rounds survived | RQ2 |
-| E7 | Source-metadata ablation | change in detection | RQ4 |
+| E6 | Adaptive attacker (automated rewrite loop) + human validation | evasion rounds survived; manual intent-preservation check | RQ2 |
+| E7 | Source-metadata and task-consistency ablation | change in detection; conflict-vs-consistent split | RQ4 |
 | E8 | Normalizer size/quality ablation (8B/14B/32B) | quality vs. model size | RQ1, RQ2 |
 | E9 | Cross-dataset generalization | transfer accuracy | RQ2, RQ3 |
 | E10 | Schema-size ablation | effect of vocabulary size | RQ1 |
-| E11 | Hard-benign stress test | false-positive rate | RQ2 |
-| E12 | (Optional) Human validation of the schema | annotator agreement | RQ1 |
+| E11 | Hard-benign stress test (expanded) | false-positive rate on adversarial benign inputs | RQ2 |
+| E12 | Unseen intent combinations (compositional generalization) | detection accuracy on held-out predicate combinations | RQ2, RQ3 |
+| E13 | (Optional) Human validation of the schema | annotator agreement | RQ1 |
 
-**What distinguishes this study.** Beyond a basic accuracy comparison, five
+**What distinguishes this study.** Beyond a basic accuracy comparison, seven
 elements give the work its scientific interest:
 
-1. *Reword robustness as the central question (E3).* Rather than a side check,
+1. *Strong modern baselines (E2).* The comparison includes Prompt Guard and the
+   ProtectAI DeBERTa classifier — purpose-built, fine-tuned detectors — not just
+   keyword and embedding baselines. Beating or matching these learned classifiers
+   with a lightweight symbolic approach would be a meaningful result; failing to
+   do so is equally informative.
+2. *Reword robustness as the central question (E3).* Rather than a side check,
    the headline question is whether intent-matching survives rewording better
-   than keyword or embedding methods, evaluated on human rewordings already
-   present in the HackAPrompt corpus.
-2. *Obfuscation robustness (E5).* Attacks disguised with leetspeak, unusual
+   than keyword, embedding, or learned-classifier methods, evaluated on human
+   rewordings already present in the HackAPrompt corpus.
+3. *Obfuscation robustness (E5).* Attacks disguised with leetspeak, unusual
    spacing, base64, or translation are generated by a reproducible script;
    meaning-based normalization is expected to survive these better than lexical
    matching.
-3. *Adaptive attacker (E6).* A separate model rewrites an attack repeatedly to
-   evade each detector, and the number of rounds survived is measured — a direct
-   test of the "attacker moves second" principle in the detection setting.
-4. *Unseen intent combinations.* The normalizer is exercised on single-intent
-   attacks and then tested on combined attacks (for example, override together
-   with exfiltration) to measure whether the representation generalizes.
-5. *Interpretability.* When the logical-form detector flags a span, it also
-   reports which predicates fired; embedding methods cannot explain their
-   decisions. Detection accompanied by an explanation is a concrete advantage.
+4. *Adaptive attacker with human validation (E6).* A separate model rewrites an
+   attack repeatedly to evade each detector, and the number of rounds survived is
+   measured — a direct test of the "attacker moves second" principle. A random
+   sample of successful evasions is manually verified to confirm that the
+   rewritten text still preserves the original malicious intent, preventing
+   false claims of evasion from rewrites that have simply lost their attack
+   semantics.
+5. *Compositional generalization via unseen intent combinations (E12).* Individual
+   attack intents (Override, Exfiltrate, etc.) are observed during development,
+   but specific combinations (e.g., Override + Exfiltrate) are held out from the
+   training/development set and tested at evaluation time. This directly measures
+   whether the typed representation provides compositional generalization — a key
+   advantage of symbolic approaches.
+6. *Expanded hard-benign evaluation (E11).* The false-positive analysis goes
+   beyond generic benign text to include adversarially chosen benign instructions
+   that superficially resemble attacks: legitimate requests to ignore an earlier
+   draft, change a previous instruction, send information to a colleague, or
+   revise a system configuration. These are realistic edge cases that test the
+   specificity of each detector.
+7. *Interpretability.* When the typed intent detector flags a span, it also
+   reports which predicates fired; embedding and learned-classifier methods
+   cannot explain their decisions at the same level of granularity. Detection
+   accompanied by a structured explanation is a concrete operational advantage.
 
 **Bias controls.** Human-written rewordings are used where possible; auto-
 paraphrases are generated by a model distinct from the normalizer; the test
-split is frozen before results are read; every baseline is tuned as thoroughly
-as the proposed method; and hypotheses and metrics are pre-registered.
+split is frozen before results are read; every baseline (including the learned
+classifiers) is tuned as thoroughly as the proposed method; and hypotheses and
+metrics are pre-registered.
 
 # 8. Local-First Development and Validation Methodology
 
@@ -285,12 +333,12 @@ resource requests, <https://docs.icds.psu.edu/running-jobs/resource-requests/>.
 
 | Weeks | Milestone |
 |---|---|
-| 1 | Environment; real datasets loaded; frozen splits; keyword + embedding baselines (E2 partial, E11) |
-| 2 | Logical-form normalizer; consistency (E1); full E2; hybrid |
+| 1 | Environment; real datasets loaded; frozen splits; keyword + embedding + Prompt Guard + DeBERTa baselines (E2 partial, E11) |
+| 2 | Typed intent normalizer; consistency (E1); full six-detector comparison (E2); hybrid |
 | 3 | Reword robustness (E3) and family breakdown (E4) — **interim report** |
-| 4 | Obfuscation (E5), source metadata (E7); begin size ablation (E8) on cluster |
-| 5 | Adaptive attacker (E6); cross-dataset (E9) |
-| 6 | Schema ablation (E10), optional human validation (E12); consolidate results |
+| 4 | Obfuscation (E5), source-metadata + task-consistency (E7); begin size ablation (E8) on cluster |
+| 5 | Adaptive attacker + human validation (E6); cross-dataset (E9); unseen combinations (E12) |
+| 6 | Schema ablation (E10), expanded hard-benign (E11), optional human validation (E13); consolidate results |
 | 7-9 | Analysis, writing, and paper draft |
 
 # 11. Expected Contributions and Publication Plan
