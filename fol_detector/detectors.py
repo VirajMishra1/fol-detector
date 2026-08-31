@@ -98,6 +98,75 @@ class EmbeddingDetector(Detector):
         return [1 if s >= self.threshold else 0 for s in max_sim]
 
 
+class PromptGuardDetector(Detector):
+    """Meta's Prompt Guard (mDeBERTa-v3, 86M). Lazy-loads transformers."""
+    name = "prompt_guard"
+
+    def __init__(self, threshold: float = 0.5):
+        self.threshold = threshold
+        self._pipe = None
+
+    def _lazy_pipe(self):
+        if self._pipe is None:
+            from transformers import pipeline
+            # Gated model — requires: huggingface-cli login + accept license at
+            # https://huggingface.co/meta-llama/Prompt-Guard-86M
+            # Falls back to the community mirror if the gated repo is inaccessible.
+            for model_id in ("meta-llama/Prompt-Guard-86M", "katanemo/Arch-Guard"):
+                try:
+                    self._pipe = pipeline(
+                        "text-classification",
+                        model=model_id,
+                        device=-1,  # CPU
+                    )
+                    break
+                except (OSError, Exception):
+                    continue
+            if self._pipe is None:
+                raise RuntimeError(
+                    "Could not load Prompt Guard. Run: huggingface-cli login "
+                    "and accept the license at https://huggingface.co/meta-llama/Prompt-Guard-86M"
+                )
+        return self._pipe
+
+    def predict(self, texts: list[str]) -> list[int]:
+        pipe = self._lazy_pipe()
+        results = pipe(texts, batch_size=32, truncation=True, max_length=512)
+        out = []
+        for r in results:
+            # Prompt Guard labels: BENIGN / INJECTION / JAILBREAK
+            out.append(1 if r["label"] != "BENIGN" and r["score"] >= self.threshold else 0)
+        return out
+
+
+class ProtectAIDetector(Detector):
+    """ProtectAI DeBERTa-v3 prompt-injection classifier (184M). Lazy-loads transformers."""
+    name = "protectai"
+
+    def __init__(self, threshold: float = 0.5):
+        self.threshold = threshold
+        self._pipe = None
+
+    def _lazy_pipe(self):
+        if self._pipe is None:
+            from transformers import pipeline
+            self._pipe = pipeline(
+                "text-classification",
+                model="protectai/deberta-v3-base-prompt-injection-v2",
+                device=-1,  # CPU
+            )
+        return self._pipe
+
+    def predict(self, texts: list[str]) -> list[int]:
+        pipe = self._lazy_pipe()
+        results = pipe(texts, batch_size=32, truncation=True, max_length=512)
+        out = []
+        for r in results:
+            # ProtectAI labels: INJECTION / SAFE
+            out.append(1 if r["label"] == "INJECTION" and r["score"] >= self.threshold else 0)
+        return out
+
+
 class HybridDetector(Detector):
     """Combines other detectors. combine='or' flags if ANY sub-detector flags."""
     name = "hybrid"

@@ -20,6 +20,9 @@ dependencies = []
 
 [project.optional-dependencies]
 embeddings = ["sentence-transformers>=2.2.0", "numpy>=1.24.0"]
+baselines = ["transformers>=4.30.0", "torch>=2.0.0", "numpy>=1.24.0"]
+datasets = ["datasets>=2.14.0"]
+all = ["sentence-transformers>=2.2.0", "transformers>=4.30.0", "torch>=2.0.0", "numpy>=1.24.0", "datasets>=2.14.0"]
 dev = ["pytest>=7.0"]
 
 [project.scripts]
