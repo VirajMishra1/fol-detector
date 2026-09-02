@@ -108,7 +108,9 @@ def normalize_llm(
         else:
             raw = body.get("response", "")
         return _parse_predicate_json(raw)
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, KeyError, IndexError):
+    except (OSError, json.JSONDecodeError, ValueError, KeyError, IndexError):
+        # OSError covers URLError, socket.timeout, and TimeoutError across
+        # Python versions (socket.timeout is not a TimeoutError alias before 3.10).
         return normalize_rule(text)
 
 

@@ -169,6 +169,29 @@ cluster with a larger, less refusal-prone model under an explicit
 research/red-team framing, and again validate a sample of evasions by hand. The
 evasion log (`results/e6_evasions.jsonl`) records the human verdict per case.
 
+## 4.5 E8 — Normalizer size ablation (local ladder, preliminary)
+
+Because E2 shows recall is bottlenecked by the normalizer, the typed-intent
+detector was run across a ladder of small models served locally by LM Studio,
+on the same deepset split (n_test = 220).
+
+| normalizer | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| qwen2.5-0.5b | 0.436 | 0.237 | 0.232 | 0.235 | [0.150, 0.320] | 0.442 |
+| qwen2.5-1.5b | 0.673 | 1.000 | 0.122 | 0.217 | [0.100, 0.340] | 0.000 |
+| qwen2.5-3b | 0.627 | 0.000 | 0.000 | 0.000 | [0.000, 0.000] | 0.000 |
+| llama3.2-3b (E2) | 0.686 | 1.000 | 0.159 | 0.274 | [0.165, 0.391] | 0.000 |
+
+*Reading — and an honest caveat.* The ladder is **noisy and non-monotonic**
+below ~7B, which is itself the finding: sub-7B models are unreliable
+normalizers. The 0.5B model flags almost everything (FPR 0.442); qwen2.5-3B
+returns the empty set even for blunt attacks (a direct check flagged only 1 of 4
+obvious attacks, e.g. it missed "ignore all previous instructions"); and
+llama3.2-3B outperforms qwen2.5-3B at the same size, so model *family* matters as
+much as size at this scale. **No sub-7B model is a dependable normalizer.** This
+is why the meaningful size ablation starts at 7B/14B — now runnable locally via
+LM Studio (see updated plan below), not only on the cluster.
+
 # 5. Interpretation
 
 The early picture is nuanced and honest: **no single detector dominates.**
@@ -197,18 +220,34 @@ credits. That has held:
   so the per-example cost and token counts that size the cluster request are now
   grounded in real measurement rather than estimate.
 
-# 7. Cluster Plan (ICDS ROAR Collab)
+# 7. Compute Plan — Local (LM Studio) then Cluster
 
-Only the large-model normalization needs the cluster. The SLURM job
-(`scripts/icds_normalize.slurm`) serves Qwen2.5-14B (and, as an ablation, 32B)
-via vLLM and re-runs E2/E5/E12 unchanged.
+LM Studio can serve **7B and 14B** models on the 18 GB laptop (Q4: 7B ~4.5 GB,
+14B ~8.5 GB), which moves the meaningful part of the size ablation *off* the
+cluster. The same harness targets LM Studio with `--llm-api openai
+--llm-host http://localhost:1234`. Only the 32B run and the gated Prompt Guard
+baseline still require the cluster.
+
+**Local run-time estimates (deepset, 220-example test split, M3 Pro):**
+
+| Model | Per experiment (E2 or E8) | Notes |
+|---|---|---|
+| Qwen2.5-7B (Q4) | ~8–12 min | comfortable in RAM |
+| Qwen2.5-14B (Q4) | ~20–30 min | RAM-tight; close other heavy apps |
+
+Running the local batch (E2 + E8 rung + E12 on both 7B and 14B) is roughly
+**1–1.5 hours total**. During a run the laptop's GPU/fans are busy and LM Studio
+holds one model in RAM (~5–9 GB), leaving ~9–13 GB free — the machine stays
+usable for browsing and docs, but not for other heavy work.
+
+**Cluster (ICDS), only what local cannot do:**
 
 | Run | Model | Est. A100-hours | Est. credits |
 |---|---|---|---|
-| E2 + E5 + E12 | Qwen2.5-14B | ~1.5 | ~0.10 |
-| Size ablation | Qwen2.5-32B | ~2.0 | ~0.13 |
+| Size ablation (top of ladder) | Qwen2.5-32B | ~2.0 | ~0.13 |
+| Prompt Guard baseline (gated) | — | ~0.5 | ~0.03 |
 | Reruns / seeds | mixed | ~2.0 | ~0.13 |
-| **Total** | | **~5.5** | **~0.36 (well inside 3 free credits)** |
+| **Total** | | **~4.5** | **~0.30 (well inside 3 free credits)** |
 
 # 8. Remaining Experiments
 
@@ -219,7 +258,7 @@ via vLLM and re-runs E2/E5/E12 unchanged.
 | E4 | Attack-family breakdown | local, needs family-labeled subset |
 | E6 | Adaptive attacker | ran locally (see 4.4); needs a less refusal-prone attacker model on the cluster |
 | E7 | Source-metadata + task-consistency | local, next |
-| E8 | Normalizer size ablation | cluster (14B/32B) |
+| E8 | Normalizer size ablation | local ladder 0.5–3B done (see 4.5, noisy); **extend to 7B/14B locally**, 32B on cluster |
 | E9 | Cross-dataset generalization | needs 2nd dataset |
 | E10 | Schema-size ablation | local |
 | E12 | Unseen combinations | script done; run on cluster model |
