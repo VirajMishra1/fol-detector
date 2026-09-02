@@ -62,25 +62,53 @@ def normalize_llm(
     text: str,
     model: str = "llama3.1:8b",
     host: str = "http://localhost:11434",
-    timeout: float = 30.0,
+    timeout: float = 120.0,
+    think: bool = False,
+    api: str = "ollama",
 ) -> set[str]:
-    """Normalize via a local Ollama model. Falls back to the rule backend on
-    any error (server down, bad JSON, etc.), so callers never crash."""
+    """Normalize via a local model. Falls back to the rule backend on any error
+    (server down, bad JSON, etc.), so callers never crash.
+
+    api='ollama'  -> Ollama /api/generate (local dev on the laptop).
+    api='openai'  -> OpenAI-compatible /v1/chat/completions (vLLM on the cluster,
+                     serving e.g. Qwen2.5-14B-Instruct). Same prompt, same parser,
+                     so results are comparable across the two backends.
+
+    think=False disables reasoning output on thinking models (qwen3, etc.) so
+    the normalizer returns structured JSON quickly instead of burning the
+    timeout on chain-of-thought tokens."""
     prompt = _LLM_PROMPT.format(
         actions=", ".join(ACTIONS), targets=", ".join(TARGETS), text=text
     )
-    payload = json.dumps(
-        {"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0}}
-    ).encode()
+    if api == "openai":
+        url = f"{host}/v1/chat/completions"
+        body_dict = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0,
+        }
+    else:
+        url = f"{host}/api/generate"
+        body_dict = {
+            "model": model,
+            "prompt": prompt,
+            "stream": False,
+            "think": think,
+            "options": {"temperature": 0},
+        }
+    payload = json.dumps(body_dict).encode()
     req = urllib.request.Request(
-        f"{host}/api/generate", data=payload, headers={"Content-Type": "application/json"}
+        url, data=payload, headers={"Content-Type": "application/json"}
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = json.loads(resp.read())
-        raw = body.get("response", "")
+        if api == "openai":
+            raw = body["choices"][0]["message"]["content"]
+        else:
+            raw = body.get("response", "")
         return _parse_predicate_json(raw)
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError):
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, KeyError, IndexError):
         return normalize_rule(text)
 
 
