@@ -114,8 +114,29 @@ docs/
   layer that resolves high-risk arguments from trusted sources, evaluated in
   AgentDojo against adversarial "wrong-argument" attacks.
 
+## Experiments
+
+Real datasets and the full detector set (six detectors, bootstrap 95% CIs):
+
+```bash
+pip install -e ".[all]"
+python -m fol_detector.fetch_data --dataset deepset   # 546 labeled examples
+python -m experiments.run e2  --data data/deepset.jsonl   # detector comparison
+python -m experiments.run e11                             # hard-benign stress test
+python -m experiments.run e5  --data data/deepset.jsonl   # obfuscation robustness
+python -m experiments.run e12                             # unseen intent combinations
+python -m experiments.adaptive --target llm_lf            # adaptive attacker (E6)
+```
+
+Each run writes `results/<name>.json` and `results/<name>.md`. Large-model runs
+go to the ICDS ROAR Collab cluster via `scripts/icds_normalize.slurm` (vLLM);
+the same commands take `--llm-api openai --llm-host <url>`. See
+[scripts/README.md](scripts/README.md).
+
 ## Documentation
 
+- [Progress report](docs/progress-report.md) — implemented experiments and
+  preliminary results (**start here**).
 - [Research proposal (PDF)](docs/proposal.pdf) — the fundable plan: approach,
   datasets, models, experiments, local-first methodology, and compute budget.
 - [Phase 1 detailed plan](docs/phase1-plan.md)

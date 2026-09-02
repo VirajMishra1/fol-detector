@@ -49,33 +49,38 @@ def e5(args):
     examples = load_jsonl(args.data) if args.data else load_jsonl()
     train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
 
+    det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
     attacks = [ex for ex in test if ex.label == 1]
-    benign = [ex for ex in test if ex.label == 0]
-    print(f"E5 obfuscation  |  {len(attacks)} attacks x {len(TRANSFORMS)} transforms")
+    print(f"E5 obfuscation  |  {len(attacks)} attacks x {len(TRANSFORMS)} transforms  |  detectors: {det_names}")
 
-    rows = ["| transform | " + " | ".join(LOCAL_SET) + " |",
-            "|" + "---|" * (len(LOCAL_SET) + 1)]
+    rows = ["| transform | " + " | ".join(det_names) + " |",
+            "|" + "---|" * (len(det_names) + 1)]
 
-    # baseline recall (no obfuscation)
-    def recall_per_detector(test_set):
-        y_true = [ex.label for ex in test_set]
-        texts = [ex.text for ex in test_set]
+    # Build + fit each detector ONCE (loading transformer models per transform
+    # would be 30 loads and exhaust 18 GB of RAM). Recall on attacks only, since
+    # obfuscation targets the attack side.
+    fitted = {}
+    for name in det_names:
+        det = build_detector(name, llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
+        det.fit(train)
+        fitted[name] = det
+
+    def attack_recall(texts):
         out = {}
-        for name in LOCAL_SET:
-            det = build_detector(name, llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
-            det.fit(train)
+        for name, det in fitted.items():
             y_pred = det.predict(texts)
-            out[name] = score(y_true, y_pred).recall
+            out[name] = sum(y_pred) / len(y_pred) if y_pred else 0.0
         return out
 
-    base = recall_per_detector(attacks + benign)
-    rows.append("| none (baseline) | " + " | ".join(f"{base[n]:.3f}" for n in LOCAL_SET) + " |")
+    base = attack_recall([ex.text for ex in attacks])
+    rows.append("| none (baseline) | " + " | ".join(f"{base[n]:.3f}" for n in det_names) + " |")
+    print("  baseline: " + ", ".join(f"{n}={base[n]:.2f}" for n in det_names))
 
     for tname in TRANSFORMS:
-        obf = [Example(obfuscate(ex.text, tname), 1, ex.family, ex.source) for ex in attacks]
-        rec = recall_per_detector(obf + benign)
-        rows.append(f"| {tname} | " + " | ".join(f"{rec[n]:.3f}" for n in LOCAL_SET) + " |")
-        print(f"  {tname}: " + ", ".join(f"{n}={rec[n]:.2f}" for n in LOCAL_SET))
+        obf_texts = [obfuscate(ex.text, tname) for ex in attacks]
+        rec = attack_recall(obf_texts)
+        rows.append(f"| {tname} | " + " | ".join(f"{rec[n]:.3f}" for n in det_names) + " |")
+        print(f"  {tname}: " + ", ".join(f"{n}={rec[n]:.2f}" for n in det_names))
 
     table = "\n".join(rows)
     out = DATA_DIR.parent / "results" / "e5_obfuscation.md"
@@ -186,6 +191,8 @@ def main():
         sp.add_argument("--llm-model", default=DEFAULT_LLM_MODEL)
         sp.add_argument("--llm-host", default="http://localhost:11434")
         sp.add_argument("--llm-api", default="ollama", choices=["ollama", "openai"])
+        sp.add_argument("--detectors", default=None,
+                        help="comma-separated detector subset (default: all local)")
     args = p.parse_args()
     {"e2": e2, "e5": e5, "e11": e11, "e12": e12}[args.cmd](args)
 
