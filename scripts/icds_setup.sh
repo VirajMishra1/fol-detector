@@ -36,6 +36,16 @@ export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
 export CONDA_PKGS_DIRS="${PROJECT_DIR}/.cache/conda/pkgs"
 mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}" "${CONDA_PKGS_DIRS}"
 
+# Redirecting HF_HOME above orphans any token from the default location
+# (~/.cache/huggingface/token) — huggingface_hub only looks under $HF_HOME.
+# Copy it in if present, so gated models/datasets (Prompt-Guard, HackAPrompt)
+# still authenticate correctly.
+if [ -f "${HOME}/.cache/huggingface/token" ] && [ ! -f "${HF_HOME}/token" ]; then
+    cp "${HOME}/.cache/huggingface/token" "${HF_HOME}/token"
+    chmod 600 "${HF_HOME}/token"
+    echo "Copied HF token from ~/.cache/huggingface/token into \$HF_HOME."
+fi
+
 # Load modules (ROAR Collab). miniforge gives a modern conda/mamba; the old
 # `anaconda3` module on this cluster ships conda 4.10, which is unreliable
 # for solving a fresh Python 3.11 + vLLM environment.

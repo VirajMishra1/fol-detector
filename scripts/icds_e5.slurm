@@ -31,6 +31,13 @@ export HF_HUB_CACHE="${HF_HOME}/hub"
 export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
 mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
 
+# See scripts/icds_setup.sh for why this copy is needed: redirecting
+# HF_HOME orphans a token sitting at the default ~/.cache/huggingface/token.
+if [ -f "${HOME}/.cache/huggingface/token" ] && [ ! -f "${HF_HOME}/token" ]; then
+    cp "${HOME}/.cache/huggingface/token" "${HF_HOME}/token"
+    chmod 600 "${HF_HOME}/token"
+fi
+
 module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
 conda activate "${PROJECT_DIR}/.conda_envs/fol"
