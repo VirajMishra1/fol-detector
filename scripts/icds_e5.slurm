@@ -1,0 +1,53 @@
+#!/bin/bash
+#SBATCH --job-name=fol-e5
+#SBATCH --account=open
+#SBATCH --partition=standard
+#SBATCH --gres=gpu:a100:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=02:00:00
+#SBATCH --output=results/slurm-e5-%j.out
+#
+# E5: obfuscation robustness — recall under 5 surface transforms.
+# Runs all detectors including llm_lf via vLLM.
+#
+# Submit:  sbatch scripts/icds_e5.slurm
+# Override model:  MODEL=Qwen/Qwen2.5-14B-Instruct sbatch scripts/icds_e5.slurm
+
+set -euo pipefail
+mkdir -p results
+
+MODEL="${MODEL:-Qwen/Qwen2.5-14B-Instruct}"
+PORT=8000
+HOST="http://localhost:${PORT}"
+
+echo "=== E5 obfuscation run ==="
+echo "model: ${MODEL}  node: $(hostname)"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
+
+module load anaconda3 2>/dev/null || true
+module load cuda 2>/dev/null || true
+source activate fol 2>/dev/null || conda activate fol 2>/dev/null || true
+
+echo "starting vLLM ..."
+python -m vllm.entrypoints.openai.api_server \
+    --model "${MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
+    > "results/vllm-${SLURM_JOB_ID:-local}-e5.log" 2>&1 &
+VLLM_PID=$!
+trap "kill ${VLLM_PID} 2>/dev/null || true" EXIT
+
+for i in $(seq 1 120); do
+    curl -sf "${HOST}/v1/models" >/dev/null 2>&1 && echo "vLLM ready (${i}0s)" && break
+    sleep 10
+    kill -0 ${VLLM_PID} 2>/dev/null || { echo "vLLM died"; exit 1; }
+done
+
+COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
+
+echo "=== E5 on deepset (all detectors including llm_lf) ==="
+python -m experiments.run e5 --data data/deepset.jsonl ${COMMON} || true
+
+echo "=== E11 hard-benign (quick, reuse this GPU) ==="
+python -m experiments.run e11 ${COMMON} || true
+
+echo "=== done ==="

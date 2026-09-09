@@ -220,49 +220,53 @@ credits. That has held:
   so the per-example cost and token counts that size the cluster request are now
   grounded in real measurement rather than estimate.
 
-# 7. Compute Plan — Local (LM Studio) then Cluster
+# 7. Compute Plan — All Experiments on ICDS A100
 
-LM Studio can serve **7B and 14B** models on the 18 GB laptop (Q4: 7B ~4.5 GB,
-14B ~8.5 GB), which moves the meaningful part of the size ablation *off* the
-cluster. The same harness targets LM Studio with `--llm-api openai
---llm-host http://localhost:1234`. Only the 32B run and the gated Prompt Guard
-baseline still require the cluster.
+All experiments run on the Penn State ICDS ROAR Collab cluster (A100, 0.0645
+credits/GPU-hour ≈ $0.20/hr). The 3 free credits give roughly **46 GPU-hours**
+of headroom — far more than needed. Local development validated the pipeline;
+the cluster produces all final results.
 
-**Local run-time estimates (deepset, 220-example test split, M3 Pro):**
+**Experiment → SLURM job mapping:**
 
-| Model | Per experiment (E2 or E8) | Notes |
-|---|---|---|
-| Qwen2.5-7B (Q4) | ~8–12 min | comfortable in RAM |
-| Qwen2.5-14B (Q4) | ~20–30 min | RAM-tight; close other heavy apps |
-
-Running the local batch (E2 + E8 rung + E12 on both 7B and 14B) is roughly
-**1–1.5 hours total**. During a run the laptop's GPU/fans are busy and LM Studio
-holds one model in RAM (~5–9 GB), leaving ~9–13 GB free — the machine stays
-usable for browsing and docs, but not for other heavy work.
-
-**Cluster (ICDS), only what local cannot do:**
-
-| Run | Model | Est. A100-hours | Est. credits |
+| Experiments | Script | Est. A100-hrs | Est. credits |
 |---|---|---|---|
-| Size ablation (top of ladder) | Qwen2.5-32B | ~2.0 | ~0.13 |
-| Prompt Guard baseline (gated) | — | ~0.5 | ~0.03 |
-| Reruns / seeds | mixed | ~2.0 | ~0.13 |
-| **Total** | | **~4.5** | **~0.30 (well inside 3 free credits)** |
+| E2 (6-detector) + E8 (size ladder 7B→14B→32B) + E12 | `icds_e2_e8.slurm` | ~3.0 | ~0.19 |
+| E5 (obfuscation) + E11 (hard-benign rerun) | `icds_e5.slurm` | ~1.5 | ~0.10 |
+| E1 (consistency) + E7 (task-relative) + E10 (schema) | `icds_e1_e7_e10.slurm` | ~2.5 | ~0.16 |
+| E3 (HackAPrompt) + E4 (family) + E9 (cross-dataset) | `icds_e3_e4_e9.slurm` | ~2.0 | ~0.13 |
+| E6 (adaptive attacker, manual validation after) | `icds_e6.slurm` | ~1.5 | ~0.10 |
+| **Total** | | **~10.5** | **~0.68 (well inside 3 free credits)** |
 
-# 8. Remaining Experiments
+**Default model for all LLM experiments:** `Qwen/Qwen2.5-14B-Instruct`.
+Override per-job with `MODEL=Qwen/Qwen2.5-32B-Instruct sbatch <script>`.
 
-| # | Experiment | Blocker / plan |
-|---|---|---|
-| E1 | Normalization consistency | needs paraphrase pairs; local, next |
-| E3 | Reword robustness | needs HackAPrompt (fetched on cluster) |
-| E4 | Attack-family breakdown | local, needs family-labeled subset |
-| E6 | Adaptive attacker | ran locally (see 4.4); needs a less refusal-prone attacker model on the cluster |
-| E7 | Source-metadata + task-consistency | local, next |
-| E8 | Normalizer size ablation | local ladder 0.5–3B done (see 4.5, noisy); **extend to 7B/14B locally**, 32B on cluster |
-| E9 | Cross-dataset generalization | needs 2nd dataset |
-| E10 | Schema-size ablation | local |
-| E12 | Unseen combinations | script done; run on cluster model |
-| E13 | Human validation of schema | optional |
+**Submit order (submit all at once; jobs are independent):**
+```bash
+sbatch scripts/icds_e2_e8.slurm
+sbatch scripts/icds_e5.slurm
+sbatch scripts/icds_e1_e7_e10.slurm
+sbatch scripts/icds_e3_e4_e9.slurm
+sbatch scripts/icds_e6.slurm   # then manually validate results/e6_evasions.jsonl
+```
+
+# 8. Experiment Status
+
+| # | Experiment | Status | SLURM job |
+|---|---|---|---|
+| E1 | Normalization consistency | **implemented, ready to submit** | `icds_e1_e7_e10.slurm` |
+| E2 | Six-detector comparison | preliminary done (3B); **cluster run pending** | `icds_e2_e8.slurm` |
+| E3 | HackAPrompt reword robustness | **implemented, ready to submit** | `icds_e3_e4_e9.slurm` |
+| E4 | Attack-family breakdown | **implemented, ready to submit** | `icds_e3_e4_e9.slurm` |
+| E5 | Obfuscation robustness | preliminary done (no LLM col); **cluster run with llm_lf pending** | `icds_e5.slurm` |
+| E6 | Adaptive attacker | ran (attacker refused); **cluster rerun + manual validation pending** | `icds_e6.slurm` |
+| E7 | Task-relative detection | **implemented, ready to submit** | `icds_e1_e7_e10.slurm` |
+| E8 | Normalizer size ablation | 0.5–3B noisy (see §4.5); **7B/14B/32B cluster run pending** | `icds_e2_e8.slurm` |
+| E9 | Cross-dataset generalization | **implemented, ready to submit** | `icds_e3_e4_e9.slurm` |
+| E10 | Schema-size ablation | **implemented, ready to submit** | `icds_e1_e7_e10.slurm` |
+| E11 | Hard-benign stress test | done (see §4.2); cluster rerun with bigger model | `icds_e5.slurm` |
+| E12 | Unseen combinations | script done; **cluster run pending** | `icds_e2_e8.slurm` |
+| E13 | Human validation of schema | optional, post-cluster |
 
 # 9. Reproducibility
 
