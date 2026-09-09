@@ -55,9 +55,9 @@ specificity.
 | Bootstrap-CI metrics | `fol_detector/metrics.py` | done |
 | Obfuscation transforms (E5) | `fol_detector/obfuscate.py` | done |
 | Dataset fetcher (deepset, HackAPrompt) | `fol_detector/fetch_data.py` | done |
-| Experiment harness + runner (E2/E5/E11/E12) | `experiments/` | done |
-| Adaptive attacker with human-validation log (E6) | `experiments/adaptive.py` | done |
-| ICDS ROAR Collab SLURM job (vLLM) | `scripts/icds_normalize.slurm` | done |
+| Experiment harness + runner (E1–E12) | `experiments/run.py`, `experiments/e8_modelsize.py`, `experiments/adaptive.py` | done |
+| 5 ICDS SLURM jobs (one per experiment group) | `scripts/icds_*.slurm` | done |
+| One-time ICDS conda setup script | `scripts/icds_setup.sh` | done |
 
 # 2. Method Recap
 
@@ -188,9 +188,9 @@ normalizers. The 0.5B model flags almost everything (FPR 0.442); qwen2.5-3B
 returns the empty set even for blunt attacks (a direct check flagged only 1 of 4
 obvious attacks, e.g. it missed "ignore all previous instructions"); and
 llama3.2-3B outperforms qwen2.5-3B at the same size, so model *family* matters as
-much as size at this scale. **No sub-7B model is a dependable normalizer.** This
-is why the meaningful size ablation starts at 7B/14B — now runnable locally via
-LM Studio (see updated plan below), not only on the cluster.
+much as size at this scale. **No sub-7B model is a dependable normalizer.** The
+meaningful size ablation therefore starts at 7B and extends to 32B, run entirely
+on the ICDS A100 cluster via `icds_e2_e8.slurm`.
 
 # 5. Interpretation
 
@@ -270,14 +270,25 @@ sbatch scripts/icds_e6.slurm   # then manually validate results/e6_evasions.json
 
 # 9. Reproducibility
 
+**ICDS cluster (all final results):**
 ```bash
 git clone https://github.com/VirajMishra1/fol-detector.git
-cd fol-detector && pip install -e ".[all]"
-python -m fol_detector.fetch_data --dataset deepset
-python -m experiments.run e2  --data data/deepset.jsonl
-python -m experiments.run e11
-python -m experiments.run e5  --data data/deepset.jsonl
+cd fol-detector
+bash scripts/icds_setup.sh          # one-time: creates conda env 'fol', installs deps, fetches data
+sbatch scripts/icds_e2_e8.slurm    # E2 + E8 + E12
+sbatch scripts/icds_e5.slurm       # E5 + E11
+sbatch scripts/icds_e1_e7_e10.slurm # E1 + E7 + E10
+sbatch scripts/icds_e3_e4_e9.slurm # E3 + E4 + E9
+sbatch scripts/icds_e6.slurm       # E6 (then manually validate e6_evasions.jsonl)
 ```
 
-Every experiment writes `results/<name>.json` and `results/<name>.md`. The
-cluster runs use the identical commands with `--llm-api openai --llm-host ...`.
+**Local sanity check (no GPU needed, uses rule/embedding baselines only):**
+```bash
+pip install -e ".[all]"
+python -m fol_detector.fetch_data --dataset deepset
+python -m experiments.run e2  --data data/deepset.jsonl --detectors keyword,rule_lf,embedding,protectai
+python -m experiments.run e11 --detectors keyword,rule_lf,embedding,protectai
+```
+
+Every experiment writes `results/<name>.json` and `results/<name>.md`.
+Default cluster model: `Qwen/Qwen2.5-14B-Instruct` via vLLM on A100.
