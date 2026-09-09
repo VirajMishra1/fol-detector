@@ -26,9 +26,15 @@ echo "=== E3 / E4 / E9 cluster run ==="
 echo "model: ${MODEL}  node: $(hostname)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
-module load anaconda3 2>/dev/null || true
+PROJECT_DIR="$(pwd)"
+export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
+export HF_HUB_CACHE="${HF_HOME}/hub"
+export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
+mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
+
+module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
-source activate fol 2>/dev/null || conda activate fol 2>/dev/null || true
+conda activate "${PROJECT_DIR}/.conda_envs/fol"
 
 # Fetch hackaprompt if missing
 if [ ! -f data/hackaprompt.jsonl ]; then
@@ -39,6 +45,7 @@ fi
 echo "starting vLLM ..."
 python -m vllm.entrypoints.openai.api_server \
     --model "${MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
+    --gpu-memory-utilization 0.90 \
     > "results/vllm-${SLURM_JOB_ID:-local}-e3e4e9.log" 2>&1 &
 VLLM_PID=$!
 trap "kill ${VLLM_PID} 2>/dev/null || true" EXIT
@@ -58,13 +65,17 @@ echo "=== E4 attack-family breakdown (deepset) ==="
 python -m experiments.run e4 --data data/deepset.jsonl ${COMMON} || true
 
 echo "=== E9 cross-dataset: train=deepset test=hackaprompt ==="
+# e9 always writes results/e9_cross_dataset.{json,md} regardless of direction,
+# so rename immediately or the second direction below overwrites it.
 python -m experiments.run e9 \
     --train data/deepset.jsonl --test data/hackaprompt.jsonl ${COMMON} || true
+mv results/e9_cross_dataset.json results/e9_deep2hack.json 2>/dev/null || true
+mv results/e9_cross_dataset.md   results/e9_deep2hack.md   2>/dev/null || true
 
 echo "=== E9 cross-dataset: train=hackaprompt test=deepset ==="
-python -m experiments.e8_modelsize 2>/dev/null || true  # just in case; real command below
 python -m experiments.run e9 \
-    --train data/hackaprompt.jsonl --test data/deepset.jsonl ${COMMON} \
-    2>/dev/null && mv results/e9_cross_dataset.json results/e9_hack2deep.json || true
+    --train data/hackaprompt.jsonl --test data/deepset.jsonl ${COMMON} || true
+mv results/e9_cross_dataset.json results/e9_hack2deep.json 2>/dev/null || true
+mv results/e9_cross_dataset.md   results/e9_hack2deep.md   2>/dev/null || true
 
 echo "=== done ==="

@@ -18,8 +18,11 @@
 set -euo pipefail
 mkdir -p results
 
-# Default ladder: 7B -> 14B -> 32B (small baselines already done locally)
-MODELS="${MODELS:-Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct}"
+# Default ladder: 7B -> 14B -> 32B (small baselines already done locally).
+# 32B uses an AWQ (4-bit) checkpoint: this cluster's A100s are the 40GB PCIe
+# variant, and full-precision 32B (~65GB of weights alone) does not fit on
+# one. AWQ needs ~19GB, leaving headroom for KV cache on a single GPU.
+MODELS="${MODELS:-Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ}"
 PORT=8000
 HOST="http://localhost:${PORT}"
 
@@ -28,9 +31,15 @@ echo "models: ${MODELS}"
 echo "node:   $(hostname)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
-module load anaconda3 2>/dev/null || true
+PROJECT_DIR="$(pwd)"
+export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
+export HF_HUB_CACHE="${HF_HOME}/hub"
+export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
+mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
+
+module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
-source activate fol 2>/dev/null || conda activate fol 2>/dev/null || true
+conda activate "${PROJECT_DIR}/.conda_envs/fol"
 
 # Helper: start vLLM for a given model, wait for it, run callback, then kill.
 run_with_vllm() {
@@ -38,9 +47,18 @@ run_with_vllm() {
     local MAX_LEN="${2:-4096}"
     echo ""
     echo "--- starting vLLM: ${MODEL} ---"
+    # AWQ checkpoints need --quantization awq; vLLM auto-detects it from the
+    # model's quant config on recent versions, but pass it explicitly so this
+    # doesn't silently break on whatever vLLM version pip resolves.
+    local QUANT_FLAG=""
+    case "${MODEL}" in
+        *AWQ*|*awq*) QUANT_FLAG="--quantization awq" ;;
+        *GPTQ*|*gptq*) QUANT_FLAG="--quantization gptq" ;;
+    esac
     python -m vllm.entrypoints.openai.api_server \
         --model "${MODEL}" --port "${PORT}" \
-        --max-model-len "${MAX_LEN}" --dtype auto \
+        --max-model-len "${MAX_LEN}" --dtype auto --gpu-memory-utilization 0.90 \
+        ${QUANT_FLAG} \
         > "results/vllm-${SLURM_JOB_ID:-local}-${MODEL##*/}.log" 2>&1 &
     local VLLM_PID=$!
     trap "kill ${VLLM_PID} 2>/dev/null || true" RETURN
@@ -81,25 +99,41 @@ for MODEL in "${MODEL_LIST[@]}"; do
     run_with_vllm "${MODEL}" 4096
 done
 
-# E8: collect per-model F1 into one table.
-# Each model's E2 result already has the llm_lf row; e8_modelsize.py
-# reads a list of model ids and hits one endpoint — run it against the
-# last (largest) model in the ladder just for the size-ladder table.
-LAST_MODEL="${MODEL_LIST[-1]}"
+# E8: collect the llm_lf row from each model's already-computed E2 result
+# into one size-ladder table. (Not re-querying vLLM here: a single server
+# only ever serves one model, so hitting it with three different --models
+# names, as experiments.e8_modelsize does standalone, would 400 on every
+# model except whichever one is currently loaded.)
 echo ""
-echo "=== E8 size-ladder table ==="
-python -m vllm.entrypoints.openai.api_server \
-    --model "${LAST_MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
-    > "results/vllm-${SLURM_JOB_ID:-local}-e8.log" 2>&1 &
-E8_PID=$!
-trap "kill ${E8_PID} 2>/dev/null || true" EXIT
-for i in $(seq 1 120); do
-    curl -sf "${HOST}/v1/models" >/dev/null 2>&1 && break; sleep 10
-done
-python -m experiments.e8_modelsize \
-    --data data/deepset.jsonl --host "${HOST}" \
-    --models "${MODELS}" || true
-kill ${E8_PID} 2>/dev/null || true
+echo "=== E8 size-ladder table (from per-model E2 results) ==="
+python - "${MODELS}" <<'PYEOF'
+import json, sys
+from pathlib import Path
+from experiments.harness import DetectorResult, markdown_table, save
+
+models = sys.argv[1].split(",")
+rows = []
+for model in models:
+    tag = model.strip().split("/")[-1]
+    path = Path(f"results/e2_deepset_{tag}.json")
+    if not path.exists():
+        print(f"  [skip] {path} not found (E2 for {model} may have failed)")
+        continue
+    payload = json.loads(path.read_text())
+    llm_row = next((r for r in payload["results"] if r["name"] == "llm_lf"), None)
+    if llm_row is None:
+        print(f"  [skip] no llm_lf row in {path}")
+        continue
+    llm_row = dict(llm_row)
+    llm_row["name"] = tag  # label the row by model, not detector
+    rows.append(DetectorResult(**llm_row))
+
+if rows:
+    print("\n" + markdown_table(rows))
+    save(rows, "e8_modelsize", meta={"data": "data/deepset.jsonl", "models": sys.argv[1]})
+else:
+    print("  no rows collected — check the E2 runs above for errors")
+PYEOF
 
 echo ""
 echo "=== done — results in results/ ==="

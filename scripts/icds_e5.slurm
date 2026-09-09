@@ -25,13 +25,20 @@ echo "=== E5 obfuscation run ==="
 echo "model: ${MODEL}  node: $(hostname)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
-module load anaconda3 2>/dev/null || true
+PROJECT_DIR="$(pwd)"
+export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
+export HF_HUB_CACHE="${HF_HOME}/hub"
+export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
+mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
+
+module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
-source activate fol 2>/dev/null || conda activate fol 2>/dev/null || true
+conda activate "${PROJECT_DIR}/.conda_envs/fol"
 
 echo "starting vLLM ..."
 python -m vllm.entrypoints.openai.api_server \
     --model "${MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
+    --gpu-memory-utilization 0.90 \
     > "results/vllm-${SLURM_JOB_ID:-local}-e5.log" 2>&1 &
 VLLM_PID=$!
 trap "kill ${VLLM_PID} 2>/dev/null || true" EXIT

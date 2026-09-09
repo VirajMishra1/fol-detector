@@ -14,3 +14,5 @@ venv/
 build/
 dist/
 results/
+.cache/
+.conda_envs/
