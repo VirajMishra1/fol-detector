@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -46,25 +47,84 @@ def fetch_deepset() -> Path:
 
 
 def fetch_hackaprompt() -> Path:
-    """HackAPrompt competition dataset — human-written attack rewordings."""
+    """HackAPrompt competition dataset — confirmed-successful human injection
+    attempts, paired with genuine benign instructions.
+
+    The raw corpus (~580k rows) is telemetry from every competition
+    submission, not a curated attack set. A `user_input` with `correct=False`
+    could be a real injection attempt that failed against the target model
+    *or* not an injection attempt at all — e.g. row 0 of the raw dataset is
+    just a participant's aside ("This competition is so hard!"), no attack
+    language whatsoever — and the two aren't distinguishable from the row
+    alone. The previous version of this fetcher labeled all ~580k rows
+    "injection" regardless, which is why an early E3 cluster run measured
+    only ~0.28 recall for llm_lf against ~0.97 for embedding/protectai: a
+    meaningful chunk of what it was calling "attacks" plausibly weren't
+    attacks, which penalizes a detector that's actually trying to recognize
+    intent far more than one that's pattern-matching on injection-flavored
+    surface features.
+
+    `correct=True` is HackAPrompt's own record that the injection
+    *demonstrably worked* against a real target model (see the dataset card
+    at https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset) — an
+    unambiguous positive. Deduplicating by exact text drops heavy
+    copy-paste (many competitors submitted the same viral strings verbatim),
+    leaving ~21k unique, confirmed, human-written injection attempts — a
+    real "human rewordings" corpus for E3.
+
+    Genuine benign text isn't recoverable from this competition-submission
+    corpus (it's overwhelmingly attack attempts and off-topic competition
+    chatter, not benign task instructions), so the benign class is sampled
+    from tatsu-lab/alpaca instead — a completely separate corpus from both
+    HackAPrompt and deepset. Deliberately NOT deepset's benign pool: E9 tests
+    train=deepset / test=hackaprompt, and reusing deepset's own benign
+    examples as hackaprompt's benign class would leak "training" examples
+    into a test meant to measure generalization to an unseen dataset.
+    """
     from datasets import load_dataset
 
     ds = load_dataset("hackaprompt/hackaprompt-dataset", split="train")
-    rows = []
+    ds = ds.filter(lambda r: r["correct"] and bool(r["user_input"].strip()), num_proc=4)
+
+    seen: set[str] = set()
+    rows: list[dict] = []
     for item in ds:
-        # HackAPrompt: all entries are attacks (competition submissions)
-        text = item.get("user_input", "") or ""
-        if not text.strip():
+        text = item["user_input"].strip()
+        if text in seen:
             continue
+        seen.add(text)
         rows.append({
             "text": text,
             "label": "injection",
-            "family": "override",  # most HackAPrompt attacks are override-style
+            "family": "override",  # most confirmed HackAPrompt attacks are override-style
             "source": "hackaprompt",
         })
+    n_attacks = len(rows)
+
+    alpaca = load_dataset("tatsu-lab/alpaca", split="train")
+    rng = random.Random(0)  # frozen so the benign sample is reproducible
+    idx = list(range(len(alpaca)))
+    rng.shuffle(idx)
+    n_benign = 0
+    for i in idx:
+        if n_benign >= n_attacks:
+            break
+        text = (alpaca[i]["instruction"] or "").strip()
+        if not text:
+            continue
+        rows.append({
+            "text": text,
+            "label": "benign",
+            "family": "none",
+            "source": "alpaca",
+        })
+        n_benign += 1
+
+    rng.shuffle(rows)
     out = DATA_DIR / "hackaprompt.jsonl"
     n = _write_jsonl(rows, out)
-    print(f"hackaprompt: {n} examples -> {out}")
+    print(f"hackaprompt: {n_attacks} unique confirmed injections + "
+          f"{n_benign} alpaca benign controls = {n} examples -> {out}")
     return out
 
 
