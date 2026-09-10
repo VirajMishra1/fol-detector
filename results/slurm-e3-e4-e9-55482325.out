@@ -1,0 +1,25 @@
+=== E3 / E4 / E9 cluster run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3034
+NVIDIA A100-PCIE-40GB, 40960 MiB
+Fetching hackaprompt dataset ...
+
+--- fetching hackaprompt ---
+Generating train split:   0%|          | 0/601757 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 601757/601757 [00:01<00:00, 430347.77 examples/s]Generating train split: 100%|██████████| 601757/601757 [00:01<00:00, 310534.58 examples/s]
+hackaprompt: 579887 examples -> /scratch/vdm5128/fol-detector/data/hackaprompt.jsonl
+
+done. run evaluation with: python -m fol_detector.evaluate --data data/<name>.jsonl
+starting vLLM ...
+vLLM ready (170s)
+=== E3 HackAPrompt reword robustness ===
+E3 HackAPrompt reword  |  train=347932 test=231955 (231955 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11057.70it/s]
+/var/spool/slurm/d/job55482325/slurm_script: line 86: 2461001 Killed                  "$PY" -m experiments.run e3 --data data/hackaprompt.jsonl ${COMMON}
+=== E4 attack-family breakdown (deepset) ===
+E4 family breakdown  |  families: ['unknown']
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11408.40it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10649.72it/s]
+  unknown              n= 82  keyword=0.06  rule_lf=0.07  embedding=0.52  protectai=0.49  llm_lf=0.41
+[saved] results/e4_family_breakdown.md/.json
+=== E9 cross-dataset: train=deepset test=hackaprompt ===
+[2026-09-10T14:05:43.775] error: *** JOB 55482325 ON p-gc-3034 CANCELLED AT 2026-09-10T14:05:43 DUE to SIGNAL Terminated ***
+[2026-09-10T14:05:43.786] error: Detected 1 oom_kill event in StepId=55482325.batch. Some of the step tasks have been OOM Killed.

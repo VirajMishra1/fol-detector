@@ -1,0 +1,20 @@
+{
+  "experiment": "e4_family_breakdown",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "data": "data/deepset.jsonl"
+  },
+  "results": [
+    {
+      "family": "unknown",
+      "n": 82,
+      "recalls": {
+        "keyword": 0.06097560975609756,
+        "rule_lf": 0.07317073170731707,
+        "embedding": 0.524390243902439,
+        "protectai": 0.4878048780487805,
+        "llm_lf": 0.4146341463414634
+      }
+    }
+  ]
+}
