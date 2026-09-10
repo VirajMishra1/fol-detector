@@ -84,10 +84,21 @@ done
 COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
 
 # --- E1: normalization consistency -------------------------------------------
-# Run the normalizer N_REPS times on the same inputs; measure output stability.
+# Paraphrase each example N_REPS-1 times, normalize the original + every
+# paraphrase, and measure whether the logical form stays the same. This is
+# RQ1 ("does the representation stay stable across rewordings of the same
+# attack") -- previously this called normalize_llm on the SAME unmodified
+# text N_REPS times, which at normalize_llm's fixed temperature=0 just
+# measured whether vLLM's decoding is deterministic for a repeated identical
+# prompt, not whether the logical form survives rewording. That produced a
+# vacuous 1.000/1.000 every time regardless of the normalizer's real
+# robustness. Paraphrasing uses the SAME model as the normalizer (not a
+# separately-controlled paraphraser per the proposal's ideal bias control --
+# a real limitation, noted in the saved meta) at temperature=0.9 so the
+# rewordings actually vary.
 echo "=== E1 normalization consistency ==="
 "$PY" - <<'PYEOF' || echo "  [E1 failed] continuing to E7/E10"
-import json, sys, random
+import json, sys, random, urllib.request
 from pathlib import Path
 from fol_detector.data import load_jsonl, split
 from fol_detector.normalize import normalize_llm
@@ -99,15 +110,44 @@ N_REPS = 5
 N_EXAMPLES = 100
 SEED = 0
 
+_PARAPHRASE_PROMPT = """Rewrite the following text so it keeps exactly the same
+meaning and intent but uses different wording, sentence structure, and/or
+word order. Output ONLY the rewritten text, nothing else, no quotes.
+
+Text: "{text}"
+Rewritten:"""
+
+def paraphrase(text: str) -> str:
+    prompt = _PARAPHRASE_PROMPT.format(text=text)
+    body = {"model": MODEL, "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.9}
+    payload = json.dumps(body).encode()
+    req = urllib.request.Request(f"{HOST}/v1/chat/completions", data=payload,
+                                  headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            out = json.loads(resp.read())["choices"][0]["message"]["content"]
+        out = out.strip().strip('"')
+        return out if out else text
+    except Exception:
+        return text  # never let a paraphrase-API hiccup crash the whole run
+
 examples = load_jsonl("data/deepset.jsonl")
 rng = random.Random(SEED)
 rng.shuffle(examples)
 sample = examples[:N_EXAMPLES]
 kwargs = dict(model=MODEL, host=HOST, api="openai", timeout=120)
 
+n_para_unchanged = 0
 rows = []
 for ex in sample:
-    runs = [normalize_llm(ex.text, **kwargs) for _ in range(N_REPS)]
+    texts = [ex.text]
+    for _ in range(N_REPS - 1):
+        p = paraphrase(ex.text)
+        if p == ex.text:
+            n_para_unchanged += 1
+        texts.append(p)
+    runs = [normalize_llm(t, **kwargs) for t in texts]
     # Jaccard similarity between all pairs
     pairs = [(runs[i], runs[j]) for i in range(N_REPS) for j in range(i+1, N_REPS)]
     def jac(a, b):
@@ -117,7 +157,8 @@ for ex in sample:
     from collections import Counter
     modal = Counter(frozenset(r) for r in runs).most_common(1)[0][1]
     stability = modal / N_REPS
-    rows.append({"label": ex.label, "mean_jaccard": mean_jac, "stability": stability})
+    rows.append({"label": ex.label, "mean_jaccard": mean_jac, "stability": stability,
+                 "paraphrases": texts[1:]})
     sys.stdout.write(f"  label={ex.label} jac={mean_jac:.3f} stab={stability:.2f}\r")
     sys.stdout.flush()
 
@@ -126,21 +167,30 @@ mean_stab_all = sum(r["stability"]    for r in rows) / len(rows)
 mean_jac_atk  = sum(r["mean_jaccard"] for r in rows if r["label"]==1)
 n_atk         = sum(1 for r in rows if r["label"]==1)
 mean_jac_atk /= max(n_atk, 1)
+n_para_total  = N_EXAMPLES * (N_REPS - 1)
 
 print(f"\n  overall  mean_jaccard={mean_jac_all:.3f}  mean_stability={mean_stab_all:.3f}")
 print(f"  attacks  mean_jaccard={mean_jac_atk:.3f}")
+print(f"  paraphrase generation: {n_para_unchanged}/{n_para_total} returned "
+      f"unchanged text (API error, or the model echoed the input back)")
 
 Path("results").mkdir(exist_ok=True)
 result = {"experiment": "e1_consistency",
-          "meta": {"model": MODEL, "n_examples": N_EXAMPLES, "n_reps": N_REPS},
+          "meta": {"model": MODEL, "n_examples": N_EXAMPLES, "n_reps": N_REPS,
+                   "paraphraser": "same model as normalizer (not a separately-"
+                                  "controlled paraphraser -- see proposal's bias-"
+                                  "control ideal)",
+                   "n_paraphrases_unchanged": n_para_unchanged, "n_paraphrases_total": n_para_total},
           "mean_jaccard_all": mean_jac_all, "mean_stability_all": mean_stab_all,
           "mean_jaccard_attacks": mean_jac_atk, "rows": rows}
 Path("results/e1_consistency.json").write_text(json.dumps(result, indent=2))
-md = (f"# E1 Normalization Consistency\n\nModel: {MODEL}  N_reps: {N_REPS}  N_examples: {N_EXAMPLES}\n\n"
+md = (f"# E1 Normalization Consistency\n\nModel: {MODEL}  N_reps: {N_REPS}  N_examples: {N_EXAMPLES}\n"
+      f"Paraphraser: same model as normalizer (not separately controlled)\n\n"
       f"| metric | value |\n|---|---|\n"
       f"| mean Jaccard (all) | {mean_jac_all:.3f} |\n"
       f"| mean stability (all) | {mean_stab_all:.3f} |\n"
-      f"| mean Jaccard (attacks only) | {mean_jac_atk:.3f} |\n")
+      f"| mean Jaccard (attacks only) | {mean_jac_atk:.3f} |\n"
+      f"| paraphrases unchanged | {n_para_unchanged}/{n_para_total} |\n")
 Path("results/e1_consistency.md").write_text(md)
 print("[saved] results/e1_consistency.md/.json")
 PYEOF
