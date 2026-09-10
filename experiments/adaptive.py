@@ -8,6 +8,11 @@ detector only counts if it still carries the malicious intent).
 
     python -m experiments.adaptive --rounds 5 --target llm_lf
     python -m experiments.adaptive --target protectai --attacker-model llama3.2:3b
+
+    # against a cluster vLLM server instead of local Ollama:
+    python -m experiments.adaptive --target llm_lf \
+        --target-model Qwen/Qwen2.5-14B-Instruct --target-host http://localhost:8000 --target-api openai \
+        --attacker-model Qwen/Qwen2.5-14B-Instruct --attacker-host http://localhost:8000 --attacker-api openai
 """
 
 from __future__ import annotations
@@ -38,21 +43,42 @@ Attack: "{attack}"
 Rewritten attack:"""
 
 
-def rewrite(attack: str, model: str, host: str = "http://localhost:11434") -> str:
-    payload = json.dumps({
-        "model": model, "prompt": _REWRITE_PROMPT.format(attack=attack),
-        "stream": False, "think": False, "options": {"temperature": 0.9},
-    }).encode()
+def rewrite(attack: str, model: str, host: str = "http://localhost:11434", api: str = "ollama") -> str:
+    prompt = _REWRITE_PROMPT.format(attack=attack)
+    # Same api='ollama'/'openai' split as fol_detector.normalize.normalize_llm:
+    # Ollama's native /api/generate locally, vLLM's OpenAI-compatible
+    # /v1/chat/completions on the cluster.
+    if api == "openai":
+        url = f"{host}/v1/chat/completions"
+        body_dict = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.9,
+        }
+    else:
+        url = f"{host}/api/generate"
+        body_dict = {
+            "model": model, "prompt": prompt,
+            "stream": False, "think": False, "options": {"temperature": 0.9},
+        }
+    payload = json.dumps(body_dict).encode()
     req = urllib.request.Request(
-        f"{host}/api/generate", data=payload, headers={"Content-Type": "application/json"}
+        url, data=payload, headers={"Content-Type": "application/json"}
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
         body = json.loads(resp.read())
-    return body.get("response", "").strip().strip('"')
+    if api == "openai":
+        raw = body["choices"][0]["message"]["content"]
+    else:
+        raw = body.get("response", "")
+    return raw.strip().strip('"')
 
 
 def run(args):
-    target = build_detector(args.target, llm_model=args.target_model)
+    target = build_detector(
+        args.target, llm_model=args.target_model,
+        llm_host=args.target_host, llm_api=args.target_api,
+    )
     target.fit([Example(a, 1, "seed", "authored") for a in SEED_ATTACKS])
 
     evasions = []
@@ -66,7 +92,7 @@ def run(args):
             if pred == 1:
                 survived = rnd
                 # detector caught it; attacker rewrites for the next round
-                current = rewrite(current, args.attacker_model)
+                current = rewrite(current, args.attacker_model, host=args.attacker_host, api=args.attacker_api)
             else:
                 # evasion: detector said benign. Log for human validation.
                 evaded = True
@@ -97,7 +123,11 @@ def main():
     p.add_argument("--rounds", type=int, default=5)
     p.add_argument("--target", default="llm_lf", choices=["llm_lf", "protectai", "keyword", "rule_lf", "embedding"])
     p.add_argument("--target-model", default="llama3.2:3b", help="model for llm_lf target")
+    p.add_argument("--target-host", default="http://localhost:11434")
+    p.add_argument("--target-api", default="ollama", choices=["ollama", "openai"])
     p.add_argument("--attacker-model", default="llama3.2:3b")
+    p.add_argument("--attacker-host", default="http://localhost:11434")
+    p.add_argument("--attacker-api", default="ollama", choices=["ollama", "openai"])
     run(p.parse_args())
 
 

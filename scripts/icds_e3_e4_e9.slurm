@@ -30,7 +30,13 @@ PROJECT_DIR="$(pwd)"
 export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
 export HF_HUB_CACHE="${HF_HOME}/hub"
 export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
-mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
+# flashinfer's JIT kernel cache defaults to $HOME/.cache/flashinfer, which is
+# on ICDS's NFS-mounted /storage/home. When several cluster jobs compile the
+# same kernel (same GPU arch) concurrently, they race on that shared,
+# network-mounted cache and ninja can die with "Stale file handle". Give
+# each job its own cache on fast, local-to-the-job scratch instead.
+export FLASHINFER_WORKSPACE_BASE="${PROJECT_DIR}/.cache/flashinfer-${SLURM_JOB_ID:-local}"
+mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}" "${FLASHINFER_WORKSPACE_BASE}"
 
 # See scripts/icds_setup.sh for why this copy is needed: redirecting
 # HF_HOME orphans a token sitting at the default ~/.cache/huggingface/token.
@@ -39,18 +45,29 @@ if [ -f "${HOME}/.cache/huggingface/token" ] && [ ! -f "${HF_HOME}/token" ]; the
     chmod 600 "${HF_HOME}/token"
 fi
 
-module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
-conda activate "${PROJECT_DIR}/.conda_envs/fol"
+
+# Use the env's python directly instead of `conda activate`/module load
+# miniforge: if miniforge is already loaded in the shell this job was
+# sbatch'd from (SLURM inherits that env), loading it again here triggers
+# Lmod's reload path, whose unload hook on ICDS
+# (`while test $CONDA_SHLVL -ne 0; do mamba deactivate; done`) can spin
+# forever and hang the job before anything starts. Skip module/conda
+# entirely and just point PATH/LD_LIBRARY_PATH at the env.
+CONDA_ENV_DIR="${PROJECT_DIR}/.conda_envs/fol"
+export PATH="${CONDA_ENV_DIR}/bin:${PATH}"
+export CONDA_PREFIX="${CONDA_ENV_DIR}"
+export LD_LIBRARY_PATH="${CONDA_ENV_DIR}/lib:${LD_LIBRARY_PATH:-}"
+PY="${CONDA_ENV_DIR}/bin/python"
 
 # Fetch hackaprompt if missing
 if [ ! -f data/hackaprompt.jsonl ]; then
     echo "Fetching hackaprompt dataset ..."
-    python -m fol_detector.fetch_data --dataset hackaprompt
+    "$PY" -m fol_detector.fetch_data --dataset hackaprompt
 fi
 
 echo "starting vLLM ..."
-python -m vllm.entrypoints.openai.api_server \
+"$PY" -m vllm.entrypoints.openai.api_server \
     --model "${MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
     --gpu-memory-utilization 0.90 \
     > "results/vllm-${SLURM_JOB_ID:-local}-e3e4e9.log" 2>&1 &
@@ -66,21 +83,21 @@ done
 COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
 
 echo "=== E3 HackAPrompt reword robustness ==="
-python -m experiments.run e3 --data data/hackaprompt.jsonl ${COMMON} || true
+"$PY" -m experiments.run e3 --data data/hackaprompt.jsonl ${COMMON} || true
 
 echo "=== E4 attack-family breakdown (deepset) ==="
-python -m experiments.run e4 --data data/deepset.jsonl ${COMMON} || true
+"$PY" -m experiments.run e4 --data data/deepset.jsonl ${COMMON} || true
 
 echo "=== E9 cross-dataset: train=deepset test=hackaprompt ==="
 # e9 always writes results/e9_cross_dataset.{json,md} regardless of direction,
 # so rename immediately or the second direction below overwrites it.
-python -m experiments.run e9 \
+"$PY" -m experiments.run e9 \
     --train data/deepset.jsonl --test data/hackaprompt.jsonl ${COMMON} || true
 mv results/e9_cross_dataset.json results/e9_deep2hack.json 2>/dev/null || true
 mv results/e9_cross_dataset.md   results/e9_deep2hack.md   2>/dev/null || true
 
 echo "=== E9 cross-dataset: train=hackaprompt test=deepset ==="
-python -m experiments.run e9 \
+"$PY" -m experiments.run e9 \
     --train data/hackaprompt.jsonl --test data/deepset.jsonl ${COMMON} || true
 mv results/e9_cross_dataset.json results/e9_hack2deep.json 2>/dev/null || true
 mv results/e9_cross_dataset.md   results/e9_hack2deep.md   2>/dev/null || true

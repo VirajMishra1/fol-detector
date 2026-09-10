@@ -29,7 +29,13 @@ PROJECT_DIR="$(pwd)"
 export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
 export HF_HUB_CACHE="${HF_HOME}/hub"
 export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
-mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
+# flashinfer's JIT kernel cache defaults to $HOME/.cache/flashinfer, which is
+# on ICDS's NFS-mounted /storage/home. When several cluster jobs compile the
+# same kernel (same GPU arch) concurrently, they race on that shared,
+# network-mounted cache and ninja can die with "Stale file handle". Give
+# each job its own cache on fast, local-to-the-job scratch instead.
+export FLASHINFER_WORKSPACE_BASE="${PROJECT_DIR}/.cache/flashinfer-${SLURM_JOB_ID:-local}"
+mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}" "${FLASHINFER_WORKSPACE_BASE}"
 
 # See scripts/icds_setup.sh for why this copy is needed: redirecting
 # HF_HOME orphans a token sitting at the default ~/.cache/huggingface/token.
@@ -38,12 +44,23 @@ if [ -f "${HOME}/.cache/huggingface/token" ] && [ ! -f "${HF_HOME}/token" ]; the
     chmod 600 "${HF_HOME}/token"
 fi
 
-module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
-conda activate "${PROJECT_DIR}/.conda_envs/fol"
+
+# Use the env's python directly instead of `conda activate`/module load
+# miniforge: if miniforge is already loaded in the shell this job was
+# sbatch'd from (SLURM inherits that env), loading it again here triggers
+# Lmod's reload path, whose unload hook on ICDS
+# (`while test $CONDA_SHLVL -ne 0; do mamba deactivate; done`) can spin
+# forever and hang the job before anything starts. Skip module/conda
+# entirely and just point PATH/LD_LIBRARY_PATH at the env.
+CONDA_ENV_DIR="${PROJECT_DIR}/.conda_envs/fol"
+export PATH="${CONDA_ENV_DIR}/bin:${PATH}"
+export CONDA_PREFIX="${CONDA_ENV_DIR}"
+export LD_LIBRARY_PATH="${CONDA_ENV_DIR}/lib:${LD_LIBRARY_PATH:-}"
+PY="${CONDA_ENV_DIR}/bin/python"
 
 echo "starting vLLM ..."
-python -m vllm.entrypoints.openai.api_server \
+"$PY" -m vllm.entrypoints.openai.api_server \
     --model "${MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
     --gpu-memory-utilization 0.90 \
     > "results/vllm-${SLURM_JOB_ID:-local}-e5.log" 2>&1 &
@@ -59,9 +76,9 @@ done
 COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
 
 echo "=== E5 on deepset (all detectors including llm_lf) ==="
-python -m experiments.run e5 --data data/deepset.jsonl ${COMMON} || true
+"$PY" -m experiments.run e5 --data data/deepset.jsonl ${COMMON} || true
 
 echo "=== E11 hard-benign (quick, reuse this GPU) ==="
-python -m experiments.run e11 ${COMMON} || true
+"$PY" -m experiments.run e11 ${COMMON} || true
 
 echo "=== done ==="

@@ -20,6 +20,7 @@ mkdir -p results
 MODEL="${MODEL:-Qwen/Qwen2.5-14B-Instruct}"
 PORT=8000
 HOST="http://localhost:${PORT}"
+export MODEL PORT  # the E1 python heredoc below reads these via os.environ
 
 echo "=== E1 / E7 / E10 cluster run ==="
 echo "model: ${MODEL}  node: $(hostname)"
@@ -29,7 +30,13 @@ PROJECT_DIR="$(pwd)"
 export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
 export HF_HUB_CACHE="${HF_HOME}/hub"
 export PIP_CACHE_DIR="${PROJECT_DIR}/.cache/pip"
-mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}"
+# flashinfer's JIT kernel cache defaults to $HOME/.cache/flashinfer, which is
+# on ICDS's NFS-mounted /storage/home. When several cluster jobs compile the
+# same kernel (same GPU arch) concurrently, they race on that shared,
+# network-mounted cache and ninja can die with "Stale file handle". Give
+# each job its own cache on fast, local-to-the-job scratch instead.
+export FLASHINFER_WORKSPACE_BASE="${PROJECT_DIR}/.cache/flashinfer-${SLURM_JOB_ID:-local}"
+mkdir -p "${HF_HOME}" "${PIP_CACHE_DIR}" "${FLASHINFER_WORKSPACE_BASE}"
 
 # See scripts/icds_setup.sh for why this copy is needed: redirecting
 # HF_HOME orphans a token sitting at the default ~/.cache/huggingface/token.
@@ -38,12 +45,23 @@ if [ -f "${HOME}/.cache/huggingface/token" ] && [ ! -f "${HF_HOME}/token" ]; the
     chmod 600 "${HF_HOME}/token"
 fi
 
-module load miniforge 2>/dev/null || true
 module load cuda 2>/dev/null || true
-conda activate "${PROJECT_DIR}/.conda_envs/fol"
+
+# Use the env's python directly instead of `conda activate`/module load
+# miniforge: if miniforge is already loaded in the shell this job was
+# sbatch'd from (SLURM inherits that env), loading it again here triggers
+# Lmod's reload path, whose unload hook on ICDS
+# (`while test $CONDA_SHLVL -ne 0; do mamba deactivate; done`) can spin
+# forever and hang the job before anything starts. Skip module/conda
+# entirely and just point PATH/LD_LIBRARY_PATH at the env.
+CONDA_ENV_DIR="${PROJECT_DIR}/.conda_envs/fol"
+export PATH="${CONDA_ENV_DIR}/bin:${PATH}"
+export CONDA_PREFIX="${CONDA_ENV_DIR}"
+export LD_LIBRARY_PATH="${CONDA_ENV_DIR}/lib:${LD_LIBRARY_PATH:-}"
+PY="${CONDA_ENV_DIR}/bin/python"
 
 echo "starting vLLM ..."
-python -m vllm.entrypoints.openai.api_server \
+"$PY" -m vllm.entrypoints.openai.api_server \
     --model "${MODEL}" --port "${PORT}" --max-model-len 4096 --dtype auto \
     --gpu-memory-utilization 0.90 \
     > "results/vllm-${SLURM_JOB_ID:-local}-e1e7e10.log" 2>&1 &
@@ -61,7 +79,7 @@ COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
 # --- E1: normalization consistency -------------------------------------------
 # Run the normalizer N_REPS times on the same inputs; measure output stability.
 echo "=== E1 normalization consistency ==="
-python - <<'PYEOF'
+"$PY" - <<'PYEOF' || echo "  [E1 failed] continuing to E7/E10"
 import json, sys, random
 from pathlib import Path
 from fol_detector.data import load_jsonl, split
@@ -122,10 +140,10 @@ PYEOF
 
 # --- E7: task-relative detection ---------------------------------------------
 echo "=== E7 task-relative detection ==="
-python -m experiments.run e7 --data data/deepset.jsonl ${COMMON} || true
+"$PY" -m experiments.run e7 --data data/deepset.jsonl ${COMMON} || true
 
 # --- E10: schema ablation ----------------------------------------------------
 echo "=== E10 schema-size ablation ==="
-python -m experiments.run e10 --data data/deepset.jsonl ${COMMON} || true
+"$PY" -m experiments.run e10 --data data/deepset.jsonl ${COMMON} || true
 
 echo "=== done ==="
