@@ -68,7 +68,19 @@ VLLM_PID=$!
 trap "kill ${VLLM_PID} 2>/dev/null || true" EXIT
 
 for i in $(seq 1 120); do
-    curl -sf "${HOST}/v1/models" >/dev/null 2>&1 && echo "vLLM ready (${i}0s)" && break
+    if curl -sf "${HOST}/v1/models" >/dev/null 2>&1; then
+        # /v1/models answers as soon as vLLM's HTTP server is up, which can
+        # be well before weights finish loading / warm-up completes — a
+        # real request can still fail in that window. A run once showed
+        # vLLM claiming ready in 10s while its first several llm_lf calls
+        # all silently fell back to the rule-based normalizer as a result.
+        # Probe with an actual completion instead of trusting /v1/models
+        # alone.
+        PROBE=$(curl -sf -m 30 -X POST "${HOST}/v1/chat/completions" \
+            -H "Content-Type: application/json" \
+            -d "{\"model\":\"${MODEL}\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":1}" 2>/dev/null)
+        echo "${PROBE}" | grep -q '"choices"' && echo "vLLM ready (${i}0s)" && break
+    fi
     sleep 10
     kill -0 ${VLLM_PID} 2>/dev/null || { echo "vLLM died"; exit 1; }
 done

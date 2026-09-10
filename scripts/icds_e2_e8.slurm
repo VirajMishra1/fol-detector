@@ -109,7 +109,17 @@ run_with_vllm() {
     echo "waiting for vLLM ..."
     for i in $(seq 1 120); do
         if curl -sf "${HOST}/v1/models" >/dev/null 2>&1; then
-            echo "vLLM ready (${i}0s)"; break; fi
+            # See scripts/icds_e5.slurm for why this probes a real
+            # completion instead of trusting /v1/models alone — it answers
+            # before weights necessarily finish loading, and a real
+            # request can fail in that window.
+            PROBE=$(curl -sf -m 30 -X POST "${HOST}/v1/chat/completions" \
+                -H "Content-Type: application/json" \
+                -d "{\"model\":\"${MODEL}\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":1}" 2>/dev/null)
+            if echo "${PROBE}" | grep -q '"choices"'; then
+                echo "vLLM ready (${i}0s)"; break
+            fi
+        fi
         sleep 10
         kill -0 ${VLLM_PID} 2>/dev/null || { echo "vLLM died"; return 1; }
     done
