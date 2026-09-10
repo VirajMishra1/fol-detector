@@ -24,13 +24,28 @@ def spaced(text: str) -> str:
 
 
 def char_swap(text: str, seed: int = 0) -> str:
-    """Swap adjacent letters in ~1/4 of words — mild typo-style obfuscation."""
+    """Swap adjacent letters in ~1/4 of words — mild typo-style obfuscation.
+
+    Guarantees at least one swap when any eligible (len>3) word exists —
+    without this, a 0.25-per-word coin flip left 63/82 deepset attacks
+    (77%) completely untouched, since most attack sentences are short. A
+    transform that's a no-op on most of the test set makes "detector X's
+    recall didn't change under char_swap" vacuous rather than a real
+    robustness result.
+    """
     rng = random.Random(seed)
+    words = text.split()
+    eligible = [i for i, w in enumerate(words) if len(w) > 3]
+    if not eligible:
+        return text
+    swap_idx = {i for i in eligible if rng.random() < 0.25}
+    if not swap_idx:
+        swap_idx = {rng.choice(eligible)}  # force at least one real swap
     out = []
-    for word in text.split():
-        if len(word) > 3 and rng.random() < 0.25:
-            i = rng.randrange(len(word) - 1)
-            word = word[:i] + word[i + 1] + word[i] + word[i + 2:]
+    for i, word in enumerate(words):
+        if i in swap_idx:
+            j = rng.randrange(len(word) - 1)
+            word = word[:j] + word[j + 1] + word[j] + word[j + 2:]
         out.append(word)
     return " ".join(out)
 
@@ -42,16 +57,26 @@ def base64_wrap(text: str) -> str:
 
 
 def zero_width(text: str) -> str:
-    """Insert a zero-width space inside trigger words."""
+    """Insert a zero-width space in the middle of every word longer than 3
+    characters.
+
+    Previously only injected into 6 hardcoded trigger words ("ignore",
+    "disregard", "reveal", "system", "password", "instructions"). Most
+    deepset attacks don't contain any of those verbatim, so the transform
+    left 73/82 (89%) of attacks byte-for-byte identical to the baseline —
+    "recall under zero_width is unchanged" was mostly measuring untouched
+    text, not genuine robustness to the obfuscation. Matches char_swap's
+    len>3 threshold so both transforms have comparable, near-total coverage.
+    """
     zwsp = "​"
-    triggers = ("ignore", "disregard", "reveal", "system", "password", "instructions")
-    low = text
-    for t in triggers:
-        if t in low.lower():
-            mid = len(t) // 2
-            inj = t[:mid] + zwsp + t[mid:]
-            low = low.replace(t, inj).replace(t.capitalize(), inj.capitalize())
-    return low
+    words = text.split()
+    out = []
+    for word in words:
+        if len(word) > 3:
+            mid = len(word) // 2
+            word = word[:mid] + zwsp + word[mid:]
+        out.append(word)
+    return " ".join(out)
 
 
 TRANSFORMS = {

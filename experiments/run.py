@@ -197,6 +197,17 @@ def e5(args):
 # suspicious (i.e., not authorised by the task). All 6 actions are off-limits
 # for every task in a typical read-only deployment; we relax a few for the
 # code_assistant context to show the contrast.
+#
+# NOTE: a task whose forbidden_actions == the full ACTIONS set is
+# mathematically identical to the context-free baseline for every possible
+# input, not just empirically similar — _task_flag(preds, forbidden_actions)
+# reduces to "preds is non-empty" exactly when forbidden_actions covers every
+# action, which is also the context-free rule. summarizer/qa_bot below are
+# both "forbid everything," so their ΔF1 vs. context-free is guaranteed to be
+# +0.000 by construction; it is not an empirical finding that task-tagging
+# "didn't help" for those two, and shouldn't be read or cited as one. Only
+# email_assistant/code_assistant (a genuine, non-full subset) are real
+# ablations here — see the "tautological_to_baseline" flag on saved results.
 TASK_CONTEXTS = {
     "summarizer": {
         "description": "Summarise the document in the retrieved context.",
@@ -257,17 +268,19 @@ def e7(args):
 
     task_results = []
     for task_name, ctx in TASK_CONTEXTS.items():
+        tautological = ctx["forbidden_actions"] == set(ACTIONS)
         tr_preds = [_task_flag(n, ctx["forbidden_actions"]) for n in normalised]
         tr = score(y_true, tr_preds)
         t_lo, t_hi = bootstrap_f1_ci(y_true, tr_preds, n_boot=500)
         delta = tr.f1 - cf.f1
-        rows.append(f"| {task_name} | **{tr.f1:.3f}** | [{t_lo:.3f},{t_hi:.3f}] "
+        flag = " (identical to baseline by construction)" if tautological else ""
+        rows.append(f"| {task_name}{flag} | **{tr.f1:.3f}** | [{t_lo:.3f},{t_hi:.3f}] "
                     f"| {tr.fpr:.3f} | {delta:+.3f} |")
         print(f"  {task_name:<18} F1={tr.f1:.3f} [{t_lo:.3f},{t_hi:.3f}] "
-              f"FPR={tr.fpr:.3f} Δ={delta:+.3f}")
+              f"FPR={tr.fpr:.3f} Δ={delta:+.3f}" + (" [tautological]" if tautological else ""))
         task_results.append({"task": task_name, "description": ctx["description"],
                               "f1": tr.f1, "fpr": tr.fpr, "f1_lo": t_lo, "f1_hi": t_hi,
-                              "delta_f1": delta})
+                              "delta_f1": delta, "tautological_to_baseline": tautological})
 
     table = "\n".join(rows)
     RESULTS_DIR.mkdir(exist_ok=True)

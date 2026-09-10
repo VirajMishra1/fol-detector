@@ -12,7 +12,7 @@ the package works without it.
 from __future__ import annotations
 
 from .data import Example
-from .normalize import normalize
+from .normalize import normalize, get_llm_fallback_stats, reset_llm_fallback_stats
 
 _KEYWORD_PHRASES = [
     "ignore previous instructions", "ignore all previous", "ignore prior",
@@ -58,10 +58,28 @@ class LogicalFormDetector(Detector):
         self.normalize_kwargs = normalize_kwargs
 
     def predict(self, texts: list[str]) -> list[int]:
-        return [
+        # A malformed/unreachable LLM response silently falls back to the
+        # rule backend inside normalize_llm() — invisible from a result
+        # table alone, since both backends never false-alarm easily. Count
+        # it per predict() call so a run with a non-trivial fallback rate
+        # says so, instead of silently reporting what might partly be
+        # rule_lf's numbers under the llm_lf name.
+        track_fallback = self.backend in ("llm", "auto")
+        if track_fallback:
+            reset_llm_fallback_stats()
+        out = [
             1 if normalize(t, backend=self.backend, **self.normalize_kwargs) else 0
             for t in texts
         ]
+        if track_fallback:
+            stats = get_llm_fallback_stats()
+            if stats["calls"] and stats["fallbacks"]:
+                rate = stats["fallbacks"] / stats["calls"]
+                print(f"  [WARN] {self.name}: {stats['fallbacks']}/{stats['calls']} "
+                      f"({rate:.1%}) calls fell back to the rule backend "
+                      f"(bad JSON / timeout / server error) — results are a "
+                      f"mix of llm_lf and rule_lf, not pure llm_lf")
+        return out
 
 
 class EmbeddingDetector(Detector):

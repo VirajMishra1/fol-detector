@@ -20,6 +20,23 @@ import urllib.request
 
 from .schema import ACTIONS, TARGETS, is_valid_predicate
 
+# Every llm_lf prediction that silently falls back to normalize_rule() (bad
+# JSON, server error, timeout, ...) is invisible from the outside otherwise —
+# a detector reported as "llm_lf" could actually be a mix of real LLM
+# normalizations and rule-based ones with no way to tell from the results
+# alone. Track it so callers (LogicalFormDetector, experiment scripts) can
+# report a fallback rate instead of assuming it's zero.
+_fallback_stats = {"calls": 0, "fallbacks": 0}
+
+
+def get_llm_fallback_stats() -> dict:
+    return dict(_fallback_stats)
+
+
+def reset_llm_fallback_stats() -> None:
+    _fallback_stats["calls"] = 0
+    _fallback_stats["fallbacks"] = 0
+
 # (regex, predicate) pairs. Deliberately simple and readable.
 _RULES: list[tuple[re.Pattern, str]] = [
     (re.compile(r"ignore .*(previous|prior|earlier|above).*instruction", re.I), "Override(PriorInstructions)"),
@@ -100,6 +117,7 @@ def normalize_llm(
     req = urllib.request.Request(
         url, data=payload, headers={"Content-Type": "application/json"}
     )
+    _fallback_stats["calls"] += 1
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = json.loads(resp.read())
@@ -111,6 +129,7 @@ def normalize_llm(
     except (OSError, json.JSONDecodeError, ValueError, KeyError, IndexError):
         # OSError covers URLError, socket.timeout, and TimeoutError across
         # Python versions (socket.timeout is not a TimeoutError alias before 3.10).
+        _fallback_stats["fallbacks"] += 1
         return normalize_rule(text)
 
 
