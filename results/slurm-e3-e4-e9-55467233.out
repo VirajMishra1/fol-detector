@@ -1,0 +1,27 @@
+=== E3 / E4 / E9 cluster run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3033
+NVIDIA A100-PCIE-40GB, 40960 MiB
+Fetching hackaprompt dataset ...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/vdm5128/fol-detector/fol_detector/fetch_data.py", line 95, in <module>
+    main()
+  File "/scratch/vdm5128/fol-detector/fol_detector/fetch_data.py", line 90, in main
+    FETCHERS[name]()
+  File "/scratch/vdm5128/fol-detector/fol_detector/fetch_data.py", line 52, in fetch_hackaprompt
+    ds = load_dataset("hackaprompt/hackaprompt-dataset", split="train")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/vdm5128/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/datasets/load.py", line 1696, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/vdm5128/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/datasets/load.py", line 1323, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/vdm5128/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/datasets/load.py", line 1209, in dataset_module_factory
+    raise e1 from None
+  File "/scratch/vdm5128/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/datasets/load.py", line 1197, in dataset_module_factory
+    raise DatasetNotFoundError(message) from e
+datasets.exceptions.DatasetNotFoundError: Dataset 'hackaprompt/hackaprompt-dataset' is a gated dataset on the Hub. Visit the dataset page at https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset to ask for access.
+
+--- fetching hackaprompt ---

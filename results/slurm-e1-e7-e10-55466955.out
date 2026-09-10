@@ -1,0 +1,10 @@
+=== E1 / E7 / E10 cluster run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3030
+NVIDIA A100-PCIE-40GB, 40960 MiB
+starting vLLM ...
+vLLM ready (340s)
+=== E1 normalization consistency ===
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "<frozen os>", line 679, in __getitem__
+KeyError: 'MODEL'

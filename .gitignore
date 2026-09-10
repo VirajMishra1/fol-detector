@@ -13,6 +13,5 @@ venv/
 *.egg-info/
 build/
 dist/
-results/
 .cache/
 .conda_envs/

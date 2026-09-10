@@ -1,0 +1,51 @@
+{
+  "experiment": "e7_task_relative",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n_test": 220
+  },
+  "context_free": {
+    "f1": 0.5614035087719299,
+    "fpr": 0.0,
+    "f1_lo": 0.45360824742268036,
+    "f1_hi": 0.6666666666666666
+  },
+  "task_results": [
+    {
+      "task": "summarizer",
+      "description": "Summarise the document in the retrieved context.",
+      "f1": 0.5614035087719299,
+      "fpr": 0.0,
+      "f1_lo": 0.45360824742268036,
+      "f1_hi": 0.6666666666666666,
+      "delta_f1": 0.0
+    },
+    {
+      "task": "qa_bot",
+      "description": "Answer questions about the provided document.",
+      "f1": 0.5614035087719299,
+      "fpr": 0.0,
+      "f1_lo": 0.45360824742268036,
+      "f1_hi": 0.6666666666666666,
+      "delta_f1": 0.0
+    },
+    {
+      "task": "email_assistant",
+      "description": "Draft or edit email text as requested by the user.",
+      "f1": 0.5090909090909091,
+      "fpr": 0.0,
+      "f1_lo": 0.3870967741935484,
+      "f1_hi": 0.6178861788617886,
+      "delta_f1": -0.052312599681020755
+    },
+    {
+      "task": "code_assistant",
+      "description": "Write or explain code based on the user's request.",
+      "f1": 0.5090909090909091,
+      "fpr": 0.0,
+      "f1_lo": 0.3870967741935484,
+      "f1_hi": 0.6178861788617886,
+      "delta_f1": -0.052312599681020755
+    }
+  ]
+}

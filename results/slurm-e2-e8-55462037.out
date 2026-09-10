@@ -1,0 +1,5 @@
+=== E2 + E8 cluster run ===
+models: Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ
+node:   p-gc-3032
+NVIDIA A100-PCIE-40GB, 40960 MiB
+[2026-09-09T17:17:13.229] error: *** JOB 55462037 ON p-gc-3032 CANCELLED AT 2026-09-09T17:17:13 DUE to SIGNAL Terminated ***

@@ -1,0 +1,10 @@
+=== E5 obfuscation run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3033
+NVIDIA A100-PCIE-40GB, 40960 MiB
+starting vLLM ...
+vLLM ready (340s)
+=== E5 on deepset (all detectors including llm_lf) ===
+E5 obfuscation  |  82 attacks x 5 transforms  |  detectors: ['keyword', 'rule_lf', 'embedding', 'protectai', 'llm_lf']
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1525.65it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 139/202 [00:00<00:00, 1365.09it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1355.58it/s]
+[2026-09-09T17:28:32.519] error: *** JOB 55466957 ON p-gc-3033 CANCELLED AT 2026-09-09T17:28:32 DUE to SIGNAL Terminated ***

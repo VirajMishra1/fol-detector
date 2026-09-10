@@ -1,0 +1,4 @@
+=== E1 / E7 / E10 cluster run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3030
+NVIDIA A100-PCIE-40GB, 40960 MiB
+[2026-09-09T17:17:13.230] error: *** JOB 55462036 ON p-gc-3030 CANCELLED AT 2026-09-09T17:17:13 DUE to SIGNAL Terminated ***

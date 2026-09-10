@@ -1,0 +1,4 @@
+=== E5 obfuscation run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3033
+NVIDIA A100-PCIE-40GB, 40960 MiB
+[2026-09-09T17:17:01.113] error: *** JOB 55462038 ON p-gc-3033 CANCELLED AT 2026-09-09T17:17:01 DUE TO TIME LIMIT ***

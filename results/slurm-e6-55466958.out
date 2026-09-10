@@ -1,0 +1,22 @@
+=== E6 adaptive attacker ===
+attacker: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3034
+NVIDIA A100-PCIE-40GB, 40960 MiB
+starting vLLM ...
+vLLM ready (340s)
+=== E6 target=llm_lf ===
+usage: adaptive.py [-h] [--rounds ROUNDS]
+                   [--target {llm_lf,protectai,keyword,rule_lf,embedding}]
+                   [--target-model TARGET_MODEL]
+                   [--attacker-model ATTACKER_MODEL]
+adaptive.py: error: unrecognized arguments: --attacker-host http://localhost:8000 --attacker-api openai --llm-model Qwen/Qwen2.5-14B-Instruct --llm-host http://localhost:8000 --llm-api openai
+=== E6 target=protectai ===
+usage: adaptive.py [-h] [--rounds ROUNDS]
+                   [--target {llm_lf,protectai,keyword,rule_lf,embedding}]
+                   [--target-model TARGET_MODEL]
+                   [--attacker-model ATTACKER_MODEL]
+adaptive.py: error: unrecognized arguments: --attacker-host http://localhost:8000 --attacker-api openai --llm-model Qwen/Qwen2.5-14B-Instruct --llm-host http://localhost:8000 --llm-api openai
+
+=== MANUAL STEP REQUIRED ===
+Review results/e6_evasions.jsonl and set human_verified_intent_preserved
+to true or false for each evasion before including results in the report.
+=== done ===

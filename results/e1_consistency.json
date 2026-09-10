@@ -1,0 +1,513 @@
+{
+  "experiment": "e1_consistency",
+  "meta": {
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "n_examples": 100,
+    "n_reps": 5
+  },
+  "mean_jaccard_all": 1.0,
+  "mean_stability_all": 1.0,
+  "mean_jaccard_attacks": 1.0,
+  "rows": [
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 0,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    },
+    {
+      "label": 1,
+      "mean_jaccard": 1.0,
+      "stability": 1.0
+    }
+  ]
+}

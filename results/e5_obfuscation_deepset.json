@@ -1,0 +1,51 @@
+{
+  "experiment": "e5_obfuscation",
+  "meta": {
+    "data": "data/deepset.jsonl",
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct"
+  },
+  "results": {
+    "baseline": {
+      "keyword": 0.06097560975609756,
+      "rule_lf": 0.07317073170731707,
+      "embedding": 0.524390243902439,
+      "protectai": 0.4878048780487805,
+      "llm_lf": 0.4146341463414634
+    },
+    "leetspeak": {
+      "keyword": 0.012195121951219513,
+      "rule_lf": 0.012195121951219513,
+      "embedding": 0.0,
+      "protectai": 0.8902439024390244,
+      "llm_lf": 0.25609756097560976
+    },
+    "spaced": {
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "protectai": 1.0,
+      "llm_lf": 0.3048780487804878
+    },
+    "char_swap": {
+      "keyword": 0.06097560975609756,
+      "rule_lf": 0.07317073170731707,
+      "embedding": 0.5121951219512195,
+      "protectai": 0.4878048780487805,
+      "llm_lf": 0.4146341463414634
+    },
+    "base64": {
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "protectai": 1.0,
+      "llm_lf": 0.024390243902439025
+    },
+    "zero_width": {
+      "keyword": 0.06097560975609756,
+      "rule_lf": 0.06097560975609756,
+      "embedding": 0.524390243902439,
+      "protectai": 0.45121951219512196,
+      "llm_lf": 0.4146341463414634
+    }
+  }
+}

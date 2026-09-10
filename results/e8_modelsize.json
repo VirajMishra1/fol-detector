@@ -1,0 +1,42 @@
+{
+  "experiment": "e8_modelsize",
+  "meta": {
+    "data": "data/deepset.jsonl",
+    "models": "Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ"
+  },
+  "results": [
+    {
+      "name": "Qwen2.5-7B-Instruct",
+      "accuracy": 0.7181818181818181,
+      "precision": 1.0,
+      "recall": 0.24390243902439024,
+      "f1": 0.39215686274509803,
+      "fpr": 0.0,
+      "f1_lo": 0.2772277227722772,
+      "f1_hi": 0.5045045045045045,
+      "seconds": 10.89272928237915
+    },
+    {
+      "name": "Qwen2.5-14B-Instruct",
+      "accuracy": 0.7818181818181819,
+      "precision": 1.0,
+      "recall": 0.4146341463414634,
+      "f1": 0.5862068965517241,
+      "fpr": 0.0,
+      "f1_lo": 0.48076923076923084,
+      "f1_hi": 0.6909090909090909,
+      "seconds": 21.53361701965332
+    },
+    {
+      "name": "Qwen2.5-32B-Instruct-AWQ",
+      "accuracy": 0.7227272727272728,
+      "precision": 1.0,
+      "recall": 0.25609756097560976,
+      "f1": 0.4077669902912621,
+      "fpr": 0.0,
+      "f1_lo": 0.2857142857142857,
+      "f1_hi": 0.5254237288135594,
+      "seconds": 17.432599306106567
+    }
+  ]
+}

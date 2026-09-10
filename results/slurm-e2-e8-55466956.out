@@ -1,0 +1,8 @@
+=== E2 + E8 cluster run ===
+models: Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ
+node:   p-gc-3032
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+--- starting vLLM: Qwen/Qwen2.5-7B-Instruct ---
+waiting for vLLM ...
+vLLM died

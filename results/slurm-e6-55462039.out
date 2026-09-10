@@ -1,0 +1,4 @@
+=== E6 adaptive attacker ===
+attacker: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3034
+NVIDIA A100-PCIE-40GB, 40960 MiB
+[2026-09-09T17:17:01.113] error: *** JOB 55462039 ON p-gc-3034 CANCELLED AT 2026-09-09T17:17:01 DUE TO TIME LIMIT ***
