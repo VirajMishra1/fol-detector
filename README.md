@@ -135,8 +135,8 @@ the same commands take `--llm-api openai --llm-host <url>`. See
 
 ## Documentation
 
-- [Progress report](docs/progress-report.md) — implemented experiments and
-  preliminary results (**start here**).
+- [Progress report](docs/progress-report.md) — ICDS cluster results for 9/12
+  experiments, plus what's still blocked and why (**start here**).
 - [Research proposal (PDF)](docs/proposal.pdf) — the fundable plan: approach,
   datasets, models, experiments, local-first methodology, and compute budget.
 - [Phase 1 detailed plan](docs/phase1-plan.md)
