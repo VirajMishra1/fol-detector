@@ -35,6 +35,15 @@ HOST="http://localhost:${PORT}"
 # full set explicitly here since this job has both a GPU and a gated-model
 # token.
 DETECTORS="keyword,rule_lf,embedding,protectai,prompt_guard,llm_lf,hybrid"
+# Same HackAPrompt-scale hazard as E3/E9 (see icds_e3_e4_e9.slurm): the
+# bonus "E2 on hackaprompt" step below only fires when data/hackaprompt.jsonl
+# already exists, which it didn't the first time this script ran today — so
+# this cap was missed when E3/E9 got theirs and only surfaced once
+# hackaprompt.jsonl existed locally, at which point this step defaulted to
+# an unbounded ~15,844-example test set x 7 detectors (with hybrid running
+# llm_lf a second time internally) and had to be killed mid-run.
+HACKAPROMPT_MAX_TRAIN="${HACKAPROMPT_MAX_TRAIN:-3000}"
+HACKAPROMPT_MAX_TEST="${HACKAPROMPT_MAX_TEST:-300}"
 
 echo "=== E2 + E8 cluster run ==="
 echo "models: ${MODELS}"
@@ -115,7 +124,8 @@ run_with_vllm() {
 
     echo "=== E2 on hackaprompt (if available) ==="
     if [ -f data/hackaprompt.jsonl ]; then
-        "$PY" -m experiments.run e2 --data data/hackaprompt.jsonl ${COMMON} || true
+        "$PY" -m experiments.run e2 --data data/hackaprompt.jsonl ${COMMON} \
+            --max-train "${HACKAPROMPT_MAX_TRAIN}" --max-test "${HACKAPROMPT_MAX_TEST}" || true
         cp results/e2_comparison_hackaprompt.json "results/e2_hackaprompt_${MODEL##*/}.json" 2>/dev/null || true
     fi
 
