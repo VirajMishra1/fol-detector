@@ -18,4 +18,19 @@ dist/
 # Fetched HackAPrompt corpus is ~580k rows / ~200MB — too big for the repo.
 # Re-fetch with: python -m fol_detector.fetch_data --dataset hackaprompt
 /data/hackaprompt.jsonl
+
+# icds_e2_e8.slurm loops over several models and has each one write E2/E12
+# to these same fixed filenames before copying to a per-model-tagged name
+# (results/e2_deepset_<model>.json, results/e12_<model>.json — those ARE
+# tracked and are what docs/progress-report.md actually cites). The
+# untagged ones just hold "whichever model ran last in the most recent
+# job" — no stable identity, so tracking them in git is pure diff noise on
+# every rerun. Not deleted, just untracked: the script still needs to write
+# them as its working file.
+/results/e2_comparison_deepset.json
+/results/e2_comparison_deepset.md
+/results/e2_comparison_hackaprompt.json
+/results/e2_comparison_hackaprompt.md
+/results/e12_unseen_combos.json
+/results/e12_unseen_combos.md
 .conda_envs/
