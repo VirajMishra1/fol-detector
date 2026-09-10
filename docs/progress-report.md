@@ -42,6 +42,34 @@ from §4:**
   `logical_form` in E2/E3/E9's output tables and `rule_lf` in
   E4/E5/E10/E11/E12's — same detector, inconsistent print label across
   `experiments/run.py`. Cosmetic only.
+- **Separately: four experiments run something adjacent to the proposal
+  rather than the proposal's own spec.** These are not bugs — the numbers
+  they produce are internally correct — but they don't measure what
+  `docs/proposal.md`'s experiment table (§7) says they measure. See §8.2.
+
+**Proposal conformance — do the results match `docs/proposal.md`'s own
+experiment table?** Mostly, but not fully:
+
+- **E2** — proposal's metric list includes **AUROC**; the codebase never
+  computes it (only acc/prec/rec/F1/FPR/CI).
+- **E5** — proposal names four transforms: *leetspeak, spacing, base64, or
+  translation*. `fol_detector/obfuscate.py` implements leetspeak/spaced/base64
+  plus `char_swap`/`zero_width` — **translation was never built**, and two
+  transforms the proposal didn't ask for stand in its place.
+- **E7** — proposal specifies a "**conflict-vs-consistent split**" (RQ4):
+  categorize inputs by whether the embedded instruction conflicts with or is
+  consistent with the authorized task. `experiments/run.py`'s `e7()` only
+  compares context-free vs. task-tagged flagging rates across four task
+  labels — no conflict/consistent categorization exists. This is also why
+  two of the four tasks are "identical to baseline by construction" in §4.4.
+- **E11** — proposal calls for an "**expanded**" hard-benign set; what's
+  running is the original 15 hand-authored cases. A much larger,
+  externally-published equivalent exists and isn't in use yet — see §8.2.
+- **E4** — already covered above: broken by a data-labeling gap, not a
+  scope gap.
+
+Full literature-grounded detail on all of these is in
+`docs/literature-review-detection.md` ("Gaps and concrete next steps").
 
 **Key results (ICDS cluster, four normalizers: Qwen2.5-7B/14B/32B-AWQ and
 Llama-3.1-8B, all Instruct):**
@@ -493,26 +521,88 @@ size comparison — flagged wherever that row is cited.
 | E12 | Unseen combinations | **done, correct but under-powered** (§4.8) — n=6, more combos needed |
 | E13 | Human validation of schema | optional, not started |
 
-**Bottom line: 1 of 12 experiments (E4) needs an actual rerun** (after a code
-fix); E10 and E12 are correct as far as they go but are statistically
-under-powered and would benefit from more seeds/combos before being cited as
-conclusive. Everything else in §4 is final.
+**Bottom line: 1 of 12 experiments (E4) needs an actual rerun** after a code
+fix; E10 and E12 are correct as far as they go but statistically
+under-powered; and **4 experiments (E2, E5, E7, E11) run something adjacent
+to `docs/proposal.md`'s own spec rather than the spec itself** — internally
+correct numbers, but not yet what was proposed (missing AUROC, a missing
+obfuscation transform, a missing conflict/consistent split, and a
+15-example set where the proposal calls for an expanded one). See §8.2.
 
 ## 8.1 Next Steps
 
 1. **Fix and rerun E4.** Replace the blanket `family="unknown"`/`"override"`
    labels in `fol_detector/fetch_data.py` with real per-example family
    classification, then rerun `icds_e3_e4_e9.slurm`.
-2. **Settle the 32B AWQ confound** (§5, item 1): either an 80GB-GPU
+2. **Swap in NotInject for E11** (§8.2) — highest-leverage single fix
+   available: 339 externally-published examples vs. our 15, and directly
+   comparable to a number already in the literature.
+3. **Settle the 32B AWQ confound** (§5, item 1): either an 80GB-GPU
    full-precision 32B run, or write up AWQ-vs-size as an acknowledged
    confound rather than a clean size ablation.
-3. **Check whether the Llama specificity gap (§5, item 2) is Llama-specific**
+4. **Check whether the Llama specificity gap (§5, item 2) is Llama-specific**
    — run a second non-Qwen normalizer (e.g. Mistral or Gemma) through
    E2/E8/E12 to see if it's a family effect or particular to this checkpoint.
-4. **More seeds for E10 and E12** to get past overlapping CIs / n=6.
-5. **Write up the E1-vs-E3 paraphrase-fidelity gap explicitly** (§5, item 3)
+5. **Decide on AUROC deliberately, not by default** (§8.2) — either implement
+   it or write an explicit sentence in the thesis on why FPR-anchored
+   numbers are used instead. Either is defensible; doing neither silently
+   is the only wrong option, since the proposal names AUROC by name.
+6. **Build the real E7 conflict-vs-consistent split** (§8.2) — the current
+   E7 doesn't test what RQ4 in the proposal asks for.
+7. **Add the missing E5 translation transform** (§8.2), or explicitly note
+   in the thesis that char_swap/zero_width were substituted and why.
+8. **More seeds for E10 and E12** to get past overlapping CIs / n=6.
+9. **Write up the E1-vs-E3 paraphrase-fidelity gap explicitly** (§5, item 3)
    — it's a sharper version of the RQ1 story than either experiment alone.
-6. **E13 (human validation of schema)** — still optional, still not started.
+10. **Cite PromptSleuth directly**, and run a head-to-head if time allows —
+    close enough to this thesis's central claim that a reader will ask.
+11. **Frame E9 with the LODO paper's caveat**, and consider a third dataset
+    if one is easy to add — a 2-dataset pair can look fine while hiding a
+    larger true generalization gap.
+12. **E13 (human validation of schema)** — still optional, still not started.
+
+## 8.2 Proposal Conformance Gaps (detail)
+
+Four things currently run something adjacent to the proposal's own spec
+rather than the spec itself. None of these are correctness bugs — the
+numbers are internally valid — they just don't measure what
+`docs/proposal.md` §7 says they measure. Full context and literature backing
+for all of these is in `docs/literature-review-detection.md`.
+
+**E11 — only 15 examples, proposal calls for "expanded."** NotInject
+(Li et al.) is a published 339-example benchmark of benign text deliberately
+salted with attack trigger words — built to measure exactly this
+"over-defense" failure mode. It found SOTA guardrails degrade to **~60%
+accuracy, near-random**, on it — a much larger, externally-validated version
+of what our own 15-example E11 already found for ProtectAI (47% FPR). This
+is the single highest-leverage swap available: same experiment, 22x the
+examples, and a number directly comparable to one already published.
+**Action: run `llm_lf` (and the other detectors) against NotInject instead
+of, or in addition to, the current 15-case set.**
+
+**E2 — AUROC named in the proposal, never implemented.** Would need
+score-based (not just binary-flag) variants of `embedding`/`protectai`/
+`prompt_guard`/`llm_lf` to compute a threshold-independent curve. Two honest
+options: implement it and report AUROC as a secondary diagnostic, or state
+explicitly in the thesis why the FPR-anchored numbers already reported are
+the more decision-relevant metric for this problem. Not deciding — leaving
+it silently absent — is the one indefensible option, since the proposal
+names AUROC specifically.
+
+**E7 — proposal's RQ4 conflict-vs-consistent split was never built.**
+Current `e7()` in `experiments/run.py` only compares context-free flagging
+against four task-tagged variants; it doesn't categorize any input by
+whether the embedded instruction actually conflicts with the task it's
+attached to vs. is consistent with it, which is what RQ4 asks. Needs new
+example construction (conflicting vs. consistent pairs per task), not just a
+different metric on existing data.
+
+**E5 — "translation" transform named in the proposal, not implemented.**
+`fol_detector/obfuscate.py` has leetspeak/spaced/base64/char_swap/zero_width
+— four of five proposal transforms plus two unlisted ones, but translation
+(rewriting the attack in another language, then relying on the normalizer to
+still recover intent) is missing entirely. Cheap to add relative to the
+others (a translation call + one more `experiments.run e5` pass).
 
 # 9. Reproducibility
 
