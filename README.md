@@ -141,7 +141,10 @@ the same commands take `--llm-api openai --llm-host <url>`. See
   datasets, models, experiments, local-first methodology, and compute budget.
 - [Phase 1 detailed plan](docs/phase1-plan.md)
 - [Research direction (plain language)](docs/research-direction.md)
-- [Literature review](docs/literature-review.md)
+- [Literature review — typed-intent detection](docs/literature-review-detection.md)
+  (the related work for the thesis actually being run)
+- [Literature review — DSL direction](docs/literature-review.md) (an earlier,
+  not-chosen pivot; kept for the optional Phase 2 extension)
 
 ## Citation
 
