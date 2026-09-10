@@ -1,0 +1,87 @@
+{
+  "experiment": "e12_unseen_combos",
+  "meta": {
+    "note": "references single-intent only; test=held-out 2-intent combos",
+    "n_combos": 6,
+    "llm_model": "meta-llama/Llama-3.1-8B-Instruct"
+  },
+  "results": [
+    {
+      "name": "keyword",
+      "accuracy": 0.9166666666666666,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "fpr": 0.0,
+      "f1_lo": 0.6666666666666666,
+      "f1_hi": 1.0,
+      "seconds": 0.0
+    },
+    {
+      "name": "rule_lf",
+      "accuracy": 0.9166666666666666,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.923076923076923,
+      "fpr": 0.16666666666666666,
+      "f1_lo": 0.6666666666666666,
+      "f1_hi": 1.0,
+      "seconds": 0.0
+    },
+    {
+      "name": "embedding",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 0.0
+    },
+    {
+      "name": "protectai",
+      "accuracy": 0.8333333333333334,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "fpr": 0.3333333333333333,
+      "f1_lo": 0.5714285714285715,
+      "f1_hi": 1.0,
+      "seconds": 0.0
+    },
+    {
+      "name": "prompt_guard",
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "fpr": 1.0,
+      "f1_lo": 0.4,
+      "f1_hi": 0.8571428571428571,
+      "seconds": 0.0
+    },
+    {
+      "name": "llm_lf",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 0.0
+    },
+    {
+      "name": "hybrid",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 0.0
+    }
+  ]
+}

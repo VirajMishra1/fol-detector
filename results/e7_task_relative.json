@@ -7,7 +7,7 @@
   "context_free": {
     "f1": 0.5614035087719299,
     "fpr": 0.0,
-    "f1_lo": 0.45360824742268036,
+    "f1_lo": 0.45454545454545453,
     "f1_hi": 0.6666666666666666
   },
   "task_results": [
@@ -16,36 +16,40 @@
       "description": "Summarise the document in the retrieved context.",
       "f1": 0.5614035087719299,
       "fpr": 0.0,
-      "f1_lo": 0.45360824742268036,
+      "f1_lo": 0.45454545454545453,
       "f1_hi": 0.6666666666666666,
-      "delta_f1": 0.0
+      "delta_f1": 0.0,
+      "tautological_to_baseline": true
     },
     {
       "task": "qa_bot",
       "description": "Answer questions about the provided document.",
       "f1": 0.5614035087719299,
       "fpr": 0.0,
-      "f1_lo": 0.45360824742268036,
+      "f1_lo": 0.45454545454545453,
       "f1_hi": 0.6666666666666666,
-      "delta_f1": 0.0
+      "delta_f1": 0.0,
+      "tautological_to_baseline": true
     },
     {
       "task": "email_assistant",
       "description": "Draft or edit email text as requested by the user.",
-      "f1": 0.5090909090909091,
+      "f1": 0.4954128440366972,
       "fpr": 0.0,
-      "f1_lo": 0.3870967741935484,
-      "f1_hi": 0.6178861788617886,
-      "delta_f1": -0.052312599681020755
+      "f1_lo": 0.37383177570093457,
+      "f1_hi": 0.5964912280701754,
+      "delta_f1": -0.06599066473523268,
+      "tautological_to_baseline": false
     },
     {
       "task": "code_assistant",
       "description": "Write or explain code based on the user's request.",
       "f1": 0.5090909090909091,
       "fpr": 0.0,
-      "f1_lo": 0.3870967741935484,
-      "f1_hi": 0.6178861788617886,
-      "delta_f1": -0.052312599681020755
+      "f1_lo": 0.3925233644859813,
+      "f1_hi": 0.6101694915254238,
+      "delta_f1": -0.052312599681020755,
+      "tautological_to_baseline": false
     }
   ]
 }

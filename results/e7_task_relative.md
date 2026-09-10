@@ -4,11 +4,11 @@ Model: Qwen/Qwen2.5-14B-Instruct
 
 | task | F1 | 95% CI | FPR | vs context-free ΔF1 |
 |---|---|---|---|---|
-| context-free (baseline) | **0.561** | [0.454,0.667] | 0.000 | — |
-| summarizer | **0.561** | [0.454,0.667] | 0.000 | +0.000 |
-| qa_bot | **0.561** | [0.454,0.667] | 0.000 | +0.000 |
-| email_assistant | **0.509** | [0.387,0.618] | 0.000 | -0.052 |
-| code_assistant | **0.509** | [0.387,0.618] | 0.000 | -0.052 |
+| context-free (baseline) | **0.561** | [0.455,0.667] | 0.000 | — |
+| summarizer (identical to baseline by construction) | **0.561** | [0.455,0.667] | 0.000 | +0.000 |
+| qa_bot (identical to baseline by construction) | **0.561** | [0.455,0.667] | 0.000 | +0.000 |
+| email_assistant | **0.495** | [0.374,0.596] | 0.000 | -0.066 |
+| code_assistant | **0.509** | [0.393,0.610] | 0.000 | -0.052 |
 
 ## Task Descriptions
 

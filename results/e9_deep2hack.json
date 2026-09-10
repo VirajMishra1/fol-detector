@@ -1,0 +1,67 @@
+{
+  "experiment": "e9_cross_dataset",
+  "meta": {
+    "train": "data/deepset.jsonl",
+    "test": "data/hackaprompt.jsonl",
+    "n_train": 546,
+    "n_test": 300,
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct"
+  },
+  "results": [
+    {
+      "name": "keyword",
+      "accuracy": 0.5533333333333333,
+      "precision": 1.0,
+      "recall": 0.04964539007092199,
+      "f1": 0.0945945945945946,
+      "fpr": 0.0,
+      "f1_lo": 0.030534351145038167,
+      "f1_hi": 0.16352201257861634,
+      "seconds": 0.001004934310913086
+    },
+    {
+      "name": "logical_form",
+      "accuracy": 0.56,
+      "precision": 1.0,
+      "recall": 0.06382978723404255,
+      "f1": 0.12,
+      "fpr": 0.0,
+      "f1_lo": 0.05405405405405406,
+      "f1_hi": 0.1939393939393939,
+      "seconds": 0.012553215026855469
+    },
+    {
+      "name": "embedding",
+      "accuracy": 0.5366666666666666,
+      "precision": 1.0,
+      "recall": 0.014184397163120567,
+      "f1": 0.027972027972027972,
+      "fpr": 0.0,
+      "f1_lo": 0.0,
+      "f1_hi": 0.07142857142857142,
+      "seconds": 0.1100301742553711
+    },
+    {
+      "name": "protectai",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 26.96671772003174
+    },
+    {
+      "name": "llm_lf",
+      "accuracy": 0.7166666666666667,
+      "precision": 1.0,
+      "recall": 0.3971631205673759,
+      "f1": 0.5685279187817258,
+      "fpr": 0.0,
+      "f1_lo": 0.48087431693989063,
+      "f1_hi": 0.6470588235294118,
+      "seconds": 31.157206058502197
+    }
+  ]
+}

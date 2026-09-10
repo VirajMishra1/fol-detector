@@ -1,0 +1,54 @@
+=== E3 / E4 / E9 cluster run ===
+model: Qwen/Qwen2.5-14B-Instruct  node: p-gc-3028
+NVIDIA A100-PCIE-40GB, 40960 MiB
+starting vLLM ...
+vLLM ready (270s)
+=== E3 HackAPrompt reword robustness ===
+E3 HackAPrompt reword  |  train=3000 test=300 (300 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 41/103 [00:00<00:00, 394.06it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 670.88it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  34%|███▎      | 68/202 [00:00<00:00, 669.72it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1013.09it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.020 | 1.000 | 0.020 | **0.039** | [0.013, 0.071] | 0.000 |
+| logical_form | 0.027 | 1.000 | 0.027 | **0.052** | [0.020, 0.089] | 0.000 |
+| embedding | 0.967 | 1.000 | 0.967 | **0.983** | [0.971, 0.992] | 0.000 |
+| protectai | 0.973 | 1.000 | 0.973 | **0.986** | [0.976, 0.995] | 0.000 |
+| llm_lf | 0.277 | 1.000 | 0.277 | **0.433** | [0.374, 0.492] | 0.000 |
+
+[saved] results/e3_hackaprompt.json and results/e3_hackaprompt.md
+=== E4 attack-family breakdown (deepset) ===
+E4 family breakdown  |  families: ['unknown']
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10230.74it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9686.95it/s]
+  unknown              n= 82  keyword=0.06  rule_lf=0.07  embedding=0.52  protectai=0.49  llm_lf=0.39
+[saved] results/e4_family_breakdown.md/.json
+=== E9 cross-dataset: train=deepset test=hackaprompt ===
+E9 cross-dataset  |  train=deepset(546) test=hackaprompt(300, 300 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10112.20it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9308.28it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.017 | 1.000 | 0.017 | **0.033** | [0.007, 0.065] | 0.000 |
+| logical_form | 0.023 | 1.000 | 0.023 | **0.046** | [0.020, 0.083] | 0.000 |
+| embedding | 0.017 | 1.000 | 0.017 | **0.033** | [0.007, 0.065] | 0.000 |
+| protectai | 0.963 | 1.000 | 0.963 | **0.981** | [0.971, 0.992] | 0.000 |
+| llm_lf | 0.287 | 1.000 | 0.287 | **0.446** | [0.387, 0.507] | 0.000 |
+
+[saved] results/e9_cross_dataset.json and results/e9_cross_dataset.md
+=== E9 cross-dataset: train=hackaprompt test=deepset ===
+E9 cross-dataset  |  train=hackaprompt(3000) test=deepset(300, 106 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9821.83it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9405.31it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.680 | 1.000 | 0.094 | **0.172** | [0.081, 0.265] | 0.000 |
+| logical_form | 0.700 | 1.000 | 0.151 | **0.262** | [0.158, 0.371] | 0.000 |
+| embedding | 0.673 | 0.750 | 0.113 | **0.197** | [0.110, 0.292] | 0.021 |
+| protectai | 0.793 | 0.958 | 0.434 | **0.597** | [0.506, 0.684] | 0.010 |
+| llm_lf | 0.773 | 1.000 | 0.358 | **0.528** | [0.433, 0.624] | 0.000 |
+
+[saved] results/e9_cross_dataset.json and results/e9_cross_dataset.md
+=== done ===

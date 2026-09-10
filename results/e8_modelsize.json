@@ -2,7 +2,7 @@
   "experiment": "e8_modelsize",
   "meta": {
     "data": "data/deepset.jsonl",
-    "models": "Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ"
+    "models": "Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ,meta-llama/Llama-3.1-8B-Instruct"
   },
   "results": [
     {
@@ -14,7 +14,7 @@
       "fpr": 0.0,
       "f1_lo": 0.2772277227722772,
       "f1_hi": 0.5045045045045045,
-      "seconds": 10.89272928237915
+      "seconds": 10.428397178649902
     },
     {
       "name": "Qwen2.5-14B-Instruct",
@@ -25,7 +25,7 @@
       "fpr": 0.0,
       "f1_lo": 0.48076923076923084,
       "f1_hi": 0.6909090909090909,
-      "seconds": 21.53361701965332
+      "seconds": 21.678895235061646
     },
     {
       "name": "Qwen2.5-32B-Instruct-AWQ",
@@ -36,7 +36,18 @@
       "fpr": 0.0,
       "f1_lo": 0.2857142857142857,
       "f1_hi": 0.5254237288135594,
-      "seconds": 17.432599306106567
+      "seconds": 17.306697368621826
+    },
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "accuracy": 0.7636363636363637,
+      "precision": 0.96875,
+      "recall": 0.3780487804878049,
+      "f1": 0.543859649122807,
+      "fpr": 0.007246376811594203,
+      "f1_lo": 0.42,
+      "f1_hi": 0.6456692913385828,
+      "seconds": 24.029869079589844
     }
   ]
 }
