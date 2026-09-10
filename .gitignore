@@ -14,4 +14,8 @@ venv/
 build/
 dist/
 .cache/
+
+# Fetched HackAPrompt corpus is ~580k rows / ~200MB — too big for the repo.
+# Re-fetch with: python -m fol_detector.fetch_data --dataset hackaprompt
+/data/hackaprompt.jsonl
 .conda_envs/

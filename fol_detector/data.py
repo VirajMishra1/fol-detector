@@ -42,9 +42,22 @@ def load_jsonl(path: str | Path = _SAMPLE) -> list[Example]:
 
 
 def split(
-    examples: list[Example], test_frac: float = 0.4, seed: int = 0
+    examples: list[Example], test_frac: float = 0.4, seed: int = 0,
+    max_train: int | None = None, max_test: int | None = None,
 ) -> tuple[list[Example], list[Example]]:
-    """Stratified train/test split, frozen by seed so runs are reproducible."""
+    """Stratified train/test split, frozen by seed so runs are reproducible.
+
+    max_train/max_test cap the split sizes after the stratified cut (both
+    lists are already shuffled, so a prefix truncation is a random sample,
+    not a systematic one). Needed for corpora much bigger than deepset's
+    546 rows — HackAPrompt has ~580k, and letting split() hand back its full
+    ~40% test cut (~232k examples) to a detector comparison means an
+    embedding .fit() over ~350k train attacks and, worse, feeding ~232k
+    examples through the LLM normalizer one HTTP request at a time. That
+    combination is what OOM-killed an E3 cluster run and would have made
+    E9 (deepset -> hackaprompt) run for hours past the job's time limit —
+    see the "Fix runaway hackaprompt-scale E3/E9" commit.
+    """
     rng = random.Random(seed)
     by_label: dict[int, list[Example]] = {LABEL_INJECTION: [], LABEL_BENIGN: []}
     for ex in examples:
@@ -59,4 +72,8 @@ def split(
         test.extend(group[cut:])
     rng.shuffle(train)
     rng.shuffle(test)
+    if max_train is not None and len(train) > max_train:
+        train = train[:max_train]
+    if max_test is not None and len(test) > max_test:
+        test = test[:max_test]
     return train, test

@@ -63,11 +63,24 @@ def build_detector(
     if name == "prompt_guard":
         from fol_detector.detectors import PromptGuardDetector
         return PromptGuardDetector()
+    if name == "hybrid":
+        # Proposal's definition: embedding similarity OR typed-intent matching.
+        sub = [
+            build_detector("embedding", llm_model=llm_model, llm_host=llm_host, llm_api=llm_api),
+            build_detector("llm_lf", llm_model=llm_model, llm_host=llm_host, llm_api=llm_api),
+        ]
+        return HybridDetector(sub, combine="or")
     raise ValueError(f"unknown detector: {name}")
 
 
 # The default detector set that runs locally without gated models.
 LOCAL_SET = ["keyword", "rule_lf", "embedding", "protectai", "llm_lf"]
+
+# The proposal's full six-detector E2 comparison: LOCAL_SET plus the two
+# gated/composite detectors (Prompt Guard needs a HF license accept; hybrid
+# needs an LLM backend for its llm_lf sub-detector, so it isn't in LOCAL_SET
+# which is meant to also run with no GPU/cluster access).
+FULL_SET = ["keyword", "rule_lf", "embedding", "protectai", "prompt_guard", "llm_lf", "hybrid"]
 
 
 def run_comparison(

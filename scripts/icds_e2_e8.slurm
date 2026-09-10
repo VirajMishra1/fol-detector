@@ -18,13 +18,23 @@
 set -euo pipefail
 mkdir -p results
 
-# Default ladder: 7B -> 14B -> 32B (small baselines already done locally).
+# Default ladder: 7B -> 14B -> 32B (small baselines already done locally),
+# plus Llama-3.1-8B-Instruct so the normalizer size/quality ablation isn't
+# all-Qwen — the proposal names Llama 3.1 8B as a co-primary normalizer
+# alongside Qwen2.5 14B specifically to avoid a single-model-family result.
 # 32B uses an AWQ (4-bit) checkpoint: this cluster's A100s are the 40GB PCIe
 # variant, and full-precision 32B (~65GB of weights alone) does not fit on
 # one. AWQ needs ~19GB, leaving headroom for KV cache on a single GPU.
-MODELS="${MODELS:-Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ}"
+MODELS="${MODELS:-Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-14B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ,meta-llama/Llama-3.1-8B-Instruct}"
 PORT=8000
 HOST="http://localhost:${PORT}"
+# The proposal's E2 is a six-detector comparison (keyword, embedding, Prompt
+# Guard, ProtectAI, typed-intent, hybrid); LOCAL_SET (experiments/harness.py)
+# only has five because Prompt Guard is gated and hybrid needs an LLM
+# backend, so both are skipped by default for local/no-GPU runs. Pass the
+# full set explicitly here since this job has both a GPU and a gated-model
+# token.
+DETECTORS="keyword,rule_lf,embedding,protectai,prompt_guard,llm_lf,hybrid"
 
 echo "=== E2 + E8 cluster run ==="
 echo "models: ${MODELS}"
@@ -96,9 +106,9 @@ run_with_vllm() {
     done
 
     # Run all experiments that need this model
-    COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
+    COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL} --detectors ${DETECTORS}"
 
-    echo "=== E2 on deepset ==="
+    echo "=== E2 on deepset (full six-detector set: ${DETECTORS}) ==="
     "$PY" -m experiments.run e2 --data data/deepset.jsonl ${COMMON} || true
     cp results/e2_comparison_deepset.json "results/e2_deepset_${MODEL##*/}.json" 2>/dev/null || true
     cp results/e2_comparison_deepset.md   "results/e2_deepset_${MODEL##*/}.md"   2>/dev/null || true

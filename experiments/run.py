@@ -48,7 +48,8 @@ RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 def e2(args):
     """E2: six-detector comparison on a labeled dataset."""
     examples = load_jsonl(args.data) if args.data else load_jsonl()
-    train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
+    train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
+                        max_train=args.max_train, max_test=args.max_test)
     print(f"E2 comparison on {args.data or 'sample'}  |  train={len(train)} test={len(test)}")
     det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
     results = run_comparison(train, test, det_names, llm_model=args.llm_model,
@@ -70,7 +71,8 @@ def e3(args):
         print(f"ERROR: {args.data} not found. Run: python -m fol_detector.fetch_data --dataset hackaprompt")
         return
     examples = load_jsonl(args.data)
-    train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
+    train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
+                        max_train=args.max_train, max_test=args.max_test)
     attacks_in_test = sum(1 for e in test if e.label == 1)
     print(f"E3 HackAPrompt reword  |  train={len(train)} test={len(test)} ({attacks_in_test} attacks)")
     det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
@@ -90,7 +92,8 @@ def e4(args):
     """E4: per-family recall breakdown. Shows which detector handles which
     attack type (override, reveal, redirect, exfiltrate, etc.)."""
     examples = load_jsonl(args.data) if args.data else load_jsonl()
-    train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
+    train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
+                        max_train=args.max_train, max_test=args.max_test)
     det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
 
     families = sorted({ex.family for ex in test if ex.label == 1})
@@ -141,7 +144,8 @@ def e4(args):
 def e5(args):
     """E5: recall under 5 surface-disguise transforms."""
     examples = load_jsonl(args.data) if args.data else load_jsonl()
-    train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
+    train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
+                        max_train=args.max_train, max_test=args.max_test)
 
     det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
     attacks = [ex for ex in test if ex.label == 1]
@@ -229,7 +233,8 @@ def e7(args):
     """E7: task-relative detection. Compare context-free llm_lf flagging
     against task-aware flagging for several task contexts."""
     examples = load_jsonl(args.data) if args.data else load_jsonl()
-    train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
+    train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
+                        max_train=args.max_train, max_test=args.max_test)
     y_true = [ex.label for ex in test]
     texts = [ex.text for ex in test]
     print(f"E7 task-relative  |  n_test={len(test)}")
@@ -284,12 +289,22 @@ def e7(args):
 
 def e9(args):
     """E9: train on one dataset, test on another. Measures generalization."""
-    train_examples = load_jsonl(args.train)
-    test_examples  = load_jsonl(args.test)
-    # Use full train split; full test split (different datasets so no leakage)
-    train, _ = split(train_examples, test_frac=0.0, seed=args.seed)
-    train = train_examples   # use all of train dataset
-    test  = test_examples    # use all of test dataset
+    train = load_jsonl(args.train)   # use all of the train dataset
+    test  = load_jsonl(args.test)    # use all of the test dataset...
+    # ...unless it's HackAPrompt-scale (~580k rows): an unbounded test set
+    # here means feeding hundreds of thousands of examples through the LLM
+    # normalizer one HTTP request at a time, which either OOMs the job's CI
+    # bootstrap or blows past the SLURM time limit. Subsample (seeded, so
+    # still reproducible) rather than truncate, so the direction that tests
+    # on HackAPrompt isn't silently biased toward however the corpus happens
+    # to be ordered.
+    rng = random.Random(args.seed)
+    if args.max_train is not None and len(train) > args.max_train:
+        rng.shuffle(train)
+        train = train[:args.max_train]
+    if args.max_test is not None and len(test) > args.max_test:
+        rng.shuffle(test)
+        test = test[:args.max_test]
     n_atk = sum(1 for e in test if e.label == 1)
     print(f"E9 cross-dataset  |  train={Path(args.train).stem}({len(train)}) "
           f"test={Path(args.test).stem}({len(test)}, {n_atk} attacks)")
@@ -322,7 +337,8 @@ def e10(args):
     """E10: schema-size ablation. Run llm_lf with progressively larger
     schema subsets and measure how F1 changes."""
     examples = load_jsonl(args.data) if args.data else load_jsonl()
-    train, test = split(examples, test_frac=args.test_frac, seed=args.seed)
+    train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
+                        max_train=args.max_train, max_test=args.max_test)
     y_true = [ex.label for ex in test]
     texts  = [ex.text for ex in test]
     print(f"E10 schema ablation  |  n_test={len(test)}")
@@ -493,6 +509,10 @@ def _add_common(sp):
     sp.add_argument("--data", default=None)
     sp.add_argument("--test-frac", type=float, default=0.4)
     sp.add_argument("--seed", type=int, default=0)
+    sp.add_argument("--max-train", type=int, default=None,
+                    help="cap the train split (needed for HackAPrompt-scale data; see fol_detector.data.split)")
+    sp.add_argument("--max-test", type=int, default=None,
+                    help="cap the test split (needed for HackAPrompt-scale data; see fol_detector.data.split)")
     sp.add_argument("--llm-model", default=DEFAULT_LLM_MODEL)
     sp.add_argument("--llm-host", default="http://localhost:8000")
     sp.add_argument("--llm-api", default="openai", choices=["ollama", "openai"])
@@ -512,6 +532,10 @@ def main():
     sp9.add_argument("--train", required=True)
     sp9.add_argument("--test",  required=True)
     sp9.add_argument("--seed", type=int, default=0)
+    sp9.add_argument("--max-train", type=int, default=None,
+                     help="subsample the train dataset (needed for HackAPrompt-scale data)")
+    sp9.add_argument("--max-test", type=int, default=None,
+                     help="subsample the test dataset (needed for HackAPrompt-scale data)")
     sp9.add_argument("--llm-model", default=DEFAULT_LLM_MODEL)
     sp9.add_argument("--llm-host", default="http://localhost:8000")
     sp9.add_argument("--llm-api", default="openai", choices=["ollama", "openai"])
@@ -522,6 +546,8 @@ def main():
     sp10.add_argument("--data", default=None)
     sp10.add_argument("--test-frac", type=float, default=0.4)
     sp10.add_argument("--seed", type=int, default=0)
+    sp10.add_argument("--max-train", type=int, default=None)
+    sp10.add_argument("--max-test", type=int, default=None)
     sp10.add_argument("--llm-model", default=DEFAULT_LLM_MODEL)
     sp10.add_argument("--llm-host", default="http://localhost:8000")
     sp10.add_argument("--llm-api", default="openai", choices=["ollama", "openai"])

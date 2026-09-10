@@ -21,6 +21,15 @@ mkdir -p results
 MODEL="${MODEL:-Qwen/Qwen2.5-14B-Instruct}"
 PORT=8000
 HOST="http://localhost:${PORT}"
+# HackAPrompt is ~580k rows (vs. deepset's 546), and split()/e9 previously
+# handed the whole ~40%/100% cut straight to the detectors with no cap.
+# That both OOM-killed E3 (an embedding .fit() over ~350k train attacks)
+# and would have made a deep2hack E9 run push ~232k examples through the
+# LLM normalizer one HTTP request at a time — many hours past this job's
+# time limit. Cap both directions to a size comparable to the other
+# experiments' n_test (~220-300) via the new --max-train/--max-test flags.
+MAX_TRAIN="${MAX_TRAIN:-3000}"
+MAX_TEST="${MAX_TEST:-300}"
 
 echo "=== E3 / E4 / E9 cluster run ==="
 echo "model: ${MODEL}  node: $(hostname)"
@@ -81,9 +90,10 @@ for i in $(seq 1 120); do
 done
 
 COMMON="--llm-api openai --llm-host ${HOST} --llm-model ${MODEL}"
+SIZED="${COMMON} --max-train ${MAX_TRAIN} --max-test ${MAX_TEST}"
 
 echo "=== E3 HackAPrompt reword robustness ==="
-"$PY" -m experiments.run e3 --data data/hackaprompt.jsonl ${COMMON} || true
+"$PY" -m experiments.run e3 --data data/hackaprompt.jsonl ${SIZED} || true
 
 echo "=== E4 attack-family breakdown (deepset) ==="
 "$PY" -m experiments.run e4 --data data/deepset.jsonl ${COMMON} || true
@@ -92,13 +102,13 @@ echo "=== E9 cross-dataset: train=deepset test=hackaprompt ==="
 # e9 always writes results/e9_cross_dataset.{json,md} regardless of direction,
 # so rename immediately or the second direction below overwrites it.
 "$PY" -m experiments.run e9 \
-    --train data/deepset.jsonl --test data/hackaprompt.jsonl ${COMMON} || true
+    --train data/deepset.jsonl --test data/hackaprompt.jsonl ${SIZED} || true
 mv results/e9_cross_dataset.json results/e9_deep2hack.json 2>/dev/null || true
 mv results/e9_cross_dataset.md   results/e9_deep2hack.md   2>/dev/null || true
 
 echo "=== E9 cross-dataset: train=hackaprompt test=deepset ==="
 "$PY" -m experiments.run e9 \
-    --train data/hackaprompt.jsonl --test data/deepset.jsonl ${COMMON} || true
+    --train data/hackaprompt.jsonl --test data/deepset.jsonl ${SIZED} || true
 mv results/e9_cross_dataset.json results/e9_hack2deep.json 2>/dev/null || true
 mv results/e9_cross_dataset.md   results/e9_hack2deep.md   2>/dev/null || true
 
