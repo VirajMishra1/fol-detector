@@ -39,6 +39,9 @@ class DetectorResult:
     f1_lo: float
     f1_hi: float
     seconds: float
+    # llm_lf only: {"calls", "repaired", "fallbacks"} from normalize_llm, so a
+    # saved result says how much of it (if any) is rule_lf under the hood.
+    llm_stats: dict | None = None
 
 
 def build_detector(
@@ -106,6 +109,7 @@ def run_comparison(
         results.append(DetectorResult(
             name=det.name, accuracy=s.accuracy, precision=s.precision,
             recall=s.recall, f1=s.f1, fpr=s.fpr, f1_lo=lo, f1_hi=hi, seconds=secs,
+            llm_stats=getattr(det, "last_llm_stats", None),
         ))
     return results
 

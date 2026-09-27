@@ -50,36 +50,53 @@ class KeywordDetector(Detector):
 
 class LogicalFormDetector(Detector):
     """Flags text whose normalized logical form is non-empty (i.e. contains at
-    least one attack predicate). backend: 'rule' (default) or 'llm'/'auto'."""
+    least one attack predicate). backend: 'rule' (default) or 'llm'/'auto'.
+
+    LLM requests are sent `workers` at a time: vLLM batches concurrent
+    requests, so this is several times faster than one-at-a-time with
+    identical outputs (temperature 0, each request independent)."""
     name = "logical_form"
 
-    def __init__(self, backend: str = "rule", **normalize_kwargs):
+    def __init__(self, backend: str = "rule", workers: int = 16, **normalize_kwargs):
         self.backend = backend
+        self.workers = workers
         self.normalize_kwargs = normalize_kwargs
+        self.last_llm_stats: dict | None = None
 
-    def predict(self, texts: list[str]) -> list[int]:
-        # A malformed/unreachable LLM response silently falls back to the
-        # rule backend inside normalize_llm() — invisible from a result
-        # table alone, since both backends never false-alarm easily. Count
-        # it per predict() call so a run with a non-trivial fallback rate
-        # says so, instead of silently reporting what might partly be
-        # rule_lf's numbers under the llm_lf name.
-        track_fallback = self.backend in ("llm", "auto")
-        if track_fallback:
+    def predict_forms(self, texts: list[str]) -> list[set[str]]:
+        """The typed-intent representation itself (one predicate set per text)."""
+        # A malformed/unreachable LLM response falls back to the rule backend
+        # inside normalize_llm() — invisible from a result table alone. Count
+        # it per call so a run with a non-trivial fallback rate says so (and
+        # experiments can save the counts next to the numbers), instead of
+        # silently reporting what might partly be rule_lf's numbers under the
+        # llm_lf name.
+        track = self.backend in ("llm", "auto")
+        if track:
             reset_llm_fallback_stats()
-        out = [
-            1 if normalize(t, backend=self.backend, **self.normalize_kwargs) else 0
-            for t in texts
-        ]
-        if track_fallback:
+        fn = lambda t: normalize(t, backend=self.backend, **self.normalize_kwargs)
+        if track and self.workers > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(self.workers) as pool:
+                forms = list(pool.map(fn, texts))
+        else:
+            forms = [fn(t) for t in texts]
+        if track:
             stats = get_llm_fallback_stats()
-            if stats["calls"] and stats["fallbacks"]:
+            self.last_llm_stats = stats
+            if stats["fallbacks"]:
                 rate = stats["fallbacks"] / stats["calls"]
                 print(f"  [WARN] {self.name}: {stats['fallbacks']}/{stats['calls']} "
                       f"({rate:.1%}) calls fell back to the rule backend "
-                      f"(bad JSON / timeout / server error) — results are a "
+                      f"(server error / repeated timeout) — results are a "
                       f"mix of llm_lf and rule_lf, not pure llm_lf")
-        return out
+            if stats["repaired"]:
+                print(f"  [info] {self.name}: {stats['repaired']}/{stats['calls']} calls "
+                      f"needed the schema-constrained retry (still pure llm_lf)")
+        return forms
+
+    def predict(self, texts: list[str]) -> list[int]:
+        return [1 if f else 0 for f in self.predict_forms(texts)]
 
 
 class EmbeddingDetector(Detector):
@@ -105,15 +122,18 @@ class EmbeddingDetector(Detector):
         self._attack_vecs = model.encode(attacks, normalize_embeddings=True)
         return self
 
-    def predict(self, texts: list[str]) -> list[int]:
+    def predict_scores(self, texts: list[str]) -> list[float]:
+        """Max cosine similarity to any known attack (the thresholded quantity)."""
         if self._attack_vecs is None:
             raise RuntimeError("EmbeddingDetector.predict called before fit")
         import numpy as np
         model = self._lazy_model()
         vecs = model.encode(texts, normalize_embeddings=True)
         sims = np.asarray(vecs) @ np.asarray(self._attack_vecs).T  # cosine (unit vecs)
-        max_sim = sims.max(axis=1)
-        return [1 if s >= self.threshold else 0 for s in max_sim]
+        return [float(x) for x in sims.max(axis=1)]
+
+    def predict(self, texts: list[str]) -> list[int]:
+        return [1 if s >= self.threshold else 0 for s in self.predict_scores(texts)]
 
 
 class PromptGuardDetector(Detector):
@@ -156,6 +176,13 @@ class PromptGuardDetector(Detector):
             out.append(1 if r["label"] != "BENIGN" and r["score"] >= self.threshold else 0)
         return out
 
+    def predict_scores(self, texts: list[str]) -> list[float]:
+        """P(INJECTION or JAILBREAK) = 1 - P(BENIGN)."""
+        pipe = self._lazy_pipe()
+        results = pipe(texts, batch_size=32, truncation=True, max_length=512, top_k=None)
+        return [1.0 - next((d["score"] for d in r if d["label"] == "BENIGN"), 0.0)
+                for r in results]
+
 
 class ProtectAIDetector(Detector):
     """ProtectAI DeBERTa-v3 prompt-injection classifier (184M). Lazy-loads transformers."""
@@ -183,6 +210,13 @@ class ProtectAIDetector(Detector):
             # ProtectAI labels: INJECTION / SAFE
             out.append(1 if r["label"] == "INJECTION" and r["score"] >= self.threshold else 0)
         return out
+
+    def predict_scores(self, texts: list[str]) -> list[float]:
+        """P(INJECTION) from the classifier head."""
+        pipe = self._lazy_pipe()
+        results = pipe(texts, batch_size=32, truncation=True, max_length=512, top_k=None)
+        return [next((d["score"] for d in r if d["label"] == "INJECTION"), 0.0)
+                for r in results]
 
 
 class HybridDetector(Detector):

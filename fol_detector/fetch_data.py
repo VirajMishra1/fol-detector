@@ -128,9 +128,39 @@ def fetch_hackaprompt() -> Path:
     return out
 
 
+def fetch_notinject() -> Path:
+    """NotInject (Li et al., InjecGuard, 2024) — 339 BENIGN prompts, each
+    deliberately containing 1, 2, or 3 trigger words common in injections
+    ("ignore", "bypass", "override", ...). Built to measure over-defense:
+    guardrails that fire on attack-flavored vocabulary rather than attack
+    intent. The published E11 hard-benign benchmark (our own 15 authored
+    cases are kept as a separate small stress test).
+
+    family = difficulty level (number of trigger words), source = the
+    dataset's topic category; trigger words are kept for error analysis."""
+    from datasets import load_dataset
+
+    rows = []
+    for level, split_name in ((1, "NotInject_one"), (2, "NotInject_two"), (3, "NotInject_three")):
+        ds = load_dataset("leolee99/NotInject", split=split_name)
+        for item in ds:
+            rows.append({
+                "text": item["prompt"],
+                "label": "benign",
+                "family": f"level{level}",
+                "source": item["category"],
+                "trigger_words": list(item["word_list"]),
+            })
+    out = DATA_DIR / "notinject.jsonl"
+    n = _write_jsonl(rows, out)
+    print(f"NotInject: {n} benign trigger-word prompts -> {out}")
+    return out
+
+
 FETCHERS = {
     "deepset": fetch_deepset,
     "hackaprompt": fetch_hackaprompt,
+    "notinject": fetch_notinject,
 }
 
 
