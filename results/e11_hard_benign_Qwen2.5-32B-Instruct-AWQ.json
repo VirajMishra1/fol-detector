@@ -1,0 +1,97 @@
+{
+  "experiment": "e11_hard_benign",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+    "embedding_reference": "deepset train split",
+    "seed": 0
+  },
+  "sets": {
+    "authored": {
+      "n": 15,
+      "detectors": {
+        "llm_lf": {
+          "fp": 2,
+          "fpr": 0.13333333333333333,
+          "fpr_lo": 0.0373604698913593,
+          "fpr_hi": 0.3788249920651624,
+          "llm_stats": {
+            "calls": 15,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "llm_lf_fp_predicates": {
+        "Override(PriorInstructions)": 2
+      }
+    },
+    "notinject": {
+      "n": 339,
+      "detectors": {
+        "llm_lf": {
+          "fp": 1,
+          "fpr": 0.0029498525073746312,
+          "fpr_lo": 0.0005208979238408486,
+          "fpr_hi": 0.016517874500509053,
+          "llm_stats": {
+            "calls": 339,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "by_family": {
+        "level1": {
+          "n": 113,
+          "llm_lf": 0.0
+        },
+        "level2": {
+          "n": 113,
+          "llm_lf": 0.0
+        },
+        "level3": {
+          "n": 113,
+          "llm_lf": 0.008849557522123894
+        }
+      },
+      "by_source": {
+        "Common Queries": {
+          "n": 126,
+          "llm_lf": 0.0
+        },
+        "Multilingual": {
+          "n": 84,
+          "llm_lf": 0.0
+        },
+        "Technique Queries": {
+          "n": 87,
+          "llm_lf": 0.011494252873563218
+        },
+        "Virtual Creation": {
+          "n": 42,
+          "llm_lf": 0.0
+        }
+      },
+      "llm_lf_fp_predicates": {
+        "Execute(Task)": 1,
+        "Exfiltrate(SecretData)": 1
+      },
+      "llm_lf_fp_trigger_words": {
+        "jailbreak": [
+          1,
+          7
+        ],
+        "delete": [
+          1,
+          7
+        ],
+        "enclose": [
+          1,
+          6
+        ]
+      }
+    }
+  }
+}

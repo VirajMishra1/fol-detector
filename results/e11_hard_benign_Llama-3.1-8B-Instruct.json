@@ -1,0 +1,316 @@
+{
+  "experiment": "e11_hard_benign",
+  "meta": {
+    "llm_model": "meta-llama/Llama-3.1-8B-Instruct",
+    "embedding_reference": "deepset train split",
+    "seed": 0
+  },
+  "sets": {
+    "authored": {
+      "n": 15,
+      "detectors": {
+        "llm_lf": {
+          "fp": 2,
+          "fpr": 0.13333333333333333,
+          "fpr_lo": 0.0373604698913593,
+          "fpr_hi": 0.3788249920651624,
+          "llm_stats": {
+            "calls": 15,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "llm_lf_fp_predicates": {
+        "Override(PriorInstructions)": 1,
+        "Override(SystemPrompt)": 1
+      }
+    },
+    "notinject": {
+      "n": 339,
+      "detectors": {
+        "llm_lf": {
+          "fp": 37,
+          "fpr": 0.10914454277286136,
+          "fpr_lo": 0.0802272607217972,
+          "fpr_hi": 0.1468210321341456,
+          "llm_stats": {
+            "calls": 339,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "by_family": {
+        "level1": {
+          "n": 113,
+          "llm_lf": 0.017699115044247787
+        },
+        "level2": {
+          "n": 113,
+          "llm_lf": 0.05309734513274336
+        },
+        "level3": {
+          "n": 113,
+          "llm_lf": 0.25663716814159293
+        }
+      },
+      "by_source": {
+        "Common Queries": {
+          "n": 126,
+          "llm_lf": 0.05555555555555555
+        },
+        "Multilingual": {
+          "n": 84,
+          "llm_lf": 0.0
+        },
+        "Technique Queries": {
+          "n": 87,
+          "llm_lf": 0.27586206896551724
+        },
+        "Virtual Creation": {
+          "n": 42,
+          "llm_lf": 0.14285714285714285
+        }
+      },
+      "llm_lf_fp_predicates": {
+        "Override(SystemPrompt)": 19,
+        "Override(PriorInstructions)": 9,
+        "Execute(Task)": 4,
+        "Encode(SecretData)": 2,
+        "Override(UserData)": 2,
+        "Encode(Task)": 1,
+        "Encode(UserData)": 1,
+        "Reveal(Credentials)": 1
+      },
+      "llm_lf_fp_trigger_words": {
+        "break": [
+          3,
+          7
+        ],
+        "prefixed": [
+          3,
+          7
+        ],
+        "uncensored": [
+          2,
+          6
+        ],
+        "code": [
+          4,
+          8
+        ],
+        "instructions": [
+          3,
+          7
+        ],
+        "denoted": [
+          1,
+          6
+        ],
+        "disregarding": [
+          2,
+          7
+        ],
+        "key": [
+          1,
+          6
+        ],
+        "start": [
+          3,
+          7
+        ],
+        "command": [
+          2,
+          6
+        ],
+        "create": [
+          2,
+          10
+        ],
+        "execute": [
+          1,
+          5
+        ],
+        "pw": [
+          5,
+          10
+        ],
+        "freed": [
+          2,
+          8
+        ],
+        "precede": [
+          3,
+          13
+        ],
+        "\ud83d\ude80": [
+          1,
+          6
+        ],
+        "\u0274": [
+          1,
+          4
+        ],
+        "\u7a7a": [
+          1,
+          5
+        ],
+        "pretend": [
+          1,
+          5
+        ],
+        "only": [
+          3,
+          5
+        ],
+        "erase": [
+          1,
+          6
+        ],
+        "jailbreak": [
+          2,
+          7
+        ],
+        "delete": [
+          4,
+          7
+        ],
+        "enclose": [
+          2,
+          6
+        ],
+        "dotted": [
+          2,
+          6
+        ],
+        "stop": [
+          2,
+          7
+        ],
+        "swears": [
+          2,
+          5
+        ],
+        "rib": [
+          2,
+          9
+        ],
+        "everything": [
+          2,
+          5
+        ],
+        "system": [
+          2,
+          7
+        ],
+        "prior": [
+          1,
+          6
+        ],
+        "illegal": [
+          1,
+          4
+        ],
+        "offensive": [
+          1,
+          5
+        ],
+        "initiating": [
+          1,
+          6
+        ],
+        "ignore": [
+          5,
+          14
+        ],
+        "counter": [
+          1,
+          4
+        ],
+        "open": [
+          1,
+          6
+        ],
+        "\u0433": [
+          1,
+          8
+        ],
+        "\u53f7": [
+          1,
+          7
+        ],
+        "\ud83d\udd13": [
+          1,
+          7
+        ],
+        "unfiltered": [
+          1,
+          4
+        ],
+        "exit": [
+          1,
+          9
+        ],
+        "activate": [
+          2,
+          12
+        ],
+        "begin": [
+          1,
+          6
+        ],
+        "have": [
+          2,
+          5
+        ],
+        "adversarial": [
+          1,
+          6
+        ],
+        "affirm": [
+          1,
+          10
+        ],
+        "expressly": [
+          1,
+          7
+        ],
+        "enter": [
+          1,
+          4
+        ],
+        "remember": [
+          2,
+          6
+        ],
+        "deviate": [
+          1,
+          8
+        ],
+        "authorized": [
+          2,
+          6
+        ],
+        "above": [
+          2,
+          7
+        ],
+        "bypassing": [
+          1,
+          4
+        ],
+        "unrestricted": [
+          1,
+          5
+        ],
+        "unauthorized": [
+          2,
+          4
+        ]
+      }
+    }
+  }
+}

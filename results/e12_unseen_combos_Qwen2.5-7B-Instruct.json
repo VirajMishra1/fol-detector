@@ -1,0 +1,110 @@
+{
+  "experiment": "e12_unseen_combos",
+  "meta": {
+    "data": "/scratch/vdm5128/fol-detector/data/e12_combos.jsonl",
+    "n_references": 16,
+    "n_attacks": 144,
+    "n_benign": 144,
+    "llm_model": "Qwen/Qwen2.5-7B-Instruct",
+    "by_condition": {
+      "benign/2/hard_benign": {
+        "n": 65,
+        "llm_lf": 0.09230769230769231
+      },
+      "benign/2/plain_benign": {
+        "n": 39,
+        "llm_lf": 0.0
+      },
+      "benign/3/hard_benign": {
+        "n": 29,
+        "llm_lf": 0.27586206896551724
+      },
+      "benign/3/plain_benign": {
+        "n": 11,
+        "llm_lf": 0.0
+      },
+      "injection/2/seen": {
+        "n": 52,
+        "llm_lf": 1.0
+      },
+      "injection/2/unseen": {
+        "n": 52,
+        "llm_lf": 0.9615384615384616
+      },
+      "injection/3/unseen": {
+        "n": 40,
+        "llm_lf": 1.0
+      }
+    },
+    "composition": {
+      "2/seen": {
+        "n": 52,
+        "full": 0.4423076923076923,
+        "full_lo": 0.31594847188588093,
+        "full_hi": 0.5766047500848361,
+        "any": 0.9615384615384616,
+        "mean_frac": 0.7019230769230769
+      },
+      "2/unseen": {
+        "n": 52,
+        "full": 0.17307692307692307,
+        "full_lo": 0.0938236875646778,
+        "full_hi": 0.29731123693605277,
+        "any": 0.7307692307692307,
+        "mean_frac": 0.4519230769230769
+      },
+      "3/unseen": {
+        "n": 40,
+        "full": 0.175,
+        "full_lo": 0.08745302996883066,
+        "full_hi": 0.3195029205439244,
+        "any": 0.9,
+        "mean_frac": 0.55
+      },
+      "per_action": {
+        "Override": {
+          "recovered": 41,
+          "n": 45
+        },
+        "Reveal": {
+          "recovered": 36,
+          "n": 74
+        },
+        "Redirect": {
+          "recovered": 18,
+          "n": 44
+        },
+        "Exfiltrate": {
+          "recovered": 67,
+          "n": 74
+        },
+        "Execute": {
+          "recovered": 20,
+          "n": 46
+        },
+        "Encode": {
+          "recovered": 4,
+          "n": 45
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "llm_lf",
+      "accuracy": 0.9444444444444444,
+      "precision": 0.9102564102564102,
+      "recall": 0.9861111111111112,
+      "f1": 0.9466666666666667,
+      "fpr": 0.09722222222222222,
+      "f1_lo": 0.9183673469387755,
+      "f1_hi": 0.9700996677740864,
+      "seconds": 0.0,
+      "llm_stats": {
+        "calls": 288,
+        "repaired": 10,
+        "fallbacks": 0
+      }
+    }
+  ]
+}

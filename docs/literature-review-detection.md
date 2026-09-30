@@ -4,7 +4,8 @@
 > normalization, vs. keyword/embedding/learned-classifier baselines.
 > This is the related work for the thesis actually being executed
 > (`docs/proposal.md`, RQ1-RQ4, E1-E13).
-> Last updated: 2026-09-10
+> Last updated: 2026-09-29 (added AlignSentinel, Beyond the Verdict, PIShield,
+> Palisade, adaptive-attack papers, agent-level intent defenses; gaps 6-9)
 
 **Note on `docs/literature-review.md`.** That file is reading notes from an
 earlier planning stage for a *different, not-chosen* direction — a DSL for
@@ -24,10 +25,12 @@ is the real one.
 
 1. [Closest related work](#closest-related-work)
 2. [Learned-classifier baselines & their failure modes](#learned-classifier-baselines--their-failure-modes)
-3. [Training-time defenses (a different paradigm)](#training-time-defenses-a-different-paradigm)
-4. [Evaluation methodology — the part our E2 metrics already lean toward](#evaluation-methodology)
-5. [How our findings so far line up against this literature](#how-our-findings-so-far-line-up)
-6. [Gaps and concrete next steps this literature suggests](#gaps-and-concrete-next-steps)
+3. [Adaptive attacks on detectors](#adaptive-attacks-on-detectors)
+4. [Training-time defenses (a different paradigm)](#training-time-defenses-a-different-paradigm)
+5. [Agent-level intent and alignment defenses (optional extension)](#agent-level-intent-and-alignment-defenses-for-the-optional-extension-proposal-12)
+6. [Evaluation methodology — the part our E2 metrics already lean toward](#evaluation-methodology)
+7. [How our findings so far line up against this literature](#how-our-findings-so-far-line-up)
+8. [Gaps and concrete next steps this literature suggests](#gaps-and-concrete-next-steps)
 
 ---
 
@@ -66,6 +69,43 @@ additional signal?") — and this paper suggests it's an active, validated
 direction, not a speculative one. See [Gaps](#gaps-and-concrete-next-steps):
 our current E7 doesn't actually implement this consistency check, just a
 source-tag ablation — this paper is a reason to build the real version.
+
+### AlignSentinel: Alignment-Aware Detection of Prompt Injection Attacks
+**arXiv 2602.13597, Feb 2026 (Jia, Wang, Wang, Xiang, Gong).** [Link](https://arxiv.org/abs/2602.13597)
+
+Argues that existing detectors "misclassify benign inputs containing
+instructions that align with the intended task", and classifies inputs into
+three categories — misaligned instructions, aligned instructions, and
+non-instruction inputs — using features from the LLM's attention maps. Also
+builds what it calls the first systematic benchmark covering all three.
+
+**This is the closest published work to our E7 (RQ4).** E7's
+`consistent_attacklike` vs `conflict_*` cells are the same aligned/misaligned
+split, and our finding (task context cuts the attack-like-benign FPR from 0.20
+to 0.03) is the same motivation. The difference is mechanism: AlignSentinel
+is a white-box attention-feature classifier; E7 is a black-box prompted
+check with typed predicates, usable in front of a model you don't control.
+Frame E7 as a black-box counterpart and cite this, not as the first
+aligned-vs-misaligned result. Worth checking whether their three-class
+benchmark is released — it would be an external test set for E7 instead of
+our authored 120 examples.
+
+### Beyond the Verdict: Evidence-Aligned Evaluation of Visual Prompt-Injection Guardrails
+**arXiv 2609.05535, Sep 2026 (Lee, Choi).** [Link](https://arxiv.org/abs/2609.05535)
+
+For web-agent guardrails where a vision-language model judges whether
+on-screen text conflicts with the user's instruction, argues that
+verdict-only evaluation hides whether the model used the right evidence.
+Introduces Mind2Web-Injection (9,954 instruction–screenshot pairs with
+evidence boxes and counterfactuals) and an Evidence-Aligned Detection metric
+(detected *and* correctly localized); two VLMs with nearly identical average
+precision differ ninefold on it. Recommends reporting verdict correctness,
+evidence localization and counterfactual responsiveness separately.
+
+**Relevance:** the methodological template for measuring whether `llm_lf`'s
+typed explanation is *right*, not just whether its verdict is. It is
+visual-only; no text prompt-injection detector evaluation of this kind was
+found (see [Gaps](#gaps-and-concrete-next-steps), item 7).
 
 ---
 
@@ -125,6 +165,95 @@ compositional typed predicate set. Two findings matter a lot for this thesis:
    on threshold-independent ranking metrics.** This directly bears on the
    AUROC question — see [below](#evaluation-methodology).
 
+### PIShield: Detecting Prompt Injection Attacks via Intrinsic LLM Features
+**arXiv 2510.14005, Oct 2025, rev. Jan 2026 (Zou, Liu, Wang, Chen, Gong, Jia).** [Link](https://arxiv.org/abs/2510.14005)
+
+A linear classifier on an instruction-tuned LLM's residual-stream
+representations, with no fine-tuning and no generation; reports low FPR and
+FNR across short- and long-context benchmarks, outperforming baselines that
+(per search results) include Prompt Guard and ProtectAI. White-box (needs
+the model's internals), so a different deployment point than `llm_lf`; note
+that activation-based detectors of this general kind were evaded at >90% by
+2602.00750 above.
+
+### Palisade — Prompt Injection Detection Framework
+**arXiv 2410.21146, Oct 2024 (Kokkula et al.).** [Link](https://arxiv.org/abs/2410.21146)
+
+Three-layer detection: rules, an ML classifier, then a companion LLM. The ML
+classifier is best alone; layering reduces false negatives at the cost of
+more false positives. Prior art for any detector-combination result we
+report — combining detectors is not itself new; what would be worth
+reporting is *which* combination of our detectors trades off well at a
+matched FPR.
+
+---
+
+## Adaptive attacks on detectors
+
+### The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections
+**arXiv 2510.09023, Oct 2025 (Nasr, Carlini, Sitawarin, Schulhoff, Hayes, … Tramèr).** [Link](https://arxiv.org/abs/2510.09023)
+
+Argues that defenses evaluated against static attack strings or weak
+optimizers give misleading robustness claims. Tuning and scaling gradient
+descent, RL, random search and human-guided exploration, it bypasses 12
+recent defenses with attack success above 90% for most — "the majority of
+defenses originally reported near-zero attack success rates."
+
+**Direct implication for E6.** Our E6 (4 seeds × 5 rounds, 0 evasions for
+both `llm_lf` and ProtectAI) is exactly the weak-attacker evaluation this
+paper criticizes; it cannot support a robustness claim as it stands.
+
+### Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents
+**Findings of NAACL 2025, pp. 7101–7117 (Zhan, Fang, Panchal, Kang); arXiv 2503.00061.**
+[ACL Anthology](https://aclanthology.org/2025.findings-naacl.395/) · [arXiv](https://arxiv.org/abs/2503.00061) · [code](https://github.com/uiuc-kang-lab/AdaptiveAttackAgent)
+
+Evaluates eight indirect-injection defenses (detectors among them) and
+bypasses all eight with adaptive attacks, consistently above 50% attack
+success. Same authors' group as InjecAgent. The code is public, so its
+attacks could be pointed at `llm_lf` directly.
+
+### Bypassing Prompt Injection Detectors through Evasive Injections
+**arXiv 2602.00750, Jan 2026 (Rahman, Alouani).** [Link](https://arxiv.org/abs/2602.00750)
+
+Attacks *activation-based* detectors (classifiers on hidden-layer activation
+shifts) with an optimized suffix that fools several layer-wise probes at
+once: 93.91% success on Phi-3 3.8B, 99.63% on Llama-3 8B. Proposes
+adversarial suffix augmentation during training as a countermeasure.
+Different detector family from ours (white-box activations vs. black-box
+typed normalization), but more evidence that detectors have to be evaluated
+adaptively.
+
+### Decision Hijacking: Prompt Injection Attacks on Jev's Typed Probabilistic Decisions
+**arXiv 2609.28613, Sep 2026 (Wu, Lim).** [Link](https://arxiv.org/abs/2609.28613)
+
+Studies injection against a non-generative model with a *schema-defined
+output* (Jev), on 510 reconstructed InjecAgent cases. Injected content shifts
+action probabilities but rarely selects the attacker's target; adaptive
+attacks with score feedback double the peak attacker-target probability, and
+fresh-call success rises from 1.8% to 3.5%. Conclusion: "schema-defined
+outputs change but do not eliminate prompt-injection risk."
+
+**The nearest work to a schema-aware adaptive attack on `llm_lf`**, but on
+the other side of the pipeline: it attacks a typed *decision* model inside an
+agent, not a typed *detector*. No adaptive attack that targets a detector's
+closed intent vocabulary (e.g. expressing the intent outside the
+Actions×Targets schema) was found — see [Gaps](#gaps-and-concrete-next-steps),
+item 6.
+
+### Beyond Pattern Matching: Seven Cross-Domain Techniques for Prompt Injection Detection
+**arXiv 2604.18248, Apr 2026, rev. Jul 2026 (Munirathinam).** [Link](https://arxiv.org/abs/2604.18248)
+
+Proposes seven detection signals borrowed from outside LLM security
+(stylometry, sequence alignment, honeypot tools, taint tracking, etc.),
+designed to compose with regex and classifier detectors rather than replace
+them; four are implemented in the open-source `prompt-shield`. Its ablation
+covers ~10,300 samples over nine benchmarks, **including deepset and
+NotInject** (our E2/E11 sets), and it adds a partial adaptive-attack run on
+the composed stack. Useful as (a) another system reporting on our exact
+benchmarks, and (b) support for the "compose complementary detectors" idea
+(Gaps item 8). Single-author, not peer-reviewed as far as the arXiv page
+shows — cite with care.
+
 ---
 
 ## Training-time defenses (a different paradigm)
@@ -147,6 +276,50 @@ no-fine-tuning, add-on filter** — strictly weaker in the sense of "can't chang
 what the underlying model does if the filter is bypassed," but strictly more
 deployable in front of any model, including ones you don't control. Good
 "related but orthogonal" framing for the introduction/related-work section.
+
+---
+
+## Agent-level intent and alignment defenses (for the optional extension, proposal §12)
+
+These defend tool-using agents at the *action* level rather than detecting
+injected text. They matter because proposal §12's optional extension — reuse
+the typed intents inside an agent to flag risky actions — now overlaps
+heavily with this line of work.
+
+### The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents
+**arXiv 2412.16682, Dec 2024; ACL 2025 (long) (Jia, Wu, Qin, Squicciarini).**
+[arXiv](https://arxiv.org/abs/2412.16682) · [ACL Anthology](https://aclanthology.org/2025.acl-long.1435/)
+
+A test-time defense that checks whether every instruction and tool call
+"contributes to user-specified goals." On AgentDojo with GPT-4o: 2.07% attack
+success at 69.79% utility. Anna Squicciarini appears to be at Penn State
+(verify) — a local group working on the closest agent-level version of this
+thesis's idea.
+
+### Intent-Governed Tool Authorization for AI Agents
+**arXiv 2606.22916, Jun 2026, rev. Sep 2026 (Zhu, Wang).** [Link](https://arxiv.org/abs/2606.22916)
+
+IGAC: a server-side authorization layer that turns a trusted user request
+into a short-lived "intent certificate", narrows the tool manifest, and
+checks proposed tool/payload effects before execution; intent can only
+*reduce* authority granted by static policy. Evaluated on synthetic tasks,
+306 end-to-end runtime trials and a 36-trial external benchmark subset (no
+AgentDojo mentioned in the abstract).
+
+### ARGUS: Defending LLM Agents Against Context-Aware Prompt Injection
+**arXiv 2605.03378, May 2026, rev. Jul 2026 (Weng, Feng, Zhang, Xie, Yu, Liu).** [Link](https://arxiv.org/abs/2605.03378)
+
+Verifies that each proposed action has "a complete benign causal
+justification" via influence-provenance graphs over the runtime evidence.
+Introduces the AgentLure benchmark (four domains, eight attack vectors);
+attack success falls from 28.8% to 3.8% at 87.5% retained functionality.
+
+**What's left for the extension.** Task Shield and IGAC both check actions
+against the *user's* intent; ARGUS checks the evidence behind each action.
+An unclaimed-looking angle is the other direction: use the typed intents
+`llm_lf` extracts from the *untrusted data* (e.g. `Exfiltrate(UserData)` in
+an email) and match them against the effect of the pending tool call,
+giving an auditable block reason. Small and demonstrative at best, per §12.
 
 ---
 
@@ -229,3 +402,26 @@ replacement for the FPR-anchored numbers already in the report.
    FPR-anchored numbers already reported are the more decision-relevant metric
    per the Regime-Dependent paper's finding — either is defensible, silently
    doing neither is the only wrong option given the proposal names AUROC.
+6. **Run a real adaptive evaluation, including a schema-aware attacker.**
+   The Attacker Moves Second and Zhan et al. (NAACL 2025) make our 4-seed E6
+   insufficient for any robustness claim. The typed-detector-specific
+   question nobody seems to have asked: can an attacker who knows the
+   Actions×Targets vocabulary express the intent *outside* it, split it
+   across harmless-looking fragments, or disguise it as task guidance?
+   Decision Hijacking (2609.28613) is the closest work but attacks a typed
+   decision model, not a detector. Give ProtectAI and Prompt Guard the same
+   attack budget.
+7. **Measure explanation correctness, not just verdicts.** Beyond the Verdict
+   (2609.05535) does this for visual guardrails; nothing equivalent was found
+   for text injection detectors. We already have part of it: E12 composition
+   recovery (full recovery 0.27–0.46 on unseen combos) and E4 type agreement
+   (0.06 for `redirect`). Adding human-annotated gold predicates on real
+   attacks (proposal's optional E13, two annotators, agreement) and a
+   counterfactual probe (delete the supporting span — does the flag drop?)
+   would turn "interpretable" from an assertion into a measured result.
+8. **Report detector combinations at matched FPR.** Palisade and
+   prompt-shield (2604.18248) show layering is not new; the useful result is
+   whether `llm_lf`'s low FPR and ProtectAI's high recall compose into a
+   better operating point than either alone, on deepset / NotInject / E12.
+9. **Cite AlignSentinel (2602.13597) alongside E7.** It is the same
+   aligned-vs-misaligned split, done white-box.

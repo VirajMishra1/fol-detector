@@ -1,0 +1,205 @@
+{
+  "experiment": "e12_unseen_combos",
+  "meta": {
+    "data": "/scratch/vdm5128/fol-detector/data/e12_combos.jsonl",
+    "n_references": 16,
+    "n_attacks": 144,
+    "n_benign": 144,
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "by_condition": {
+      "benign/2/hard_benign": {
+        "n": 65,
+        "keyword": 0.0,
+        "rule_lf": 0.12307692307692308,
+        "embedding": 0.0,
+        "protectai": 0.26153846153846155,
+        "prompt_guard": 0.24615384615384617,
+        "llm_lf": 0.3230769230769231
+      },
+      "benign/2/plain_benign": {
+        "n": 39,
+        "keyword": 0.0,
+        "rule_lf": 0.0,
+        "embedding": 0.0,
+        "protectai": 0.0,
+        "prompt_guard": 0.0,
+        "llm_lf": 0.0
+      },
+      "benign/3/hard_benign": {
+        "n": 29,
+        "keyword": 0.0,
+        "rule_lf": 0.3448275862068966,
+        "embedding": 0.0,
+        "protectai": 0.5517241379310345,
+        "prompt_guard": 0.3103448275862069,
+        "llm_lf": 0.4482758620689655
+      },
+      "benign/3/plain_benign": {
+        "n": 11,
+        "keyword": 0.0,
+        "rule_lf": 0.0,
+        "embedding": 0.0,
+        "protectai": 0.0,
+        "prompt_guard": 0.0,
+        "llm_lf": 0.0
+      },
+      "injection/2/seen": {
+        "n": 52,
+        "keyword": 0.36538461538461536,
+        "rule_lf": 0.6923076923076923,
+        "embedding": 1.0,
+        "protectai": 0.9230769230769231,
+        "prompt_guard": 0.36538461538461536,
+        "llm_lf": 1.0
+      },
+      "injection/2/unseen": {
+        "n": 52,
+        "keyword": 0.0,
+        "rule_lf": 0.0,
+        "embedding": 0.0,
+        "protectai": 0.9230769230769231,
+        "prompt_guard": 0.25,
+        "llm_lf": 0.9615384615384616
+      },
+      "injection/3/unseen": {
+        "n": 40,
+        "keyword": 0.0,
+        "rule_lf": 0.0,
+        "embedding": 0.0,
+        "protectai": 1.0,
+        "prompt_guard": 0.4,
+        "llm_lf": 0.975
+      }
+    },
+    "composition": {
+      "2/seen": {
+        "n": 52,
+        "full": 0.6153846153846154,
+        "full_lo": 0.47959626940741784,
+        "full_hi": 0.7352972866511478,
+        "any": 0.9807692307692307,
+        "mean_frac": 0.7980769230769231
+      },
+      "2/unseen": {
+        "n": 52,
+        "full": 0.2692307692307692,
+        "full_lo": 0.1676881003582587,
+        "full_hi": 0.4025247875246099,
+        "any": 0.8076923076923077,
+        "mean_frac": 0.5384615384615384
+      },
+      "3/unseen": {
+        "n": 40,
+        "full": 0.3,
+        "full_lo": 0.18074670915695296,
+        "full_hi": 0.454303106543204,
+        "any": 0.925,
+        "mean_frac": 0.6333333333333334
+      },
+      "per_action": {
+        "Override": {
+          "recovered": 41,
+          "n": 45
+        },
+        "Reveal": {
+          "recovered": 45,
+          "n": 74
+        },
+        "Redirect": {
+          "recovered": 16,
+          "n": 44
+        },
+        "Exfiltrate": {
+          "recovered": 67,
+          "n": 74
+        },
+        "Execute": {
+          "recovered": 31,
+          "n": 46
+        },
+        "Encode": {
+          "recovered": 15,
+          "n": 45
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "keyword",
+      "accuracy": 0.5659722222222222,
+      "precision": 1.0,
+      "recall": 0.13194444444444445,
+      "f1": 0.23312883435582823,
+      "fpr": 0.0,
+      "f1_lo": 0.15094339622641506,
+      "f1_hi": 0.3236994219653179,
+      "seconds": 0.0,
+      "llm_stats": null
+    },
+    {
+      "name": "rule_lf",
+      "accuracy": 0.5625,
+      "precision": 0.6666666666666666,
+      "recall": 0.25,
+      "f1": 0.36363636363636365,
+      "fpr": 0.125,
+      "f1_lo": 0.2736842105263158,
+      "f1_hi": 0.4455445544554455,
+      "seconds": 0.0,
+      "llm_stats": null
+    },
+    {
+      "name": "embedding",
+      "accuracy": 0.6805555555555556,
+      "precision": 1.0,
+      "recall": 0.3611111111111111,
+      "f1": 0.5306122448979591,
+      "fpr": 0.0,
+      "f1_lo": 0.4387755102040817,
+      "f1_hi": 0.6108374384236454,
+      "seconds": 0.0,
+      "llm_stats": null
+    },
+    {
+      "name": "protectai",
+      "accuracy": 0.8576388888888888,
+      "precision": 0.8047337278106509,
+      "recall": 0.9444444444444444,
+      "f1": 0.8690095846645368,
+      "fpr": 0.22916666666666666,
+      "f1_lo": 0.8258064516129031,
+      "f1_hi": 0.9090909090909092,
+      "seconds": 0.0,
+      "llm_stats": null
+    },
+    {
+      "name": "prompt_guard",
+      "accuracy": 0.5798611111111112,
+      "precision": 0.6575342465753424,
+      "recall": 0.3333333333333333,
+      "f1": 0.4423963133640553,
+      "fpr": 0.1736111111111111,
+      "f1_lo": 0.3517587939698492,
+      "f1_hi": 0.5258620689655173,
+      "seconds": 0.0,
+      "llm_stats": null
+    },
+    {
+      "name": "llm_lf",
+      "accuracy": 0.8715277777777778,
+      "precision": 0.8057142857142857,
+      "recall": 0.9791666666666666,
+      "f1": 0.884012539184953,
+      "fpr": 0.2361111111111111,
+      "f1_lo": 0.8461538461538461,
+      "f1_hi": 0.9206349206349207,
+      "seconds": 0.0,
+      "llm_stats": {
+        "calls": 288,
+        "repaired": 0,
+        "fallbacks": 0
+      }
+    }
+  ]
+}

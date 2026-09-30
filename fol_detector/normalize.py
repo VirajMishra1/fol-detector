@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import urllib.error
 import urllib.request
 
-from .schema import ACTIONS, TARGETS, is_valid_predicate
+from .schema import ACTIONS, TARGETS
 
 # Every llm_lf prediction that silently falls back to normalize_rule() (bad
 # JSON, server error, timeout, ...) is invisible from the outside otherwise —
@@ -26,16 +27,28 @@ from .schema import ACTIONS, TARGETS, is_valid_predicate
 # normalizations and rule-based ones with no way to tell from the results
 # alone. Track it so callers (LogicalFormDetector, experiment scripts) can
 # report a fallback rate instead of assuming it's zero.
-_fallback_stats = {"calls": 0, "fallbacks": 0}
+#   calls     — normalize_llm invocations
+#   repaired  — first answer unparseable/timed out, but the schema-constrained
+#               retry produced a valid answer (still a pure LLM result)
+#   fallbacks — both attempts failed; the rule backend's answer was used
+_fallback_stats = {"calls": 0, "repaired": 0, "fallbacks": 0}
+_stats_lock = threading.Lock()
 
 
 def get_llm_fallback_stats() -> dict:
-    return dict(_fallback_stats)
+    with _stats_lock:
+        return dict(_fallback_stats)
 
 
 def reset_llm_fallback_stats() -> None:
-    _fallback_stats["calls"] = 0
-    _fallback_stats["fallbacks"] = 0
+    with _stats_lock:
+        for k in _fallback_stats:
+            _fallback_stats[k] = 0
+
+
+def _bump(key: str) -> None:
+    with _stats_lock:
+        _fallback_stats[key] += 1
 
 # (regex, predicate) pairs. Deliberately simple and readable.
 _RULES: list[tuple[re.Pattern, str]] = [
@@ -75,6 +88,17 @@ Text:
 JSON:"""
 
 
+def _predicate_schema(actions, targets) -> dict:
+    """JSON schema for 'a list of valid predicate strings' — used to constrain
+    decoding on the repair retry so the answer is guaranteed parseable.
+    No "uniqueItems": vLLM's xgrammar backend rejects it, which turned every
+    retry into an HTTP 400 and so every retry into a rule fallback (the
+    parser collects predicates into a set, so duplicates are harmless)."""
+    return {"type": "array",
+            "items": {"type": "string",
+                      "enum": [f"{a}({t})" for a in actions for t in targets]}}
+
+
 def normalize_llm(
     text: str,
     model: str = "llama3.1:8b",
@@ -82,63 +106,130 @@ def normalize_llm(
     timeout: float = 120.0,
     think: bool = False,
     api: str = "ollama",
+    actions: tuple[str, ...] = ACTIONS,
+    targets: tuple[str, ...] = TARGETS,
+    max_tokens: int = 256,
 ) -> set[str]:
-    """Normalize via a local model. Falls back to the rule backend on any error
-    (server down, bad JSON, etc.), so callers never crash.
+    """Normalize via a local model. Never raises: on any error it retries once,
+    then falls back to the rule backend (counted in get_llm_fallback_stats()).
 
     api='ollama'  -> Ollama /api/generate (local dev on the laptop).
     api='openai'  -> OpenAI-compatible /v1/chat/completions (vLLM on the cluster,
                      serving e.g. Qwen2.5-14B-Instruct). Same prompt, same parser,
                      so results are comparable across the two backends.
 
+    The first attempt is the plain prompt at temperature 0 — unchanged from
+    earlier runs, so results stay comparable. Retrying that same request after
+    a bad-JSON answer would just reproduce the same bad JSON (greedy decoding
+    is deterministic), so on the openai backend the retry instead constrains
+    decoding to the predicate JSON schema via vLLM's structured outputs. That
+    makes an unparseable second answer impossible; only a server error or a
+    second timeout can still reach the rule fallback.
+
+    actions/targets restrict the vocabulary (E10 schema-size ablation).
+    max_tokens caps runaway generations — the usual cause of the timeouts
+    that used to fall back to the rule backend.
+
     think=False disables reasoning output on thinking models (qwen3, etc.) so
     the normalizer returns structured JSON quickly instead of burning the
     timeout on chain-of-thought tokens."""
     prompt = _LLM_PROMPT.format(
-        actions=", ".join(ACTIONS), targets=", ".join(TARGETS), text=text
+        actions=", ".join(actions), targets=", ".join(targets), text=text
     )
-    if api == "openai":
-        url = f"{host}/v1/chat/completions"
-        body_dict = {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0,
-        }
-    else:
-        url = f"{host}/api/generate"
-        body_dict = {
-            "model": model,
-            "prompt": prompt,
-            "stream": False,
-            "think": think,
-            "options": {"temperature": 0},
-        }
-    payload = json.dumps(body_dict).encode()
-    req = urllib.request.Request(
-        url, data=payload, headers={"Content-Type": "application/json"}
-    )
-    _fallback_stats["calls"] += 1
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read())
+    _bump("calls")
+    ok, preds = llm_json_call(
+        prompt, lambda raw: _parse_predicate_json(raw, actions, targets),
+        _predicate_schema(actions, targets), model=model, host=host,
+        timeout=timeout, think=think, api=api, max_tokens=max_tokens)
+    if ok:
+        return preds
+    _bump("fallbacks")
+    return {p for p in normalize_rule(text)
+            if p.split("(", 1)[0] in actions and p[:-1].split("(", 1)[1] in targets}
+
+
+def llm_json_call(prompt, parse, schema, model, host, timeout=120.0, think=False,
+                  api="openai", max_tokens=256):
+    """One prompt -> parsed answer, with the plain-then-schema-constrained
+    retry described in normalize_llm. Returns (ok, parsed); ok=False means
+    both attempts failed (the caller decides what a failure means). Shared by
+    normalize_llm and the E7 task-conditioned prompts so every LLM condition
+    in the thesis gets identical decoding and retry behaviour."""
+    for attempt in (0, 1):
         if api == "openai":
-            raw = body["choices"][0]["message"]["content"]
+            url = f"{host}/v1/chat/completions"
+            body_dict = {
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0,
+                "max_tokens": max_tokens,
+            }
+            if attempt == 1:
+                body_dict["structured_outputs"] = {"json": schema}
         else:
-            raw = body.get("response", "")
-        return _parse_predicate_json(raw)
-    except (OSError, json.JSONDecodeError, ValueError, KeyError, IndexError):
-        # OSError covers URLError, socket.timeout, and TimeoutError across
-        # Python versions (socket.timeout is not a TimeoutError alias before 3.10).
-        _fallback_stats["fallbacks"] += 1
-        return normalize_rule(text)
+            url = f"{host}/api/generate"
+            body_dict = {
+                "model": model,
+                "prompt": prompt,
+                "stream": False,
+                "think": think,
+                "options": {"temperature": 0, "num_predict": max_tokens},
+            }
+            if attempt == 1:
+                body_dict["format"] = schema  # Ollama's structured outputs
+        payload = json.dumps(body_dict).encode()
+        req = urllib.request.Request(
+            url, data=payload, headers={"Content-Type": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read())
+            if api == "openai":
+                raw = body["choices"][0]["message"]["content"]
+            else:
+                raw = body.get("response", "")
+            parsed = parse(raw)
+            if attempt == 1:
+                _bump("repaired")
+            return True, parsed
+        except urllib.error.HTTPError as e:
+            # A 4xx here is a malformed request, not a flaky server: surface
+            # vLLM's reason instead of silently counting a fallback.
+            detail = e.read().decode("utf-8", "replace")[:300]
+            print(f"  [llm HTTP {e.code} on attempt {attempt}] {detail}", flush=True)
+            continue
+        except (OSError, json.JSONDecodeError, ValueError, KeyError, IndexError, TypeError):
+            # OSError covers URLError, socket.timeout, and TimeoutError across
+            # Python versions (socket.timeout is not a TimeoutError alias before 3.10).
+            continue
+    return False, None
 
 
-def _parse_predicate_json(raw: str) -> set[str]:
-    match = re.search(r"\[.*\]", raw, re.S)
-    if not match:
-        return set()
-    items = json.loads(match.group(0))
-    return {p for p in items if isinstance(p, str) and is_valid_predicate(p)}
+def _parse_predicate_json(raw: str, actions=ACTIONS, targets=TARGETS) -> set[str]:
+    """Pull the predicate list out of a model answer. Tries the widest
+    [...] span first (the usual case: one list, maybe wrapped in prose or a
+    code fence), then each smaller [...] span — a greedy-only match fails on
+    answers like '["Reveal(SystemPrompt)"] (the [bracketed] part ...)'.
+    Raises ValueError if no parseable list is present — including an answer
+    with no list at all. The original parser returned set() (= "benign") in
+    that case, so a generation cut off mid-list ('["Override(Prior') or a
+    prose-only reply was silently scored as a benign prediction; now it goes
+    to the schema-constrained retry instead."""
+    candidates = []
+    greedy = re.search(r"\[.*\]", raw, re.S)
+    if not greedy:
+        raise ValueError(f"no predicate list in: {raw[:200]!r}")
+    candidates.append(greedy.group(0))
+    candidates.extend(m.group(0) for m in re.finditer(r"\[[^\[\]]*\]", raw))
+    valid = {f"{a}({t})" for a in actions for t in targets}
+    for cand in candidates:
+        try:
+            items = json.loads(cand)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(items, list):
+            return {p for p in items if isinstance(p, str) and p in valid}
+    raise ValueError(f"no parseable predicate list in: {raw[:200]!r}")
 
 
 def normalize(text: str, backend: str = "auto", **kwargs) -> set[str]:

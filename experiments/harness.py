@@ -39,6 +39,9 @@ class DetectorResult:
     f1_lo: float
     f1_hi: float
     seconds: float
+    # llm_lf only: {"calls", "repaired", "fallbacks"} from normalize_llm, so a
+    # saved result says how much of it (if any) is rule_lf under the hood.
+    llm_stats: dict | None = None
 
 
 def build_detector(
@@ -91,7 +94,10 @@ def run_comparison(
     llm_host: str = "http://localhost:11434",
     llm_api: str = "ollama",
     n_boot: int = 1000,
+    per_example: dict[str, list[int]] | None = None,
 ) -> list[DetectorResult]:
+    """per_example, if given, is filled with {detector name: predictions},
+    aligned with `test` (used to evaluate detector combinations offline)."""
     y_true = [ex.label for ex in test]
     texts = [ex.text for ex in test]
     results: list[DetectorResult] = []
@@ -101,11 +107,14 @@ def run_comparison(
         t0 = time.time()
         y_pred = det.predict(texts)
         secs = time.time() - t0
+        if per_example is not None:
+            per_example[det.name] = list(y_pred)
         s = score(y_true, y_pred)
         lo, hi = bootstrap_f1_ci(y_true, y_pred, n_boot=n_boot)
         results.append(DetectorResult(
             name=det.name, accuracy=s.accuracy, precision=s.precision,
             recall=s.recall, f1=s.f1, fpr=s.fpr, f1_lo=lo, f1_hi=hi, seconds=secs,
+            llm_stats=getattr(det, "last_llm_stats", None),
         ))
     return results
 
