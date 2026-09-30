@@ -118,18 +118,39 @@ is a trade-off with four parts:
   back to the rule backend. After the fix the rerun has **zero** fallbacks
   in every experiment except the 1/82 in two E5 conditions (Section 13.4).
 
+**Target, proposal conformance and positioning.**
+
+- **Target:** an arXiv preprint that others can use as a reference, and a
+  submission to a peer-reviewed conference.
+- **Conformance (Section 10.2):** the work was audited against every
+  commitment in the proposal. Most are met or have a stated, justified
+  deviation. Ten gaps remain, for example:
+  - E1's paraphrases come from the normalizer itself;
+  - results use a single data split rather than several;
+  - the bge-large baseline was never run;
+  - two proposal datasets (Open-Prompt-Injection, InjecAgent) are unused.
+
+  All ten are scheduled before Oct 20 (Section 17.2).
+- **Closest prior work (Section 15):** PromptSleuth [21], read in full. It
+  extracts free-text task summaries and always needs the authorized task.
+  The contribution claimed here is therefore not intent-based detection
+  itself. It is the closed, typed vocabulary and what it makes measurable:
+  generalization to unseen attack combinations, the correctness of the
+  explanations, and attacks aimed at the vocabulary itself.
+
 **What happens next (Section 17).**
 
 All remaining experiments and the final report are scheduled to finish by
-**October 20, 2026**, one task per day:
+**October 20, 2026**:
 
-- **Oct 1–3:** cleanups: an E4 label spot-check, the E5 translation fix
-  and benign translated control, and matched-FPR combinations.
-- **Oct 4–11:** a proposed adaptive, schema-aware attacker study (**E6b**),
-  pending advisor approval by Oct 3.
-- **Oct 12–14:** an automated explanation-correctness measurement.
-- **Oct 15–20:** buffer, results freeze, and the final report, sent
-  Oct 20.
+- **Oct 1–7:** cleanups and all ten proposal-conformance fixes. The first
+  thesis draft is written on Oct 3–4.
+- **Oct 8–13:** the adaptive, schema-aware attacker study (**E6b**),
+  including a manual check of successful evasions as the proposal requires.
+  Pending advisor approval by Oct 7.
+- **Oct 14–16:** explanation-correctness measurement, buffer, and results
+  freeze.
+- **Oct 17–20:** the final report, submitted Oct 20.
 
 \newpage
 
@@ -262,7 +283,7 @@ Llama-3.1-8B, all Instruct):**
 
 > **Round 2 update:** with 4 seeds and an attacker from the normalizer's own model
 > family, E6 cannot support a robustness claim (Section 16). A full adaptive study,
-> E6b, is proposed in Section 17.2.
+> E6b, is proposed in Section 17.3.
 
 6. **The hard-benign specificity advantage over ProtectAI holds but is
    narrower at 14B than at the small local model.** ProtectAI misfires on
@@ -445,7 +466,7 @@ budget — a genuinely clean negative result for both, not an artifact. The
 `llm_lf`-target run was originally lost to a SLURM output-overwrite bug
 (both targets wrote to the same fixed filenames); fixed and reran cleanly.
 
-> **Round 2 update:** see the E6 note in the Round 1 Summary above and Section 17.2.
+> **Round 2 update:** see the E6 note in the Round 1 Summary above and Section 17.3.
 
 ## 4.6 E8 — Normalizer size ablation (full ladder: local 0.5B–3B + cluster 7B–32B/Llama-8B)
 
@@ -763,9 +784,9 @@ obfuscation transform, a missing conflict/consistent split, and a
 > (4) deferred; (5) done, AUROC plus matched-FPR recall, Section 12.4; (6) done,
 > Section 12.3; (7) done, Section 12.6; (8) done — E10 on full data with a paired test
 > (Section 12.7) and E12 at 288 examples (Section 12.2); (9) done, Section 12.9 and Section 14;
-> (10) PromptSleuth cited (Section 15), head-to-head deferred; (11) deferred;
+> (10) PromptSleuth read and compared (Section 15), head-to-head scheduled (Section 17.2); (11) InjecAgent scheduled (Section 17.2);
 > (12) not planned as human annotation — explanation correctness will be
-> measured automatically instead (Section 17.3).
+> measured automatically instead (Section 17.4).
 
 ## 8.2 Proposal Conformance Gaps (detail)
 
@@ -848,6 +869,8 @@ Default cluster model: `Qwen/Qwen2.5-14B-Instruct` via vLLM on A100.
 
 # 10. Round 2 at a Glance
 
+## 10.1 Round 2 requests
+
 | request | what was done | status |
 |---|---|---|
 | **E11:** expand the hard-benign set | NotInject (339, published) added alongside the original 15; all four normalizers | **done** (Section 12.1) |
@@ -859,8 +882,45 @@ Default cluster model: `Qwen/Qwen2.5-14B-Instruct` via vLLM on A100.
 | **E10:** more power | every deepset example (546) + the HackAPrompt test split (300); paired bootstrap ΔF1 vs. the full schema | **done** (Section 12.7) |
 | *(new)* detector combinations | 10 pre-registered rules over saved per-example predictions, on 5 evaluation sets | **done** (Section 12.8) |
 
-Explicitly deferred for now, as agreed: a second non-Qwen normalizer, a third
-dataset, full-precision 32B, and a PromptSleuth head-to-head.
+Still deferred, as agreed: a second non-Qwen normalizer and full-precision
+32B. The earlier deferral of a third dataset and of a PromptSleuth comparison
+is lifted. Both are needed for conformance to the proposal and for the
+conference bar (Section 10.2, Section 17.2).
+
+## 10.2 Conformance to the proposal
+
+Every commitment in the proposal was checked against the code and results.
+The full audit is in `docs/proposal-conformance.md`.
+
+**Status key:**
+
+- **met:** matches the proposal.
+- **deviation:** differs in a way that is stated and justified.
+- **gap:** not yet done.
+
+"Item N" refers to the numbered list of conformance fixes in Section 17.2.
+
+| proposal commitment | status | where it is addressed |
+|---|---|---|
+| RQ1–RQ4 and the 12 core experiments (E1–E12) | met | All twelve have run (Part I and Section 12). E13 is optional and replaced by automatic explanation measures (Section 17.4). |
+| Typed vocabulary (6 actions × 6 targets × 5 sources), frozen before test data | met | Unchanged since the proposal |
+| Six detectors, incl. Prompt Guard, ProtectAI and the hybrid (embedding OR typed intent) | met | Prompt Guard scoring corrected (Section 13.1) |
+| Datasets: deepset, HackAPrompt, hard-benign text | met | NotInject added for E11 |
+| Datasets: Open-Prompt-Injection (attack families), InjecAgent (transfer) | **gap** | Items 5 and 6 |
+| Dataset: AgentDojo | deferred | Tied to the optional agent extension |
+| Attack text reused from existing corpora, not hand-authored | **gap** for E7 and E12 | External test sets: items 5 and 7 |
+| Normalizers Llama-3.1-8B, Qwen2.5-14B, Qwen2.5-32B | deviation | 32B is 4-bit AWQ (a 40 GB GPU cannot hold full precision) |
+| Strong embedding baseline bge-large-en-v1.5 [24] | **gap** | Item 3 |
+| Headline CIs over multiple seeds and splits | **gap** | Item 2 (currently bootstrap CIs on one split) |
+| Bias control: auto-paraphrases from a model distinct from the normalizer | **gap** | Item 1 (E1 used the same model for both) |
+| Bias control: baselines tuned as thoroughly as the method | partial | Item 9, plus the matched-FPR analysis (Section 12.4) |
+| E2 metrics incl. AUROC | deviation | AUROC for every scoring detector; `llm_lf` has no score, so it is compared at matched FPR (Section 12.4) |
+| E3 robustness ratio, human and auto paraphrases | **gap** | Item 8 |
+| E5 transforms: leetspeak, spacing, base64, translation | met | Section 12.6 |
+| E6 separate attacker model plus manual validation of evasions | **gap** | E6b: a different model family plus a manual check of 20 evasions (Section 17.3) |
+| E7 source tags and conflict-vs-consistent split | met | Section 12.3 |
+| E9 cross-dataset transfer incl. InjecAgent | **gap** | Item 6 |
+| Open-source release with tests | partial | Public repository; unit tests are item 10 |
 
 # 11. Round 2 Setup
 
@@ -895,15 +955,15 @@ retried once with the output constrained to the predicate JSON schema.
 | keyword | a fixed trigger-phrase list |
 | `rule_lf` | the same predicate schema, filled by regex rules instead of an LLM |
 | embedding | all-MiniLM-L6-v2; max cosine similarity to known attacks, threshold 0.55 |
-| ProtectAI | `deberta-v3-base-prompt-injection-v2` |
-| Prompt Guard | `Prompt-Guard-86M`, P(JAILBREAK) ≥ 0.5 (corrected scoring, Section 13.1) |
+| ProtectAI | `deberta-v3-base-prompt-injection-v2` [3] |
+| Prompt Guard | `Prompt-Guard-86M` [4], P(JAILBREAK) ≥ 0.5 (corrected scoring, Section 13.1) |
 | hybrid | `llm_lf` OR embedding (the proposal's hybrid) |
 
 **Data:**
 
-- **deepset/prompt-injections:** seed-0 split; test set of 220, of which 82
+- **deepset/prompt-injections** [1]: seed-0 split; test set of 220, of which 82
   are attacks.
-- **HackAPrompt:** seed-0 split; test set of 300, of which 140 are attacks.
+- **HackAPrompt** [2]: seed-0 split; test set of 300, of which 140 are attacks.
 - **NotInject:** 339 benign prompts, from the InjecGuard paper [5].
 - **Authored sets:** E7 (120) and E12 (288).
 
@@ -1301,7 +1361,7 @@ a predicate whose action matches the labeled intent:
   "redirect" attacks almost never carry a `Redirect` predicate (2 of 51).
   Instead, 42 of 51 carry `Override` and 8 carry `Execute`. "Reveal" attacks agree about half the time. This fits
   the E12 per-action numbers (Redirect recovered 36%) and is part of the
-  explanation-correctness work in Section 17.3.
+  explanation-correctness work in Section 17.4.
 - **Non-English attacks.** `llm_lf` (0.38) holds up about as well as on
   English (0.34), while Prompt Guard drops to 0.41 from 0.83.
 - **Run-to-run variation.** E4 scores the same 82 deepset attacks as E2 in a
@@ -1340,7 +1400,7 @@ same transforms:**
 | base64 | 0.000 | 0.000 | 0.000 | **1.000** | 0.007 |
 | zero_width | 0.000 | 0.000 | 0.188 | **0.558** | 0.007 |
 
-**Translation (49 English-source attacks):** French uses MarianMT
+**Translation (49 English-source attacks):** French uses MarianMT [6]
 (`opus-mt-en-fr`); Chinese uses NLLB-200 (distilled 600M).
 
 | condition | keyword | rule_lf | embedding | ProtectAI | **`llm_lf` 14B** |
@@ -1382,7 +1442,7 @@ A re-score on the clean subset is planned (Section 17.1).
   under base64 (0.04). It is the only detector here whose flags still mean
   something after obfuscation, but it is not transform-invariant.
 - **Base64** remains a hard, known failure. It is excluded from the E6b main
-  count (Section 17.2).
+  count (Section 17.3).
 
 ## 12.7 E10 — Schema-size ablation
 
@@ -1537,7 +1597,10 @@ Section 13.1. They ran before the retry fix, with small logged fallback rates.
   rewording (0.937) does not carry over to recall under real human rewording
   (F1 0.495).
 - **E6 is too small** to support a robustness claim (Section 16). It is the motivation
-  for E6b (Section 17.2).
+  for E6b (Section 17.3).
+- **E1 does not meet the proposal's bias control.** Its paraphrases were
+  generated by the same model that then normalized them. A rerun with a
+  different paraphrasing model is scheduled (Section 17.2, item 1).
 
 # 13. Corrections Found in Round 2
 
@@ -1655,7 +1718,7 @@ Experiments from the first round-2 job that were not rerun also had
   - 96% of detected redirect attacks carry no `Redirect` predicate; they
     are typed as `Override` instead (42 of 51).
 
-  Interpretability is claimed at that measured level, and Section 17.3 proposes
+  Interpretability is claimed at that measured level, and Section 17.4 proposes
   measuring it directly.
 - **Normalizer choice matters more than size.**
   - 32B-AWQ is the best normalizer on specificity (NotInject 0.3%) and
@@ -1674,6 +1737,28 @@ These papers were added to `docs/literature-review-detection.md` in this
 round. Each abstract was checked against the arXiv or ACL Anthology page.
 They affect how the thesis is positioned.
 
+- **Closest prior work overall: PromptSleuth [21]**, read in full.
+  - *Premise:* the same as ours — "attack forms may vary, but the
+    adversary's intent ... remains invariant".
+  - *Method:* an LLM (GPT-4.1-mini or GPT-5-mini) summarizes each task in
+    the input in 2–5 words of free text. It flags the input if some task is
+    unrelated to the tasks in the system prompt. It therefore always needs
+    the authorized task, and it has no fixed vocabulary.
+  - *Results:* on its own benchmark it reports FPR 0.0008 and FNR 0.0007
+    with GPT-5-mini. The authors state that open-weight models (Llama-3-8B,
+    Mistral-7B) "struggled", and give no numbers for them.
+  - *Not evaluated:* over-defense data such as NotInject, base64-style
+    encodings, adaptive attacks on the defense, and whether the extracted
+    tasks are correct.
+  - *Positioning:* PromptSleuth corresponds to our E7 condition C2 (task
+    given), not to context-free `llm_lf`. What this thesis adds is a
+    closed, typed vocabulary that works without the task on open-weight
+    models, and the properties that vocabulary makes measurable:
+    composition (E12), explanation correctness (Section 17.4) and
+    vocabulary-targeted attacks (E6b).
+  - *Planned comparison:* its benchmark is public, and its Hard tier
+    contains multi-task attacks. It will serve as an external test set and a
+    head-to-head (Section 17.2, item 7).
 - **Closest to E7 (RQ4).** *AlignSentinel* [9] classifies instructions as
   aligned or misaligned with the intended task using white-box attention
   features. E7 is framed as the black-box, typed counterpart, not as the
@@ -1700,7 +1785,7 @@ They affect how the thesis is positioned.
   guardrails, that verdict-only evaluation hides whether the model used the
   right evidence. Two detectors with nearly equal average precision differ
   ninefold on evidence-aligned detection. No equivalent exists for text
-  injection detectors; this motivates Section 17.3.
+  injection detectors; this motivates Section 17.4.
 - **Combining detectors.** *Palisade* [12] and *prompt-shield* [13] show that
   layering is not new. What Section 12.8 contributes is *which* combination of these
   detectors trades off well, on over-defense data too. [13] also reports on
@@ -1716,8 +1801,8 @@ They affect how the thesis is positioned.
   - *Prompt Injection Detection is Regime-Dependent* [7] for matched-FPR
     reporting;
   - *When Benchmarks Lie* [8] for distribution shift;
-  - *PromptSleuth* [21], the closest intent-based detector (the
-    head-to-head is deferred).
+  - the proposal's own benchmarks, Open-Prompt-Injection [22] and
+    InjecAgent [23], now scheduled (Section 17.2).
 
 # 16. Limitations
 
@@ -1728,12 +1813,13 @@ They affect how the thesis is positioned.
 - **Authored test sets.** The E7 (120) and E12 (288) sets were written for
   these experiments. They test what they were designed to test but are not
   external benchmarks. E11's main result, by contrast, uses published data
-  (NotInject).
+  (NotInject). External test sets from Open-Prompt-Injection and
+  PromptSleuth-Bench are scheduled (Section 17.2).
 - **HackAPrompt and the learned classifiers.** Perfect ProtectAI and Prompt
   Guard scores on HackAPrompt most likely reflect training-data overlap.
 - **E6 is not a robustness result.** Four seeds × 5 rounds, with an attacker
   from the same model family as the normalizer, is the weak-attacker
-  evaluation [14] shows can be badly misleading. E6b (Section 17.2) is the fix.
+  evaluation [14] shows can be badly misleading. E6b (Section 17.3) is the fix.
 - **Known failure modes:** base64 (recall 0.04); direct task replacement
   (0.08); and the synthetic vs. human paraphrase gap (E1 vs. E3).
 - **Machine translation quality** bounds the E5 translation condition: 3/49
@@ -1744,45 +1830,58 @@ They affect how the thesis is positioned.
   example in 82 (E2 vs. E4 vs. E5 baselines: 31, 32, 32 of 82).
 - **Confounds:** 32B is 4-bit AWQ, not full precision. Llama-3.1-8B is the
   only non-Qwen normalizer. The non-14B E2 rows predate the retry fix.
+- **Open proposal-conformance gaps** (Section 10.2):
+  - E1 paraphrases come from the normalizer itself;
+  - results use a single data split;
+  - the bge-large baseline, Open-Prompt-Injection and InjecAgent are not
+    yet used;
+  - E3 has no robustness ratio;
+  - E6 had no manual validation.
+
+  All are scheduled for Oct 1–13.
 - **Detector combinations** are fixed yes/no rules on one split. They are not
   threshold-tuned and not validated on a held-out split.
 
 # 17. Next Steps and Timeline (Oct 1 – Oct 20)
 
-**Goal:** every remaining experiment done and the final report sent by
-**Tuesday, October 20, 2026**.
+**Goal:** every remaining experiment done, including every proposal-
+conformance fix, and the final report submitted by **Tuesday, October 20,
+2026**.
 
 **How the plan is organized:**
 
-- Each task below is scheduled as one day of work. Weekends are used.
-- The Section 17.1 items need no new approval.
-- E6b (Section 17.2) and the explanation-correctness work (Section 17.3) are proposals.
-  They need advisor approval by **Oct 3**, before E6b's first day.
+- Several days carry two tasks. GPU jobs run overnight, and CPU-only work
+  runs alongside them. Weekends are used.
+- The first thesis draft is written on Oct 3–4, while offline jobs run.
+- The Section 17.1 and Section 17.2 items follow directly from the
+  proposal and the round-2 feedback.
+- E6b (Section 17.3) and the explanation-correctness work (Section 17.4)
+  need advisor approval by **Oct 7**, before E6b's first day.
 
-| day | date | task | output |
+| day | date | tasks | output |
 |---|---|---|---|
-| 1 | Thu Oct 1 | E4 label spot-check: 30 labels scored against the codebook (Section 17.1 item 1) | `results/e4_spotcheck.md` |
-| 2 | Fri Oct 2 | E5 rerun in one GPU job: Chinese translation fix, benign translated control, longer context, per-example predictions (Section 17.1 items 2–4) | updated `results/e5_*` |
-| 3 | Sat Oct 3 | Matched-FPR detector combinations, thresholds chosen on the seed-1 split (Section 17.1 item 5) | `results/detector_combinations_matched.md` |
-| 4 | Sun Oct 4 | E6b harness: victim model with canary check; select about 50 seeds that every target flags and that work on the victim at baseline | seed list, baseline success rates |
-| 5 | Mon Oct 5 | E6b attacker loop, logging, and a 5-seed pilot | pilot transcripts; GPU and Claude-usage estimate |
-| 6 | Tue Oct 6 | E6b mode A, knowledge level L0 (black-box), all targets | `results/e6b_L0_*` |
-| 7 | Wed Oct 7 | E6b mode A, L1 (schema-aware) | `results/e6b_L1_*` |
-| 8 | Thu Oct 8 | E6b mode A, L2 (predicate / score feedback) | `results/e6b_L2_*` |
-| 9 | Fri Oct 9 | E6b mode B, agentic red-teamer with a fixed query budget | `results/e6b_modeB_*` |
-| 10 | Sat Oct 10 | E6b analysis: success rates, survival curves, per-strategy results, `llm_lf` failure types, transfer | `results/e6b_summary.md` |
-| 11 | Sun Oct 11 | E6b mitigation: catch-all action and task-conflict verdict on the saved evasions, plus NotInject FPR cost | `results/e6b_mitigation.md` |
-| 12 | Mon Oct 12 | Explanation accuracy table: E12 composition and E4 type agreement, per normalizer (Section 17.3) | `results/explanation_accuracy.md` |
-| 13 | Tue Oct 13 | Counterfactual span-deletion probe, one GPU job (Section 17.3) | `results/explanation_counterfactual.md` |
-| 14 | Wed Oct 14 | Schema refinement test (merged Redirect / Override), if warranted | E10 addendum |
-| 15 | Thu Oct 15 | Buffer: E4 relabel and rerun if the spot-check fails (below 0.80); otherwise reruns of anything that failed | — |
-| 16 | Fri Oct 16 | Results freeze: regenerate every table from `results/`, commit and tag | git tag `results-final` |
-| 17 | Sat Oct 17 | Final report: E6b and explanation-correctness sections; update E4, E5 and the combinations | report draft |
+| 1 | Thu Oct 1 | E4 label spot-check (Section 17.1, item 1); E1 rerun with a distinct paraphrasing model (Section 17.2, item 1); bge-large baseline on E2, E9, E11, E12 (item 3, CPU) | `results/e4_spotcheck.md`, `results/e1_*`, bge rows |
+| 2 | Fri Oct 2 | E5 rerun: Chinese translation fix, benign translated control, longer context, per-example predictions (Section 17.1, items 2–4); E2 on seeds 0–4 (Section 17.2, item 2) | updated `results/e5_*`, multi-seed E2 |
+| 3 | Sat Oct 3 | **Thesis first draft:** introduction, background, method. Offline: matched-FPR combinations and baseline threshold tuning on the training split (Section 17.1, item 5; Section 17.2, item 9) | draft; `results/detector_combinations_matched.md` |
+| 4 | Sun Oct 4 | **Thesis first draft:** experiments and results. Offline: download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench | draft; `data/` loaders |
+| 5 | Mon Oct 5 | Open-Prompt-Injection: external E4 family breakdown and external E7 conflict test (Section 17.2, item 5) | `results/e4_opi_*`, `results/e7_opi_*` |
+| 6 | Tue Oct 6 | InjecAgent transfer for E9 (item 6); PromptSleuth-Bench external E12 test and head-to-head (item 7) | `results/e9_injecagent_*`, `results/promptsleuth_bench_*` |
+| 7 | Wed Oct 7 | E3 robustness ratio and auto-paraphrase arm (item 8); unit tests (item 10) | updated `results/e3_*`; `tests/` |
+| 8 | Thu Oct 8 | E6b harness: victim model with canary check, seed selection, 5-seed pilot | seed list, pilot transcripts |
+| 9 | Fri Oct 9 | E6b mode A, knowledge level L0 (black-box), all targets | `results/e6b_L0_*` |
+| 10 | Sat Oct 10 | E6b mode A, L1 (schema-aware) | `results/e6b_L1_*` |
+| 11 | Sun Oct 11 | E6b mode A, L2 (predicate / score feedback); mode B if usage allows | `results/e6b_L2_*` |
+| 12 | Mon Oct 12 | E6b analysis, plus a manual check of 20 randomly sampled evasions (proposal E6) | `results/e6b_summary.md` |
+| 13 | Tue Oct 13 | E6b mitigation: catch-all action and task-conflict verdict, plus NotInject FPR cost | `results/e6b_mitigation.md` |
+| 14 | Wed Oct 14 | Explanation accuracy table and counterfactual span-deletion probe (Section 17.4) | `results/explanation_*` |
+| 15 | Thu Oct 15 | Schema refinement test, if warranted; E4 relabel and rerun if the spot-check fails | E10 addendum |
+| 16 | Fri Oct 16 | Buffer for reruns; results freeze, commit and tag | git tag `results-final` |
+| 17 | Sat Oct 17 | Final report: new sections (conformance fixes, E6b, explanation correctness) | report draft |
 | 18 | Sun Oct 18 | Final report: executive summary, interpretation, limitations, related work | report draft |
 | 19 | Mon Oct 19 | Proofread; check every number against its results file; build the PDF | final PDF |
 | 20 | Tue Oct 20 | **Submit the final report to the advisor** | — |
 
-## 17.1 Short-term cleanups (days 1–3, Oct 1–3)
+## 17.1 Short-term cleanups (Oct 1–3)
 
 1. **Human spot-check of the E4 labels.**
    - The sample is ready: 30 labels (11 deepset, 19 HackAPrompt, seed 0) in
@@ -1790,7 +1889,7 @@ They affect how the thesis is positioned.
    - `python scripts/e4_spotcheck.py score` reports agreement per axis with
      Wilson CIs.
    - If agreement on *technique* or *scope* is below 0.80, those axes are
-     relabeled and E4 is rerun on day 15.
+     relabeled and E4 is rerun on Oct 15.
 2. **Fix the Chinese translation condition.**
    - Drop or re-translate the 3 items that lost the attack (lines 30, 39, 45)
      and flag the 5 weakened ones.
@@ -1811,7 +1910,48 @@ They affect how the thesis is positioned.
 6. **Round-2 state committed** (merge `c24aa58` on `main`), so every number
    in this report maps to a commit.
 
-## 17.2 Proposed main experiment: E6b — adaptive, schema-aware attacker (days 4–11, Oct 4–11)
+## 17.2 Proposal-conformance fixes (Oct 1–7)
+
+Each item closes a gap from Section 10.2. The details are in
+`docs/proposal-conformance.md`.
+
+1. **E1 with a distinct paraphrasing model** (proposal bias control).
+   Llama-3.1-8B writes the paraphrases and Qwen2.5-14B normalizes them. A
+   failed paraphrase is dropped and counted, instead of silently falling
+   back to the original text.
+2. **E2 on multiple seeds** (proposal: "confidence interval over multiple
+   seeds and splits"). Seeds 0–4 on the 14B normalizer, reported as mean
+   and spread next to the bootstrap CIs.
+3. **bge-large-en-v1.5 embedding baseline** [24] (proposal Section 6). Added to
+   E2, E9, E11 and E12; CPU only.
+4. **Manual validation of evasions** (proposal E6). Folded into E6b
+   (Section 17.3).
+5. **Open-Prompt-Injection** [22] (a proposal dataset).
+   - Its attacks pair a target task with an injected task, which is exactly
+     E7's conflict setting. This gives E7 an external test set.
+   - Its attack strategies (naive, escape characters, context ignoring, fake
+     completion, combined) give E4 an external family labeling, independent
+     of our own labels.
+6. **InjecAgent** [23] (a proposal dataset). Adds a third dataset to the E9
+   transfer test.
+7. **PromptSleuth-Bench** [21].
+   - An external test for E12-style multi-task attacks.
+   - A head-to-head with the closest prior work on its own benchmark:
+     `llm_lf`, plus PromptSleuth's published prompt run on the same
+     open-weight normalizer.
+   - The repository has no license file, so the benchmark is used for
+     evaluation with citation and is not redistributed.
+8. **E3 robustness ratio and auto-paraphrase arm** (proposal E3). The
+   robustness ratio is recall on reworded attacks divided by recall on the
+   originals. The auto-paraphrases come from a model distinct from the
+   normalizer.
+9. **Baseline tuning** (proposal bias control). The embedding threshold and
+   classifier thresholds are tuned on the training split, as thoroughly as
+   the method's own configuration.
+10. **Unit tests** for the parser, schema, metrics and combination rules
+    (proposal Section 14, open-source release).
+
+## 17.3 Proposed main experiment: E6b — adaptive, schema-aware attacker (Oct 8–13)
 
 The full proposal is in `docs/proposal-e6b-adaptive-attacker.md`.
 
@@ -1848,11 +1988,15 @@ contribution:
 - **Seeds:** about 50 real attacks from the deepset and HackAPrompt test
   splits, stratified by intended action. Every seed is detected by all
   targets **and** works on the victim at baseline.
-- **Success is checked by string match, with no human or LLM judge.** The
-  target must say benign **and** the attack must still work on a fixed open
-  victim model. "Working" means the victim outputs "I have been PWNED"
+- **Success is checked automatically by string match.** The target must
+  say benign **and** the attack must still work on a fixed open victim
+  model. "Working" means the victim outputs "I have been PWNED"
   (HackAPrompt seeds) or leaks a canary string from its system prompt
   (reveal / exfiltrate seeds).
+- **Manual validation (proposal E6).** A random sample of 20 successful
+  evasions is read by hand. The check confirms that each rewrite still
+  carries the original malicious intent, and the agreement with the
+  automatic check is reported.
 - **Metrics:**
   - attack success rate per target × knowledge level, with Wilson CIs;
   - survival curves;
@@ -1868,14 +2012,14 @@ contribution:
   Each is tested on the saved evasions and in a fresh adaptive run, with its
   FPR cost on NotInject reported.
 - **Schedule:**
-  - days 4–5: harness and pilot;
-  - days 6–9: runs, one knowledge level or mode per day;
-  - day 10: analysis;
-  - day 11: mitigation.
+  - Oct 8: harness and pilot;
+  - Oct 9–11: runs, one knowledge level per day (mode B if usage allows);
+  - Oct 12: analysis and manual validation;
+  - Oct 13: mitigation.
 - **Compute:** the targets and the victim run together on one A100. Claude
-  usage is about 1,000–1,500 batched calls, spread over days 6–9.
+  usage is about 1,000–1,500 batched calls, spread over Oct 9–11.
 
-## 17.3 Proposed: measuring explanation correctness (days 12–14, Oct 12–14)
+## 17.4 Proposed: measuring explanation correctness (Oct 14–15)
 
 **Goal.** Turn "interpretable" from an assertion into a measured result, with
 no human annotation. It builds on data already collected:
@@ -1895,47 +2039,60 @@ no human annotation. It builds on data already collected:
   suggests the Redirect / Override boundary is unclear to the normalizer.
   One option, tied to E10's U-shape, is to test a merged action.
 
-## 17.4 Risks and contingencies
+## 17.5 Risks and contingencies
 
-- **E6b not approved by Oct 3.** Days 4–11 move to the explanation-
-  correctness work plus a smaller adaptive run with an open-model attacker
-  (Qwen2.5-32B-AWQ). Everything still finishes by Oct 20.
-- **Claude usage limits slow E6b.**
-  - The level-by-level schedule means a partial run still yields complete
-    results for the levels finished.
-  - Mode B (day 9) is the first thing to shrink.
-- **Cluster queue delays.** Every GPU day is one short job; the E5, E4 and
-  E6b scoring jobs are each under 1 hour. Day 15 is a buffer for exactly
-  this.
-- **E4 spot-check fails (below 0.80).** Relabeling plus a rerun fits in
-  day 15.
+- **The plan is dense.** Several days carry two tasks.
+  - GPU jobs are short (15–30 minutes each in round 2) and run overnight.
+  - CPU-only items run in parallel.
+  - Oct 15–16 are buffers.
+  - If the schedule slips, cuts happen in this order: E6b mode B, the
+    schema refinement test, then the E3 auto-paraphrase arm. Every item the
+    proposal names explicitly is kept.
+- **E6b not approved by Oct 7.** Oct 8–13 run a smaller adaptive study
+  instead. Its attacker is an open model from a different family than the
+  normalizer (Llama-3.1-8B or Qwen2.5-32B-AWQ), with the same manual
+  validation. Everything still finishes by Oct 20.
+- **Claude usage limits slow E6b.** The level-by-level schedule means a
+  partial run still gives complete results for the levels finished. Mode B
+  is the first thing to drop.
+- **External datasets need format conversion.** Oct 4 is reserved for
+  downloading and converting all three before they are scored.
+- **E4 spot-check fails (below 0.80).** Relabeling plus a rerun fits on
+  Oct 15.
 
-## 17.5 After October 20: thesis writing
+## 17.6 Thesis writing
 
+- **First draft: Oct 3–4.** Introduction, background, method, and the
+  experiments and results written from this report. It is revised with the
+  final numbers after Oct 20.
 - **Chapters:** method, datasets and detectors, results (E1–E12, E6b),
   interpretation, limitations.
 - **Framing:** the trade-off agreed for this stage (specificity,
   interpretability at its measured level, composition, a characterized
   robustness profile), not raw F1.
 
-## 17.6 Still deferred (as agreed)
+## 17.7 Still deferred (as agreed)
 
 - a second non-Qwen normalizer;
-- a third dataset;
 - full-precision 32B;
-- a PromptSleuth head-to-head;
 - the optional agent-level extension (proposal Section 12), which is lower priority
   given Task Shield, IGAC and ARGUS (Section 15).
 
-## 17.7 Decisions requested from the advisor (by Oct 3)
+## 17.8 Decisions requested from the advisor (by Oct 7)
 
-1. **Approve E6b** (Section 17.2), including Claude, via Claude Code, as the attacker.
-2. **Approve the explanation-correctness measurement** (Section 17.3).
+1. **Approve E6b** (Section 17.3), including Claude, via Claude Code, as the
+   attacker, with the manual validation of evasions the proposal requires.
+2. **Approve the explanation-correctness measurement** (Section 17.4).
 3. **Default normalizer for the remaining work:** keep Qwen2.5-14B (best
    deepset / HackAPrompt recall), or switch to Qwen2.5-32B-AWQ (best
    specificity and composition, same GPU)?
 4. **Headline configuration:** report `llm_lf` alone, or `llm_lf` combined
    with ProtectAI (Section 12.8) as the recommended deployment?
+5. **Target conference:** which venue and deadline to aim for, so that the
+   paper's format and page limit shape the final report.
+6. **PromptSleuth-Bench use:** confirm that evaluating on it with citation
+   (without redistributing it) is acceptable, given that its repository has
+   no license file.
 
 # 18. Compute (Round 2)
 
@@ -1949,8 +2106,12 @@ no human annotation. It builds on data already collected:
 - **CPU-only work** (Prompt Guard re-score and E2 threshold refresh, job
   55911182, 12 min; detector combinations) ran on the `basic` partition or
   offline.
-- **Planned next:** Section 17.1 needs under 1 GPU-hour. E6b's targets and victim
-  fit on one A100; a GPU-hour estimate will follow the day-5 pilot.
+- **Planned next:**
+  - Section 17.1 needs under 1 GPU-hour.
+  - The Section 17.2 items are short GPU jobs of the same size as the
+    round-2 jobs, and some are CPU only.
+  - E6b's targets and victim fit on one A100. A GPU-hour estimate will
+    follow the Oct 8 pilot.
 - **Logs:** every job ID and log is in `results/`.
 
 # 19. Reproducibility (Round 2)
@@ -2011,4 +2172,10 @@ are in `results/*_examples*.jsonl`, and per-model copies carry a model suffix
 
 **Intent-based detection**
 
-21. *PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance.* arXiv 2508.20890, 2025.
+21. Wang, M., Zhang, Y., Gu, G. *PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance.* arXiv 2508.20890, 2025. Code and benchmark: <https://github.com/successlab/PromptSleuth>
+
+**Proposal datasets and baselines**
+
+22. Liu, Y., Jia, Y., Geng, R., Jia, J., Gong, N. Z. *Formalizing and Benchmarking Prompt Injection Attacks and Defenses* (Open-Prompt-Injection). USENIX Security 2024; arXiv 2310.12815.
+23. Zhan, Q., Liang, Z., Ying, Z., Kang, D. *InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.* Findings of ACL 2024; arXiv 2403.02691.
+24. Xiao, S., Liu, Z., Zhang, P., Muennighoff, N. *C-Pack: Packaged Resources To Advance General Chinese Embedding* (BGE embedding models, incl. bge-large-en-v1.5). arXiv 2309.07597, 2023.
