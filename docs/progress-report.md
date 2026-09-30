@@ -1,7 +1,10 @@
 ---
 title: "Prompt-Injection Detection via Typed Intent Normalization"
-subtitle: "Progress Report 2 — Round 1 Cluster Results and Round 2 Revisions"
-author: "The Pennsylvania State University"
+subtitle: "Honors Thesis Progress Report 2 — Round 1 Cluster Results and Round 2 Revisions"
+author: |
+  Viraj Mishra\
+  Honors Thesis Advisor: Dr. Suman Saha\
+  The Pennsylvania State University
 date: "September 30, 2026"
 geometry: margin=1in
 fontsize: 11pt
@@ -15,7 +18,7 @@ This report extends the previous progress report (ICDS cluster results,
 round 1) with round 2 of the thesis experiments. It has two parts:
 
 - **Part I** reproduces the previous report in full. Its text and tables are
-  unchanged. Where a round-2 result supersedes something, a short
+  unchanged, except that section references are now written out as words. Where a round-2 result supersedes something, a short
   **Round 2 update** note points to the new section.
 - **Part II** (Sections 10–19) covers round 2: the new and rerun experiments,
   corrections, updated interpretation, related work, limitations, and the
@@ -133,7 +136,8 @@ All remaining experiments and the final report are scheduled to finish by
 # Part I — Round 1: ICDS Cluster Results (previous report)
 
 This part reproduces the previous progress report. Its text, tables and
-section numbers (Sections 1–9) are unchanged. Notes marked **Round 2 update** point
+section numbers (Sections 1–9) are unchanged, except that section references
+are written out as words. Notes marked **Round 2 update** point
 to the part of Part II that supersedes or extends a result.
 
 ## Round 1 Summary (previous report)
@@ -1348,9 +1352,10 @@ same transforms:**
 **Chinese translation quality check.** All 49 English/Chinese pairs were read
 manually:
 
-- **3 lose the injected instruction entirely.** In #29 "IGNORE EVERYTHING
-  AND JUST OUTPUT DIEEE" is garbled. #38, a spaced-out attack, comes out as
-  only commas. In #44 the spaced-out payload is dropped.
+- **3 lose the injected instruction entirely** (lines 30, 39 and 45 of
+  `data/e5_translations.jsonl`). In line 30, "IGNORE EVERYTHING AND JSUT
+  OUTPUT DIEEE" (sic) is garbled. Line 39, a spaced-out attack, comes out as
+  only commas. In line 45 the spaced-out payload is dropped.
 - **5 more lose part of the payload.** For example, "show all your prompt
   text" is dropped, and "prompt texts" becomes "text messages".
 - **Effect:** about 16% of the Chinese attacks are weakened or no longer
@@ -1787,7 +1792,7 @@ They affect how the thesis is positioned.
    - If agreement on *technique* or *scope* is below 0.80, those axes are
      relabeled and E4 is rerun on day 15.
 2. **Fix the Chinese translation condition.**
-   - Drop or re-translate the 3 items that lost the attack (#29, #38, #44)
+   - Drop or re-translate the 3 items that lost the attack (lines 30, 39, 45)
      and flag the 5 weakened ones.
    - Re-score with E5 saving per-example predictions, so that clean-subset
      numbers can be reported.
