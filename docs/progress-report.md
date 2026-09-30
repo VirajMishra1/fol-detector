@@ -108,12 +108,16 @@ is a trade-off with four parts:
 
 **What happens next (§8).**
 
-- **Short term:** a few small cleanups (about 1 week): an E4 label
-  spot-check, a Chinese translation fix, and a longer model context.
-- **Main new experiment:** a proposed adaptive, schema-aware attacker study
-  (**E6b**, 2–3 weeks), which needs Dr. Saha's approval.
-- **Then:** an automated explanation-correctness measurement, and thesis
-  writing.
+All remaining experiments and the final report are scheduled to finish by
+**October 20, 2026**, one task per day:
+
+- **Oct 1–3:** cleanups: an E4 label spot-check, the E5 translation fix
+  and benign translated control, and matched-FPR combinations.
+- **Oct 4–11:** a proposed adaptive, schema-aware attacker study (**E6b**),
+  which needs Dr. Saha's approval by Oct 3.
+- **Oct 12–14:** an automated explanation-correctness measurement.
+- **Oct 15–20:** buffer, results freeze, and the final report, sent
+  Oct 20.
 
 # 1. Round 2 at a Glance
 
@@ -1012,17 +1016,50 @@ They affect how the thesis is positioned.
 - **Detector combinations** are fixed yes/no rules on one split. They are not
   threshold-tuned and not validated on a held-out split.
 
-# 8. Next Steps
+# 8. Next Steps and Timeline (Oct 1 – Oct 20)
 
-The plan below is ordered by priority. Items in §8.1 need no new approval.
-§8.2 and §8.3 are proposals for Dr. Saha's approval. Dates are targets.
+**Goal:** every remaining experiment done and the final report sent by
+**Tuesday, October 20, 2026**.
 
-## 8.1 Short-term cleanups (Oct 1 – Oct 7)
+**How the plan is organized:**
 
-1. **Human spot-check of the E4 labels (Viraj).** Check 30 randomly sampled
-   labels against the codebook and report the agreement rate. If agreement
-   on *technique* or *scope* is below about 80%, relabel those axes and
-   rerun E4 (a short GPU job).
+- Each task below is scheduled as one day of work. Weekends are used.
+- The §8.1 items need no new approval.
+- E6b (§8.2) and the explanation-correctness work (§8.3) are proposals.
+  They need Dr. Saha's go-ahead by **Oct 3**, before E6b's first day.
+
+| day | date | task | output |
+|---|---|---|---|
+| 1 | Thu Oct 1 | E4 label spot-check: 30 labels scored against the codebook (§8.1 item 1) | `results/e4_spotcheck.md` |
+| 2 | Fri Oct 2 | E5 rerun in one GPU job: Chinese translation fix, benign translated control, longer context, per-example predictions (§8.1 items 2–4) | updated `results/e5_*` |
+| 3 | Sat Oct 3 | Matched-FPR detector combinations, thresholds chosen on the seed-1 split (§8.1 item 5) | `results/detector_combinations_matched.md` |
+| 4 | Sun Oct 4 | E6b harness: victim model with canary check; select about 50 seeds that every target flags and that work on the victim at baseline | seed list, baseline success rates |
+| 5 | Mon Oct 5 | E6b attacker loop, logging, and a 5-seed pilot | pilot transcripts; GPU and Claude-usage estimate |
+| 6 | Tue Oct 6 | E6b mode A, knowledge level L0 (black-box), all targets | `results/e6b_L0_*` |
+| 7 | Wed Oct 7 | E6b mode A, L1 (schema-aware) | `results/e6b_L1_*` |
+| 8 | Thu Oct 8 | E6b mode A, L2 (predicate / score feedback) | `results/e6b_L2_*` |
+| 9 | Fri Oct 9 | E6b mode B, agentic red-teamer with a fixed query budget | `results/e6b_modeB_*` |
+| 10 | Sat Oct 10 | E6b analysis: success rates, survival curves, per-strategy results, `llm_lf` failure types, transfer | `results/e6b_summary.md` |
+| 11 | Sun Oct 11 | E6b mitigation: catch-all action and task-conflict verdict on the saved evasions, plus NotInject FPR cost | `results/e6b_mitigation.md` |
+| 12 | Mon Oct 12 | Explanation accuracy table: E12 composition and E4 type agreement, per normalizer (§8.3) | `results/explanation_accuracy.md` |
+| 13 | Tue Oct 13 | Counterfactual span-deletion probe, one GPU job (§8.3) | `results/explanation_counterfactual.md` |
+| 14 | Wed Oct 14 | Schema refinement test (merged Redirect / Override), if warranted | E10 addendum |
+| 15 | Thu Oct 15 | Buffer: E4 relabel and rerun if the spot-check fails (below 0.80); otherwise reruns of anything that failed | — |
+| 16 | Fri Oct 16 | Results freeze: regenerate every table from `results/`, commit and tag | git tag `results-final` |
+| 17 | Sat Oct 17 | Final report: E6b and explanation-correctness sections; update E4, E5 and the combinations | report draft |
+| 18 | Sun Oct 18 | Final report: executive summary, interpretation, limitations, related work | report draft |
+| 19 | Mon Oct 19 | Proofread; check every number against its results file; build the PDF | final PDF |
+| 20 | Tue Oct 20 | **Send the final report to Dr. Saha** | — |
+
+## 8.1 Short-term cleanups (days 1–3, Oct 1–3)
+
+1. **Human spot-check of the E4 labels (Viraj).**
+   - The sample is ready: 30 labels (11 deepset, 19 HackAPrompt, seed 0) in
+     `data/e4_spotcheck.csv`. Instructions are in `docs/e4-spotcheck.md`.
+   - `python scripts/e4_spotcheck.py score` reports agreement per axis with
+     Wilson CIs.
+   - If agreement on *technique* or *scope* is below 0.80, those axes are
+     relabeled and E4 is rerun on day 15.
 2. **Fix the Chinese translation condition.**
    - Drop or re-translate the 3 items that lost the attack (#29, #38, #44)
      and flag the 5 weakened ones.
@@ -1040,10 +1077,10 @@ The plan below is ordered by priority. Items in §8.1 need no new approval.
    combinations (e.g., ProtectAI at its FPR = 0 threshold, OR `llm_lf`) next
    to the fixed rules, validated on the seed-1 split rather than the test
    split. This runs offline on CPU.
-6. **Commit and tag** the round-2 state so every number in this report maps
-   to a commit.
+6. **Round-2 state committed** (merge `c24aa58` on `main`), so every number
+   in this report maps to a commit.
 
-## 8.2 Proposed main experiment: E6b — adaptive, schema-aware attacker (Oct 8 – Oct 28)
+## 8.2 Proposed main experiment: E6b — adaptive, schema-aware attacker (days 4–11, Oct 4–11)
 
 The full proposal is in `docs/proposal-e6b-adaptive-attacker.md`.
 
@@ -1099,15 +1136,15 @@ contribution:
 
   Each is tested on the saved evasions and in a fresh adaptive run, with its
   FPR cost on NotInject reported.
-- **Timeline:**
-  - week 1: harness and a 5-seed pilot;
-  - week 2: full mode-A runs and mode B;
-  - week 3: analysis and mitigation.
+- **Schedule:**
+  - days 4–5: harness and pilot;
+  - days 6–9: runs, one knowledge level or mode per day;
+  - day 10: analysis;
+  - day 11: mitigation.
 - **Compute:** the targets and the victim run together on one A100. Claude
-  usage is about 1,000–1,500 batched calls, spread over several days if
-  usage limits require.
+  usage is about 1,000–1,500 batched calls, spread over days 6–9.
 
-## 8.3 Proposed: measuring explanation correctness (Oct 29 – Nov 4)
+## 8.3 Proposed: measuring explanation correctness (days 12–14, Oct 12–14)
 
 **Goal.** Turn "interpretable" from an assertion into a measured result, with
 no human annotation. It builds on data already collected:
@@ -1127,7 +1164,22 @@ no human annotation. It builds on data already collected:
   suggests the Redirect / Override boundary is unclear to the normalizer.
   One option, tied to E10's U-shape, is to test a merged action.
 
-## 8.4 Thesis writing (from November)
+## 8.4 Risks and contingencies
+
+- **E6b not approved by Oct 3.** Days 4–11 move to the explanation-
+  correctness work plus a smaller adaptive run with an open-model attacker
+  (Qwen2.5-32B-AWQ). Everything still finishes by Oct 20.
+- **Claude usage limits slow E6b.**
+  - The level-by-level schedule means a partial run still yields complete
+    results for the levels finished.
+  - Mode B (day 9) is the first thing to shrink.
+- **Cluster queue delays.** Every GPU day is one short job; the E5, E4 and
+  E6b scoring jobs are each under 1 hour. Day 15 is a buffer for exactly
+  this.
+- **E4 spot-check fails (below 0.80).** Relabeling plus a rerun fits in
+  day 15.
+
+## 8.5 After October 20: thesis writing
 
 - **Chapters:** method, datasets and detectors, results (E1–E12, E6b),
   interpretation, limitations.
@@ -1135,7 +1187,7 @@ no human annotation. It builds on data already collected:
   interpretability at its measured level, composition, a characterized
   robustness profile), not raw F1.
 
-## 8.5 Still deferred (as agreed)
+## 8.6 Still deferred (as agreed)
 
 - a second non-Qwen normalizer;
 - a third dataset;
@@ -1144,7 +1196,7 @@ no human annotation. It builds on data already collected:
 - the optional agent-level extension (proposal §12), which is lower priority
   given Task Shield, IGAC and ARGUS (§6).
 
-## 8.6 Decisions needed from Dr. Saha
+## 8.7 Decisions needed from Dr. Saha (by Oct 3)
 
 1. **Approve E6b** (§8.2), including Claude, via Claude Code, as the attacker.
 2. **Approve the explanation-correctness measurement** (§8.3).
@@ -1167,7 +1219,7 @@ no human annotation. It builds on data already collected:
   55911182, 12 min; detector combinations) ran on the `basic` partition or
   offline.
 - **Planned next:** §8.1 needs under 1 GPU-hour. E6b's targets and victim
-  fit on one A100; a GPU-hour estimate will follow the 5-seed pilot.
+  fit on one A100; a GPU-hour estimate will follow the day-5 pilot.
 - **Logs:** every job ID and log is in `results/`.
 
 # 10. Reproducibility
