@@ -121,7 +121,7 @@ is a trade-off with four parts:
 **Target, proposal conformance and positioning.**
 
 - **Target:** an arXiv preprint that others can use as a reference, and a
-  submission to a peer-reviewed conference.
+  peer-reviewed publication.
 - **Conformance (Section 10.2):** the work was audited against every
   commitment in the proposal. Most are met or have a stated, justified
   deviation. Ten gaps remain, for example:
@@ -883,9 +883,10 @@ Default cluster model: `Qwen/Qwen2.5-14B-Instruct` via vLLM on A100.
 | *(new)* detector combinations | 10 pre-registered rules over saved per-example predictions, on 5 evaluation sets | **done** (Section 12.8) |
 
 Still deferred, as agreed: a second non-Qwen normalizer and full-precision
-32B. The earlier deferral of a third dataset and of a PromptSleuth comparison
-is lifted. Both are needed for conformance to the proposal and for the
-conference bar (Section 10.2, Section 17.2).
+32B. The third dataset and the PromptSleuth comparison were also deferred.
+This report proposes adding them back, pending advisor approval, because
+the proposal names these datasets and a publishable paper needs the
+comparison (Section 10.2, Section 17.2).
 
 ## 10.2 Conformance to the proposal
 
@@ -1853,8 +1854,9 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
 - Several days carry two tasks. GPU jobs run overnight, and CPU-only work
   runs alongside them. Weekends are used.
 - The first thesis draft is written on Oct 3–4, while offline jobs run.
-- The Section 17.1 and Section 17.2 items follow directly from the
-  proposal and the round-2 feedback.
+- The Section 17.1 items follow directly from the round-2 feedback. The
+  Section 17.2 items follow from the proposal; the ones that add datasets or
+  comparisons need advisor approval (Section 17.8).
 - E6b (Section 17.3) and the explanation-correctness work (Section 17.4)
   need advisor approval by **Oct 7**, before E6b's first day.
 
@@ -2088,8 +2090,10 @@ no human annotation. It builds on data already collected:
    specificity and composition, same GPU)?
 4. **Headline configuration:** report `llm_lf` alone, or `llm_lf` combined
    with ProtectAI (Section 12.8) as the recommended deployment?
-5. **Target conference:** which venue and deadline to aim for, so that the
-   paper's format and page limit shape the final report.
+5. **Approve the Section 17.2 additions** that go beyond the round-2 request:
+   the Open-Prompt-Injection and InjecAgent datasets, PromptSleuth-Bench,
+   and the bge-large baseline. These were deferred earlier, and are proposed
+   now for conformance to the proposal.
 6. **PromptSleuth-Bench use:** confirm that evaluating on it with citation
    (without redistributing it) is acceptable, given that its repository has
    no license file.
