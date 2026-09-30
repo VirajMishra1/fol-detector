@@ -42,3 +42,17 @@ function Code(c)
   end
   return pandoc.RawInline("latex", "\\texttt{" .. table.concat(out) .. "}")
 end
+
+-- Long slash-joined words ("acc/prec/rec/F1/FPR/CI") may break after "/".
+function Str(s)
+  if not FORMAT:match("latex") or utf8.len(s.text) < 18 or not s.text:find("/") then return nil end
+  local out = {}
+  for part in (s.text .. "/"):gmatch("([^/]*)/") do out[#out+1] = pandoc.Str(part) end
+  local res = {}
+  for i, p in ipairs(out) do
+    if i > 1 then res[#res+1] = pandoc.Str("/"); res[#res+1] = pandoc.RawInline("latex", "\\allowbreak{}") end
+    res[#res+1] = p
+  end
+  if s.text:sub(-1) == "/" then res[#res+1] = pandoc.Str("/") end
+  return res
+end
