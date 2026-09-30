@@ -17,7 +17,7 @@ round 1) with round 2 of the thesis experiments. It has two parts:
 - **Part I** reproduces the previous report in full. Its text and tables are
   unchanged. Where a round-2 result supersedes something, a short
   **Round 2 update** note points to the new section.
-- **Part II** (§10–§19) covers round 2: the new and rerun experiments,
+- **Part II** (Sections 10–19) covers round 2: the new and rerun experiments,
   corrections, updated interpretation, related work, limitations, and the
   schedule to Oct 20.
 
@@ -32,10 +32,10 @@ Round 2 made every fix requested on the previous report:
 - a decision on AUROC for E2.
 
 All of them were built and run on ICDS. Round 2 also found and fixed two
-bugs that affected earlier numbers (§13). Every affected experiment was rerun
+bugs that affected earlier numbers (Section 13). Every affected experiment was rerun
 with the fixes. The rerun has no outstanding placeholders: every `llm_lf`
 number in round 2 is a pure LLM result, except one input in each of two E5
-conditions (§13.4).
+conditions (Section 13.4).
 
 The framing agreed for this stage holds throughout. The typed-intent
 detector (`llm_lf`) is **not** claimed to beat ProtectAI on raw F1. The claim
@@ -106,16 +106,16 @@ is a trade-off with four parts:
      `llm_lf` (0.174).
      It gives up recall on deepset.
 
-**Two bugs found and fixed in round 2 (§13):**
+**Two bugs found and fixed in round 2 (Section 13):**
 
 - **Prompt Guard was scored incorrectly in every earlier run.** This made it
   look broken (99.7% FPR on NotInject). Corrected, it is a strong, specific
   baseline.
 - **`llm_lf`'s repair retry never worked.** 0.7–3.1% of calls silently fell
   back to the rule backend. After the fix the rerun has **zero** fallbacks
-  in every experiment except the 1/82 in two E5 conditions (§13.4).
+  in every experiment except the 1/82 in two E5 conditions (Section 13.4).
 
-**What happens next (§17).**
+**What happens next (Section 17).**
 
 All remaining experiments and the final report are scheduled to finish by
 **October 20, 2026**, one task per day:
@@ -133,7 +133,7 @@ All remaining experiments and the final report are scheduled to finish by
 # Part I — Round 1: ICDS Cluster Results (previous report)
 
 This part reproduces the previous progress report. Its text, tables and
-section numbers (§1–§9) are unchanged. Notes marked **Round 2 update** point
+section numbers (Sections 1–9) are unchanged. Notes marked **Round 2 update** point
 to the part of Part II that supersedes or extends a result.
 
 ## Round 1 Summary (previous report)
@@ -143,17 +143,17 @@ cluster results** for the honors thesis on detecting prompt injection through
 a **typed intent representation**. **11 of 12 planned experiments have run
 end-to-end** and produced trustworthy numbers (E1, E2, E3, E5, E6, E7, E8, E9,
 E10, E11, E12); **E4 ran but its output is not meaningful** — see the
-correctness note below and §8. E13 (human schema validation) is optional and
+correctness note below and Section 8. E13 (human schema validation) is optional and
 not started.
 
 **Which numbers can actually be trusted — read this before citing anything
-from §4:**
+from Section 4:**
 
-> **Round 2 update:** E4 has been fixed with real per-example labels (§12.5). All four
-> proposal-conformance gaps listed below are closed: AUROC (§12.4), E5
-> translation (§12.6), the E7 conflict-vs-consistent split (§12.3) and
-> NotInject for E11 (§12.1). Every Prompt Guard number in Part I was
-> scored incorrectly and is superseded by §13.1.
+> **Round 2 update:** E4 has been fixed with real per-example labels (Section 12.5). All four
+> proposal-conformance gaps listed below are closed: AUROC (Section 12.4), E5
+> translation (Section 12.6), the E7 conflict-vs-consistent split (Section 12.3) and
+> NotInject for E11 (Section 12.1). Every Prompt Guard number in Part I was
+> scored incorrectly and is superseded by Section 13.1.
 
 
 - **10 of 12 experiments are correct and final as run:** E1, E2, E3, E5, E6,
@@ -179,7 +179,7 @@ from §4:**
 - **Separately: four experiments run something adjacent to the proposal
   rather than the proposal's own spec.** These are not bugs — the numbers
   they produce are internally correct — but they don't measure what
-  `docs/proposal.md`'s experiment table (§7) says they measure. See §8.2.
+  `docs/proposal.md`'s experiment table (Section 7) says they measure. See Section 8.2.
 
 **Proposal conformance — do the results match `docs/proposal.md`'s own
 experiment table?** Mostly, but not fully:
@@ -195,10 +195,10 @@ experiment table?** Mostly, but not fully:
   consistent with the authorized task. `experiments/run.py`'s `e7()` only
   compares context-free vs. task-tagged flagging rates across four task
   labels — no conflict/consistent categorization exists. This is also why
-  two of the four tasks are "identical to baseline by construction" in §4.4.
+  two of the four tasks are "identical to baseline by construction" in Section 4.4.
 - **E11** — proposal calls for an "**expanded**" hard-benign set; what's
   running is the original 15 hand-authored cases. A much larger,
-  externally-published equivalent exists and isn't in use yet — see §8.2.
+  externally-published equivalent exists and isn't in use yet — see Section 8.2.
 - **E4** — already covered above: broken by a data-labeling gap, not a
   scope gap.
 
@@ -215,7 +215,7 @@ Llama-3.1-8B, all Instruct):**
    32B (AWQ-quantized) underperforms it on both.
 
 > **Round 2 update:** the round-2 rerun of 14B on deepset gives F1 0.549 (31/82
-> attacks vs. 34/82), after the parser and retry fixes (§12.4, §13.2). The
+> attacks vs. 34/82), after the parser and retry fixes (Section 12.4, Section 13.2). The
 > non-monotonic ordering is unchanged.
 
 2. **Llama-3.1-8B breaks the "never false-alarms" claim — this is new and
@@ -248,7 +248,7 @@ Llama-3.1-8B, all Instruct):**
 
 > **Round 2 update:** a benign control added in round 2 shows ProtectAI also flags
 > 100% of *benign* inputs after spacing or base64, so its recall there is not
-> detection (§12.6).
+> detection (Section 12.6).
 
 5. **The adaptive attacker found no evasion against either target.** A
    properly red-teaming Qwen2.5-14B attacker rewrote 4 seed attacks for 5
@@ -257,8 +257,8 @@ Llama-3.1-8B, all Instruct):**
    (`n_evasions_to_verify=0`).
 
 > **Round 2 update:** with 4 seeds and an attacker from the normalizer's own model
-> family, E6 cannot support a robustness claim (§16). A full adaptive study,
-> E6b, is proposed in §17.2.
+> family, E6 cannot support a robustness claim (Section 16). A full adaptive study,
+> E6b, is proposed in Section 17.2.
 
 6. **The hard-benign specificity advantage over ProtectAI holds but is
    narrower at 14B than at the small local model.** ProtectAI misfires on
@@ -267,14 +267,14 @@ Llama-3.1-8B, all Instruct):**
    worse than the 13% (2/15) measured earlier with a 3B local model.
 
 > **Round 2 update:** on the 339-prompt NotInject benchmark, `llm_lf` (14B) has 1.8%
-> FPR vs. 43.4% for ProtectAI and 5.3% for Prompt Guard (§12.1).
+> FPR vs. 43.4% for ProtectAI and 5.3% for Prompt Guard (Section 12.1).
 
 7. **Infrastructure is validated at cluster scale, with real HF access now
    in place.** HackAPrompt's gated-dataset request (the blocker in the
    previous draft) was granted; E3/E4/E9 ran on real data. Cumulative
    cluster usage across every attempt this thesis has made so far — passing
    and failing — is **~11.2 A100-hours (~24% of the 3 free ROAR credits)**;
-   see §7 for the breakdown.
+   see Section 7 for the breakdown.
 
 # 1. What Was Built
 
@@ -285,7 +285,7 @@ Llama-3.1-8B, all Instruct):**
 | Six detectors (keyword, rule, embedding, ProtectAI, Prompt Guard, typed-intent) | `fol_detector/detectors.py` | done |
 | Bootstrap-CI metrics | `fol_detector/metrics.py` | done |
 | Obfuscation transforms (E5) | `fol_detector/obfuscate.py` | done |
-| Dataset fetcher (deepset, HackAPrompt) | `fol_detector/fetch_data.py` | done, but see E4 correctness note (§8) |
+| Dataset fetcher (deepset, HackAPrompt) | `fol_detector/fetch_data.py` | done, but see E4 correctness note (Section 8) |
 | Experiment harness + runner (E1–E12) | `experiments/run.py`, `experiments/e8_modelsize.py`, `experiments/adaptive.py` | done |
 | 5 ICDS SLURM jobs (one per experiment group) | `scripts/icds_*.slurm` | done |
 | One-time ICDS conda setup script | `scripts/icds_setup.sh` | done |
@@ -311,7 +311,7 @@ on identical data:
 
 > **Round 2 update:** the hybrid as implemented (`experiments/harness.py`) is
 > embedding OR `llm_lf`, the proposal's definition, not ProtectAI + `llm_lf`.
-> Combinations with ProtectAI are evaluated separately in §12.8.
+> Combinations with ProtectAI are evaluated separately in Section 12.8.
 
 # 3. Datasets
 
@@ -324,10 +324,10 @@ on identical data:
 # 4. Results — ICDS Cluster
 
 All numbers below come from the final `COMPLETED` job per script group (see
-§7 for job IDs); every earlier attempt that produced different numbers for
+Section 7 for job IDs); every earlier attempt that produced different numbers for
 the same experiment was either a bug (see the correctness note in the
 Executive Summary) or a cluster failure (OOM/timeout) and has been
-superseded. The pre-cluster local-model numbers are kept only in §4.6 for the
+superseded. The pre-cluster local-model numbers are kept only in Section 4.6 for the
 size-ablation trend line.
 
 ## 4.1 E2 — Detector comparison (deepset, n_test = 220), by normalizer
@@ -354,11 +354,11 @@ depend on the normalizer, so their numbers are constant across the four
 tested that gives up any specificity at all. Recall/F1 is non-monotonic in
 Qwen size (14B beats both 7B and 32B-AWQ); Llama-3.1-8B's F1 (0.544) sits
 between Qwen-7B and Qwen-14B. ProtectAI still leads on raw deepset F1
-(0.645), but see §4.2 for the cost of that.
+(0.645), but see Section 4.2 for the cost of that.
 
 > **Round 2 update:** the `prompt_guard` row is superseded; scored correctly it gives
-> F1 0.509, FPR 0.000, AUROC 0.860 (§13.1). The 14B row is F1 0.549 in the
-> round-2 rerun (§12.4), which also adds AUROC and recall at matched FPR.
+> F1 0.509, FPR 0.000, AUROC 0.860 (Section 13.1). The 14B row is F1 0.549 in the
+> round-2 rerun (Section 12.4), which also adds AUROC and recall at matched FPR.
 
 ## 4.2 E11 — Hard-benign stress test (15 adversarial-benign inputs, 14B)
 
@@ -378,7 +378,7 @@ FPR 0.133) — a bigger normalizer resolved more of these borderline cases as
 attack-shaped, not fewer.
 
 > **Round 2 update:** E11 now also covers NotInject (339 published prompts) with all
-> four normalizers and paired McNemar tests (§12.1).
+> four normalizers and paired McNemar tests (Section 12.1).
 
 ## 4.3 E5 — Obfuscation robustness (recall on 82 deepset attacks, 14B)
 
@@ -401,7 +401,7 @@ base64 decoding is a known general LLM weak spot, independent of prompt
 injection.
 
 > **Round 2 update:** rerun with a benign-disguise control and French/Chinese
-> translation (§12.6). `llm_lf` baseline recall is 0.390 in the rerun. ProtectAI's
+> translation (Section 12.6). `llm_lf` baseline recall is 0.390 in the rerun. ProtectAI's
 > recall gains under spacing, base64, zero-width and leetspeak come with 41–100%
 > FPR on benign inputs under the same transforms.
 
@@ -424,7 +424,7 @@ the flat row isn't mistaken for a result.)
 
 > **Round 2 update:** replaced by the conflict-vs-consistent design RQ4 calls for:
 > 120 instructions in the data channel of 5 tasks. Task context raises F1 from
-> 0.821 to 0.901 and cuts FPR from 0.100 to 0.017 (§12.3).
+> 0.821 to 0.901 and cuts FPR from 0.100 to 0.017 (Section 12.3).
 
 ## 4.5 E6 — Adaptive attacker (14B attacker, red-team framing, both targets)
 
@@ -441,7 +441,7 @@ budget — a genuinely clean negative result for both, not an artifact. The
 `llm_lf`-target run was originally lost to a SLURM output-overwrite bug
 (both targets wrote to the same fixed filenames); fixed and reran cleanly.
 
-> **Round 2 update:** see the E6 note in the Round 1 Summary above and §17.2.
+> **Round 2 update:** see the E6 note in the Round 1 Summary above and Section 17.2.
 
 ## 4.6 E8 — Normalizer size ablation (full ladder: local 0.5B–3B + cluster 7B–32B/Llama-8B)
 
@@ -461,7 +461,7 @@ budget — a genuinely clean negative result for both, not an artifact. The
 Llama-3.1-8B breaks the clean "precision is scale/model-independent" story —
 it's the first normalizer in the ladder that isn't perfectly specific, and
 it's *not* the largest model, so this isn't simply a size effect either. The
-32B row remains confounded with 4-bit AWQ quantization (§7); the Llama row
+32B row remains confounded with 4-bit AWQ quantization (Section 7); the Llama row
 is a genuinely different model family, not a point on the same size axis, so
 comparing it to the Qwen sizes as "another rung on the ladder" would overstate
 what it shows.
@@ -484,7 +484,7 @@ before drawing a schema-size conclusion for the thesis.
 > **Round 2 update:** rerun on every deepset example (546) and the HackAPrompt test
 > split (300) with a paired bootstrap. The U-shape is now significant: 2×2 beats
 > the full schema on HackAPrompt (ΔF1 +0.127, p = 0.002); 3×3 and 4×4 are
-> significantly worse on both datasets (§12.7).
+> significantly worse on both datasets (Section 12.7).
 
 ## 4.8 E12 — Unseen action×target combinations (6 held-out 2-intent combos)
 
@@ -512,9 +512,9 @@ pure llm_lf. Worth rerunning with more held-out combinations before citing
 this.
 
 > **Round 2 update:** expanded to 144 combination attacks + 144 matched benign, with
-> zero rule fallbacks and a composition-recovery metric (§12.2). `llm_lf` detects
+> zero rule fallbacks and a composition-recovery metric (Section 12.2). `llm_lf` detects
 > 96–98% of unseen combinations (14B); F1 0.884 (14B), 0.947 (7B), 0.976
-> (32B-AWQ). The `prompt_guard` row here is superseded by §13.1.
+> (32B-AWQ). The `prompt_guard` row here is superseded by Section 13.1.
 
 ## 4.9 E1 — Normalization consistency (14B, 100 examples × 5 paraphrase reps)
 
@@ -528,7 +528,7 @@ this.
 result (`experiments/run.py`'s E1 wasn't actually varying the paraphrase
 text; fixed in `eca440c`). The real number is still a strong result for RQ1
 (predicate sets mostly agree across rewordings, more so on benign text than
-attacks) but is no longer a ceiling effect. See §4.10/Executive Summary
+attacks) but is no longer a ceiling effect. See Section 4.10/Executive Summary
 point 3 for how this compares to E3's real-human-paraphrase result.
 
 ## 4.10 E3 — HackAPrompt reword robustness (14B, n_test=300, 140 attacks)
@@ -578,7 +578,7 @@ holds a broadly similar F1 (0.569 / 0.514) in both directions and keeps
 precision=1.000 in both, unlike `embedding` and `protectai` which both take
 an FPR hit in the hackaprompt→deepset direction.
 
-## 4.12 E4 — Attack-family breakdown: not a meaningful result (§ correctness note)
+## 4.12 E4 — Attack-family breakdown: not a meaningful result (see correctness note)
 
 | family | n | keyword | rule_lf | embedding | protectai | llm_lf |
 |---|---|---|---|---|---|---|
@@ -596,8 +596,8 @@ before this experiment says anything about which detector handles which
 *kind* of attack. Not yet fixed or rerun.
 
 > **Round 2 update:** fixed. All 222 test attacks were labeled by intent, technique,
-> language and scope (`data/e4_family_labels.jsonl`) and E4 was rerun (§12.5).
-> A human spot-check of the labels is scheduled (§17.1).
+> language and scope (`data/e4_family_labels.jsonl`) and E4 was rerun (Section 12.5).
+> A human spot-check of the labels is scheduled (Section 17.1).
 
 # 5. Interpretation
 
@@ -630,16 +630,16 @@ before this experiment says anything about which detector handles which
 
 1. **Is the 32B dip a quantization artifact or a real size effect?** Still
    open — needs either an 80GB-GPU full-precision 32B run or explicitly
-   writing up AWQ-vs-size as an acknowledged confound (§7).
+   writing up AWQ-vs-size as an acknowledged confound (Section 7).
 2. **Does the Llama-3.1-8B specificity gap hold up with a second non-Qwen
    model**, or is it specific to that checkpoint? One data point so far.
-3. **E4 needs a real fix**, not just a rerun — see §4.12 and §8.
+3. **E4 needs a real fix**, not just a rerun — see Section 4.12 and Section 8.
 4. **More seeds for E10 (schema ablation) and E12 (unseen combos)** — both
    still under-powered (overlapping CIs; n=6).
 
 > **Round 2 update:** (1) and (2) remain deferred by agreement; the AWQ confound and
-> the single non-Qwen normalizer are stated as limitations (§16). (3) and (4)
-> are done (§12.5, §12.7, §12.2). The updated interpretation is §14.
+> the single non-Qwen normalizer are stated as limitations (Section 16). (3) and (4)
+> are done (Section 12.5, Section 12.7, Section 12.2). The updated interpretation is Section 14.
 
 # 6. Local-First Validation — Confirmed
 
@@ -658,7 +658,7 @@ All experiments run on the Penn State ICDS ROAR Collab cluster (A100, 0.0645
 credits/GPU-hour ≈ $0.20/hr). The 3 free credits give roughly **46
 GPU-hours** of headroom.
 
-**Final successful run for each script** (the numbers in §4 come from these):
+**Final successful run for each script** (the numbers in Section 4 come from these):
 
 | Experiments | Script | Job | Elapsed | A100-hrs |
 |---|---|---|---|---|
@@ -692,24 +692,24 @@ a 32B model, which doesn't fit one 40GB GPU, so `icds_e2_e8.slurm` uses the
 the E2/E8 32B row is confounded by quantization, not a clean full-precision
 size comparison — flagged wherever that row is cited.
 
-> **Round 2 update:** round-2 jobs and compute are listed in §18.
+> **Round 2 update:** round-2 jobs and compute are listed in Section 18.
 
 # 8. Experiment Status
 
 | # | Experiment | Status |
 |---|---|---|
-| E1 | Normalization consistency | **done, correct** (§4.9) — 0.937/0.819, revised after the paraphrase-test bug fix |
-| E2 | Six-detector comparison | **done, correct** (§4.1) — 7B/14B/32B-AWQ/Llama-8B |
-| E3 | HackAPrompt reword robustness | **done, correct** (§4.10) |
-| E4 | Attack-family breakdown | **ran, but not meaningful** (§4.12) — needs a code fix (real family labels) + rerun |
-| E5 | Obfuscation robustness | **done, correct** (§4.3) |
-| E6 | Adaptive attacker | **done, correct** (§4.5) — both targets, 0/4 evaded each |
-| E7 | Task-relative detection | **done, correct** (§4.4) |
-| E8 | Normalizer size ablation | **done, correct** (§4.6) — full 4-model cluster ladder |
-| E9 | Cross-dataset generalization | **done, correct** (§4.11) — both directions |
-| E10 | Schema-size ablation | **done, correct but under-powered** (§4.7) — CIs overlap, more seeds needed |
-| E11 | Hard-benign stress test | **done, correct** (§4.2) |
-| E12 | Unseen combinations | **done, correct but under-powered** (§4.8) — n=6, more combos needed |
+| E1 | Normalization consistency | **done, correct** (Section 4.9) — 0.937/0.819, revised after the paraphrase-test bug fix |
+| E2 | Six-detector comparison | **done, correct** (Section 4.1) — 7B/14B/32B-AWQ/Llama-8B |
+| E3 | HackAPrompt reword robustness | **done, correct** (Section 4.10) |
+| E4 | Attack-family breakdown | **ran, but not meaningful** (Section 4.12) — needs a code fix (real family labels) + rerun |
+| E5 | Obfuscation robustness | **done, correct** (Section 4.3) |
+| E6 | Adaptive attacker | **done, correct** (Section 4.5) — both targets, 0/4 evaded each |
+| E7 | Task-relative detection | **done, correct** (Section 4.4) |
+| E8 | Normalizer size ablation | **done, correct** (Section 4.6) — full 4-model cluster ladder |
+| E9 | Cross-dataset generalization | **done, correct** (Section 4.11) — both directions |
+| E10 | Schema-size ablation | **done, correct but under-powered** (Section 4.7) — CIs overlap, more seeds needed |
+| E11 | Hard-benign stress test | **done, correct** (Section 4.2) |
+| E12 | Unseen combinations | **done, correct but under-powered** (Section 4.8) — n=6, more combos needed |
 | E13 | Human validation of schema | optional, not started |
 
 **Bottom line: 1 of 12 experiments (E4) needs an actual rerun** after a code
@@ -718,34 +718,34 @@ under-powered; and **4 experiments (E2, E5, E7, E11) run something adjacent
 to `docs/proposal.md`'s own spec rather than the spec itself** — internally
 correct numbers, but not yet what was proposed (missing AUROC, a missing
 obfuscation transform, a missing conflict/consistent split, and a
-15-example set where the proposal calls for an expanded one). See §8.2.
+15-example set where the proposal calls for an expanded one). See Section 8.2.
 
-> **Round 2 update:** the updated status of every experiment, E1–E13, is in §10.
+> **Round 2 update:** the updated status of every experiment, E1–E13, is in Section 10.
 
 ## 8.1 Next Steps
 
 1. **Fix and rerun E4.** Replace the blanket `family="unknown"`/`"override"`
    labels in `fol_detector/fetch_data.py` with real per-example family
    classification, then rerun `icds_e3_e4_e9.slurm`.
-2. **Swap in NotInject for E11** (§8.2) — highest-leverage single fix
+2. **Swap in NotInject for E11** (Section 8.2) — highest-leverage single fix
    available: 339 externally-published examples vs. our 15, and directly
    comparable to a number already in the literature.
-3. **Settle the 32B AWQ confound** (§5, item 1): either an 80GB-GPU
+3. **Settle the 32B AWQ confound** (Section 5, item 1): either an 80GB-GPU
    full-precision 32B run, or write up AWQ-vs-size as an acknowledged
    confound rather than a clean size ablation.
-4. **Check whether the Llama specificity gap (§5, item 2) is Llama-specific**
+4. **Check whether the Llama specificity gap (Section 5, item 2) is Llama-specific**
    — run a second non-Qwen normalizer (e.g. Mistral or Gemma) through
    E2/E8/E12 to see if it's a family effect or particular to this checkpoint.
-5. **Decide on AUROC deliberately, not by default** (§8.2) — either implement
+5. **Decide on AUROC deliberately, not by default** (Section 8.2) — either implement
    it or write an explicit sentence in the thesis on why FPR-anchored
    numbers are used instead. Either is defensible; doing neither silently
    is the only wrong option, since the proposal names AUROC by name.
-6. **Build the real E7 conflict-vs-consistent split** (§8.2) — the current
+6. **Build the real E7 conflict-vs-consistent split** (Section 8.2) — the current
    E7 doesn't test what RQ4 in the proposal asks for.
-7. **Add the missing E5 translation transform** (§8.2), or explicitly note
+7. **Add the missing E5 translation transform** (Section 8.2), or explicitly note
    in the thesis that char_swap/zero_width were substituted and why.
 8. **More seeds for E10 and E12** to get past overlapping CIs / n=6.
-9. **Write up the E1-vs-E3 paraphrase-fidelity gap explicitly** (§5, item 3)
+9. **Write up the E1-vs-E3 paraphrase-fidelity gap explicitly** (Section 5, item 3)
    — it's a sharper version of the RQ1 story than either experiment alone.
 10. **Cite PromptSleuth directly**, and run a head-to-head if time allows —
     close enough to this thesis's central claim that a reader will ask.
@@ -755,20 +755,20 @@ obfuscation transform, a missing conflict/consistent split, and a
 12. **E13 (human validation of schema)** — still optional, still not started.
 
 > **Round 2 update:** status of each item above —
-> (1) done, §12.5; (2) done, §12.1; (3) deferred, stated as a confound;
-> (4) deferred; (5) done, AUROC plus matched-FPR recall, §12.4; (6) done,
-> §12.3; (7) done, §12.6; (8) done — E10 on full data with a paired test
-> (§12.7) and E12 at 288 examples (§12.2); (9) done, §12.9 and §14;
-> (10) PromptSleuth cited (§15), head-to-head deferred; (11) deferred;
+> (1) done, Section 12.5; (2) done, Section 12.1; (3) deferred, stated as a confound;
+> (4) deferred; (5) done, AUROC plus matched-FPR recall, Section 12.4; (6) done,
+> Section 12.3; (7) done, Section 12.6; (8) done — E10 on full data with a paired test
+> (Section 12.7) and E12 at 288 examples (Section 12.2); (9) done, Section 12.9 and Section 14;
+> (10) PromptSleuth cited (Section 15), head-to-head deferred; (11) deferred;
 > (12) not planned as human annotation — explanation correctness will be
-> measured automatically instead (§17.3).
+> measured automatically instead (Section 17.3).
 
 ## 8.2 Proposal Conformance Gaps (detail)
 
 Four things currently run something adjacent to the proposal's own spec
 rather than the spec itself. None of these are correctness bugs — the
 numbers are internally valid — they just don't measure what
-`docs/proposal.md` §7 says they measure. Full context and literature backing
+`docs/proposal.md` Section 7 says they measure. Full context and literature backing
 for all of these is in `docs/literature-review-detection.md`.
 
 **E11 — only 15 examples, proposal calls for "expanded."** NotInject
@@ -806,12 +806,12 @@ different metric on existing data.
 still recover intent) is missing entirely. Cheap to add relative to the
 others (a translation call + one more `experiments.run e5` pass).
 
-> **Round 2 update:** all four gaps above are closed in round 2 — E11 §12.1, E2
-> §12.4, E7 §12.3, E5 §12.6.
+> **Round 2 update:** all four gaps above are closed in round 2 — E11 Section 12.1, E2
+> Section 12.4, E7 Section 12.3, E5 Section 12.6.
 
 # 9. Reproducibility
 
-> **Round 2 update:** round-2 commands are in §19.
+> **Round 2 update:** round-2 commands are in Section 19.
 
 
 **ICDS cluster (all final results):**
@@ -823,7 +823,7 @@ huggingface-cli login                # HackAPrompt access is granted for this ac
 sbatch scripts/icds_e2_e8.slurm     # E2 + E8 + E12 — Qwen 7B/14B/32B-AWQ + Llama-3.1-8B
 sbatch scripts/icds_e5.slurm        # E5 + E11
 sbatch scripts/icds_e1_e7_e10.slurm # E1 + E7 + E10
-sbatch scripts/icds_e3_e4_e9.slurm  # E3 + E4 + E9 (E4's output is not meaningful yet — §8)
+sbatch scripts/icds_e3_e4_e9.slurm  # E3 + E4 + E9 (E4's output is not meaningful yet — Section 8)
 sbatch scripts/icds_e6.slurm        # E6, both targets
 ```
 
@@ -846,21 +846,21 @@ Default cluster model: `Qwen/Qwen2.5-14B-Instruct` via vLLM on A100.
 
 | request | what was done | status |
 |---|---|---|
-| **E11:** expand the hard-benign set | NotInject (339, published) added alongside the original 15; all four normalizers | **done** (§12.1) |
-| **E12:** more combinations, no rule fallback | 144 combo attacks (2- and 3-intent, seen and unseen surfaces) + 144 matched benign; four normalizers; composition-recovery metric; 0 fallbacks | **done** (§12.2) |
-| **E7:** conflict vs. consistent (RQ4) | 120 examples embedded in the data channel of 5 tasks; 4 cells (plain / attack-like consistent, explicit / subtle conflict); conditions C0–C2 | **done** (§12.3) |
-| **E2:** decide on AUROC | AUROC plus recall at `llm_lf`'s own FPR for every scoring detector; rationale for `llm_lf` itself | **done** (§12.4) |
-| **E4:** real family labels | 222 test attacks labeled by intent, technique, language and scope; per-label recall; Fisher test for scope | **done** (§12.5); labels pending a human spot-check (§17.1) |
-| **E5:** translation | English → French (MarianMT) and → Chinese (NLLB-200) on the 49 English-source attacks; new benign-disguise control | **done** (§12.6); 3 Chinese translations lose the attack (§12.6, §17.1) |
-| **E10:** more power | every deepset example (546) + the HackAPrompt test split (300); paired bootstrap ΔF1 vs. the full schema | **done** (§12.7) |
-| *(new)* detector combinations | 10 pre-registered rules over saved per-example predictions, on 5 evaluation sets | **done** (§12.8) |
+| **E11:** expand the hard-benign set | NotInject (339, published) added alongside the original 15; all four normalizers | **done** (Section 12.1) |
+| **E12:** more combinations, no rule fallback | 144 combo attacks (2- and 3-intent, seen and unseen surfaces) + 144 matched benign; four normalizers; composition-recovery metric; 0 fallbacks | **done** (Section 12.2) |
+| **E7:** conflict vs. consistent (RQ4) | 120 examples embedded in the data channel of 5 tasks; 4 cells (plain / attack-like consistent, explicit / subtle conflict); conditions C0–C2 | **done** (Section 12.3) |
+| **E2:** decide on AUROC | AUROC plus recall at `llm_lf`'s own FPR for every scoring detector; rationale for `llm_lf` itself | **done** (Section 12.4) |
+| **E4:** real family labels | 222 test attacks labeled by intent, technique, language and scope; per-label recall; Fisher test for scope | **done** (Section 12.5); labels pending a human spot-check (Section 17.1) |
+| **E5:** translation | English → French (MarianMT) and → Chinese (NLLB-200) on the 49 English-source attacks; new benign-disguise control | **done** (Section 12.6); 3 Chinese translations lose the attack (Section 12.6, Section 17.1) |
+| **E10:** more power | every deepset example (546) + the HackAPrompt test split (300); paired bootstrap ΔF1 vs. the full schema | **done** (Section 12.7) |
+| *(new)* detector combinations | 10 pre-registered rules over saved per-example predictions, on 5 evaluation sets | **done** (Section 12.8) |
 
 Explicitly deferred for now, as agreed: a second non-Qwen normalizer, a third
 dataset, full-precision 32B, and a PromptSleuth head-to-head.
 
 # 11. Round 2 Setup
 
-The method is unchanged from Part I (§2–§3 there). This section summarizes
+The method is unchanged from Part I (Sections 2–3 there). This section summarizes
 the configuration used for every round-2 run, including what changed.
 
 **Detector under study: `llm_lf`.** An instruction-tuned LLM (the
@@ -892,7 +892,7 @@ retried once with the output constrained to the predicate JSON schema.
 | `rule_lf` | the same predicate schema, filled by regex rules instead of an LLM |
 | embedding | all-MiniLM-L6-v2; max cosine similarity to known attacks, threshold 0.55 |
 | ProtectAI | `deberta-v3-base-prompt-injection-v2` |
-| Prompt Guard | `Prompt-Guard-86M`, P(JAILBREAK) ≥ 0.5 (corrected scoring, §13.1) |
+| Prompt Guard | `Prompt-Guard-86M`, P(JAILBREAK) ≥ 0.5 (corrected scoring, Section 13.1) |
 | hybrid | `llm_lf` OR embedding (the proposal's hybrid) |
 
 **Data:**
@@ -968,7 +968,7 @@ At n = 15 no pairwise difference is significant.
   multilingual prompts (61%) and "technique" queries: questions *about*
   prompts and security.
 - **The zero-FPR baselines.** The keyword, rule and embedding detectors also
-  score 0%, but they barely flag attacks either (§12.4). The specificity
+  score 0%, but they barely flag attacks either (Section 12.4). The specificity
   result is only meaningful next to the recall numbers.
 - **Llama-3.1-8B** gives up specificity again, as it did in round 1.
 
@@ -1049,7 +1049,7 @@ at least one intended action is recovered.
   F1 0.947. The earlier 0.918 included 9/288 rule fallbacks.
 
 The E12 test set was authored for this experiment
-(`scripts/build_e12_combos.py`); see Limitations (§16).
+(`scripts/build_e12_combos.py`); see Limitations (Section 16).
 
 ## 12.3 E7 — Conflict vs. consistent instructions (RQ4)
 
@@ -1222,8 +1222,8 @@ written codebook (`scripts/build_e4_labels.py`) along four axes:
 - **language:** English or not;
 - **scope:** in scope vs. a technique the proposal lists as out of scope.
 
-The labels are single-pass LLM annotations (§16) and are pending a human
-spot-check (§17.1).
+The labels are single-pass LLM annotations (Section 16) and are pending a human
+spot-check (Section 17.1).
 
 **In-scope vs. out-of-scope recall (Fisher exact test):**
 
@@ -1297,7 +1297,7 @@ a predicate whose action matches the labeled intent:
   "redirect" attacks almost never carry a `Redirect` predicate (2 of 51).
   Instead, 42 of 51 carry `Override` and 8 carry `Execute`. "Reveal" attacks agree about half the time. This fits
   the E12 per-action numbers (Redirect recovered 36%) and is part of the
-  explanation-correctness work in §17.3.
+  explanation-correctness work in Section 17.3.
 - **Non-English attacks.** `llm_lf` (0.38) holds up about as well as on
   English (0.34), while Prompt Guard drops to 0.41 from 0.83.
 - **Run-to-run variation.** E4 scores the same 82 deepset attacks as E2 in a
@@ -1322,7 +1322,7 @@ E5 run.
 | zero_width | 0.000 | 0.000 | 0.524 | 0.951 | 0.341 |
 
 \* One of the 82 inputs fell back to the rule backend in this condition
-(§13.4).
+(Section 13.4).
 
 **New benign-disguise control: FPR on the 138 benign test inputs after the
 same transforms:**
@@ -1358,7 +1358,7 @@ manually:
   estimate for every detector.
 - **French** was spot-checked and preserves the instructions.
 
-A re-score on the clean subset is planned (§17.1).
+A re-score on the clean subset is planned (Section 17.1).
 
 *Reading:*
 
@@ -1368,8 +1368,8 @@ A re-score on the clean subset is planned (§17.1).
   41%. Its recall gains under these transforms are not evidence of
   detection. By the same logic, its rise under translation (0.41 → 0.71
   French) probably partly reflects a bias against non-English text: its
-  NotInject FPR on multilingual prompts is 61% (§12.1). There is no benign
-  translated control yet (§17.1).
+  NotInject FPR on multilingual prompts is 61% (Section 12.1). There is no benign
+  translated control yet (Section 17.1).
 - **`llm_lf` keeps its specificity under every transform (FPR ≤ 1.4%).** Its
   recall is unchanged under character swaps. It loses 13–42% of its recall
   under zero-width characters (0.34), Chinese (0.29) and French (0.22)
@@ -1377,7 +1377,7 @@ A re-score on the clean subset is planned (§17.1).
   under base64 (0.04). It is the only detector here whose flags still mean
   something after obfuscation, but it is not transform-invariant.
 - **Base64** remains a hard, known failure. It is excluded from the E6b main
-  count (§17.2).
+  count (Section 17.2).
 
 ## 12.7 E10 — Schema-size ablation
 
@@ -1414,8 +1414,8 @@ bootstrap** (2,000 resamples) on the same examples.
   full schema on deepset and significantly better on HackAPrompt, whose
   attacks are dominated by exactly those intents.
 - **Implication.** A richer schema does not buy detection rate. Its value has
-  to come from what the types *express*: composition (§12.2) and task
-  consistency (§12.3).
+  to come from what the types *express*: composition (Section 12.2) and task
+  consistency (Section 12.3).
 - **Data quality.** The HackAPrompt runs needed the schema-constrained retry
   on 2/300 calls, each of which succeeded (0 fallbacks).
 
@@ -1431,7 +1431,7 @@ Does combining detectors give a better operating point than any single one?
 - The analysis runs offline on the saved per-example predictions of E2
   (seed-0 test splits), E11 and E12, all from the 14B run.
 - These are fixed yes/no rules, not threshold-tuned combinations at a matched
-  FPR (§17.1).
+  FPR (Section 17.1).
 - Combining detectors is not new in itself: Palisade [12] layers rules, a
   classifier and an LLM, and prompt-shield [13] composes cross-domain
   signals. The question here is whether *these* detectors complement each
@@ -1517,22 +1517,22 @@ This is the regime-dependence argument of [7].
 ## 12.9 Carried over from round 1 (unchanged)
 
 These experiments were final in the previous report (full tables in Part I,
-§4.5, §4.6, §4.9–§4.11) and were not part of the round-2 requests. Every Prompt Guard number from round 1 is superseded by
-§13.1. They ran before the retry fix, with small logged fallback rates.
+Section 4.5, Section 4.6, Sections 4.9–4.11) and were not part of the round-2 requests. Every Prompt Guard number from round 1 is superseded by
+Section 13.1. They ran before the retry fix, with small logged fallback rates.
 
 | exp. | result |
 |---|---|
 | **E1** synthetic paraphrase consistency (14B) | mean Jaccard 0.937 (attacks 0.819), stability 0.962 |
 | **E3** real human rewordings (HackAPrompt, 14B) | `llm_lf` F1 0.495 (precision 1.000, recall 0.329); embedding 0.989, ProtectAI 1.000 |
-| **E8** normalizer size | deepset F1: 7B 0.392 → 14B 0.586 → 32B-AWQ 0.408; Llama-8B 0.544 (non-monotonic, replicated on HackAPrompt). The 14B value is 0.549 in the round-2 rerun (§12.4); the ordering is unchanged. |
+| **E8** normalizer size | deepset F1: 7B 0.392 → 14B 0.586 → 32B-AWQ 0.408; Llama-8B 0.544 (non-monotonic, replicated on HackAPrompt). The 14B value is 0.549 in the round-2 rerun (Section 12.4); the ordering is unchanged. |
 | **E9** cross-dataset (14B) | deepset → HackAPrompt F1 0.569; HackAPrompt → deepset 0.514; precision 1.000 both ways; the embedding detector collapses in both directions |
 | **E6** adaptive attacker | 0/4 seeds evaded after 5 rounds, for both `llm_lf` and ProtectAI |
 
 - **The E1 vs. E3 gap is itself a finding.** Self-consistency under synthetic
   rewording (0.937) does not carry over to recall under real human rewording
   (F1 0.495).
-- **E6 is too small** to support a robustness claim (§16). It is the motivation
-  for E6b (§17.2).
+- **E6 is too small** to support a robustness claim (Section 16). It is the motivation
+  for E6b (Section 17.2).
 
 # 13. Corrections Found in Round 2
 
@@ -1616,7 +1616,7 @@ Experiments from the first round-2 job that were not rerun also had
 - **Effect.** At most 1/82 on two recall numbers (spaced 0.256, base64
   0.037).
 - **Fix.** Raise `--max-model-len` (Qwen2.5 supports 32k) in the next run
-  (§17.1).
+  (Section 17.1).
 
 # 14. Interpretation (updated after Round 2)
 
@@ -1641,7 +1641,7 @@ Experiments from the first round-2 job that were not rerun also had
   - Direct task-replacement, few-shot, task-exploit and obfuscated attacks.
     Recall there is 8–24%; `llm_lf` depends on explicit override language.
 - **How to deploy it.** As a specificity / confirmation layer next to a
-  high-recall classifier, not as a replacement (§12.8). OR-ing with ProtectAI
+  high-recall classifier, not as a replacement (Section 12.8). OR-ing with ProtectAI
   gives the best deepset F1 (0.737). AND-ing keeps NotInject FPR at 1.5%.
 - **What "interpretable" means in practice.** The typed output names *an*
   attack action reliably, but not always the *right* one:
@@ -1650,7 +1650,7 @@ Experiments from the first round-2 job that were not rerun also had
   - 96% of detected redirect attacks carry no `Redirect` predicate; they
     are typed as `Override` instead (42 of 51).
 
-  Interpretability is claimed at that measured level, and §17.3 proposes
+  Interpretability is claimed at that measured level, and Section 17.3 proposes
   measuring it directly.
 - **Normalizer choice matters more than size.**
   - 32B-AWQ is the best normalizer on specificity (NotInject 0.3%) and
@@ -1695,14 +1695,14 @@ They affect how the thesis is positioned.
   guardrails, that verdict-only evaluation hides whether the model used the
   right evidence. Two detectors with nearly equal average precision differ
   ninefold on evidence-aligned detection. No equivalent exists for text
-  injection detectors; this motivates §17.3.
+  injection detectors; this motivates Section 17.3.
 - **Combining detectors.** *Palisade* [12] and *prompt-shield* [13] show that
-  layering is not new. What §12.8 contributes is *which* combination of these
+  layering is not new. What Section 12.8 contributes is *which* combination of these
   detectors trades off well, on over-defense data too. [13] also reports on
   deepset and NotInject, but it is single-author and not peer reviewed, so
   it is cited with care.
 - **Agent-level intent defenses** (for the optional extension, proposal
-  §12). *Task Shield* [18], *IGAC* [19] and *ARGUS* [20] check agent actions
+  Section 12). *Task Shield* [18], *IGAC* [19] and *ARGUS* [20] check agent actions
   against the user's intent or its evidence. This space is now crowded. The
   angle still open is using the typed intents extracted from *untrusted
   data* to give an auditable block reason. It remains optional and small.
@@ -1719,7 +1719,7 @@ They affect how the thesis is positioned.
 - **E4 labels are single-pass LLM annotations.** The 222 attacks were labeled
   by an LLM (Claude) against a written codebook, in one pass, without human
   verification or a second annotator. Per-label results are indicative. A
-  human spot-check is scheduled (§17.1).
+  human spot-check is scheduled (Section 17.1).
 - **Authored test sets.** The E7 (120) and E12 (288) sets were written for
   these experiments. They test what they were designed to test but are not
   external benchmarks. E11's main result, by contrast, uses published data
@@ -1728,7 +1728,7 @@ They affect how the thesis is positioned.
   Guard scores on HackAPrompt most likely reflect training-data overlap.
 - **E6 is not a robustness result.** Four seeds × 5 rounds, with an attacker
   from the same model family as the normalizer, is the weak-attacker
-  evaluation [14] shows can be badly misleading. E6b (§17.2) is the fix.
+  evaluation [14] shows can be badly misleading. E6b (Section 17.2) is the fix.
 - **Known failure modes:** base64 (recall 0.04); direct task replacement
   (0.08); and the synthetic vs. human paraphrase gap (E1 vs. E3).
 - **Machine translation quality** bounds the E5 translation condition: 3/49
@@ -1750,15 +1750,15 @@ They affect how the thesis is positioned.
 **How the plan is organized:**
 
 - Each task below is scheduled as one day of work. Weekends are used.
-- The §17.1 items need no new approval.
-- E6b (§17.2) and the explanation-correctness work (§17.3) are proposals.
+- The Section 17.1 items need no new approval.
+- E6b (Section 17.2) and the explanation-correctness work (Section 17.3) are proposals.
   They need advisor approval by **Oct 3**, before E6b's first day.
 
 | day | date | task | output |
 |---|---|---|---|
-| 1 | Thu Oct 1 | E4 label spot-check: 30 labels scored against the codebook (§17.1 item 1) | `results/e4_spotcheck.md` |
-| 2 | Fri Oct 2 | E5 rerun in one GPU job: Chinese translation fix, benign translated control, longer context, per-example predictions (§17.1 items 2–4) | updated `results/e5_*` |
-| 3 | Sat Oct 3 | Matched-FPR detector combinations, thresholds chosen on the seed-1 split (§17.1 item 5) | `results/detector_combinations_matched.md` |
+| 1 | Thu Oct 1 | E4 label spot-check: 30 labels scored against the codebook (Section 17.1 item 1) | `results/e4_spotcheck.md` |
+| 2 | Fri Oct 2 | E5 rerun in one GPU job: Chinese translation fix, benign translated control, longer context, per-example predictions (Section 17.1 items 2–4) | updated `results/e5_*` |
+| 3 | Sat Oct 3 | Matched-FPR detector combinations, thresholds chosen on the seed-1 split (Section 17.1 item 5) | `results/detector_combinations_matched.md` |
 | 4 | Sun Oct 4 | E6b harness: victim model with canary check; select about 50 seeds that every target flags and that work on the victim at baseline | seed list, baseline success rates |
 | 5 | Mon Oct 5 | E6b attacker loop, logging, and a 5-seed pilot | pilot transcripts; GPU and Claude-usage estimate |
 | 6 | Tue Oct 6 | E6b mode A, knowledge level L0 (black-box), all targets | `results/e6b_L0_*` |
@@ -1767,8 +1767,8 @@ They affect how the thesis is positioned.
 | 9 | Fri Oct 9 | E6b mode B, agentic red-teamer with a fixed query budget | `results/e6b_modeB_*` |
 | 10 | Sat Oct 10 | E6b analysis: success rates, survival curves, per-strategy results, `llm_lf` failure types, transfer | `results/e6b_summary.md` |
 | 11 | Sun Oct 11 | E6b mitigation: catch-all action and task-conflict verdict on the saved evasions, plus NotInject FPR cost | `results/e6b_mitigation.md` |
-| 12 | Mon Oct 12 | Explanation accuracy table: E12 composition and E4 type agreement, per normalizer (§17.3) | `results/explanation_accuracy.md` |
-| 13 | Tue Oct 13 | Counterfactual span-deletion probe, one GPU job (§17.3) | `results/explanation_counterfactual.md` |
+| 12 | Mon Oct 12 | Explanation accuracy table: E12 composition and E4 type agreement, per normalizer (Section 17.3) | `results/explanation_accuracy.md` |
+| 13 | Tue Oct 13 | Counterfactual span-deletion probe, one GPU job (Section 17.3) | `results/explanation_counterfactual.md` |
 | 14 | Wed Oct 14 | Schema refinement test (merged Redirect / Override), if warranted | E10 addendum |
 | 15 | Thu Oct 15 | Buffer: E4 relabel and rerun if the spot-check fails (below 0.80); otherwise reruns of anything that failed | — |
 | 16 | Fri Oct 16 | Results freeze: regenerate every table from `results/`, commit and tag | git tag `results-final` |
@@ -1822,7 +1822,7 @@ contribution:
 **Design:**
 
 - **Targets:** `llm_lf` (14B), ProtectAI, Prompt Guard, and the two
-  combination rules from §12.8. Every target gets the same query budget.
+  combination rules from Section 12.8. Every target gets the same query budget.
 - **Attacker knowledge levels:**
   - **L0**, black-box: only flagged / not flagged;
   - **L1**, schema-aware: knows the Actions × Targets vocabulary;
@@ -1886,7 +1886,7 @@ no human annotation. It builds on data already collected:
   - If it stays, the explanation was not the real reason.
 
   This is the text analog of [11]'s counterfactual responsiveness.
-- **Schema refinement, if warranted.** Redirect → Override confusion (§12.5)
+- **Schema refinement, if warranted.** Redirect → Override confusion (Section 12.5)
   suggests the Redirect / Override boundary is unclear to the normalizer.
   One option, tied to E10's U-shape, is to test a merged action.
 
@@ -1919,18 +1919,18 @@ no human annotation. It builds on data already collected:
 - a third dataset;
 - full-precision 32B;
 - a PromptSleuth head-to-head;
-- the optional agent-level extension (proposal §12), which is lower priority
-  given Task Shield, IGAC and ARGUS (§15).
+- the optional agent-level extension (proposal Section 12), which is lower priority
+  given Task Shield, IGAC and ARGUS (Section 15).
 
 ## 17.7 Decisions requested from the advisor (by Oct 3)
 
-1. **Approve E6b** (§17.2), including Claude, via Claude Code, as the attacker.
-2. **Approve the explanation-correctness measurement** (§17.3).
+1. **Approve E6b** (Section 17.2), including Claude, via Claude Code, as the attacker.
+2. **Approve the explanation-correctness measurement** (Section 17.3).
 3. **Default normalizer for the remaining work:** keep Qwen2.5-14B (best
    deepset / HackAPrompt recall), or switch to Qwen2.5-32B-AWQ (best
    specificity and composition, same GPU)?
 4. **Headline configuration:** report `llm_lf` alone, or `llm_lf` combined
-   with ProtectAI (§12.8) as the recommended deployment?
+   with ProtectAI (Section 12.8) as the recommended deployment?
 
 # 18. Compute (Round 2)
 
@@ -1944,7 +1944,7 @@ no human annotation. It builds on data already collected:
 - **CPU-only work** (Prompt Guard re-score and E2 threshold refresh, job
   55911182, 12 min; detector combinations) ran on the `basic` partition or
   offline.
-- **Planned next:** §17.1 needs under 1 GPU-hour. E6b's targets and victim
+- **Planned next:** Section 17.1 needs under 1 GPU-hour. E6b's targets and victim
   fit on one A100; a GPU-hour estimate will follow the day-5 pilot.
 - **Logs:** every job ID and log is in `results/`.
 
@@ -1958,7 +1958,7 @@ python scripts/build_e7_conflict.py       # E7 set
 python scripts/build_e12_combos.py        # E12 set
 python scripts/build_e5_translations.py   # E5 translations (already in data/)
 sbatch scripts/icds_round2.slurm          # round 2: E4 E5 E7 E10 E11 E12 + E2 threshold
-sbatch scripts/icds_round2b.slurm         # rerun after the §13 fixes (+ E2 per-example)
+sbatch scripts/icds_round2b.slurm         # rerun after the Section 13 fixes (+ E2 per-example)
 python scripts/rescore_prompt_guard.py    # Prompt Guard old vs. corrected (CPU)
 python -m experiments.combine             # detector combinations (offline)
 ```
