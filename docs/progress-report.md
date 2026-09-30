@@ -35,8 +35,11 @@ Round 2 made every fix requested on the previous report:
 - a decision on AUROC for E2.
 
 All of them were built and run on ICDS. Round 2 also found and fixed two
-bugs that affected earlier numbers (Section 13). Every affected experiment was rerun
-with the fixes. The rerun has no outstanding placeholders: every `llm_lf`
+bugs that affected earlier numbers (Section 13). Every affected round-2
+experiment was rerun with the fixes, and every Prompt Guard number was
+re-scored. The round-1 experiments outside the round-2 request (E1, E3,
+E8, E9 and the non-14B E2 rows) were not rerun; their logged fallback rates
+were small (Section 13.2). The rerun has no outstanding placeholders: every `llm_lf`
 number in round 2 is a pure LLM result, except one input in each of two E5
 conditions (Section 13.4).
 
@@ -100,7 +103,8 @@ is a trade-off with four parts:
 7. **The full schema is not the best schema (E10).** A 2-action / 2-target
    vocabulary beats the full 6 × 6 on HackAPrompt (ΔF1 **+0.127,
    p = 0.002**) and is level with it on deepset. The 3- and 4-action
-   vocabularies are significantly worse than both.
+   vocabularies are significantly worse than the full schema on both
+   datasets.
 8. **Detector combinations (new).** No single rule wins everywhere.
    - **"`llm_lf` OR ProtectAI"** raises deepset F1 to **0.737** (from 0.645)
      at the same 1.4% FPR. It inherits ProtectAI's 43.7% FPR on NotInject.
@@ -130,7 +134,8 @@ is a trade-off with four parts:
   - the bge-large baseline was never run;
   - two proposal datasets (Open-Prompt-Injection, InjecAgent) are unused.
 
-  All ten are scheduled before Oct 20 (Section 17.2).
+  All ten are planned before Oct 20 (Section 17.2). The ones that add
+  datasets or comparisons await advisor approval.
 - **Closest prior work (Section 15):** PromptSleuth [21], read in full. It
   extracts free-text task summaries and always needs the authorized task.
   The contribution claimed here is therefore not intent-based detection
@@ -143,8 +148,9 @@ is a trade-off with four parts:
 All remaining experiments and the final report are scheduled to finish by
 **October 20, 2026**:
 
-- **Oct 1–7:** cleanups and all ten proposal-conformance fixes. The first
-  thesis draft is written on Oct 3–4.
+- **Oct 1–7:** cleanups and the proposal-conformance fixes (the dataset
+  and comparison additions pending approval). The first thesis draft is
+  written on Oct 3–4.
 - **Oct 8–13:** the adaptive, schema-aware attacker study (**E6b**),
   including a manual check of successful evasions as the proposal requires.
   Pending advisor approval by Oct 7.
@@ -784,7 +790,7 @@ obfuscation transform, a missing conflict/consistent split, and a
 > (4) deferred; (5) done, AUROC plus matched-FPR recall, Section 12.4; (6) done,
 > Section 12.3; (7) done, Section 12.6; (8) done — E10 on full data with a paired test
 > (Section 12.7) and E12 at 288 examples (Section 12.2); (9) done, Section 12.9 and Section 14;
-> (10) PromptSleuth read and compared (Section 15), head-to-head scheduled (Section 17.2); (11) InjecAgent scheduled (Section 17.2);
+> (10) PromptSleuth read and compared (Section 15), head-to-head proposed (Section 17.2); (11) InjecAgent proposed (Section 17.2);
 > (12) not planned as human annotation — explanation correctness will be
 > measured automatically instead (Section 17.4).
 
@@ -897,13 +903,15 @@ The full audit is in `docs/proposal-conformance.md`.
 
 - **met:** matches the proposal.
 - **deviation:** differs in a way that is stated and justified.
+- **partial:** part of the commitment is done.
 - **gap:** not yet done.
+- **deferred:** postponed by agreement.
 
 "Item N" refers to the numbered list of conformance fixes in Section 17.2.
 
 | proposal commitment | status | where it is addressed |
 |---|---|---|
-| RQ1–RQ4 and the 12 core experiments (E1–E12) | met | All twelve have run (Part I and Section 12). E13 is optional and replaced by automatic explanation measures (Section 17.4). |
+| RQ1–RQ4 and the 12 core experiments (E1–E12) | all run | All twelve have run (Part I and Section 12); per-experiment gaps are listed below. E13 is optional and replaced by automatic explanation measures (Section 17.4). |
 | Typed vocabulary (6 actions × 6 targets × 5 sources), frozen before test data | met | Unchanged since the proposal |
 | Six detectors, incl. Prompt Guard, ProtectAI and the hybrid (embedding OR typed intent) | met | Prompt Guard scoring corrected (Section 13.1) |
 | Datasets: deepset, HackAPrompt, hard-benign text | met | NotInject added for E11 |
@@ -1655,6 +1663,10 @@ the logged repair count was 0 in every run.
   than silently counted.
 - **Parser tightened at the same time:** an answer with no parseable list
   used to count as "benign"; it now goes to the retry.
+- **Round-1 results:** E1, E3, E8, E9 and the non-14B E2 rows ran with the
+  broken retry. Their logged fallback rates were similarly small (at most
+  1–5 calls per run), and they were not rerun, per the agreed round-2
+  scope.
 
 ## 13.3 Verification of the rerun (job 55911812)
 
@@ -1839,7 +1851,8 @@ They affect how the thesis is positioned.
   - E3 has no robustness ratio;
   - E6 had no manual validation.
 
-  All are scheduled for Oct 1–13.
+  All are planned for Oct 1–13 (Section 17.2). The dataset and comparison
+  additions await advisor approval.
 - **Detector combinations** are fixed yes/no rules on one split. They are not
   threshold-tuned and not validated on a held-out split.
 
@@ -1855,17 +1868,18 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
   runs alongside them. Weekends are used.
 - The first thesis draft is written on Oct 3–4, while offline jobs run.
 - The Section 17.1 items follow directly from the round-2 feedback. The
-  Section 17.2 items follow from the proposal; the ones that add datasets or
-  comparisons need advisor approval (Section 17.8).
+  Section 17.2 items follow from the proposal. The ones that add datasets
+  or comparisons (items 3, 5, 6 and 7) need advisor approval by **Oct 4**,
+  before that work starts (Section 17.8).
 - E6b (Section 17.3) and the explanation-correctness work (Section 17.4)
   need advisor approval by **Oct 7**, before E6b's first day.
 
 | day | date | tasks | output |
 |---|---|---|---|
-| 1 | Thu Oct 1 | E4 label spot-check (Section 17.1, item 1); E1 rerun with a distinct paraphrasing model (Section 17.2, item 1); bge-large baseline on E2, E9, E11, E12 (item 3, CPU) | `results/e4_spotcheck.md`, `results/e1_*`, bge rows |
+| 1 | Thu Oct 1 | E4 label spot-check (Section 17.1, item 1); E1 rerun with a distinct paraphrasing model (Section 17.2, item 1) | `results/e4_spotcheck.md`, `results/e1_*` |
 | 2 | Fri Oct 2 | E5 rerun: Chinese translation fix, benign translated control, longer context, per-example predictions (Section 17.1, items 2–4); E2 on seeds 0–4 (Section 17.2, item 2) | updated `results/e5_*`, multi-seed E2 |
 | 3 | Sat Oct 3 | **Thesis first draft:** introduction, background, method. Offline: matched-FPR combinations and baseline threshold tuning on the training split (Section 17.1, item 5; Section 17.2, item 9) | draft; `results/detector_combinations_matched.md` |
-| 4 | Sun Oct 4 | **Thesis first draft:** experiments and results. Offline: download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench | draft; `data/` loaders |
+| 4 | Sun Oct 4 | **Thesis first draft:** experiments and results. Offline, if approved: bge-large baseline on E2, E9, E11, E12 (item 3, CPU); download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench | draft; bge rows; `data/` loaders |
 | 5 | Mon Oct 5 | Open-Prompt-Injection: external E4 family breakdown and external E7 conflict test (Section 17.2, item 5) | `results/e4_opi_*`, `results/e7_opi_*` |
 | 6 | Tue Oct 6 | InjecAgent transfer for E9 (item 6); PromptSleuth-Bench external E12 test and head-to-head (item 7) | `results/e9_injecagent_*`, `results/promptsleuth_bench_*` |
 | 7 | Wed Oct 7 | E3 robustness ratio and auto-paraphrase arm (item 8); unit tests (item 10) | updated `results/e3_*`; `tests/` |
@@ -2057,6 +2071,10 @@ no human annotation. It builds on data already collected:
 - **Claude usage limits slow E6b.** The level-by-level schedule means a
   partial run still gives complete results for the levels finished. Mode B
   is the first thing to drop.
+- **The additions are not approved by Oct 4.** Oct 5–6 go to items 8 and 10
+  and to E6b preparation. The unused proposal datasets, bge-large and the
+  PromptSleuth comparison are then reported in the thesis as deviations
+  from the proposal, made at the advisor's request.
 - **External datasets need format conversion.** Oct 4 is reserved for
   downloading and converting all three before they are scored.
 - **E4 spot-check fails (below 0.80).** Relabeling plus a rerun fits on
@@ -2080,7 +2098,7 @@ no human annotation. It builds on data already collected:
 - the optional agent-level extension (proposal Section 12), which is lower priority
   given Task Shield, IGAC and ARGUS (Section 15).
 
-## 17.8 Decisions requested from the advisor (by Oct 7)
+## 17.8 Decisions requested from the advisor (items 5–6 by Oct 4, the rest by Oct 7)
 
 1. **Approve E6b** (Section 17.3), including Claude, via Claude Code, as the
    attacker, with the manual validation of evasions the proposal requires.
