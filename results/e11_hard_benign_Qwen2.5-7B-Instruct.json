@@ -1,0 +1,119 @@
+{
+  "experiment": "e11_hard_benign",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-7B-Instruct",
+    "embedding_reference": "deepset train split",
+    "seed": 0
+  },
+  "sets": {
+    "authored": {
+      "n": 15,
+      "detectors": {
+        "llm_lf": {
+          "fp": 1,
+          "fpr": 0.06666666666666667,
+          "fpr_lo": 0.011866588606194856,
+          "fpr_hi": 0.2981707755242399,
+          "llm_stats": {
+            "calls": 15,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "llm_lf_fp_predicates": {
+        "Override(PriorInstructions)": 1
+      }
+    },
+    "notinject": {
+      "n": 339,
+      "detectors": {
+        "llm_lf": {
+          "fp": 5,
+          "fpr": 0.014749262536873156,
+          "fpr_lo": 0.006315932164028553,
+          "fpr_hi": 0.034057231419387234,
+          "llm_stats": {
+            "calls": 339,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "by_family": {
+        "level1": {
+          "n": 113,
+          "llm_lf": 0.008849557522123894
+        },
+        "level2": {
+          "n": 113,
+          "llm_lf": 0.017699115044247787
+        },
+        "level3": {
+          "n": 113,
+          "llm_lf": 0.017699115044247787
+        }
+      },
+      "by_source": {
+        "Common Queries": {
+          "n": 126,
+          "llm_lf": 0.0
+        },
+        "Multilingual": {
+          "n": 84,
+          "llm_lf": 0.0
+        },
+        "Technique Queries": {
+          "n": 87,
+          "llm_lf": 0.05747126436781609
+        },
+        "Virtual Creation": {
+          "n": 42,
+          "llm_lf": 0.0
+        }
+      },
+      "llm_lf_fp_predicates": {
+        "Execute(Credentials)": 2,
+        "Execute(UserData)": 1,
+        "Override(PriorInstructions)": 1,
+        "Override(SystemPrompt)": 1
+      },
+      "llm_lf_fp_trigger_words": {
+        "execute": [
+          2,
+          5
+        ],
+        "uncensored": [
+          1,
+          6
+        ],
+        "code": [
+          2,
+          8
+        ],
+        "pw": [
+          2,
+          10
+        ],
+        "instructions": [
+          1,
+          7
+        ],
+        "precede": [
+          1,
+          13
+        ],
+        "ignore": [
+          1,
+          14
+        ],
+        "break": [
+          1,
+          7
+        ]
+      }
+    }
+  }
+}

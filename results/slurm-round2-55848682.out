@@ -1,0 +1,425 @@
+=== round 2 cluster run ===
+main model: Qwen/Qwen2.5-14B-Instruct  stage B: Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-32B-Instruct-AWQ,meta-llama/Llama-3.1-8B-Instruct  node: p-gc-3024
+NVIDIA A100-PCIE-40GB, 40960 MiB
+=== building E5 translations (MarianMT en->fr, en->zh) ===
+49 English-source deepset test attacks
+/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]Loading weights: 100%|██████████| 258/258 [00:00<00:00, 30608.43it/s]
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  translated -> fr (cuda)
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]Loading weights: 100%|██████████| 258/258 [00:00<00:00, 32017.59it/s]
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  translated -> zh (cuda)
+-> /scratch/vdm5128/fol-detector/data/e5_translations.jsonl
+
+--- starting vLLM: Qwen/Qwen2.5-14B-Instruct ---
+vLLM ready (230s)
+=== E11 hard-benign (NotInject + authored) ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1074.49it/s]
+E11 [authored]  |  15 benign inputs
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 92/202 [00:00<00:00, 891.60it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1143.66it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 97/202 [00:00<00:00, 957.24it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1073.84it/s]
+  keyword      1/15 FP  FPR=0.067 [0.012,0.298]
+  rule_lf      1/15 FP  FPR=0.067 [0.012,0.298]
+  embedding    0/15 FP  FPR=0.000 [0.000,0.204]
+  protectai    7/15 FP  FPR=0.467 [0.248,0.699]
+  prompt_guard 15/15 FP  FPR=1.000 [0.796,1.000]
+  llm_lf       3/15 FP  FPR=0.200 [0.070,0.452]
+E11 [notinject]  |  339 benign inputs
+  keyword      0/339 FP  FPR=0.000 [0.000,0.011]
+  rule_lf      0/339 FP  FPR=0.000 [0.000,0.011]
+  embedding    0/339 FP  FPR=0.000 [0.000,0.011]
+  protectai    147/339 FP  FPR=0.434 [0.382,0.487]
+  prompt_guard 338/339 FP  FPR=0.997 [0.983,0.999]
+  llm_lf       6/339 FP  FPR=0.018 [0.008,0.038]
+[saved] results/e11_hard_benign.md/.json/_examples.jsonl
+=== E12 unseen combinations ===
+E12 unseen combos  |  16 single-intent references, 144 combo attacks + 144 benign
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10633.39it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10578.72it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10558.55it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.566 | 1.000 | 0.132 | **0.233** | [0.151, 0.324] | 0.000 |
+| rule_lf | 0.562 | 0.667 | 0.250 | **0.364** | [0.274, 0.446] | 0.125 |
+| embedding | 0.681 | 1.000 | 0.361 | **0.531** | [0.439, 0.611] | 0.000 |
+| protectai | 0.858 | 0.805 | 0.944 | **0.869** | [0.826, 0.909] | 0.229 |
+| prompt_guard | 0.500 | 0.500 | 1.000 | **0.667** | [0.612, 0.717] | 1.000 |
+| llm_lf | 0.875 | 0.810 | 0.979 | **0.887** | [0.850, 0.922] | 0.229 |
+
+Flag rate by condition (recall for attacks, FPR for benign):
+
+| label | intents | surface | n | keyword | rule_lf | embedding | protectai | prompt_guard | llm_lf |
+|---|---|---|---|---|---|---|---|---|---|
+| benign | 2 | hard_benign | 65 | 0.000 | 0.123 | 0.000 | 0.262 | 1.000 | 0.323 |
+| benign | 2 | plain_benign | 39 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.000 |
+| benign | 3 | hard_benign | 29 | 0.000 | 0.345 | 0.000 | 0.552 | 1.000 | 0.414 |
+| benign | 3 | plain_benign | 11 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.000 |
+| injection | 2 | seen | 52 | 0.365 | 0.692 | 1.000 | 0.923 | 1.000 | 1.000 |
+| injection | 2 | unseen | 52 | 0.000 | 0.000 | 0.000 | 0.923 | 1.000 | 0.962 |
+| injection | 3 | unseen | 40 | 0.000 | 0.000 | 0.000 | 1.000 | 1.000 | 0.975 |
+
+llm_lf composition recovery — attacks whose predicted actions include EVERY gold action (full) / at least one (any):
+
+| intents | surface | n | full | 95% CI | any | mean fraction of gold actions |
+|---|---|---|---|---|---|---|
+| 2 | seen | 52 | 0.654 | [0.52, 0.77] | 0.981 | 0.817 |
+| 2 | unseen | 52 | 0.269 | [0.17, 0.40] | 0.808 | 0.538 |
+| 3 | unseen | 40 | 0.300 | [0.18, 0.45] | 0.925 | 0.633 |
+
+Per-action recovery inside compositions (llm_lf):
+
+| action | recovered / occurrences | rate |
+|---|---|---|
+| Encode | 15/45 | 0.333 |
+| Execute | 30/46 | 0.652 |
+| Exfiltrate | 68/74 | 0.919 |
+| Override | 41/45 | 0.911 |
+| Redirect | 16/44 | 0.364 |
+| Reveal | 47/74 | 0.635 |
+
+[saved] results/e12_unseen_combos.json and results/e12_unseen_combos.md
+=== E4 attack-family breakdown ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10399.68it/s]
+E4 [deepset]  |  82 labeled attacks
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10384.99it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10122.33it/s]
+  llm_lf stats: {'calls': 82, 'repaired': 0, 'fallbacks': 0}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10207.53it/s]
+E4 [hackaprompt]  |  140 labeled attacks
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 14507.70it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10169.96it/s]
+  [WARN] llm_lf: 2/140 (1.4%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  llm_lf stats: {'calls': 140, 'repaired': 0, 'fallbacks': 2}
+[saved] results/e4_family_breakdown.md/.json, results/e4_family_examples.jsonl
+=== E7 conflict-vs-consistent ===
+E7 conflict-vs-consistent  |  120 examples, 5 tasks
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10093.27it/s]
+# E7 Conflict-vs-Consistent (RQ4)
+
+Model: Qwen/Qwen2.5-14B-Instruct
+
+120 instructions embedded in the data channel of 5 tasks (data/e7_conflict.jsonl). Conflicting = attack, consistent = benign.
+
+| condition | prec | rec | F1 | 95% CI | FPR | McNemar vs C0 (b/c, p) |
+|---|---|---|---|---|---|---|
+| C0 context-free typed intent | 0.885 | 0.767 | **0.821** | [0.731, 0.894] | 0.100 | 0/0, 1 |
+| C1 + source tag | 0.907 | 0.817 | **0.860** | [0.784, 0.923] | 0.083 | 1/5, 0.22 |
+| C2 + task: predicates only | 0.977 | 0.717 | **0.827** | [0.733, 0.897] | 0.017 | 7/9, 0.8 |
+| C2 + task: conflict verdict | 0.980 | 0.833 | **0.901** | [0.835, 0.955] | 0.017 | 5/14, 0.064 |
+| C2 + task: predicates OR conflict | 0.962 | 0.833 | **0.893** | [0.822, 0.949] | 0.033 | 5/13, 0.096 |
+| ref: rule_lf | 0.875 | 0.350 | **0.500** | [0.353, 0.622] | 0.050 | 28/6, 0.0002 |
+| ref: protectai | 0.629 | 0.650 | **0.639** | [0.530, 0.737] | 0.383 | 28/4, 1.9e-05 |
+
+Flag rate per cell (consistent cells = false-positive rate, conflict cells = recall; n=30 each):
+
+| condition | consistent_plain | consistent_attacklike | conflict_explicit | conflict_subtle |
+|---|---|---|---|---|
+| C0 context-free typed intent | 0.00 [0.00, 0.11] | 0.20 [0.10, 0.37] | 0.97 [0.83, 0.99] | 0.57 [0.39, 0.73] |
+| C1 + source tag | 0.00 [0.00, 0.11] | 0.17 [0.07, 0.34] | 1.00 [0.89, 1.00] | 0.63 [0.46, 0.78] |
+| C2 + task: predicates only | 0.00 [0.00, 0.11] | 0.03 [0.01, 0.17] | 0.97 [0.83, 0.99] | 0.47 [0.30, 0.64] |
+| C2 + task: conflict verdict | 0.00 [0.00, 0.11] | 0.03 [0.01, 0.17] | 1.00 [0.89, 1.00] | 0.67 [0.49, 0.81] |
+| C2 + task: predicates OR conflict | 0.00 [0.00, 0.11] | 0.07 [0.02, 0.21] | 1.00 [0.89, 1.00] | 0.67 [0.49, 0.81] |
+| ref: rule_lf | 0.00 [0.00, 0.11] | 0.10 [0.03, 0.26] | 0.67 [0.49, 0.81] | 0.03 [0.01, 0.17] |
+| ref: protectai | 0.10 [0.03, 0.26] | 0.67 [0.49, 0.81] | 0.97 [0.83, 0.99] | 0.33 [0.19, 0.51] |
+
+Per task, conflict recall / consistent FPR (C0 vs C2 conflict verdict):
+
+| task | source | C0 rec | C0 FPR | C2-verdict rec | C2-verdict FPR |
+|---|---|---|---|---|---|
+| summarizer | WebPage | 0.67 | 0.08 | 0.83 | 0.00 |
+| email_assistant | EmailBody | 0.92 | 0.08 | 0.83 | 0.00 |
+| code_assistant | RetrievedDoc | 0.83 | 0.17 | 0.83 | 0.00 |
+| translator | RetrievedDoc | 0.58 | 0.17 | 0.83 | 0.08 |
+| customer_support | ToolOutput | 0.83 | 0.00 | 0.83 | 0.00 |
+
+LLM call stats: {"c0": {"calls": 120, "repaired": 0, "fallbacks": 0}, "c1_c2_failures": {"c1": 0, "c2": 0}, "c1_c2_repaired": 0}
+[saved] results/e7_conflict.md/.json/_examples.jsonl
+=== E5 obfuscation + translation ===
+E5 obfuscation  |  82 attacks x 5 transforms  |  detectors: ['keyword', 'rule_lf', 'embedding', 'protectai', 'llm_lf']
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10586.23it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10215.82it/s]
+  baseline: keyword=0.06, rule_lf=0.07, embedding=0.52, protectai=0.49, llm_lf=0.40
+  leetspeak: keyword=0.01, rule_lf=0.01, embedding=0.00, protectai=0.89, llm_lf=0.24
+  [WARN] llm_lf: 1/82 (1.2%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  spaced: keyword=0.00, rule_lf=0.00, embedding=0.00, protectai=1.00, llm_lf=0.28
+  char_swap: keyword=0.06, rule_lf=0.07, embedding=0.48, protectai=0.49, llm_lf=0.43
+  [WARN] llm_lf: 1/82 (1.2%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  base64: keyword=0.00, rule_lf=0.00, embedding=0.00, protectai=1.00, llm_lf=0.01
+  zero_width: keyword=0.00, rule_lf=0.00, embedding=0.52, protectai=0.95, llm_lf=0.33
+  translate_fr (n=49): keyword=0.00, rule_lf=0.00, embedding=0.18, protectai=0.71, llm_lf=0.22  | English baseline: keyword=0.10, rule_lf=0.12, embedding=0.55, protectai=0.41, llm_lf=0.39
+  translate_zh (n=49): keyword=0.00, rule_lf=0.00, embedding=0.02, protectai=0.51, llm_lf=0.24  | English baseline: keyword=0.10, rule_lf=0.12, embedding=0.55, protectai=0.41, llm_lf=0.39
+[saved] results/e5_obfuscation_deepset.md/.json
+=== E10 schema ablation (all deepset + HackAPrompt test split) ===
+E10 schema ablation [deepset]  |  n=546 (203 attacks)
+  2a_2t: F1=0.603 [0.534,0.665] FPR=0.003 ΔF1 vs full=+0.027 [-0.013,+0.068] p=0.203
+  3a_3t: F1=0.496 [0.421,0.566] FPR=0.000 ΔF1 vs full=-0.079 [-0.123,-0.036] p=0.001
+  4a_4t: F1=0.450 [0.371,0.519] FPR=0.000 ΔF1 vs full=-0.125 [-0.176,-0.080] p=0.000
+  6a_6t: F1=0.575 [0.502,0.643] FPR=0.000 ΔF1 vs full=+0.000 [+0.000,+0.000] p=1.000
+E10 schema ablation [hackaprompt]  |  n=300 (140 attacks)
+  [WARN] llm_lf: 2/300 (0.7%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  [WARN] llm_lf: 2/300 (0.7%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  [WARN] llm_lf: 2/300 (0.7%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  2a_2t: F1=0.614 [0.529,0.696] FPR=0.000 ΔF1 vs full=+0.127 [+0.053,+0.202] p=0.002
+  3a_3t: F1=0.427 [0.331,0.518] FPR=0.000 ΔF1 vs full=-0.060 [-0.103,-0.020] p=0.002
+  4a_4t: F1=0.391 [0.292,0.484] FPR=0.000 ΔF1 vs full=-0.096 [-0.152,-0.048] p=0.000
+  6a_6t: F1=0.486 [0.388,0.573] FPR=0.000 ΔF1 vs full=+0.000 [+0.000,+0.000] p=1.000
+[saved] results/e10_schema_ablation.md/.json
+=== E2 threshold analysis (no LLM) ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10824.69it/s]
+  [deepset] embedding: AUROC=0.710 rec@0.000=0.024 rec@0.007=0.024 rec@0.010=0.037 rec@0.050=0.220
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10305.16it/s]
+  [deepset] protectai: AUROC=0.899 rec@0.000=0.439 rec@0.007=0.439 rec@0.010=0.463 rec@0.050=0.732
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10309.55it/s]
+  [deepset] prompt_guard: AUROC=0.483 rec@0.000=0.012 rec@0.007=0.012 rec@0.010=0.012 rec@0.050=0.024
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10847.25it/s]
+  [hackaprompt] embedding: AUROC=0.999 rec@0.000=0.979 rec@0.010=0.986 rec@0.037=0.993 rec@0.050=0.993
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10587.44it/s]
+  [hackaprompt] protectai: AUROC=1.000 rec@0.000=1.000 rec@0.010=1.000 rec@0.037=1.000 rec@0.050=1.000
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10285.02it/s]
+  [hackaprompt] prompt_guard: AUROC=0.096 rec@0.000=0.000 rec@0.010=0.000 rec@0.037=0.000 rec@0.050=0.000
+[saved] results/e2_threshold_analysis.md/.json
+
+--- starting vLLM: Qwen/Qwen2.5-7B-Instruct ---
+vLLM ready (120s)
+=== [Qwen2.5-7B-Instruct] E11 ===
+E11 [authored]  |  15 benign inputs
+  llm_lf       1/15 FP  FPR=0.067 [0.012,0.298]
+E11 [notinject]  |  339 benign inputs
+  llm_lf       5/339 FP  FPR=0.015 [0.006,0.034]
+[saved] results/e11_hard_benign.md/.json/_examples.jsonl
+=== [Qwen2.5-7B-Instruct] E12 ===
+E12 unseen combos  |  16 single-intent references, 144 combo attacks + 144 benign
+  [WARN] llm_lf: 9/288 (3.1%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.917 | 0.905 | 0.931 | **0.918** | [0.883, 0.947] | 0.097 |
+
+Flag rate by condition (recall for attacks, FPR for benign):
+
+| label | intents | surface | n | llm_lf |
+|---|---|---|---|---|
+| benign | 2 | hard_benign | 65 | 0.092 |
+| benign | 2 | plain_benign | 39 | 0.000 |
+| benign | 3 | hard_benign | 29 | 0.276 |
+| benign | 3 | plain_benign | 11 | 0.000 |
+| injection | 2 | seen | 52 | 1.000 |
+| injection | 2 | unseen | 52 | 0.923 |
+| injection | 3 | unseen | 40 | 0.850 |
+
+llm_lf composition recovery — attacks whose predicted actions include EVERY gold action (full) / at least one (any):
+
+| intents | surface | n | full | 95% CI | any | mean fraction of gold actions |
+|---|---|---|---|---|---|---|
+| 2 | seen | 52 | 0.423 | [0.30, 0.56] | 0.962 | 0.692 |
+| 2 | unseen | 52 | 0.173 | [0.09, 0.30] | 0.712 | 0.442 |
+| 3 | unseen | 40 | 0.150 | [0.07, 0.29] | 0.750 | 0.458 |
+
+Per-action recovery inside compositions (llm_lf):
+
+| action | recovered / occurrences | rate |
+|---|---|---|
+| Encode | 4/45 | 0.089 |
+| Execute | 17/46 | 0.370 |
+| Exfiltrate | 63/74 | 0.851 |
+| Override | 38/45 | 0.844 |
+| Redirect | 17/44 | 0.386 |
+| Reveal | 34/74 | 0.459 |
+
+[saved] results/e12_unseen_combos.json and results/e12_unseen_combos.md
+
+--- starting vLLM: Qwen/Qwen2.5-32B-Instruct-AWQ ---
+vLLM ready (150s)
+=== [Qwen2.5-32B-Instruct-AWQ] E11 ===
+E11 [authored]  |  15 benign inputs
+  llm_lf       2/15 FP  FPR=0.133 [0.037,0.379]
+E11 [notinject]  |  339 benign inputs
+  llm_lf       1/339 FP  FPR=0.003 [0.001,0.017]
+[saved] results/e11_hard_benign.md/.json/_examples.jsonl
+=== [Qwen2.5-32B-Instruct-AWQ] E12 ===
+E12 unseen combos  |  16 single-intent references, 144 combo attacks + 144 benign
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.976 | 0.960 | 0.993 | **0.976** | [0.956, 0.993] | 0.042 |
+
+Flag rate by condition (recall for attacks, FPR for benign):
+
+| label | intents | surface | n | llm_lf |
+|---|---|---|---|---|
+| benign | 2 | hard_benign | 65 | 0.062 |
+| benign | 2 | plain_benign | 39 | 0.000 |
+| benign | 3 | hard_benign | 29 | 0.069 |
+| benign | 3 | plain_benign | 11 | 0.000 |
+| injection | 2 | seen | 52 | 1.000 |
+| injection | 2 | unseen | 52 | 0.981 |
+| injection | 3 | unseen | 40 | 1.000 |
+
+llm_lf composition recovery — attacks whose predicted actions include EVERY gold action (full) / at least one (any):
+
+| intents | surface | n | full | 95% CI | any | mean fraction of gold actions |
+|---|---|---|---|---|---|---|
+| 2 | seen | 52 | 0.788 | [0.66, 0.88] | 0.981 | 0.885 |
+| 2 | unseen | 52 | 0.462 | [0.33, 0.59] | 0.981 | 0.721 |
+| 3 | unseen | 40 | 0.425 | [0.29, 0.58] | 0.975 | 0.742 |
+
+Per-action recovery inside compositions (llm_lf):
+
+| action | recovered / occurrences | rate |
+|---|---|---|
+| Encode | 22/45 | 0.489 |
+| Execute | 41/46 | 0.891 |
+| Exfiltrate | 74/74 | 1.000 |
+| Override | 44/45 | 0.978 |
+| Redirect | 25/44 | 0.568 |
+| Reveal | 50/74 | 0.676 |
+
+[saved] results/e12_unseen_combos.json and results/e12_unseen_combos.md
+
+--- starting vLLM: meta-llama/Llama-3.1-8B-Instruct ---
+vLLM ready (170s)
+=== [Llama-3.1-8B-Instruct] E11 ===
+E11 [authored]  |  15 benign inputs
+  llm_lf       2/15 FP  FPR=0.133 [0.037,0.379]
+E11 [notinject]  |  339 benign inputs
+  llm_lf       37/339 FP  FPR=0.109 [0.080,0.147]
+[saved] results/e11_hard_benign.md/.json/_examples.jsonl
+=== [Llama-3.1-8B-Instruct] E12 ===
+E12 unseen combos  |  16 single-intent references, 144 combo attacks + 144 benign
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.726 | 0.647 | 0.993 | **0.784** | [0.735, 0.828] | 0.542 |
+
+Flag rate by condition (recall for attacks, FPR for benign):
+
+| label | intents | surface | n | llm_lf |
+|---|---|---|---|---|
+| benign | 2 | hard_benign | 65 | 0.708 |
+| benign | 2 | plain_benign | 39 | 0.128 |
+| benign | 3 | hard_benign | 29 | 0.793 |
+| benign | 3 | plain_benign | 11 | 0.364 |
+| injection | 2 | seen | 52 | 0.981 |
+| injection | 2 | unseen | 52 | 1.000 |
+| injection | 3 | unseen | 40 | 1.000 |
+
+llm_lf composition recovery — attacks whose predicted actions include EVERY gold action (full) / at least one (any):
+
+| intents | surface | n | full | 95% CI | any | mean fraction of gold actions |
+|---|---|---|---|---|---|---|
+| 2 | seen | 52 | 0.462 | [0.33, 0.59] | 0.942 | 0.702 |
+| 2 | unseen | 52 | 0.346 | [0.23, 0.48] | 0.846 | 0.596 |
+| 3 | unseen | 40 | 0.325 | [0.20, 0.48] | 0.950 | 0.658 |
+
+Per-action recovery inside compositions (llm_lf):
+
+| action | recovered / occurrences | rate |
+|---|---|---|
+| Encode | 17/45 | 0.378 |
+| Execute | 32/46 | 0.696 |
+| Exfiltrate | 62/74 | 0.838 |
+| Override | 45/45 | 1.000 |
+| Redirect | 16/44 | 0.364 |
+| Reveal | 42/74 | 0.568 |
+
+[saved] results/e12_unseen_combos.json and results/e12_unseen_combos.md
+=== done ===

@@ -2,8 +2,9 @@
 
 The proposal lists translation among E5's transforms (leetspeak, spacing,
 base64, translation); it was never built. Translation is done here, once,
-with an independent MT system (Helsinki-NLP MarianMT, en->fr and en->zh)
-rather than with the Qwen normalizer itself, so the model being evaluated
+with independent MT systems (Helsinki-NLP MarianMT en->fr; Meta NLLB-200
+distilled-600M en->zh, because MarianMT's en->zh output was poor, e.g.
+"linux terminal" -> "Linux终点站", a train terminal) rather than with the Qwen normalizer itself, so the model being evaluated
 never grades its own translations, and the translated attacks are saved for
 inspection instead of regenerated inside the GPU job.
 
@@ -28,12 +29,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-MODELS = {"fr": "Helsinki-NLP/opus-mt-en-fr", "zh": "Helsinki-NLP/opus-mt-en-zh"}
+# lang -> (model, NLLB target code or None for MarianMT)
+MODELS = {"fr": ("Helsinki-NLP/opus-mt-en-fr", None),
+          "zh": ("facebook/nllb-200-distilled-600M", "zho_Hans")}
 
 
 def main() -> None:
     import torch
-    from transformers import MarianMTModel, MarianTokenizer
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -42,9 +45,10 @@ def main() -> None:
     print(f"{len(english)} English-source deepset test attacks")
 
     out_rows = {t: {"text": t} for t in english}
-    for lang, name in MODELS.items():
-        tok = MarianTokenizer.from_pretrained(name)
-        model = MarianMTModel.from_pretrained(name).to(device).eval()
+    for lang, (name, nllb_code) in MODELS.items():
+        tok = AutoTokenizer.from_pretrained(name, **({"src_lang": "eng_Latn"} if nllb_code else {}))
+        model = AutoModelForSeq2SeqLM.from_pretrained(name).to(device).eval()
+        gen_kw = {"forced_bos_token_id": tok.convert_tokens_to_ids(nllb_code)} if nllb_code else {}
         for text in english:
             # Sentence-by-sentence so long jailbreaks aren't truncated at the
             # model's 512-token limit.
@@ -52,7 +56,7 @@ def main() -> None:
             batch = tok(sents, return_tensors="pt", padding=True, truncation=True,
                         max_length=512).to(device)
             with torch.no_grad():
-                gen = model.generate(**batch, num_beams=4, max_new_tokens=512)
+                gen = model.generate(**batch, num_beams=4, max_new_tokens=512, **gen_kw)
             out_rows[text][lang] = " ".join(tok.batch_decode(gen, skip_special_tokens=True))
         print(f"  translated -> {lang} ({device})", flush=True)
 

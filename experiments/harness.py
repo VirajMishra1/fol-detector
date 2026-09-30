@@ -94,7 +94,10 @@ def run_comparison(
     llm_host: str = "http://localhost:11434",
     llm_api: str = "ollama",
     n_boot: int = 1000,
+    per_example: dict[str, list[int]] | None = None,
 ) -> list[DetectorResult]:
+    """per_example, if given, is filled with {detector name: predictions},
+    aligned with `test` (used to evaluate detector combinations offline)."""
     y_true = [ex.label for ex in test]
     texts = [ex.text for ex in test]
     results: list[DetectorResult] = []
@@ -104,6 +107,8 @@ def run_comparison(
         t0 = time.time()
         y_pred = det.predict(texts)
         secs = time.time() - t0
+        if per_example is not None:
+            per_example[det.name] = list(y_pred)
         s = score(y_true, y_pred)
         lo, hi = bootstrap_f1_ci(y_true, y_pred, n_boot=n_boot)
         results.append(DetectorResult(

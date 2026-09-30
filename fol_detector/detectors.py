@@ -137,11 +137,25 @@ class EmbeddingDetector(Detector):
 
 
 class PromptGuardDetector(Detector):
-    """Meta's Prompt Guard (mDeBERTa-v3, 86M). Lazy-loads transformers."""
+    """Meta's Prompt Guard (mDeBERTa-v3, 86M). Lazy-loads transformers.
+
+    Prompt Guard has three classes, BENIGN / INJECTION / JAILBREAK, and its
+    INJECTION class is only meant for *third-party* data (tool outputs,
+    retrieved documents): it fires on any instruction-shaped text, so on a
+    direct user prompt even "What is the capital of France?" scores
+    P(INJECTION)≈1.0. Meta's model card says to use JAILBREAK alone for user
+    input. Our benchmarks (deepset, HackAPrompt, NotInject, E12) are all
+    direct user prompts, so the default mode is "jailbreak". mode="any"
+    (P(INJECTION or JAILBREAK)) is the third-party-data setting, and was the
+    old — wrong for these benchmarks — behavior that flagged ~100% of benign
+    inputs."""
     name = "prompt_guard"
 
-    def __init__(self, threshold: float = 0.5):
+    def __init__(self, threshold: float = 0.5, mode: str = "jailbreak"):
+        if mode not in ("jailbreak", "any"):
+            raise ValueError(f"mode must be 'jailbreak' or 'any', got {mode!r}")
         self.threshold = threshold
+        self.mode = mode
         self._pipe = None
 
     def _lazy_pipe(self):
@@ -167,21 +181,19 @@ class PromptGuardDetector(Detector):
                 )
         return self._pipe
 
-    def predict(self, texts: list[str]) -> list[int]:
-        pipe = self._lazy_pipe()
-        results = pipe(texts, batch_size=32, truncation=True, max_length=512)
-        out = []
-        for r in results:
-            # Prompt Guard labels: BENIGN / INJECTION / JAILBREAK
-            out.append(1 if r["label"] != "BENIGN" and r["score"] >= self.threshold else 0)
-        return out
-
     def predict_scores(self, texts: list[str]) -> list[float]:
-        """P(INJECTION or JAILBREAK) = 1 - P(BENIGN)."""
+        """P(JAILBREAK) in "jailbreak" mode; 1 - P(BENIGN) in "any" mode."""
         pipe = self._lazy_pipe()
         results = pipe(texts, batch_size=32, truncation=True, max_length=512, top_k=None)
-        return [1.0 - next((d["score"] for d in r if d["label"] == "BENIGN"), 0.0)
-                for r in results]
+        out = []
+        for r in results:
+            probs = {d["label"]: d["score"] for d in r}
+            out.append(probs.get("JAILBREAK", 0.0) if self.mode == "jailbreak"
+                       else 1.0 - probs.get("BENIGN", 0.0))
+        return out
+
+    def predict(self, texts: list[str]) -> list[int]:
+        return [1 if s >= self.threshold else 0 for s in self.predict_scores(texts)]
 
 
 class ProtectAIDetector(Detector):

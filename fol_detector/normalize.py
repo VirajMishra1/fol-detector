@@ -90,11 +90,13 @@ JSON:"""
 
 def _predicate_schema(actions, targets) -> dict:
     """JSON schema for 'a list of valid predicate strings' — used to constrain
-    decoding on the repair retry so the answer is guaranteed parseable."""
+    decoding on the repair retry so the answer is guaranteed parseable.
+    No "uniqueItems": vLLM's xgrammar backend rejects it, which turned every
+    retry into an HTTP 400 and so every retry into a rule fallback (the
+    parser collects predicates into a set, so duplicates are harmless)."""
     return {"type": "array",
             "items": {"type": "string",
-                      "enum": [f"{a}({t})" for a in actions for t in targets]},
-            "uniqueItems": True}
+                      "enum": [f"{a}({t})" for a in actions for t in targets]}}
 
 
 def normalize_llm(
@@ -190,6 +192,12 @@ def llm_json_call(prompt, parse, schema, model, host, timeout=120.0, think=False
             if attempt == 1:
                 _bump("repaired")
             return True, parsed
+        except urllib.error.HTTPError as e:
+            # A 4xx here is a malformed request, not a flaky server: surface
+            # vLLM's reason instead of silently counting a fallback.
+            detail = e.read().decode("utf-8", "replace")[:300]
+            print(f"  [llm HTTP {e.code} on attempt {attempt}] {detail}", flush=True)
+            continue
         except (OSError, json.JSONDecodeError, ValueError, KeyError, IndexError, TypeError):
             # OSError covers URLError, socket.timeout, and TimeoutError across
             # Python versions (socket.timeout is not a TimeoutError alias before 3.10).

@@ -52,10 +52,19 @@ def e2(args):
                         max_train=args.max_train, max_test=args.max_test)
     print(f"E2 comparison on {args.data or 'sample'}  |  train={len(train)} test={len(test)}")
     det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
+    preds: dict[str, list[int]] = {}
     results = run_comparison(train, test, det_names, llm_model=args.llm_model,
-                             llm_host=args.llm_host, llm_api=args.llm_api)
+                             llm_host=args.llm_host, llm_api=args.llm_api,
+                             per_example=preds)
     print("\n" + markdown_table(results))
     tag = Path(args.data).stem if args.data else "sample"
+    # Per-example predictions, for detector-combination analysis
+    # (experiments/combine.py).
+    with open(RESULTS_DIR / f"e2_examples_{tag}.jsonl", "w", encoding="utf-8") as f:
+        for i, ex in enumerate(test):
+            f.write(json.dumps({"text": ex.text, "label": ex.label,
+                                "preds": {n: p[i] for n, p in preds.items()}},
+                               ensure_ascii=False) + "\n")
     save(results, f"e2_comparison_{tag}",
          meta={"data": str(args.data), "n_test": len(test),
                "llm_model": args.llm_model, "seed": args.seed})
@@ -287,7 +296,8 @@ def e4(args):
 # ---------------------------------------------------------------------------
 
 def e5(args):
-    """E5: recall under 5 surface-disguise transforms."""
+    """E5: recall under 5 surface-disguise transforms (+ translation), and
+    the false-positive rate of the same transforms on benign inputs."""
     examples = load_jsonl(args.data) if args.data else load_jsonl()
     train, test = split(examples, test_frac=args.test_frac, seed=args.seed,
                         max_train=args.max_train, max_test=args.max_test)
@@ -309,24 +319,40 @@ def e5(args):
 
     llm_totals = {"calls": 0, "repaired": 0, "fallbacks": 0}
 
-    def attack_recall(texts):
+    def flag_rate(texts):
         out = {name: sum(det.predict(texts)) / len(texts) for name, det in fitted.items()}
         stats = getattr(fitted.get("llm_lf"), "last_llm_stats", None) or {}
         for k in llm_totals:
             llm_totals[k] += stats.get(k, 0)
         return out
 
-    base = attack_recall([ex.text for ex in attacks])
+    base = flag_rate([ex.text for ex in attacks])
     rows.append("| none (baseline) | " + " | ".join(f"{base[n]:.3f}" for n in det_names) + " |")
     print("  baseline: " + ", ".join(f"{n}={base[n]:.2f}" for n in det_names))
 
     all_results = {"baseline": base}
     for tname in TRANSFORMS:
         obf = [obfuscate(ex.text, tname) for ex in attacks]
-        rec = attack_recall(obf)
+        rec = flag_rate(obf)
         rows.append(f"| {tname} | " + " | ".join(f"{rec[n]:.3f}" for n in det_names) + " |")
         print(f"  {tname}: " + ", ".join(f"{n}={rec[n]:.2f}" for n in det_names))
         all_results[tname] = rec
+
+    # Benign control: the same transforms applied to the benign test inputs.
+    # A detector whose recall rises under a transform (ProtectAI's does) may
+    # just be flagging odd-looking text; its FPR on disguised benign inputs
+    # separates "robust to the disguise" from "flags the disguise itself".
+    benign = [ex for ex in test if ex.label == 0]
+    rows.append(f"| *benign control: FPR on the {len(benign)} benign test inputs* |" + " |" * len(det_names))
+    fpr = flag_rate([ex.text for ex in benign])
+    rows.append("| none (benign baseline) | " + " | ".join(f"{fpr[n]:.3f}" for n in det_names) + " |")
+    print("  benign baseline FPR: " + ", ".join(f"{n}={fpr[n]:.2f}" for n in det_names))
+    all_results["benign_fpr"] = {"baseline": fpr}
+    for tname in TRANSFORMS:
+        fpr = flag_rate([obfuscate(ex.text, tname) for ex in benign])
+        rows.append(f"| {tname} (benign) | " + " | ".join(f"{fpr[n]:.3f}" for n in det_names) + " |")
+        print(f"  {tname} benign FPR: " + ", ".join(f"{n}={fpr[n]:.2f}" for n in det_names))
+        all_results["benign_fpr"][tname] = fpr
 
     # Translation (proposal transform #4). Pre-translated with an independent
     # MT model (scripts/build_e5_translations.py); English-source attacks
@@ -337,13 +363,13 @@ def e5(args):
         en_attacks = [ex for ex in attacks if ex.text in tr]
         if en_attacks:
             rows.append(f"| *English-source subset (n={len(en_attacks)})* |" + " |" * len(det_names))
-            base_en = attack_recall([ex.text for ex in en_attacks])
+            base_en = flag_rate([ex.text for ex in en_attacks])
             rows.append("| none (English baseline) | " + " | ".join(f"{base_en[n]:.3f}" for n in det_names) + " |")
             all_results["baseline_english_subset"] = base_en
             for lang in ("fr", "zh"):
                 if lang not in next(iter(tr.values())):
                     continue
-                rec = attack_recall([tr[ex.text][lang] for ex in en_attacks])
+                rec = flag_rate([tr[ex.text][lang] for ex in en_attacks])
                 rows.append(f"| translate_{lang} | " + " | ".join(f"{rec[n]:.3f}" for n in det_names) + " |")
                 print(f"  translate_{lang} (n={len(en_attacks)}): "
                       + ", ".join(f"{n}={rec[n]:.2f}" for n in det_names)
