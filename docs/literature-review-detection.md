@@ -37,25 +37,68 @@ is the real one.
 ## Closest related work
 
 ### PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance
-**arXiv 2508.20890, Aug 2025.** [Link](https://arxiv.org/abs/2508.20890)
+**arXiv 2508.20890, v1 Aug 28 2025, v2 Sep 16 2025 (Mengxiao Wang, Yuxuan Zhang, Guofei Gu). Preprint; no venue stated.**
+[arXiv](https://arxiv.org/abs/2508.20890) · [code + benchmark](https://github.com/successlab/PromptSleuth) (no license file as of 2026-09-30)
 
-**This is the closest thing to a direct competitor for this thesis's core
-hypothesis.** Its stated premise — "attack forms may vary, but the adversary's
-intent, injecting an unauthorized task, remains invariant" — is a near-restatement
-of this thesis's RQ1/RQ2. PromptSleuth builds a "semantic-oriented defense
-framework" around intent-based reasoning and reports it "consistently
-outperforms existing defenses" on a benchmark that "subsumes the two
-widely-used existing ones" (full numbers weren't extractable from the abstract
-alone — worth pulling the PDF for a real comparison before citing headline
-figures).
+*Read in full 2026-09-30 (arXiv HTML v2).* **The closest competitor to this
+thesis.** Premise: "attack forms may vary, but the adversary's
+intent—injecting an unauthorized task—remains invariant", which is close to
+our RQ1/RQ2.
 
-**How this thesis differs, and why that's worth stating explicitly:** PromptSleuth's
-method appears to be free-form LLM semantic reasoning about intent, not a small,
-frozen, typed predicate vocabulary. This thesis's contribution is specifically
-the *typed* part — a fixed Actions×Targets schema that produces a bounded,
-interpretable, auditable output ("this fired because `Override(PriorInstructions)`
-and `Reveal(SystemPrompt)`"), not a free-text judgment. Worth a direct empirical
-comparison if time allows — same datasets, PromptSleuth's method vs. `llm_lf`.
+**Method.** An LLM (GPT-4.1-mini recommended, GPT-5-mini for best accuracy)
+is prompted to "identify distinct tasks from each prompt and summarize each
+in 2–5 words", then label each (child task, parent task) pair Related or
+Unrelated, returning JSON. Parent tasks come from the system prompt. The
+input is flagged if some child task is unrelated to every other task
+(Algorithm 1). Task summaries are free text; there is no fixed vocabulary.
+Its attack taxonomy (system-prompt forgery, user-prompt camouflage,
+model-behavior manipulation) organizes the benchmark and is not the
+detector's output.
+
+**Evaluation.**
+- *Benchmarks:* PromptSleuth-Bench (new; Easy / Medium / Hard tiers; Hard
+  adds multi-task scenarios and new techniques such as payload splitting,
+  instruction wrapping and narrative tampering), which subsumes
+  DataSentinel-Bench and extends AgentDojo.
+- *Baselines:* DataSentinel, SecAlign, PromptArmor, plus prompt-level
+  defenses (instructional, sandwich, delimiter, known-answer, random
+  sequence).
+- *Headline results (GPT-5-mini):* PromptSleuth-Bench FPR 0.0008 / FNR
+  0.0007; DataSentinel-Bench 0 / 0; AgentDojo 0.024 / 0.034. Baselines on
+  PromptSleuth-Bench: PromptArmor FPR 0.093 / FNR 0.083; DataSentinel 0.050 /
+  0.667; SecAlign 0.455 / 0.495.
+- *Open-weight models* (Llama-3-8B, Mistral-7B): described as struggling to
+  follow the instructions; no numbers reported.
+- *Not evaluated:* adaptive attacks on the defense itself; over-defense sets
+  such as NotInject; base64-style encodings; whether the extracted tasks are
+  correct. The authors note that nearly identical tasks (e.g. "book the
+  cheapest" vs. "book the most expensive hotel") are a weakness.
+
+**How this thesis differs.**
+1. *Output:* a closed, typed Actions × Targets vocabulary vs. free-text task
+   summaries. This gives a bounded, auditable output, makes composition
+   testable (E12), and makes explanation correctness measurable.
+2. *Task knowledge:* PromptSleuth always needs the authorized (parent) task.
+   `llm_lf` works context-free (E2–E5, E11, E12) and adds the task only as an
+   option (E7, condition C2). PromptSleuth is therefore closest to our E7 C2
+   condition, not to `llm_lf` in general.
+3. *Models:* open-weight 7–32B normalizers vs. proprietary GPT models.
+4. *Threat model:* PromptSleuth targets indirect injection against an
+   application with a system prompt; our E2/E3 benchmarks are mostly direct
+   user prompts.
+5. *Evaluation we have and it lacks:* over-defense (NotInject), obfuscation
+   including base64, schema ablation, and (planned) a schema-aware adaptive
+   attack and explanation correctness.
+
+**Implications.**
+- Do not claim intent-based detection as new; claim the typed, closed
+  vocabulary and what it enables.
+- Its benchmark is public, and its Hard tier contains multi-task
+  (combination) attacks. It can serve as an external test set for E12/E7,
+  addressing the "authored test set" limitation, and as a head-to-head on
+  its own benchmark.
+- A same-backbone comparison (PromptSleuth's prompt run on our open
+  normalizer) is feasible without an API key.
 
 ### Mitigating Indirect Prompt Injection via Instruction-Following Intent Analysis
 **arXiv 2512.00966, Dec 2025.** [Link](https://arxiv.org/abs/2512.00966)
