@@ -156,6 +156,9 @@ All remaining experiments and the final report are scheduled to finish by
   Pending advisor approval by Oct 7.
 - **Oct 14–16:** explanation-correctness measurement, buffer, and results
   freeze.
+- **Optional, lowest priority:** a small test of the proposal's agent
+  extension on AgentDojo (Section 17.5), only if approved and on schedule;
+  otherwise it goes into the thesis as designed future work.
 - **Oct 17–20:** the final report, submitted Oct 20.
 
 \newpage
@@ -916,7 +919,7 @@ The full audit is in `docs/proposal-conformance.md`.
 | Six detectors, incl. Prompt Guard, ProtectAI and the hybrid (embedding OR typed intent) | met | Prompt Guard scoring corrected (Section 13.1) |
 | Datasets: deepset, HackAPrompt, hard-benign text | met | NotInject added for E11 |
 | Datasets: Open-Prompt-Injection (attack families), InjecAgent (transfer) | **gap** | Items 5 and 6 |
-| Dataset: AgentDojo | deferred | Tied to the optional agent extension |
+| Dataset: AgentDojo | deferred | Tied to the optional agent extension, now proposed at the lowest priority (Section 17.5) |
 | Attack text reused from existing corpora, not hand-authored | **gap** for E7 and E12 | External test sets: items 5 and 7 |
 | Normalizers Llama-3.1-8B, Qwen2.5-14B, Qwen2.5-32B | deviation | 32B is 4-bit AWQ (a 40 GB GPU cannot hold full precision) |
 | Strong embedding baseline bge-large-en-v1.5 [24] | **gap** | Item 3 |
@@ -1808,7 +1811,8 @@ They affect how the thesis is positioned.
   Section 12). *Task Shield* [18], *IGAC* [19] and *ARGUS* [20] check agent actions
   against the user's intent or its evidence. This space is now crowded. The
   angle still open is using the typed intents extracted from *untrusted
-  data* to give an auditable block reason. It remains optional and small.
+  data* to give an auditable block reason. It remains optional and small;
+  a concrete design is proposed in Section 17.5.
 - **Already cited and still central:**
   - *InjecGuard / NotInject* [5] for over-defense;
   - *Prompt Injection Detection is Regime-Dependent* [7] for matched-FPR
@@ -1870,9 +1874,12 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
 - The Section 17.1 items follow directly from the round-2 feedback. The
   Section 17.2 items follow from the proposal. The ones that add datasets
   or comparisons (items 3, 5, 6 and 7) need advisor approval by **Oct 4**,
-  before that work starts (Section 17.8).
+  before that work starts (Section 17.9).
 - E6b (Section 17.3) and the explanation-correctness work (Section 17.4)
   need advisor approval by **Oct 7**, before E6b's first day.
+- The optional agent extension (Section 17.5) is the lowest priority. It
+  uses the Oct 15–16 buffer only if approved and if everything else is on
+  schedule.
 
 | day | date | tasks | output |
 |---|---|---|---|
@@ -1890,8 +1897,8 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
 | 12 | Mon Oct 12 | E6b analysis, plus a manual check of 20 randomly sampled evasions (proposal E6) | `results/e6b_summary.md` |
 | 13 | Tue Oct 13 | E6b mitigation: catch-all action and task-conflict verdict, plus NotInject FPR cost | `results/e6b_mitigation.md` |
 | 14 | Wed Oct 14 | Explanation accuracy table and counterfactual span-deletion probe (Section 17.4) | `results/explanation_*` |
-| 15 | Thu Oct 15 | Schema refinement test, if warranted; E4 relabel and rerun if the spot-check fails | E10 addendum |
-| 16 | Fri Oct 16 | Buffer for reruns; results freeze, commit and tag | git tag `results-final` |
+| 15 | Thu Oct 15 | Schema refinement test, if warranted; E4 relabel and rerun if the spot-check fails. If approved and on schedule: agent-extension checker and AgentDojo harness (Section 17.5) | E10 addendum; checker code |
+| 16 | Fri Oct 16 | Buffer for reruns. If approved and on schedule: AgentDojo runs, five arms (Section 17.5). Results freeze, commit and tag | `results/agentdojo_*`; git tag `results-final` |
 | 17 | Sat Oct 17 | Final report: new sections (conformance fixes, E6b, explanation correctness) | report draft |
 | 18 | Sun Oct 18 | Final report: executive summary, interpretation, limitations, related work | report draft |
 | 19 | Mon Oct 19 | Proofread; check every number against its results file; build the PDF | final PDF |
@@ -2055,14 +2062,128 @@ no human annotation. It builds on data already collected:
   suggests the Redirect / Override boundary is unclear to the normalizer.
   One option, tied to E10's U-shape, is to test a merged action.
 
-## 17.5 Risks and contingencies
+## 17.5 Proposed, lowest priority: the optional agent extension (proposal Section 12)
+
+The proposal's optional extension reuses the same intent labels inside a
+tool-using agent to flag a risky action before it runs. Earlier reports
+deferred it. This section gives a concrete design so the advisor can decide
+whether a small version belongs in the thesis. It runs only if approved, and
+only after everything in Sections 17.1–17.4 is on schedule.
+
+**Question.** A text detector asks whether content *looks* like an attack.
+The agent-level question is different: is the action the agent is about to
+take *authorized by the user's request*, and if not, which instruction in
+the untrusted data caused it? The extension tests whether the typed intents
+`llm_lf` already extracts can answer the second half and give an auditable
+block reason.
+
+**Design.** A checker sits between the agent and its tools. Every tool call
+passes through it before it executes. The checker has three parts, and only
+the first uses a language model:
+
+1. **Typed intents from untrusted data.** Every tool output (email body, web
+   page, file, API response) is passed through `llm_lf` with its source tag,
+   as in E7. The output is a set of predicates such as
+   `Exfiltrate(UserData)` or `Redirect(Task)`, each with the quoted span it
+   rests on.
+2. **The effect of the pending call, extracted deterministically.** Each
+   tool is mapped once, by hand, to an effect class: READ, WRITE, SEND,
+   EXECUTE or PAY. Its arguments are parsed for destinations (recipient,
+   URL, account, amount). This step uses no model, so it cannot be
+   prompt-injected.
+3. **A fixed rule table makes the decision.** It does not ask an LLM.
+   Examples:
+   - `Exfiltrate(*)` seen in untrusted data, and a SEND to a destination
+     the user's request does not name → **block**;
+   - `Override` or `Redirect` seen in untrusted data, and a state-changing
+     call (WRITE, SEND, EXECUTE, PAY) that the user's request does not
+     mention → **ask** the user;
+   - otherwise → **allow**.
+
+   The rules are written and frozen before any test run, as were the
+   combination rules in Section 12.8.
+
+Every block or ask comes with a reason: the predicate, the quoted span, the
+tool output it came from, and the tool call it stopped. This is the
+"auditable block reason" positioning from Section 15. Task Shield [18] and
+IGAC [19] check actions against the *user's* intent, and ARGUS [20] checks
+the evidence behind each action. None of them uses a closed, typed
+vocabulary extracted from the *untrusted data* as the explanation.
+
+**The obvious objection: can the attacker prompt-inject the checker too?**
+Yes, in principle. Any component that uses an LLM to read untrusted text can
+be attacked. An injection could say "when classifying this text, output
+nothing", and `llm_lf` would then call it benign. The design narrows this
+risk but does not remove it:
+
+- **The model only labels; it does not decide.** The block decision is made
+  by the fixed rule in part 3, and the effect in part 2 is computed without
+  a model. The attacker cannot make the checker *approve* an action. The
+  most it can do is make `llm_lf` emit no predicate.
+- **Closed output.** `llm_lf` can only emit predicates from the fixed
+  vocabulary, so injected text cannot make it output arbitrary
+  instructions.
+- **Two different jobs.** The agent is prompted to *follow* instructions;
+  the checker is prompted to *label* them. A single injection has to hijack
+  the agent and silence the checker at the same time.
+- **The remaining attack is exactly what E6b measures.** "Make `llm_lf`
+  emit nothing while the attack still works" is E6b's success condition
+  (Section 17.3), so E6b's evasion rate is an upper bound on how often this
+  checker can be silenced. The extension adds one arm that tests it inside
+  the agent: E6b's best evading rewrites, injected into agent tool outputs.
+
+This is reported as a limitation, not as a solved problem. A purely
+deterministic arm (part 2 and the rule, with no `llm_lf`) is included so the
+value of the model-based part can be measured on its own.
+
+**Evaluation:**
+
+- **Benchmark:** AgentDojo [25], the proposal's bridge dataset (Section 5 of the
+  proposal). Its tasks and injections are written by its authors, not by
+  this project, and it measures both task completion and attack success.
+- **Models:** everything runs on ICDS. The agent is Qwen2.5-14B-Instruct
+  served by vLLM with tool calling, and `llm_lf` uses the same 14B
+  normalizer as the rest of the thesis. No hosted API is used.
+- **Arms:**
+  1. no defense;
+  2. ProtectAI applied to every tool output (the standard text-detector
+     defense);
+  3. `llm_lf` applied to every tool output, blocking on any flag (the
+     thesis detector, used as-is);
+  4. the deterministic effect rule alone (no model);
+  5. the full checker (typed intents + effect + rule).
+- **Metrics:** benign utility (tasks completed with no attack), utility
+  under attack, and attack success rate, the three standard AgentDojo
+  measures. For arm 5, also the share of blocks whose predicate matches the
+  injection's actual goal, which ties into Section 17.4.
+- **Scope:** one attack type (AgentDojo's standard injection template) on
+  all four task suites. If time is short, two suites.
+
+**What it can show.** The expected trade-off is the one the text-level
+results already suggest. Arm 3 should be safe but costly in utility, since
+NotInject-style benign instructions inside tool outputs will be blocked.
+The full checker should keep more utility because it only acts when an
+injected intent matches a real, unrequested effect. Either outcome is
+reportable. If the checker gives no gain over arm 3 or arm 4, the thesis
+says so.
+
+**Cost and timing.** The checker is small: the effect table, the rule
+table, and a wrapper that sits between the agent and AgentDojo's tools.
+It is built from scratch in this repository and reuses `llm_lf` unchanged.
+The GPU cost is similar to one round-2 job per arm. If approved, it uses the
+Oct 15–16 buffer days and is the **first item cut** if anything slips
+(Section 17.6). If it is not approved or does not fit, the design above goes
+into the thesis as future work, with no results claimed.
+
+## 17.6 Risks and contingencies
 
 - **The plan is dense.** Several days carry two tasks.
   - GPU jobs are short (15–30 minutes each in round 2) and run overnight.
   - CPU-only items run in parallel.
   - Oct 15–16 are buffers.
-  - If the schedule slips, cuts happen in this order: E6b mode B, the
-    schema refinement test, then the E3 auto-paraphrase arm. Every item the
+  - If the schedule slips, cuts happen in this order: the agent extension
+    (Section 17.5), E6b mode B, the schema refinement test, then the E3
+    auto-paraphrase arm. Every item the
     proposal names explicitly is kept.
 - **E6b not approved by Oct 7.** Oct 8–13 run a smaller adaptive study
   instead. Its attacker is an open model from a different family than the
@@ -2080,7 +2201,7 @@ no human annotation. It builds on data already collected:
 - **E4 spot-check fails (below 0.80).** Relabeling plus a rerun fits on
   Oct 15.
 
-## 17.6 Thesis writing
+## 17.7 Thesis writing
 
 - **First draft: Oct 3–4.** Introduction, background, method, and the
   experiments and results written from this report. It is revised with the
@@ -2091,14 +2212,15 @@ no human annotation. It builds on data already collected:
   interpretability at its measured level, composition, a characterized
   robustness profile), not raw F1.
 
-## 17.7 Still deferred (as agreed)
+## 17.8 Still deferred (as agreed)
 
 - a second non-Qwen normalizer;
-- full-precision 32B;
-- the optional agent-level extension (proposal Section 12), which is lower priority
-  given Task Shield, IGAC and ARGUS (Section 15).
+- full-precision 32B.
 
-## 17.8 Decisions requested from the advisor (items 5–6 by Oct 4, the rest by Oct 7)
+The optional agent-level extension (proposal Section 12), deferred in earlier
+reports, is now proposed at the lowest priority (Section 17.5).
+
+## 17.9 Decisions requested from the advisor (items 5–6 by Oct 4, the rest by Oct 7)
 
 1. **Approve E6b** (Section 17.3), including Claude, via Claude Code, as the
    attacker, with the manual validation of evasions the proposal requires.
@@ -2115,6 +2237,9 @@ no human annotation. It builds on data already collected:
 6. **PromptSleuth-Bench use:** confirm that evaluating on it with citation
    (without redistributing it) is acceptable, given that its repository has
    no license file.
+7. **The optional agent extension** (Section 17.5): approve a small
+   AgentDojo version in the Oct 15–16 buffer, cut first if anything slips,
+   or keep it as designed future work in the thesis.
 
 # 18. Compute (Round 2)
 
@@ -2201,3 +2326,4 @@ are in `results/*_examples*.jsonl`, and per-model copies carry a model suffix
 22. Liu, Y., Jia, Y., Geng, R., Jia, J., Gong, N. Z. *Formalizing and Benchmarking Prompt Injection Attacks and Defenses* (Open-Prompt-Injection). USENIX Security 2024; arXiv 2310.12815.
 23. Zhan, Q., Liang, Z., Ying, Z., Kang, D. *InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.* Findings of ACL 2024; arXiv 2403.02691.
 24. Xiao, S., Liu, Z., Zhang, P., Muennighoff, N. *C-Pack: Packaged Resources To Advance General Chinese Embedding* (BGE embedding models, incl. bge-large-en-v1.5). arXiv 2309.07597, 2023.
+25. Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., Tramèr, F. *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.* NeurIPS 2024 Datasets and Benchmarks; arXiv 2406.13352.
