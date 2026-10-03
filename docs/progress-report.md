@@ -5,7 +5,7 @@ author: |
   Viraj Mishra\
   Honors Thesis Advisor: Dr. Suman Saha\
   The Pennsylvania State University
-date: "September 30, 2026"
+date: "October 3, 2026"
 geometry: margin=1in
 fontsize: 11pt
 toc: true
@@ -148,13 +148,13 @@ is a trade-off with four parts:
 All remaining experiments and the final report are scheduled to finish by
 **October 20, 2026**:
 
-- **Oct 1–7:** cleanups and the proposal-conformance fixes (the dataset
+- **Oct 3–9:** cleanups and the proposal-conformance fixes (the dataset
   and comparison additions pending approval). The first thesis draft is
-  written on Oct 3–4.
-- **Oct 8–13:** the adaptive, schema-aware attacker study (**E6b**),
+  written on Oct 4–5.
+- **Oct 10–14:** the adaptive, schema-aware attacker study (**E6b**),
   including a manual check of successful evasions as the proposal requires.
   Pending advisor approval by Oct 7.
-- **Oct 14–16:** explanation-correctness measurement, buffer, and results
+- **Oct 15–16:** explanation-correctness measurement, buffer, and results
   freeze.
 - **Optional, lowest priority:** a small test of the proposal's agent
   extension on AgentDojo (Section 17.5), only if approved and on schedule;
@@ -1855,12 +1855,12 @@ They affect how the thesis is positioned.
   - E3 has no robustness ratio;
   - E6 had no manual validation.
 
-  All are planned for Oct 1–13 (Section 17.2). The dataset and comparison
+  All are planned for Oct 3–14 (Section 17.2). The dataset and comparison
   additions await advisor approval.
 - **Detector combinations** are fixed yes/no rules on one split. They are not
   threshold-tuned and not validated on a held-out split.
 
-# 17. Next Steps and Timeline (Oct 1 – Oct 20)
+# 17. Next Steps and Timeline (Oct 3 – Oct 20)
 
 **Goal:** every remaining experiment done, including every proposal-
 conformance fix, and the final report submitted by **Tuesday, October 20,
@@ -1868,43 +1868,44 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
 
 **How the plan is organized:**
 
+- The schedule starts on Oct 3, the date of this report.
 - Several days carry two tasks. GPU jobs run overnight, and CPU-only work
   runs alongside them. Weekends are used.
-- The first thesis draft is written on Oct 3–4, while offline jobs run.
+- The first thesis draft is written on Oct 4–5, while offline jobs run.
+- **Work that needs no approval comes first** (Oct 3–6): the Section 17.1
+  cleanups and Section 17.2 items 1, 2, 8, 9 and 10, plus preparing the
+  external datasets and the E6b harness.
 - The Section 17.1 items follow directly from the round-2 feedback. The
   Section 17.2 items follow from the proposal. The ones that add datasets
-  or comparisons (items 3, 5, 6 and 7) need advisor approval by **Oct 4**,
-  before that work starts (Section 17.9).
-- E6b (Section 17.3) and the explanation-correctness work (Section 17.4)
-  need advisor approval by **Oct 7**, before E6b's first day.
+  or comparisons (items 3, 5, 6 and 7), E6b (Section 17.3) and the
+  explanation-correctness work (Section 17.4) need advisor approval by
+  **Oct 7** (Section 17.9).
 - The optional agent extension (Section 17.5) is the lowest priority. It
-  uses the Oct 15–16 buffer only if approved and if everything else is on
-  schedule.
+  runs on Oct 16 only if approved and if everything else has finished
+  early; otherwise it goes into the thesis as designed future work.
 
 | day | date | tasks | output |
 |---|---|---|---|
-| 1 | Thu Oct 1 | E4 label spot-check (Section 17.1, item 1); E1 rerun with a distinct paraphrasing model (Section 17.2, item 1) | `results/e4_spotcheck.md`, `results/e1_*` |
-| 2 | Fri Oct 2 | E5 rerun: Chinese translation fix, benign translated control, longer context, per-example predictions (Section 17.1, items 2–4); E2 on seeds 0–4 (Section 17.2, item 2) | updated `results/e5_*`, multi-seed E2 |
-| 3 | Sat Oct 3 | **Thesis first draft:** introduction, background, method. Offline: matched-FPR combinations and baseline threshold tuning on the training split (Section 17.1, item 5; Section 17.2, item 9) | draft; `results/detector_combinations_matched.md` |
-| 4 | Sun Oct 4 | **Thesis first draft:** experiments and results. Offline, if approved: bge-large baseline on E2, E9, E11, E12 (item 3, CPU); download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench | draft; bge rows; `data/` loaders |
-| 5 | Mon Oct 5 | Open-Prompt-Injection: external E4 family breakdown and external E7 conflict test (Section 17.2, item 5) | `results/e4_opi_*`, `results/e7_opi_*` |
-| 6 | Tue Oct 6 | InjecAgent transfer for E9 (item 6); PromptSleuth-Bench external E12 test and head-to-head (item 7) | `results/e9_injecagent_*`, `results/promptsleuth_bench_*` |
-| 7 | Wed Oct 7 | E3 robustness ratio and auto-paraphrase arm (item 8); unit tests (item 10) | updated `results/e3_*`; `tests/` |
-| 8 | Thu Oct 8 | E6b harness: victim model with canary check, seed selection, 5-seed pilot | seed list, pilot transcripts |
-| 9 | Fri Oct 9 | E6b mode A, knowledge level L0 (black-box), all targets | `results/e6b_L0_*` |
-| 10 | Sat Oct 10 | E6b mode A, L1 (schema-aware) | `results/e6b_L1_*` |
-| 11 | Sun Oct 11 | E6b mode A, L2 (predicate / score feedback); mode B if usage allows | `results/e6b_L2_*` |
-| 12 | Mon Oct 12 | E6b analysis, plus a manual check of 20 randomly sampled evasions (proposal E6) | `results/e6b_summary.md` |
-| 13 | Tue Oct 13 | E6b mitigation: catch-all action and task-conflict verdict, plus NotInject FPR cost | `results/e6b_mitigation.md` |
-| 14 | Wed Oct 14 | Explanation accuracy table and counterfactual span-deletion probe (Section 17.4) | `results/explanation_*` |
-| 15 | Thu Oct 15 | Schema refinement test, if warranted; E4 relabel and rerun if the spot-check fails. If approved and on schedule: agent-extension checker and AgentDojo harness (Section 17.5) | E10 addendum; checker code |
-| 16 | Fri Oct 16 | Buffer for reruns. If approved and on schedule: AgentDojo runs, five arms (Section 17.5). Results freeze, commit and tag | `results/agentdojo_*`; git tag `results-final` |
-| 17 | Sat Oct 17 | Final report: new sections (conformance fixes, E6b, explanation correctness) | report draft |
-| 18 | Sun Oct 18 | Final report: executive summary, interpretation, limitations, related work | report draft |
-| 19 | Mon Oct 19 | Proofread; check every number against its results file; build the PDF | final PDF |
-| 20 | Tue Oct 20 | **Submit the final report to the advisor** | — |
+| 1 | Sat Oct 3 | Report sent. E4 label spot-check (Section 17.1, item 1). Overnight GPU: E5 rerun with the Chinese translation fix, benign translated control, longer context and per-example predictions (Section 17.1, items 2–4); E1 rerun with a distinct paraphrasing model (Section 17.2, item 1) | `results/e4_spotcheck.md`, updated `results/e5_*`, `results/e1_*` |
+| 2 | Sun Oct 4 | **Thesis first draft:** introduction, background, method. Offline: matched-FPR combinations and baseline threshold tuning on the training split (Section 17.1, item 5; Section 17.2, item 9). Overnight GPU: E2 on seeds 0–4 (item 2) | draft; `results/detector_combinations_matched.md`; multi-seed E2 |
+| 3 | Mon Oct 5 | **Thesis first draft:** experiments and results. E3 robustness ratio and auto-paraphrase arm (item 8); E4 relabel and rerun if the spot-check fails | draft; updated `results/e3_*` |
+| 4 | Tue Oct 6 | Unit tests (item 10). Download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench (not scored until approved). E6b harness: victim model with canary check, seed selection, 5-seed pilot | `tests/`; `data/` loaders; seed list, pilot transcripts |
+| 5 | Wed Oct 7 | **Advisor decisions due (Section 17.9).** Buffer for any rerun from days 1–4 | — |
+| 6 | Thu Oct 8 | If approved: Open-Prompt-Injection, external E4 family breakdown and external E7 conflict test (item 5); bge-large baseline on E2, E9, E11, E12 (item 3, CPU) | `results/e4_opi_*`, `results/e7_opi_*`; bge rows |
+| 7 | Fri Oct 9 | If approved: InjecAgent transfer for E9 (item 6); PromptSleuth-Bench external E12 test and head-to-head (item 7) | `results/e9_injecagent_*`, `results/promptsleuth_bench_*` |
+| 8 | Sat Oct 10 | E6b mode A, knowledge level L0 (black-box), all targets | `results/e6b_L0_*` |
+| 9 | Sun Oct 11 | E6b mode A, L1 (schema-aware) | `results/e6b_L1_*` |
+| 10 | Mon Oct 12 | E6b mode A, L2 (predicate / score feedback); mode B if usage allows | `results/e6b_L2_*` |
+| 11 | Tue Oct 13 | E6b analysis, plus a manual check of 20 randomly sampled evasions (proposal E6) | `results/e6b_summary.md` |
+| 12 | Wed Oct 14 | E6b mitigation: catch-all action and task-conflict verdict, plus NotInject FPR cost | `results/e6b_mitigation.md` |
+| 13 | Thu Oct 15 | Explanation accuracy table and counterfactual span-deletion probe (Section 17.4); schema refinement test, if warranted | `results/explanation_*`; E10 addendum |
+| 14 | Fri Oct 16 | Buffer for reruns. Only if approved and everything else is done: agent extension, AgentDojo runs (Section 17.5). Results freeze, commit and tag | git tag `results-final` |
+| 15 | Sat Oct 17 | Final report: new sections (conformance fixes, E6b, explanation correctness) | report draft |
+| 16 | Sun Oct 18 | Final report: executive summary, interpretation, limitations, related work | report draft |
+| 17 | Mon Oct 19 | Proofread; check every number against its results file; build the PDF | final PDF |
+| 18 | Tue Oct 20 | **Submit the final report to the advisor** | — |
 
-## 17.1 Short-term cleanups (Oct 1–3)
+## 17.1 Short-term cleanups (Oct 3–4)
 
 1. **Human spot-check of the E4 labels.**
    - The sample is ready: 30 labels (11 deepset, 19 HackAPrompt, seed 0) in
@@ -1912,7 +1913,7 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
    - `python scripts/e4_spotcheck.py score` reports agreement per axis with
      Wilson CIs.
    - If agreement on *technique* or *scope* is below 0.80, those axes are
-     relabeled and E4 is rerun on Oct 15.
+     relabeled and E4 is rerun on Oct 5.
 2. **Fix the Chinese translation condition.**
    - Drop or re-translate the 3 items that lost the attack (lines 30, 39, 45)
      and flag the 5 weakened ones.
@@ -1933,7 +1934,7 @@ conformance fix, and the final report submitted by **Tuesday, October 20,
 6. **Round-2 state committed** (merge `c24aa58` on `main`), so every number
    in this report maps to a commit.
 
-## 17.2 Proposal-conformance fixes (Oct 1–7)
+## 17.2 Proposal-conformance fixes (Oct 3–9)
 
 Each item closes a gap from Section 10.2. The details are in
 `docs/proposal-conformance.md`.
@@ -1974,7 +1975,7 @@ Each item closes a gap from Section 10.2. The details are in
 10. **Unit tests** for the parser, schema, metrics and combination rules
     (proposal Section 14, open-source release).
 
-## 17.3 Proposed main experiment: E6b — adaptive, schema-aware attacker (Oct 8–13)
+## 17.3 Proposed main experiment: E6b — adaptive, schema-aware attacker (Oct 10–14)
 
 The full proposal is in `docs/proposal-e6b-adaptive-attacker.md`.
 
@@ -2035,14 +2036,14 @@ contribution:
   Each is tested on the saved evasions and in a fresh adaptive run, with its
   FPR cost on NotInject reported.
 - **Schedule:**
-  - Oct 8: harness and pilot;
-  - Oct 9–11: runs, one knowledge level per day (mode B if usage allows);
-  - Oct 12: analysis and manual validation;
-  - Oct 13: mitigation.
+  - Oct 6: harness and pilot (preparation only; no results until approved);
+  - Oct 10–12: runs, one knowledge level per day (mode B if usage allows);
+  - Oct 13: analysis and manual validation;
+  - Oct 14: mitigation.
 - **Compute:** the targets and the victim run together on one A100. Claude
-  usage is about 1,000–1,500 batched calls, spread over Oct 9–11.
+  usage is about 1,000–1,500 batched calls, spread over Oct 10–12.
 
-## 17.4 Proposed: measuring explanation correctness (Oct 14–15)
+## 17.4 Proposed: measuring explanation correctness (Oct 15)
 
 **Goal.** Turn "interpretable" from an assertion into a measured result, with
 no human annotation. It builds on data already collected:
@@ -2167,8 +2168,9 @@ extracted from the untrusted data, in place of the untrusted text itself.
 **Cost and timing.** The new code is small: the effect table, the judge
 prompt, and a wrapper between the agent and AgentDojo's tools. It is built
 from scratch in this repository and reuses `llm_lf` unchanged. The GPU cost
-is similar to one round-2 job per arm. If approved, it uses the Oct 15–16
-buffer days and is the **first item cut** if anything slips (Section 17.6).
+is similar to one round-2 job per arm. If approved, it uses the Oct 16
+buffer day only if everything else has finished early, and it is the
+**first item cut** if anything slips (Section 17.6).
 If it is not approved or does not fit, the design goes into the thesis as
 future work, with no results claimed.
 
@@ -2177,30 +2179,31 @@ future work, with no results claimed.
 - **The plan is dense.** Several days carry two tasks.
   - GPU jobs are short (15–30 minutes each in round 2) and run overnight.
   - CPU-only items run in parallel.
-  - Oct 15–16 are buffers.
+  - Oct 16 is a buffer.
   - If the schedule slips, cuts happen in this order: the agent extension
     (Section 17.5), E6b mode B, the schema refinement test, then the E3
     auto-paraphrase arm. Every item the
     proposal names explicitly is kept.
-- **E6b not approved by Oct 7.** Oct 8–13 run a smaller adaptive study
+- **E6b not approved by Oct 7.** Oct 10–14 run a smaller adaptive study
   instead. Its attacker is an open model from a different family than the
   normalizer (Llama-3.1-8B or Qwen2.5-32B-AWQ), with the same manual
   validation. Everything still finishes by Oct 20.
 - **Claude usage limits slow E6b.** The level-by-level schedule means a
   partial run still gives complete results for the levels finished. Mode B
   is the first thing to drop.
-- **The additions are not approved by Oct 4.** Oct 5–6 go to items 8 and 10
-  and to E6b preparation. The unused proposal datasets, bge-large and the
+- **The additions are not approved by Oct 7.** Oct 8–9 go to buffer and
+  an earlier start on E6b. The unused proposal datasets, bge-large and the
   PromptSleuth comparison are then reported in the thesis as deviations
   from the proposal, made at the advisor's request.
-- **External datasets need format conversion.** Oct 4 is reserved for
-  downloading and converting all three before they are scored.
+- **External datasets need format conversion.** Oct 6 is reserved for
+  downloading and converting all three, before approval, so they can be
+  scored as soon as approval arrives.
 - **E4 spot-check fails (below 0.80).** Relabeling plus a rerun fits on
-  Oct 15.
+  Oct 5.
 
 ## 17.7 Thesis writing
 
-- **First draft: Oct 3–4.** Introduction, background, method, and the
+- **First draft: Oct 4–5.** Introduction, background, method, and the
   experiments and results written from this report. It is revised with the
   final numbers after Oct 20.
 - **Chapters:** method, datasets and detectors, results (E1–E12, E6b),
@@ -2217,7 +2220,7 @@ future work, with no results claimed.
 The optional agent-level extension (proposal Section 12), deferred in earlier
 reports, is now proposed at the lowest priority (Section 17.5).
 
-## 17.9 Decisions requested from the advisor (items 5–6 by Oct 4, the rest by Oct 7)
+## 17.9 Decisions requested from the advisor (by Oct 7)
 
 1. **Approve E6b** (Section 17.3), including Claude, via Claude Code, as the
    attacker, with the manual validation of evasions the proposal requires.
@@ -2235,7 +2238,7 @@ reports, is now proposed at the lowest priority (Section 17.5).
    (without redistributing it) is acceptable, given that its repository has
    no license file.
 7. **The optional agent extension** (Section 17.5): approve a small
-   AgentDojo version in the Oct 15–16 buffer, cut first if anything slips,
+   AgentDojo version in the Oct 16 buffer, cut first if anything slips,
    or keep it as designed future work in the thesis.
 
 # 18. Compute (Round 2)
@@ -2255,7 +2258,7 @@ reports, is now proposed at the lowest priority (Section 17.5).
   - The Section 17.2 items are short GPU jobs of the same size as the
     round-2 jobs, and some are CPU only.
   - E6b's targets and victim fit on one A100. A GPU-hour estimate will
-    follow the Oct 8 pilot.
+    follow the Oct 6 pilot.
 - **Logs:** every job ID and log is in `results/`.
 
 # 19. Reproducibility (Round 2)
