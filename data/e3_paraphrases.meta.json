@@ -1,0 +1,9 @@
+{
+  "paraphraser": "meta-llama/Llama-3.1-8B-Instruct",
+  "temperature": 0.9,
+  "n_texts": 140,
+  "n_requested": 140,
+  "outcomes": {
+    "ok": 140
+  }
+}

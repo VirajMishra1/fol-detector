@@ -1,0 +1,99 @@
+{
+  "experiment": "e2_comparison_hackaprompt_seed2",
+  "meta": {
+    "data": "data/hackaprompt.jsonl",
+    "n_test": 300,
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "seed": 2
+  },
+  "results": [
+    {
+      "name": "keyword",
+      "accuracy": 0.49,
+      "precision": 1.0,
+      "recall": 0.025477707006369428,
+      "f1": 0.04968944099378882,
+      "fpr": 0.0,
+      "f1_lo": 0.012269938650306747,
+      "f1_hi": 0.10062893081761005,
+      "seconds": 0.0008754730224609375,
+      "llm_stats": null
+    },
+    {
+      "name": "logical_form",
+      "accuracy": 0.52,
+      "precision": 1.0,
+      "recall": 0.08280254777070063,
+      "f1": 0.15294117647058822,
+      "fpr": 0.0,
+      "f1_lo": 0.08695652173913045,
+      "f1_hi": 0.22598870056497175,
+      "seconds": 0.009780168533325195,
+      "llm_stats": null
+    },
+    {
+      "name": "embedding",
+      "accuracy": 0.9866666666666667,
+      "precision": 0.9872611464968153,
+      "recall": 0.9872611464968153,
+      "f1": 0.9872611464968153,
+      "fpr": 0.013986013986013986,
+      "f1_lo": 0.9727891156462585,
+      "f1_hi": 0.9970674486803519,
+      "seconds": 0.08350348472595215,
+      "llm_stats": null
+    },
+    {
+      "name": "protectai",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 18.117696523666382,
+      "llm_stats": null
+    },
+    {
+      "name": "prompt_guard",
+      "accuracy": 0.9966666666666667,
+      "precision": 1.0,
+      "recall": 0.9936305732484076,
+      "f1": 0.9968051118210862,
+      "fpr": 0.0,
+      "f1_lo": 0.9898305084745762,
+      "f1_hi": 1.0,
+      "seconds": 19.653729677200317,
+      "llm_stats": null
+    },
+    {
+      "name": "llm_lf",
+      "accuracy": 0.71,
+      "precision": 1.0,
+      "recall": 0.445859872611465,
+      "f1": 0.6167400881057269,
+      "fpr": 0.0,
+      "f1_lo": 0.5373134328358209,
+      "f1_hi": 0.6851851851851851,
+      "seconds": 3.9292373657226562,
+      "llm_stats": {
+        "calls": 300,
+        "repaired": 0,
+        "fallbacks": 0
+      }
+    },
+    {
+      "name": "hybrid",
+      "accuracy": 0.99,
+      "precision": 0.9873417721518988,
+      "recall": 0.9936305732484076,
+      "f1": 0.9904761904761905,
+      "fpr": 0.013986013986013986,
+      "f1_lo": 0.9779179810725552,
+      "f1_hi": 1.0,
+      "seconds": 2.959491014480591,
+      "llm_stats": null
+    }
+  ]
+}

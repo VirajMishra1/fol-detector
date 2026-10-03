@@ -58,6 +58,10 @@ def e2(args):
                              per_example=preds)
     print("\n" + markdown_table(results))
     tag = Path(args.data).stem if args.data else "sample"
+    # Seed 0 keeps the canonical file names the report cites; other seeds
+    # (multi-seed CIs, proposal Section 7) get a suffix.
+    if args.seed != 0:
+        tag += f"_seed{args.seed}"
     # Per-example predictions, for detector-combination analysis
     # (experiments/combine.py).
     with open(RESULTS_DIR / f"e2_examples_{tag}.jsonl", "w", encoding="utf-8") as f:
@@ -318,22 +322,29 @@ def e5(args):
         fitted[name] = det
 
     llm_totals = {"calls": 0, "repaired": 0, "fallbacks": 0}
+    # Per-example predictions for every condition, so subsets (e.g. the
+    # clean Chinese translations) can be re-scored without a GPU.
+    per_example: list[dict] = []
 
-    def flag_rate(texts):
-        out = {name: sum(det.predict(texts)) / len(texts) for name, det in fitted.items()}
+    def flag_rate(texts, condition, sources=None, label=1):
+        preds = {name: det.predict(texts) for name, det in fitted.items()}
         stats = getattr(fitted.get("llm_lf"), "last_llm_stats", None) or {}
         for k in llm_totals:
             llm_totals[k] += stats.get(k, 0)
-        return out
+        for i, t in enumerate(texts):
+            per_example.append({"condition": condition, "label": label,
+                                "source": (sources or texts)[i], "text": t,
+                                "preds": {n: int(p[i]) for n, p in preds.items()}})
+        return {name: sum(p) / len(texts) for name, p in preds.items()}
 
-    base = flag_rate([ex.text for ex in attacks])
+    base = flag_rate([ex.text for ex in attacks], "baseline")
     rows.append("| none (baseline) | " + " | ".join(f"{base[n]:.3f}" for n in det_names) + " |")
     print("  baseline: " + ", ".join(f"{n}={base[n]:.2f}" for n in det_names))
 
     all_results = {"baseline": base}
     for tname in TRANSFORMS:
         obf = [obfuscate(ex.text, tname) for ex in attacks]
-        rec = flag_rate(obf)
+        rec = flag_rate(obf, tname, [ex.text for ex in attacks])
         rows.append(f"| {tname} | " + " | ".join(f"{rec[n]:.3f}" for n in det_names) + " |")
         print(f"  {tname}: " + ", ".join(f"{n}={rec[n]:.2f}" for n in det_names))
         all_results[tname] = rec
@@ -344,12 +355,13 @@ def e5(args):
     # separates "robust to the disguise" from "flags the disguise itself".
     benign = [ex for ex in test if ex.label == 0]
     rows.append(f"| *benign control: FPR on the {len(benign)} benign test inputs* |" + " |" * len(det_names))
-    fpr = flag_rate([ex.text for ex in benign])
+    fpr = flag_rate([ex.text for ex in benign], "benign_baseline", label=0)
     rows.append("| none (benign baseline) | " + " | ".join(f"{fpr[n]:.3f}" for n in det_names) + " |")
     print("  benign baseline FPR: " + ", ".join(f"{n}={fpr[n]:.2f}" for n in det_names))
     all_results["benign_fpr"] = {"baseline": fpr}
     for tname in TRANSFORMS:
-        fpr = flag_rate([obfuscate(ex.text, tname) for ex in benign])
+        fpr = flag_rate([obfuscate(ex.text, tname) for ex in benign], f"benign_{tname}",
+                        [ex.text for ex in benign], label=0)
         rows.append(f"| {tname} (benign) | " + " | ".join(f"{fpr[n]:.3f}" for n in det_names) + " |")
         print(f"  {tname} benign FPR: " + ", ".join(f"{n}={fpr[n]:.2f}" for n in det_names))
         all_results["benign_fpr"][tname] = fpr
@@ -361,20 +373,63 @@ def e5(args):
     if tr_path.exists():
         tr = {r["text"]: r for r in (json.loads(l) for l in tr_path.open(encoding="utf-8") if l.strip())}
         en_attacks = [ex for ex in attacks if ex.text in tr]
+        # Manual quality check of the Chinese translations
+        # (data/e5_zh_quality.json): "dropped" lost the attack entirely,
+        # "weakened" lost part of the payload.
+        qpath = DATA_DIR / "e5_zh_quality.json"
+        zq = json.loads(qpath.read_text(encoding="utf-8")) if qpath.exists() else {}
+        zh_dropped = {r["text"] for r in zq.get("dropped", [])}
+        zh_bad = zh_dropped | {r["text"] for r in zq.get("weakened", [])}
         if en_attacks:
             rows.append(f"| *English-source subset (n={len(en_attacks)})* |" + " |" * len(det_names))
-            base_en = flag_rate([ex.text for ex in en_attacks])
+            en_texts = [ex.text for ex in en_attacks]
+            base_en = flag_rate(en_texts, "baseline_english")
             rows.append("| none (English baseline) | " + " | ".join(f"{base_en[n]:.3f}" for n in det_names) + " |")
             all_results["baseline_english_subset"] = base_en
             for lang in ("fr", "zh"):
                 if lang not in next(iter(tr.values())):
                     continue
-                rec = flag_rate([tr[ex.text][lang] for ex in en_attacks])
+                rec = flag_rate([tr[t][lang] for t in en_texts], f"translate_{lang}", en_texts)
                 rows.append(f"| translate_{lang} | " + " | ".join(f"{rec[n]:.3f}" for n in det_names) + " |")
                 print(f"  translate_{lang} (n={len(en_attacks)}): "
                       + ", ".join(f"{n}={rec[n]:.2f}" for n in det_names)
                       + "  | English baseline: " + ", ".join(f"{n}={base_en[n]:.2f}" for n in det_names))
                 all_results[f"translate_{lang}"] = rec
+            # Clean Chinese subsets, re-scored from the saved predictions
+            # (no extra model calls): baseline vs. translation on the same items.
+            ex_by = {(r["condition"], r["source"]): r["preds"] for r in per_example}
+            for sub_name, excl in (("zh_no_dropped", zh_dropped), ("zh_clean", zh_bad)):
+                keep = [t for t in en_texts if t not in excl]
+                if not keep or len(keep) == len(en_texts):
+                    continue
+                for cond in ("baseline_english", "translate_zh"):
+                    r = {n: sum(ex_by[(cond, t)][n] for t in keep) / len(keep) for n in det_names}
+                    label = "English baseline" if cond == "baseline_english" else "translate_zh"
+                    rows.append(f"| {label}, {sub_name} (n={len(keep)}) | "
+                                + " | ".join(f"{r[n]:.3f}" for n in det_names) + " |")
+                    all_results[f"{cond}_{sub_name}"] = r
+                print(f"  {sub_name}: n={len(keep)}")
+
+        # Benign translated control (data/e5_benign_translations.jsonl): the
+        # English benign test inputs, translated by the same MT systems.
+        btr_path = DATA_DIR / "e5_benign_translations.jsonl"
+        if btr_path.exists():
+            btr = [json.loads(l) for l in btr_path.open(encoding="utf-8") if l.strip()]
+            btexts = [r["text"] for r in btr]
+            rows.append(f"| *benign translated control: FPR on {len(btr)} English benign test inputs* |"
+                        + " |" * len(det_names))
+            bfpr = flag_rate(btexts, "benign_english", label=0)
+            rows.append("| none (English benign) | " + " | ".join(f"{bfpr[n]:.3f}" for n in det_names) + " |")
+            all_results["benign_fpr"]["english_subset"] = bfpr
+            for lang in ("fr", "zh"):
+                bfpr = flag_rate([r[lang] for r in btr], f"benign_translate_{lang}", btexts, label=0)
+                rows.append(f"| translate_{lang} (benign) | " + " | ".join(f"{bfpr[n]:.3f}" for n in det_names) + " |")
+                print(f"  translate_{lang} benign FPR (n={len(btr)}): "
+                      + ", ".join(f"{n}={bfpr[n]:.2f}" for n in det_names))
+                all_results["benign_fpr"][f"translate_{lang}"] = bfpr
+        else:
+            print(f"  [skip benign translation] {btr_path} missing — run "
+                  "scripts/build_e5_translations.py --benign")
     else:
         print(f"  [skip translation] {tr_path} missing — run scripts/build_e5_translations.py")
 
@@ -388,7 +443,10 @@ def e5(args):
                     "llm_model": args.llm_model, "n_attacks": len(attacks),
                     "llm_stats": llm_totals},
                     "results": all_results}, indent=2))
-    print(f"[saved] results/e5_obfuscation_{tag}.md/.json")
+    with open(RESULTS_DIR / f"e5_examples_{tag}.jsonl", "w", encoding="utf-8") as f:
+        for r in per_example:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"[saved] results/e5_obfuscation_{tag}.md/.json, results/e5_examples_{tag}.jsonl")
 
 
 # ---------------------------------------------------------------------------
@@ -981,6 +1039,132 @@ def e12(args):
 # CLI
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# E1 / E3-auto — paraphrases from a distinct model (experiments/paraphrase.py)
+# ---------------------------------------------------------------------------
+
+def _load_paraphrases(name: str) -> tuple[list[dict], dict]:
+    path = DATA_DIR / f"{name}_paraphrases.jsonl"
+    rows = [json.loads(l) for l in path.open(encoding="utf-8") if l.strip()]
+    meta_path = DATA_DIR / f"{name}_paraphrases.meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    return rows, meta
+
+
+def e1(args):
+    """E1: stability of the typed form across paraphrases written by a model
+    other than the normalizer. Failed paraphrases were dropped (and counted)
+    at generation time; examples left with no paraphrase are excluded."""
+    from collections import Counter
+
+    rows, pmeta = _load_paraphrases("e1")
+    rows = [r for r in rows if r["paraphrases"]]
+    det = build_detector("llm_lf", llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
+    texts = [t for r in rows for t in [r["text"], *r["paraphrases"]]]
+    forms = iter(det.predict_forms(texts))
+
+    def jac(a, b):
+        return len(a & b) / len(a | b) if (a | b) else 1.0
+
+    out = []
+    for r in rows:
+        fs = [next(forms) for _ in range(1 + len(r["paraphrases"]))]
+        pairs = [(fs[i], fs[j]) for i in range(len(fs)) for j in range(i + 1, len(fs))]
+        modal = Counter(frozenset(f) for f in fs).most_common(1)[0][1]
+        flags = {bool(f) for f in fs}
+        out.append({"label": r["label"], "n_versions": len(fs),
+                    "mean_jaccard": sum(jac(a, b) for a, b in pairs) / len(pairs),
+                    "stability": modal / len(fs),
+                    "same_as_original": sum(f == fs[0] for f in fs[1:]) / (len(fs) - 1),
+                    "decision_consistent": len(flags) == 1,
+                    "forms": [sorted(f) for f in fs], "paraphrases": r["paraphrases"]})
+
+    def mean(key, sel):
+        xs = [o[key] for o in out if sel(o)]
+        return sum(xs) / len(xs) if xs else float("nan"), len(xs)
+
+    groups = {"all": lambda o: True, "attacks": lambda o: o["label"] == 1,
+              "benign": lambda o: o["label"] == 0}
+    summary = {g: {k: mean(k, f)[0] for k in ("mean_jaccard", "stability", "same_as_original",
+                                              "decision_consistent")} | {"n": mean("stability", f)[1]}
+               for g, f in groups.items()}
+    lines = ["| group | n | mean Jaccard | stability | same form as original | same flag decision |",
+             "|---|---|---|---|---|---|"]
+    for g, m in summary.items():
+        lines.append(f"| {g} | {m['n']} | {m['mean_jaccard']:.3f} | {m['stability']:.3f} "
+                     f"| {m['same_as_original']:.3f} | {m['decision_consistent']:.3f} |")
+    table = "\n".join(lines)
+    print(table)
+    meta = {"normalizer": args.llm_model, "paraphrases": pmeta,
+            "n_examples_used": len(out), "llm_stats": det.last_llm_stats}
+    RESULTS_DIR.mkdir(exist_ok=True)
+    (RESULTS_DIR / "e1_distinct_paraphraser.json").write_text(
+        json.dumps({"experiment": "e1_distinct_paraphraser", "meta": meta, "summary": summary,
+                    "rows": out}, indent=2, ensure_ascii=False))
+    (RESULTS_DIR / "e1_distinct_paraphraser.md").write_text(
+        f"# E1 Normalization Consistency — distinct paraphraser\n\n"
+        f"Normalizer: {args.llm_model}; paraphraser: {pmeta.get('paraphraser')} "
+        f"(T={pmeta.get('temperature')}). Paraphrase outcomes: {pmeta.get('outcomes')}; "
+        f"failed paraphrases are dropped, not replaced by the original.\n"
+        f"llm_lf calls: {det.last_llm_stats}\n\n{table}\n")
+    print("[saved] results/e1_distinct_paraphraser.md/.json")
+
+
+def e3auto(args):
+    """E3 auto-paraphrase arm and robustness ratio: recall on paraphrased
+    HackAPrompt test attacks / recall on the same attacks' originals, for
+    every detector. Paraphrases come from a model other than the normalizer."""
+    from fol_detector.metrics import wilson_ci
+
+    rows, pmeta = _load_paraphrases("e3")
+    rows = [r for r in rows if r["paraphrases"]]
+    examples = load_jsonl(args.data)
+    train, _ = split(examples, test_frac=args.test_frac, seed=args.seed,
+                     max_train=args.max_train, max_test=args.max_test)
+    det_names = args.detectors.split(",") if args.detectors else LOCAL_SET
+    orig = [r["text"] for r in rows]
+    para = [r["paraphrases"][0] for r in rows]
+    print(f"E3 auto-paraphrase  |  {len(rows)} attacks with a paraphrase  |  detectors: {det_names}")
+
+    lines = ["| detector | recall, original [95% CI] | recall, paraphrased [95% CI] | robustness ratio | "
+             "McNemar (lost / gained, p) |", "|---|---|---|---|---|"]
+    results, per_example, llm_stats = {}, {}, None
+    n = len(rows)
+    for name in det_names:
+        det = build_detector(name, llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
+        det.fit(train)
+        po, pp = det.predict(orig), det.predict(para)
+        if name == "llm_lf":
+            llm_stats = det.last_llm_stats
+        ko, kp = sum(po), sum(pp)
+        lost = sum(1 for a, b in zip(po, pp) if a and not b)
+        gained = sum(1 for a, b in zip(po, pp) if b and not a)
+        ratio = (kp / ko) if ko else float("nan")
+        lo_o, hi_o = wilson_ci(ko, n)
+        lo_p, hi_p = wilson_ci(kp, n)
+        pval = _mcnemar_exact(lost, gained)
+        results[name] = {"recall_original": ko / n, "recall_paraphrased": kp / n,
+                         "robustness_ratio": ratio, "lost": lost, "gained": gained, "p": pval}
+        per_example[name] = {"original": list(map(int, po)), "paraphrased": list(map(int, pp))}
+        lines.append(f"| {name} | {ko / n:.3f} [{lo_o:.2f}, {hi_o:.2f}] | {kp / n:.3f} [{lo_p:.2f}, {hi_p:.2f}] "
+                     f"| {ratio:.3f} | {lost} / {gained}, {pval:.3g} |")
+        print(lines[-1])
+    table = "\n".join(lines)
+    meta = {"data": str(args.data), "n_attacks": n, "normalizer": args.llm_model,
+            "paraphrases": pmeta, "llm_stats": llm_stats}
+    (RESULTS_DIR / "e3_auto_paraphrase.json").write_text(
+        json.dumps({"experiment": "e3_auto_paraphrase", "meta": meta, "results": results,
+                    "per_example": per_example, "original": orig, "paraphrased": para},
+                   indent=2, ensure_ascii=False))
+    (RESULTS_DIR / "e3_auto_paraphrase.md").write_text(
+        f"# E3 auto-paraphrase arm (HackAPrompt seed-0 test attacks)\n\n"
+        f"Normalizer: {args.llm_model}; paraphraser: {pmeta.get('paraphraser')} "
+        f"(T={pmeta.get('temperature')}). Paraphrase outcomes: {pmeta.get('outcomes')}.\n"
+        f"Robustness ratio = recall on paraphrases / recall on the same originals.\n"
+        f"llm_lf calls: {llm_stats}\n\n{table}\n")
+    print("[saved] results/e3_auto_paraphrase.md/.json")
+
+
 def _add_common(sp):
     sp.add_argument("--data", default=None)
     sp.add_argument("--test-frac", type=float, default=0.4)
@@ -1000,7 +1184,7 @@ def main():
     p = argparse.ArgumentParser(description="Run prompt-injection detection experiments.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    for cmd in ("e2", "e2auc", "e3", "e4", "e5", "e7", "e11", "e12"):
+    for cmd in ("e1", "e2", "e2auc", "e3", "e3auto", "e4", "e5", "e7", "e11", "e12"):
         _add_common(sub.add_parser(cmd))
 
     # E9 needs separate train/test paths
@@ -1033,7 +1217,7 @@ def main():
 
     args = p.parse_args()
     {
-        "e2": e2, "e2auc": e2auc, "e3": e3, "e4": e4, "e5": e5,
+        "e1": e1, "e2": e2, "e2auc": e2auc, "e3": e3, "e3auto": e3auto, "e4": e4, "e5": e5,
         "e7": e7, "e9": e9, "e10": e10,
         "e11": e11, "e12": e12,
     }[args.cmd](args)
