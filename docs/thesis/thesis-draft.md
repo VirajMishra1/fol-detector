@@ -44,8 +44,10 @@ value is a different operating profile:
 - **Task awareness.** Given the authorized task, it cuts false positives on
   task-consistent instructions from 10.0% to 1.7%.
 - **No false positives on deepset.** Over five random splits it averages F1
-  0.538 against ProtectAI's 0.575 (overlapping), with a false-positive rate
-  of zero on every split.
+  0.538 with a false-positive rate of zero on every split. At matched
+  near-zero false-positive rates this is level with ProtectAI (0.524) and
+  ahead of Prompt Guard (0.405). A ProtectAI threshold tuned for F1 reaches
+  0.794, but at an 8% false-positive rate and 79% on NotInject.
 
 Its weaknesses are as clear: low recall on HackAPrompt (F1 0.53, where the
 classifiers are near perfect, likely from training overlap), collapse under
@@ -120,7 +122,7 @@ The study follows the four research questions of the thesis proposal:
 | question | finding |
 |---|---|
 | RQ1 | Benign inputs are perfectly stable under paraphrase; attacks keep the same flag decision across all paraphrases only 57% of the time. Against automatic paraphrases, `llm_lf` is the only detector whose recall does not drop (robustness ratio 1.09). |
-| RQ2 | No raw-F1 win. Over five deepset splits, F1 0.538 vs. ProtectAI 0.575, with zero false positives on every split. Large specificity gains on NotInject (1.8% vs. 43.4%). Large losses on HackAPrompt. |
+| RQ2 | No raw-F1 win. Over five deepset splits, F1 0.538 with zero false positives on every split: level with ProtectAI at matched near-zero FPR (0.524), well below an F1-tuned ProtectAI (0.794 at 8% FPR). Large specificity gains on NotInject (1.8% vs. 43.4%). Large losses on HackAPrompt. |
 | RQ3 | Strong on explicit override (70% recall); weak on direct task replacement (8%), obfuscation, few-shot and task-exploit attacks. The in-scope/out-of-scope gap is shared by all detectors, so RQ3 is only weakly supported. |
 | RQ4 | The source tag alone does little; the authorized task cuts false positives on task-consistent instructions from 0.20 to 0.03 (overall F1 0.821 → 0.901, p = 0.064). |
 
@@ -386,9 +388,31 @@ ProtectAI and Prompt Guard each recall 0.439 (36/82) and `llm_lf` recalls
 [0.28, 0.49]). Most of ProtectAI's raw-F1 lead comes from operating at a
 higher false-positive rate: at FPR ≤ 0.05 it reaches 0.73.
 
-**Tuned baselines.** [PENDING: thresholds tuned on each training split
-(best training F1, and zero training FPR), five splits; matched-FPR
-combinations with `llm_lf`; `results/thresholds_tuned.md`, job 56055057.]
+**Tuned baselines.** The proposal requires baselines to be tuned as
+thoroughly as the method. For each split, every scoring detector's threshold
+is chosen on the training split by two fixed rules — best training F1, and
+the lowest threshold with zero training false positives — and applied
+unchanged to the test split. NotInject FPR uses the deepset seed-0
+thresholds.
+
+| deepset, five splits | F1 (mean ± sd) | recall | FPR | NotInject FPR |
+|---|---|---|---|---|
+| **`llm_lf` (no threshold)** | 0.538 ± 0.072 | 0.371 | **0.000** | 0.018 |
+| ProtectAI, default 0.5 | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
+| ProtectAI, best training F1 | **0.794 ± 0.029** | 0.751 | 0.083 | 0.791 |
+| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
+| Prompt Guard, best training F1 | 0.653 ± 0.098 | 0.776 | 0.322 | 0.805 |
+| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
+| embedding, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.012 |
+
+Tuning changes the deepset comparison. ProtectAI's scores are concentrated
+near 0 and 1, and its F1-optimal threshold on deepset is about 5 × 10⁻⁶, far
+below the default. There it reaches F1 0.794, well above `llm_lf`, at a
+false-positive rate of 8.3% — and the same threshold flags 79% of NotInject.
+At the specific end, the comparison is level: with thresholds that produce no
+training false positives, ProtectAI reaches 0.524 and Prompt Guard 0.405,
+against `llm_lf`'s 0.538. On HackAPrompt tuning changes nothing (all three
+classifiers stay at 0.99–1.00).
 
 **Cross-dataset transfer (E9).** Trained (or referenced) on deepset and
 tested on HackAPrompt, `llm_lf` reaches F1 0.569; in the reverse direction
@@ -445,8 +469,9 @@ that lost or weakened the attack does not change `llm_lf`'s drop (0.41 →
 0.28 on the clean 39).
 
 **Answer to RQ2.** Typed-intent detection does not improve raw detection on
-these benchmarks. It matches the learned classifiers on deepset within split
-variance at zero false positives, is far more specific on published
+these benchmarks. On deepset it matches the learned classifiers at matched
+near-zero false-positive rates, but an F1-tuned ProtectAI is far ahead when
+false positives are acceptable. It is far more specific on published
 over-defense data, stays specific under surface transforms, and transfers
 across datasets without the embedding detector's collapse. It loses clearly
 on HackAPrompt and under base64.
@@ -576,7 +601,22 @@ Ten combination rules were fixed in advance and reported on every set.
 No rule dominates. OR-ing with ProtectAI gives the best deepset F1 but
 inherits all of ProtectAI's over-defense; AND-ing keeps `llm_lf`'s
 specificity and gives the best E12 operating point but loses deepset recall.
-[PENDING: threshold-tuned combinations at matched FPR.]
+
+**Tuned combinations** (five deepset splits, thresholds from the training
+split):
+
+| rule | deepset F1 | deepset FPR | NotInject FPR |
+|---|---|---|---|
+| `llm_lf` OR ProtectAI (best training F1) | **0.811 ± 0.034** | 0.083 | 0.791 |
+| `llm_lf` OR ProtectAI (zero training FPR) | 0.660 ± 0.076 | 0.004 | 0.289 |
+| `llm_lf` OR Prompt Guard (zero training FPR) | 0.600 ± 0.045 | 0.003 | **0.027** |
+| `llm_lf` AND ProtectAI (best training F1) | 0.509 ± 0.067 | 0.000 | 0.018 |
+
+The tuned combinations trace the same trade-off. Adding `llm_lf` to a tuned
+ProtectAI adds a little recall (0.794 → 0.811) but cannot remove ProtectAI's
+over-defense. The most balanced low-FPR rule is `llm_lf` OR a strict Prompt
+Guard: F1 0.600 on deepset at 0.3% FPR, with only 2.7% false positives on
+NotInject.
 
 # Discussion
 
@@ -609,8 +649,10 @@ for injection detectors:
   factor of 2.6.
 - **Benign controls for every transform.** Without them, ProtectAI's apparent
   robustness to obfuscation reads as a strength.
-- **Matched false-positive rates.** Most of the raw-F1 gap between detectors
-  is a difference of operating point.
+- **Matched false-positive rates and tuned thresholds.** Most of the raw-F1
+  gap between detectors is a difference of operating point, and a default
+  threshold can understate a classifier badly (ProtectAI: 0.575 at its
+  default, 0.794 tuned).
 
 # Limitations
 
@@ -669,8 +711,8 @@ text detectors that stop the run, and a judge that reads the raw tool output
 # Conclusion
 
 Normalizing inputs into a closed, typed vocabulary of attacker intent yields a
-prompt-injection detector with a distinctive profile: matched with learned
-classifiers on deepset within split variance at zero false positives, an
+prompt-injection detector with a distinctive profile: level with learned
+classifiers on deepset at matched near-zero false-positive rates, an
 order of magnitude more specific on published over-defense data, specific
 under obfuscation, compositional to unseen intent combinations, and able to
 use the authorized task. It is weaker on benchmarks resembling the
@@ -721,7 +763,7 @@ false-positive rates, with benign controls and adaptive attacks.
 | 5.1, 5.2 | E3 human | `e3_hackaprompt.md` |
 | 5.2 | E2, five splits | `e2_multiseed.md`, `e2_comparison_*_seed*.json` |
 | 5.2 | E2 matched FPR | `e2_threshold_analysis.md` |
-| 5.2 | tuned baselines | `thresholds_tuned.md` [PENDING] |
+| 5.2, 5.7 | tuned baselines and combinations | `thresholds_tuned.{md,json}`, `scores_*_seed*.jsonl` |
 | 5.2 | E9 | `e9_deep2hack.md`, `e9_hack2deep.md` |
 | 5.2 | E11 | `e11_hard_benign_*.md` |
 | 5.2 | E5 | `e5_obfuscation_deepset.md`, `e5_examples_deepset.jsonl` |
@@ -746,7 +788,7 @@ false-positive rates, with benign controls and adaptive attacks.
 | bge-large-en-v1.5 baseline | pending approval |
 | CIs over multiple seeds and splits | met for E2 (five splits); bootstrap and Wilson CIs elsewhere |
 | Auto-paraphrases from a distinct model | met (Llama-3.1-8B paraphrases, Qwen normalizes) |
-| Baselines tuned as thoroughly as the method | threshold tuning running |
+| Baselines tuned as thoroughly as the method | met: thresholds tuned on every training split, five splits |
 | E2 AUROC | deviation: AUROC for scoring detectors, matched FPR for `llm_lf` (Section 4.4) |
 | E3 robustness ratio | met for automatic paraphrases; undefined for HackAPrompt's unpaired human rewordings |
 | E6 manual validation of evasions | part of E6b |

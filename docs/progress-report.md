@@ -31,6 +31,9 @@ round 1) with round 2 of the thesis experiments. It has two parts:
 > typed form is stable on benign text but that rewording often flips attack
 > decisions. A benign translated control shows ProtectAI's recall gain under
 > translation is genuine. Section 20.5 lists what remains.
+> Tuned on the training split, ProtectAI reaches deepset F1 0.794, at an 8%
+> false-positive rate and 79% on NotInject; at matched near-zero false-positive
+> rates it is level with `llm_lf` (Section 20.6).
 
 Round 2 made every fix requested on the previous report:
 
@@ -2524,6 +2527,15 @@ short rows it missed were added by hand.
 | preparation | Download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench; not scored until approved | none |
 | preparation | E6b harness: victim model with canary check, seed selection, 5-seed pilot; no E6b results until approved | 1 short GPU job |
 
+> **Update (later on Oct 3):** done since the table above was written —
+> baseline threshold tuning and matched-FPR combinations (Section 20.6), unit
+> tests (13, `tests/test_units.py`), the external datasets converted but not
+> scored (`scripts/convert_external.py`), and the thesis first draft
+> (`docs/thesis/thesis-draft.md`). Remaining without approval: the E4
+> spot-check, and the E6b harness and pilot. The human-rewording ratio
+> cannot be defined, because HackAPrompt does not pair submissions with an
+> original; it is reported as a deviation.
+
 **Waiting for the advisor's decisions (Section 17.9, by Oct 7):** E6b, the
 explanation-correctness measurement, the default normalizer, the headline
 configuration, the added datasets and the bge-large baseline, use of
@@ -2534,11 +2546,69 @@ five-seed means (Section 20.1). Section 12.6's translation reading should
 use the benign translated control (Section 20.4). Section 16's
 translation-quality and E1/single-split limitations should be updated.
 
+## 20.6 Baseline threshold tuning and matched-FPR combinations (Section 17.1, item 5; Section 17.2, item 9)
+
+CPU job 56055057 (`experiments/thresholds.py`). For each seed 0–4, every
+scoring detector's threshold is chosen on that seed's **training** split by
+two rules fixed in advance:
+
+- **best F1:** the threshold with the best training F1;
+- **zero FPR:** the lowest threshold with no training false positive.
+
+Each threshold is applied unchanged to the seed's test split. Combinations
+with `llm_lf` use its saved test predictions. NotInject FPR uses the deepset
+seed-0 thresholds. Embedding training scores are leave-one-out. Full tables:
+`results/thresholds_tuned.md`; per-example scores:
+`results/scores_<dataset>_seed<N>.jsonl`.
+
+**deepset, mean over five seeds:**
+
+| rule | F1 mean ± sd | recall | FPR | NotInject FPR |
+|---|---|---|---|---|
+| **`llm_lf`** | 0.538 ± 0.072 | 0.371 | **0.000** | 0.018 |
+| ProtectAI, default (0.5) | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
+| ProtectAI, best F1 | **0.794 ± 0.029** | 0.751 | 0.083 | 0.791 |
+| ProtectAI, zero FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
+| Prompt Guard, default (0.5) | 0.485 ± 0.071 | 0.324 | 0.004 | 0.053 |
+| Prompt Guard, best F1 | 0.653 ± 0.098 | 0.776 | 0.322 | 0.805 |
+| Prompt Guard, zero FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
+| embedding, best F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.012 |
+| `llm_lf` OR ProtectAI, best F1 | **0.811 ± 0.034** | 0.778 | 0.083 | 0.791 |
+| `llm_lf` OR ProtectAI, zero FPR | 0.660 ± 0.076 | 0.500 | 0.004 | 0.289 |
+| `llm_lf` OR Prompt Guard, zero FPR | 0.600 ± 0.045 | 0.432 | 0.003 | **0.027** |
+| `llm_lf` AND ProtectAI, best F1 | 0.509 ± 0.067 | 0.344 | 0.000 | 0.018 |
+
+**HackAPrompt:** tuning changes nothing material. ProtectAI, Prompt Guard and
+the embedding detector stay at F1 0.99–1.00 under every rule, and every
+"`llm_lf` AND classifier" rule equals `llm_lf` alone (0.534).
+
+*Reading:*
+
+- **Default thresholds understated ProtectAI on deepset.** Its scores are
+  concentrated near 0 and 1, and its best-F1 threshold on the training split
+  is about 5 × 10⁻⁶ on every seed. There its deepset F1 is 0.794, far above
+  `llm_lf`'s 0.538, at an 8.3% false-positive rate. This changes the reading
+  of Section 12.4 and Section 20.1: when false positives are acceptable, a
+  tuned ProtectAI clearly beats `llm_lf` on deepset.
+- **The tuned threshold does not travel.** The same threshold flags 79% of
+  NotInject. Tuning on one benign distribution buys recall at the price of
+  over-defense on another.
+- **At the specific end the comparison is level.** With zero-training-FPR
+  thresholds, ProtectAI reaches 0.524 and Prompt Guard 0.405, against
+  `llm_lf`'s 0.538 at FPR 0. This confirms Section 12.4's matched-FPR result
+  over five seeds.
+- **Best low-FPR combination:** "`llm_lf` OR Prompt Guard at zero training
+  FPR" gives deepset F1 0.600 at 0.3% FPR and only 2.7% on NotInject. It is
+  the most balanced rule found so far, and a candidate for decision item 4
+  (Section 17.9).
+
 **Reproduce:**
 
 ```bash
 sbatch scripts/icds_round3.slurm     # paraphrases (Llama-8B) + E1, E3 auto, E5, E2 seeds 1-4 (Qwen-14B)
 python scripts/e2_multiseed.py       # results/e2_multiseed.md
+sbatch scripts/icds_thresholds.slurm # Section 20.6 (CPU)
+python tests/test_units.py           # unit tests
 ```
 
 # References
