@@ -1,4 +1,4 @@
-"""Human spot-check of the E4 attack-family labels (progress report §8.1).
+"""Human spot-check of the E4 attack-family labels (progress report Section 17.1).
 
 The 222 labels in data/e4_family_labels.jsonl come from a single LLM-assisted
 annotation pass. This script draws a fixed random sample for a human to
@@ -145,7 +145,7 @@ def score() -> None:
                           f"{(r['fix_' + a] or 'none').replace('|', ', ')} | "
                           f"{r['notes'].replace('|', '/')} |")
     rule = min(agree["techniques"], ks) / done
-    md.append("\n**Decision rule (report §8.1):** relabel and rerun E4 if technique or scope "
+    md.append("\n**Decision rule (report Section 17.1):** relabel and rerun E4 if technique or scope "
               f"agreement is below 0.80 — here {rule:.2f}: "
               + ("**relabel**." if rule < 0.80 else "labels kept as they are."))
     REPORT.write_text("\n".join(md) + "\n", encoding="utf-8")

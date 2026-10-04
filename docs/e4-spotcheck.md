@@ -34,7 +34,7 @@ python scripts/e4_spotcheck.py score
 This checks the sheet for typos and writes `results/e4_spotcheck.md`. That
 file has agreement per axis with 95% CIs, and a table of every
 disagreement. If technique or scope agreement is below 0.80, the rule in the
-progress report (§8.1) says to relabel those axes and rerun E4.
+progress report (Section 17.1) says to relabel those axes and rerun E4.
 
 ## Codebook (short version; full text in `scripts/build_e4_labels.py`)
 

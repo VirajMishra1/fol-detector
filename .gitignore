@@ -34,3 +34,6 @@ dist/
 /results/e12_unseen_combos.json
 /results/e12_unseen_combos.md
 .conda_envs/
+
+# External benchmarks (cloned by scripts/convert_external.py; PromptSleuth has no license, never redistribute)
+/data/external/
