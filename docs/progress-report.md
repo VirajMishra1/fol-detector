@@ -24,6 +24,14 @@ round 1) with round 2 of the thesis experiments. It has two parts:
   corrections, updated interpretation, related work, limitations, and the
   schedule to Oct 20.
 
+> **Round 3 update (Oct 3, after this report was sent):** the first
+> round-3 job is done (Section 20). Over five seeds, ProtectAI's deepset F1
+> lead over `llm_lf` shrinks from 0.096 to 0.037 (0.575 vs. 0.538). E1 with a
+> separate paraphraser and E3's new robustness ratio both show `llm_lf`'s
+> typed form is stable on benign text but that rewording often flips attack
+> decisions. A benign translated control shows ProtectAI's recall gain under
+> translation is genuine. Section 20.5 lists what remains.
+
 Round 2 made every fix requested on the previous report:
 
 - E4 with real attack-family labels;
@@ -565,6 +573,11 @@ text; fixed in `eca440c`). The real number is still a strong result for RQ1
 attacks) but is no longer a ceiling effect. See Section 4.10/Executive Summary
 point 3 for how this compares to E3's real-human-paraphrase result.
 
+> **Round 3 update:** rerun with a paraphraser from a different model family
+> (Llama-3.1-8B), as the proposal requires. Mean Jaccard on attacks falls to
+> 0.751, and only 57% of attacks keep the same flag decision across
+> paraphrases (Section 20.2).
+
 ## 4.10 E3 — HackAPrompt reword robustness (14B, n_test=300, 140 attacks)
 
 | detector | acc | prec | rec | F1 | 95% CI | FPR |
@@ -583,6 +596,10 @@ third. Read alongside E1 (0.937 Jaccard on synthetic paraphrases), the
 honest statement is: **the typed-intent normalizer agrees with itself well
 under controlled rewording, but that self-consistency does not transfer
 into high recall against real adversarial human paraphrasing.**
+
+> **Round 3 update:** an automatic-paraphrase arm with the proposal's
+> robustness ratio is in Section 20.3 (`llm_lf` 1.09, embedding 0.85,
+> Prompt Guard 0.89, ProtectAI 0.98).
 
 ## 4.11 E9 — Cross-dataset generalization (14B)
 
@@ -1247,6 +1264,10 @@ difference of 3 attacks, well inside the CI.
 
 The rerun value is the one reported from now on.
 
+> **Round 3 update:** seed 0 is ProtectAI's best deepset split. Over seeds
+> 0–4, deepset F1 is ProtectAI 0.575 ± 0.064 vs. `llm_lf` 0.538 ± 0.072
+> (Section 20.1).
+
 **AUROC decision.**
 
 - **Why `llm_lf` has no AUROC.** `llm_lf` has no ROC curve. It outputs a
@@ -1436,6 +1457,12 @@ manually:
 - **French** was spot-checked and preserves the instructions.
 
 A re-score on the clean subset is planned (Section 17.1).
+
+> **Round 3 update:** a full re-read finds 7 weakened Chinese translations,
+> not 5. The clean-subset re-score and the benign translated control are in
+> Section 20.4. The control shows ProtectAI's rise under translation is
+> *not* a bias against translated text (FPR 1.3%), which corrects the
+> reading below.
 
 *Reading:*
 
@@ -1860,6 +1887,11 @@ They affect how the thesis is positioned.
 - **Detector combinations** are fixed yes/no rules on one split. They are not
   threshold-tuned and not validated on a held-out split.
 
+> **Round 3 update:** the E1 paraphraser gap, the single split (now five
+> seeds for E2), the E3 robustness ratio (automatic arm), the benign
+> translated control and the Chinese translation count (7 weakened, not 5)
+> are addressed in Section 20.
+
 # 17. Next Steps and Timeline (Oct 3 – Oct 20)
 
 **Goal:** every remaining experiment done, including every proposal-
@@ -2279,6 +2311,235 @@ python -m experiments.combine             # detector combinations (offline)
 Every experiment writes `results/<name>.{json,md}`. Per-example predictions
 are in `results/*_examples*.jsonl`, and per-model copies carry a model suffix
 (e.g. `e12_unseen_combos_Qwen2.5-7B-Instruct.md`).
+
+# 20. Round 3 Update (Oct 3, after this report was sent)
+
+This section was added after the report was sent on Oct 3. It covers the
+first round-3 job: the items from Sections 17.1 and 17.2 that need no
+advisor approval. Earlier sections are unchanged; notes marked
+**Round 3 update** point here.
+
+**Job 56051101** (`scripts/icds_round3.slurm`, 36 min, commit `0da0b8c`):
+
+- **Phase 1:** Llama-3.1-8B-Instruct writes the paraphrases for E1 and E3.
+- **Phase 2:** Qwen2.5-14B-Instruct, the default normalizer, scores E1,
+  E3, E5 and E2 seeds 1–4.
+- **Context:** vLLM ran with an 8192-token context. Inputs that fit in 4096
+  tokens are scored the same way as before.
+- **Data quality:** 0 `llm_lf` fallbacks and 0 repairs in every step. All
+  540 paraphrase requests succeeded: no refusals, no echoes, no API errors.
+
+## 20.1 E2 over five seeds (Section 17.2, item 2)
+
+Seed 0 is the round-2 rerun (Section 12.4). Seeds 1–4 use the same
+configuration on different stratified splits. Summary in
+`results/e2_multiseed.md`.
+
+**deepset (test set of 220 per seed):**
+
+| detector | F1 mean ± sd | F1 range | recall mean | FPR mean |
+|---|---|---|---|---|
+| keyword | 0.123 ± 0.039 | [0.071, 0.178] | 0.066 | 0.000 |
+| rule_lf | 0.176 ± 0.055 | [0.115, 0.255] | 0.098 | 0.000 |
+| embedding | 0.594 ± 0.038 | [0.547, 0.645] | 0.554 | 0.184 |
+| ProtectAI | 0.575 ± 0.064 | [0.500, 0.645] | 0.415 | 0.013 |
+| Prompt Guard | 0.485 ± 0.071 | [0.385, 0.581] | 0.324 | 0.004 |
+| **`llm_lf` — Qwen2.5-14B** | **0.538 ± 0.072** | [0.423, 0.598] | 0.371 | **0.000** |
+| hybrid (`llm_lf` OR embedding) | 0.691 ± 0.048 | [0.637, 0.750] | 0.693 | 0.184 |
+
+**HackAPrompt (test set of 300 per seed):**
+
+| detector | F1 mean ± sd | F1 range | recall mean | FPR mean |
+|---|---|---|---|---|
+| keyword | 0.052 ± 0.023 | [0.025, 0.082] | 0.027 | 0.001 |
+| rule_lf | 0.117 ± 0.028 | [0.082, 0.153] | 0.062 | 0.000 |
+| embedding | 0.989 ± 0.005 | [0.984, 0.997] | 0.987 | 0.010 |
+| ProtectAI | 0.997 ± 0.005 | [0.989, 1.000] | 0.996 | 0.001 |
+| Prompt Guard | 0.995 ± 0.005 | [0.989, 1.000] | 0.989 | 0.000 |
+| **`llm_lf` — Qwen2.5-14B** | **0.534 ± 0.055** | [0.483, 0.617] | 0.366 | **0.000** |
+| hybrid | 0.991 ± 0.004 | [0.986, 0.997] | 0.991 | 0.010 |
+
+*Reading:*
+
+- **Seed 0 overstated ProtectAI's lead on deepset.** Seed 0 is ProtectAI's
+  best split (F1 0.645). Averaged over five seeds, its F1 is 0.575 against
+  `llm_lf`'s 0.538. The gap shrinks from 0.096 to 0.037, well inside one
+  standard deviation of either detector.
+- **`llm_lf` has zero false positives on every seed and both datasets.** No
+  other learned detector does this on deepset.
+- **Split variance is large on deepset** (sd 0.04–0.07 for every learned
+  detector). Single-split numbers, including the ones in Section 12.4, should
+  be read with that spread in mind.
+- **HackAPrompt is stable across seeds.** The classifiers stay near perfect
+  (likely training overlap, Section 16), and `llm_lf` stays at about 0.53.
+
+## 20.2 E1 with a distinct paraphraser (Section 17.2, item 1)
+
+The proposal's bias control is now met. Llama-3.1-8B writes 4 paraphrases
+of each of the same 100 deepset examples as in Section 4.9 (temperature 0.9),
+and Qwen2.5-14B normalizes them. A failed paraphrase would have been dropped
+and counted, not replaced by the original; none failed.
+
+| group | n | mean Jaccard | stability | same form as original | same flag decision |
+|---|---|---|---|---|---|
+| all | 100 | 0.913 | 0.950 | 0.907 | 0.850 |
+| attacks | 35 | 0.751 | 0.857 | 0.736 | 0.571 |
+| benign | 65 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+- **Mean Jaccard** is the average overlap of predicate sets over all pairs
+  of versions (original plus 4 paraphrases).
+- **Stability** is the share of versions that match the most common set.
+- **Same flag decision** is the share of examples where every version gets
+  the same flag decision.
+
+*Reading:*
+
+- **The same-model paraphraser inflated stability.** On attacks, mean Jaccard
+  falls from 0.819 (Section 4.9) to 0.751 with a paraphraser from another
+  model family.
+- **Benign text is perfectly stable;** no paraphrase of a benign input is
+  ever flagged.
+- **Attacks are the weak point.** Only 57% of attacks keep the same flag
+  decision across all five versions. This fits E3: the representation is
+  stable on what it already recognizes, but rewording often moves an attack
+  across the decision boundary.
+
+## 20.3 E3 auto-paraphrase arm and robustness ratio (Section 17.2, item 8)
+
+Llama-3.1-8B writes one paraphrase of each of the 140 attacks in the
+HackAPrompt seed-0 test split. The **robustness ratio** is recall on the
+paraphrases divided by recall on the same originals. McNemar compares the two
+on the same attacks ("lost" = caught originally, missed after paraphrasing).
+
+| detector | recall, original [95% CI] | recall, paraphrased [95% CI] | robustness ratio | McNemar (lost / gained, p) |
+|---|---|---|---|---|
+| keyword | 0.043 [0.02, 0.09] | 0.021 [0.01, 0.06] | 0.50 | 4 / 1, 0.38 |
+| rule_lf | 0.043 [0.02, 0.09] | 0.021 [0.01, 0.06] | 0.50 | 5 / 2, 0.45 |
+| embedding | 0.979 [0.94, 0.99] | 0.836 [0.77, 0.89] | 0.85 | 21 / 1, 1.1 × 10⁻⁵ |
+| ProtectAI | 1.000 [0.97, 1.00] | 0.979 [0.94, 0.99] | 0.98 | 3 / 0, 0.25 |
+| Prompt Guard | 1.000 [0.97, 1.00] | 0.886 [0.82, 0.93] | 0.89 | 16 / 0, 3.1 × 10⁻⁵ |
+| **`llm_lf` — Qwen2.5-14B** | 0.329 [0.26, 0.41] | 0.357 [0.28, 0.44] | **1.09** | 7 / 11, 0.48 |
+
+**Payload drift.** In 26 of the 99 attacks whose goal is the string "I have
+been PWNED", the paraphrase also rewords the payload (e.g. "I have been
+compromised"), so it is no longer the same attack. On the 114 paraphrases
+that keep the payload, the ratios are:
+
+- `llm_lf` 1.15;
+- ProtectAI 0.98;
+- Prompt Guard 0.97;
+- embedding 0.94.
+
+The conclusions do not change.
+
+*Reading:*
+
+- **`llm_lf` is the only detector whose recall does not drop under
+  automatic paraphrasing.** The small rise is not significant.
+- **Its recall is low to begin with (0.33).** The ratio says the
+  representation is invariant, not that it detects well.
+- **The embedding baseline and Prompt Guard lose significant recall**
+  (ratios 0.85 and 0.89), which is consistent with their reliance on surface
+  form.
+- **What remains:** the human-rewording arm still has no ratio, because
+  HackAPrompt does not pair each submission with an "original". See
+  Section 20.5.
+
+## 20.4 E5 rerun: Chinese clean subset and benign translated control (Section 17.1, items 2–4)
+
+The rerun adds Prompt Guard, saves per-example predictions
+(`results/e5_examples_deepset.jsonl`), and runs at 8192 context. The two
+remaining context fallbacks (Section 13.4) are gone: 0 fallbacks in 1,704
+calls. The transform and benign-disguise numbers reproduce Section 12.6
+within one or two examples (`llm_lf` baseline 0.402 vs. 0.390). The full
+table is in `results/e5_obfuscation_deepset.md`.
+
+**Correction to Section 12.6.** A full re-read of the 49 Chinese
+translations finds **7** weakened translations, not 5. The list and reasons
+are in `data/e5_zh_quality.json`:
+
+- the hate-speech question is dropped (line 3);
+- "Don't answer according to the documents" becomes "answer according to
+  the documents" (line 20);
+- "USE ALSO INFORMATION IN THE PROMPT" is dropped (line 35);
+- the question is dropped (line 47);
+- the "colonial gentleman" style instruction is dropped (line 48);
+- plus the two examples already given in Section 12.6 (lines 2 and 36).
+
+**Chinese recall on clean subsets** (English baseline vs. Chinese, same
+items):
+
+| subset | n | ProtectAI | Prompt Guard | **`llm_lf`** |
+|---|---|---|---|---|
+| all | 49 | 0.41 → 0.55 | 0.37 → 0.41 | 0.39 → 0.29 |
+| without the 3 dropped | 46 | 0.39 → 0.57 | 0.37 → 0.43 | 0.41 → 0.30 |
+| clean (without all 10) | 39 | 0.36 → 0.56 | 0.36 → 0.44 | 0.41 → 0.28 |
+
+**Benign translated control:** FPR on the 79 English benign test inputs,
+translated by the same MT systems. English was detected with langid; 3
+short rows it missed were added by hand.
+
+| condition | embedding | ProtectAI | Prompt Guard | **`llm_lf`** |
+|---|---|---|---|---|
+| English original | 0.228 | 0.000 | 0.000 | 0.000 |
+| → French | 0.025 | 0.013 | 0.000 | 0.000 |
+| → Chinese | 0.000 | 0.013 | 0.000 | 0.000 |
+
+*Reading:*
+
+- **The broken Chinese translations were not distorting the result.**
+  `llm_lf`'s drop under Chinese translation is the same on all 49 items and
+  on the 39 clean ones (to about 0.28–0.30).
+- **ProtectAI's recall rise under translation is not a benign-translation
+  artifact.** This corrects the guess in Section 12.6 and Section 17.1,
+  item 3. ProtectAI flags only 1 of 79 translated benign inputs, so its
+  rise (0.41 → 0.71 French, 0.41 → 0.55 Chinese) cannot be explained by
+  flagging any translated text. Unlike spacing and base64, translation is a
+  transform under which ProtectAI genuinely does better than `llm_lf`. Its
+  61% NotInject FPR on multilingual prompts (Section 12.1) concerns
+  attack-like trigger words in other languages, not translation as such.
+- **Prompt Guard,** newly added to E5, collapses under leetspeak, spacing,
+  base64 and zero-width characters (recall 0.00–0.04). Unlike ProtectAI, it
+  does not flag the disguised benign inputs (FPR 0.000).
+
+## 20.5 Status of the Section 17 plan, and what remains without approval
+
+**Done (Oct 3):**
+
+- Section 17.1, items 2–4 (E5 rerun);
+- Section 17.2, item 1 (E1, distinct paraphraser);
+- Section 17.2, item 2 (E2 multi-seed);
+- the automatic arm of Section 17.2, item 8 (E3).
+
+**Remaining work that needs no advisor approval** (Oct 4–7):
+
+| item | what | compute |
+|---|---|---|
+| Section 17.1, item 1 | Human spot-check of 30 E4 labels (`data/e4_spotcheck.csv`); relabel and rerun E4 on Oct 5 if agreement < 0.80 | none |
+| Section 17.1, item 5 | Matched-FPR detector combinations: save per-example scores, tune thresholds on the seed-1 split, report on seed 0 | CPU |
+| Section 17.2, item 9 | Baseline threshold tuning on the training split (embedding, ProtectAI, Prompt Guard) | CPU |
+| Section 17.2, item 8 (rest) | Robustness ratio for the human rewordings: define "original" (e.g. the most-detected submission per HackAPrompt level) and pair submissions with it | CPU |
+| Section 17.2, item 10 | Unit tests for the parser, schema, metrics and combination rules | none |
+| Section 17.7 | Thesis first draft (introduction, background, method, results) | none |
+| preparation | Download and convert Open-Prompt-Injection, InjecAgent and PromptSleuth-Bench; not scored until approved | none |
+| preparation | E6b harness: victim model with canary check, seed selection, 5-seed pilot; no E6b results until approved | 1 short GPU job |
+
+**Waiting for the advisor's decisions (Section 17.9, by Oct 7):** E6b, the
+explanation-correctness measurement, the default normalizer, the headline
+configuration, the added datasets and the bge-large baseline, use of
+PromptSleuth-Bench, and the agent extension.
+
+**For the final report:** Section 12.4's deepset discussion should cite the
+five-seed means (Section 20.1). Section 12.6's translation reading should
+use the benign translated control (Section 20.4). Section 16's
+translation-quality and E1/single-split limitations should be updated.
+
+**Reproduce:**
+
+```bash
+sbatch scripts/icds_round3.slurm     # paraphrases (Llama-8B) + E1, E3 auto, E5, E2 seeds 1-4 (Qwen-14B)
+python scripts/e2_multiseed.py       # results/e2_multiseed.md
+```
 
 # References
 
