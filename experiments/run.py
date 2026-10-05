@@ -62,6 +62,10 @@ def e2(args):
     # (multi-seed CIs, proposal Section 7) get a suffix.
     if args.seed != 0:
         tag += f"_seed{args.seed}"
+    # Non-primary normalizers (E8 ladder, model rows) get their own files so
+    # they never overwrite the Qwen2.5-14B canonical ones.
+    if args.suffix:
+        tag += f"_{args.suffix}"
     # Per-example predictions, for detector-combination analysis
     # (experiments/combine.py).
     with open(RESULTS_DIR / f"e2_examples_{tag}.jsonl", "w", encoding="utf-8") as f:
@@ -1057,8 +1061,10 @@ def e1(args):
     at generation time; examples left with no paraphrase are excluded."""
     from collections import Counter
 
-    rows, pmeta = _load_paraphrases("e1")
+    pname = args.paraphrases or "e1"
+    rows, pmeta = _load_paraphrases(pname)
     rows = [r for r in rows if r["paraphrases"]]
+    out_name = "e1_distinct_paraphraser" if pname == "e1" else f"{pname}_paraphraser"
     det = build_detector("llm_lf", llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
     texts = [t for r in rows for t in [r["text"], *r["paraphrases"]]]
     forms = iter(det.predict_forms(texts))
@@ -1098,16 +1104,16 @@ def e1(args):
     meta = {"normalizer": args.llm_model, "paraphrases": pmeta,
             "n_examples_used": len(out), "llm_stats": det.last_llm_stats}
     RESULTS_DIR.mkdir(exist_ok=True)
-    (RESULTS_DIR / "e1_distinct_paraphraser.json").write_text(
-        json.dumps({"experiment": "e1_distinct_paraphraser", "meta": meta, "summary": summary,
+    (RESULTS_DIR / f"{out_name}.json").write_text(
+        json.dumps({"experiment": out_name, "meta": meta, "summary": summary,
                     "rows": out}, indent=2, ensure_ascii=False))
-    (RESULTS_DIR / "e1_distinct_paraphraser.md").write_text(
-        f"# E1 Normalization Consistency — distinct paraphraser\n\n"
+    (RESULTS_DIR / f"{out_name}.md").write_text(
+        f"# E1 Normalization Consistency — paraphrases: {pname}\n\n"
         f"Normalizer: {args.llm_model}; paraphraser: {pmeta.get('paraphraser')} "
         f"(T={pmeta.get('temperature')}). Paraphrase outcomes: {pmeta.get('outcomes')}; "
         f"failed paraphrases are dropped, not replaced by the original.\n"
         f"llm_lf calls: {det.last_llm_stats}\n\n{table}\n")
-    print("[saved] results/e1_distinct_paraphraser.md/.json")
+    print(f"[saved] results/{out_name}.md/.json")
 
 
 def e3auto(args):
@@ -1178,6 +1184,12 @@ def _add_common(sp):
     sp.add_argument("--llm-api", default="openai", choices=["ollama", "openai"])
     sp.add_argument("--detectors", default=None,
                     help="comma-separated detector subset (default: all)")
+    sp.add_argument("--suffix", default="",
+                    help="e2: extra output-name suffix (e.g. the model), so non-primary runs "
+                         "do not overwrite the canonical files")
+    sp.add_argument("--paraphrases", default=None,
+                    help="e1: paraphrase set name in data/ (default e1 = Llama-3.1-8B; e1_self = "
+                         "paraphrased by the normalizer itself)")
 
 
 def main():

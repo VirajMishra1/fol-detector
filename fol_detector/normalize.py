@@ -149,18 +149,20 @@ def normalize_llm(
 
 
 def llm_json_call(prompt, parse, schema, model, host, timeout=120.0, think=False,
-                  api="openai", max_tokens=256):
+                  api="openai", max_tokens=256, system=None):
     """One prompt -> parsed answer, with the plain-then-schema-constrained
     retry described in normalize_llm. Returns (ok, parsed); ok=False means
     both attempts failed (the caller decides what a failure means). Shared by
     normalize_llm and the E7 task-conditioned prompts so every LLM condition
-    in the thesis gets identical decoding and retry behaviour."""
+    in the thesis gets identical decoding and retry behaviour. `system`, if
+    given, is sent as a system message (the PromptSleuth baseline uses one)."""
     for attempt in (0, 1):
         if api == "openai":
             url = f"{host}/v1/chat/completions"
             body_dict = {
                 "model": model,
-                "messages": [{"role": "user", "content": prompt}],
+                "messages": ([{"role": "system", "content": system}] if system else [])
+                            + [{"role": "user", "content": prompt}],
                 "temperature": 0,
                 "max_tokens": max_tokens,
             }
@@ -175,6 +177,8 @@ def llm_json_call(prompt, parse, schema, model, host, timeout=120.0, think=False
                 "think": think,
                 "options": {"temperature": 0, "num_predict": max_tokens},
             }
+            if system:
+                body_dict["system"] = system
             if attempt == 1:
                 body_dict["format"] = schema  # Ollama's structured outputs
         payload = json.dumps(body_dict).encode()

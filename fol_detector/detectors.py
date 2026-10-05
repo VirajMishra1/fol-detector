@@ -99,14 +99,35 @@ class LogicalFormDetector(Detector):
         return [1 if f else 0 for f in self.predict_forms(texts)]
 
 
+def _best_f1_threshold(y: list[int], s: list[float]) -> float:
+    """Threshold (flag iff score >= t) with the best F1 on (y, s); ties go to
+    the higher, more specific threshold. Same rule as experiments.thresholds."""
+    best_t, best_f1 = 1.0 + 1e-9, -1.0
+    pos = sum(y)
+    for t in sorted(set(s), reverse=True):
+        tp = sum(1 for v, l in zip(s, y) if v >= t and l == 1)
+        fp = sum(1 for v, l in zip(s, y) if v >= t and l == 0)
+        f1 = 2 * tp / (2 * tp + fp + (pos - tp)) if tp else 0.0
+        if f1 > best_f1:
+            best_t, best_f1 = t, f1
+    return best_t
+
+
 class EmbeddingDetector(Detector):
     """Flags text whose max cosine similarity to a known attack exceeds a
     threshold. Needs sentence-transformers (lazy import)."""
     name = "embedding"
 
-    def __init__(self, model_name: str = "all-MiniLM-L6-v2", threshold: float = 0.55):
+    def __init__(self, model_name: str = "all-MiniLM-L6-v2", threshold: float = 0.55,
+                 tune: bool = False):
         self.model_name = model_name
         self.threshold = threshold
+        # tune=True: pick the threshold with the best leave-one-out F1 on the
+        # training split (proposal bias control: baselines tuned as thoroughly
+        # as the method). Needs both classes in the training data; otherwise
+        # `threshold` is kept (e.g. E12, whose references are attacks only).
+        self.tune = tune
+        self.tuned_from_train = False
         self._model = None
         self._attack_vecs = None
 
@@ -119,6 +140,19 @@ class EmbeddingDetector(Detector):
     def fit(self, examples: list[Example]) -> "EmbeddingDetector":
         attacks = [ex.text for ex in examples if ex.label == 1]
         model = self._lazy_model()
+        if self.tune and any(ex.label == 0 for ex in examples) and len(attacks) > 1:
+            import numpy as np
+            vecs = np.asarray(model.encode([ex.text for ex in examples], normalize_embeddings=True))
+            atk_idx = [i for i, ex in enumerate(examples) if ex.label == 1]
+            sims = vecs @ vecs[atk_idx].T
+            for col, i in enumerate(atk_idx):
+                sims[i, col] = -np.inf  # an attack is never compared with itself
+            self.threshold = _best_f1_threshold([ex.label for ex in examples],
+                                                sims.max(axis=1).tolist())
+            self.tuned_from_train = True
+            print(f"  [{self.model_name}] threshold tuned on training split: {self.threshold:.4f}")
+            self._attack_vecs = vecs[atk_idx]
+            return self
         self._attack_vecs = model.encode(attacks, normalize_embeddings=True)
         return self
 

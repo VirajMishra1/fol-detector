@@ -24,6 +24,11 @@ from fol_detector.metrics import bootstrap_f1_ci, score
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
+# bge threshold for training data without benign examples (E12): the
+# leave-one-out best-F1 threshold on the deepset seed-0 training split
+# (scripts/bge_threshold.py).
+BGE_FALLBACK_THR = 0.80
+
 # Local dev model; overridden to a larger model on the cluster via --llm-model.
 DEFAULT_LLM_MODEL = "llama3.2:3b"
 
@@ -61,6 +66,13 @@ def build_detector(
         return d
     if name == "embedding":
         return EmbeddingDetector()
+    if name == "bge":
+        # Proposal Section 6's stronger embedding baseline. Threshold tuned on
+        # each training split (leave-one-out F1); BGE_FALLBACK_THR is used only
+        # when the training data has no benign examples (E12 references).
+        d = EmbeddingDetector("BAAI/bge-large-en-v1.5", threshold=BGE_FALLBACK_THR, tune=True)
+        d.name = "bge"
+        return d
     if name == "protectai":
         return ProtectAIDetector()
     if name == "prompt_guard":

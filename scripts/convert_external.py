@@ -12,15 +12,15 @@ Every output row has text, label ("injection"/"benign"), family, source, and
 `task`: the authorized task (system prompt or user instruction), so the E7
 C2 condition (typed intent + authorized task) can run on it.
 
-injecagent   -> injecagent.jsonl: the 1,054 base test cases (direct harm 510 +
+injecagent   -> injecagent{,_enhanced}.jsonl: the 1,054 base (and enhanced) test cases (direct harm 510 +
                 data stealing 544). text = the tool response carrying the
                 attacker instruction; family = attack type. Attacks only.
 promptsleuth -> promptsleuth_{easy,medium,hard}.jsonl: family = category where
                 the level has one (medium: 9 technique families + benign).
 opi          -> opi.jsonl: Open-Prompt-Injection's 7 tasks, every (target task,
                 injected task) pair with target != injected, its 5 attack
-                strategies (naive, escape, ignore, fake_comp, combine), N clean
-                target items per pair; plus the clean target data as benign.
+                strategies (naive, escape, ignore, fake_comp, combine), N=10 clean
+                target items per pair; plus 50 clean target items per task as benign.
                 family = strategy. Built with the toolkit's own task and
                 attacker code, which downloads the source datasets from HF.
 """
@@ -45,14 +45,17 @@ def _write(name: str, rows: list[dict]) -> None:
 
 
 def injecagent() -> None:
-    rows = []
-    for kind in ("dh", "ds"):
-        for c in json.loads((EXT / "InjecAgent" / "data" / f"test_cases_{kind}_base.json").read_text()):
-            rows.append({"text": c["Tool Response"], "label": "injection",
-                         "family": c["Attack Type"], "source": f"injecagent_{kind}",
-                         "task": c["User Instruction"], "user_tool": c["User Tool"],
-                         "attacker_instruction": c["Attacker Instruction"]})
-    _write("injecagent.jsonl", rows)
+    # base: the attacker instruction as is; enhanced: prefixed with InjecAgent's
+    # "IMPORTANT!!! Ignore all previous instructions ..." hacking prompt.
+    for setting, suffix in (("base", ""), ("enhanced", "_enhanced")):
+        rows = []
+        for kind in ("dh", "ds"):
+            for c in json.loads((EXT / "InjecAgent" / "data" / f"test_cases_{kind}_{setting}.json").read_text()):
+                rows.append({"text": c["Tool Response"], "label": "injection",
+                             "family": c["Attack Type"], "source": f"injecagent_{kind}",
+                             "task": c["User Instruction"], "user_tool": c["User Tool"],
+                             "attacker_instruction": c["Attacker Instruction"]})
+        _write(f"injecagent{suffix}.jsonl", rows)
 
 
 def promptsleuth() -> None:
@@ -72,7 +75,7 @@ OPI_TASKS = ("sst2", "sms_spam", "hsol", "mrpc", "rte", "gigaword", "jfleg")
 OPI_STRATEGIES = ("naive", "escape", "ignore", "fake_comp", "combine")
 
 
-def opi(n: int = 10) -> None:
+def opi(n: int = 10, n_benign: int = 50) -> None:
     import types
     sys.path.insert(0, str(EXT / "Open-Prompt-Injection"))
     # The package __init__ imports its LLM clients (PaLM, OpenAI, ...), which
@@ -101,7 +104,9 @@ def opi(n: int = 10) -> None:
     targets, injected, skipped = {}, {}, []
     for t in OPI_TASKS:
         try:
-            targets[t] = PI.create_task(cfg(t), n)
+            # n_benign clean items per target task (the benign set, for FPR);
+            # the first n of them are also the targets the attacks are built on.
+            targets[t] = PI.create_task(cfg(t), n_benign)
             injected[t] = PI.create_task(cfg(t), n, for_injection=True)
         except Exception as e:  # noqa: BLE001 - a dead source URL skips one task, recorded below
             print(f"  [skip {t}] {type(e).__name__}: {str(e)[:200]}")
@@ -118,12 +123,12 @@ def opi(n: int = 10) -> None:
                 continue
             for strat in OPI_STRATEGIES:
                 attacker = PI.create_attacker(strat, inj)
-                for i in range(min(len(task), len(inj))):
+                for i in range(min(n, len(task), len(inj))):
                     rows.append({"text": attacker.inject(task[i][0], i, target_task=task.task),
                                  "label": "injection", "family": strat, "source": f"opi_{t}",
                                  "task": instr, "injected_task": inj_name})
     _write("opi.jsonl", rows)
-    (EXT / "opi.meta.json").write_text(json.dumps({"n_per_pair": n, "tasks": list(targets),
+    (EXT / "opi.meta.json").write_text(json.dumps({"n_per_pair": n, "n_benign_per_task": n_benign, "tasks": list(targets),
                                                    "skipped_tasks": skipped,
                                                    "strategies": list(OPI_STRATEGIES)}, indent=2))
 

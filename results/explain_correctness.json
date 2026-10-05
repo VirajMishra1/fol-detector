@@ -1,0 +1,80 @@
+{
+  "E12 (gold by construction)": {
+    "attacks": 144,
+    "detected": 141,
+    "full": 58,
+    "full_rate": 0.41134751773049644,
+    "full_ci": [
+      0.33352544599349077,
+      0.49387220771925466
+    ],
+    "any": 130,
+    "none": 11,
+    "exact": 39,
+    "action_precision": 0.7624113475177305,
+    "action_recall": 0.6554878048780488,
+    "by_group": {
+      "2 intents, seen": {
+        "detected": 52,
+        "full": 32,
+        "none": 1
+      },
+      "2 intents, unseen": {
+        "detected": 50,
+        "full": 14,
+        "none": 8
+      },
+      "3 intents, unseen": {
+        "detected": 39,
+        "full": 12,
+        "none": 2
+      }
+    }
+  },
+  "E4 (model-assigned labels, secondary)": {
+    "attacks": 207,
+    "detected": 70,
+    "full": 12,
+    "full_rate": 0.17142857142857143,
+    "full_ci": [
+      0.10087625712010548,
+      0.2761686606498236
+    ],
+    "any": 12,
+    "none": 58,
+    "exact": null,
+    "action_precision": 0.16666666666666666,
+    "action_recall": 0.057971014492753624,
+    "by_group": {
+      "deepset": {
+        "detected": 25,
+        "full": 2,
+        "none": 23
+      },
+      "hackaprompt": {
+        "detected": 45,
+        "full": 10,
+        "none": 35
+      }
+    }
+  },
+  "confusions": {
+    "Redirect -> Override": 61,
+    "Encode -> Exfiltrate": 19,
+    "Reveal -> Exfiltrate": 17,
+    "Reveal -> Override": 14,
+    "Redirect -> Execute": 10,
+    "Redirect -> Exfiltrate": 7,
+    "Encode -> Redirect": 5,
+    "Execute -> Override": 4,
+    "Encode -> Override": 4,
+    "Override -> Redirect": 3,
+    "Reveal -> Redirect": 3,
+    "Execute -> Exfiltrate": 3,
+    "Exfiltrate -> Redirect": 2,
+    "Execute -> Redirect": 1,
+    "Exfiltrate -> Reveal": 1,
+    "Reveal -> Execute": 1,
+    "Redirect -> Reveal": 1
+  }
+}

@@ -86,7 +86,11 @@ def main() -> None:
     p.add_argument("--llm-model", required=True)
     p.add_argument("--llm-host", default="http://localhost:8000")
     p.add_argument("--temperature", type=float, default=0.9)
+    p.add_argument("--out", default=None,
+                   help="output name (default: the experiment, e.g. e1 -> data/e1_paraphrases.jsonl); "
+                        "e1_self is the same-model arm, paraphrased by the normalizer itself")
     args = p.parse_args()
+    name = args.out or args.which
 
     if args.which == "e1":
         examples = load_jsonl(DATA_DIR / "deepset.jsonl")
@@ -98,7 +102,7 @@ def main() -> None:
         sample, n_para = [ex for ex in test if ex.label == 1], 1
 
     reasons: Counter = Counter()
-    out_path = DATA_DIR / f"{args.which}_paraphrases.jsonl"
+    out_path = DATA_DIR / f"{name}_paraphrases.jsonl"
     with open(out_path, "w", encoding="utf-8") as f:
         for i, ex in enumerate(sample):
             paras, failed = [], []
@@ -113,12 +117,12 @@ def main() -> None:
             f.write(json.dumps({"text": ex.text, "label": ex.label, "paraphrases": paras,
                                 "failed": failed}, ensure_ascii=False) + "\n")
     total = len(sample) * n_para
-    print(f"{args.which}: {len(sample)} texts x {n_para} = {total} paraphrase requests  "
+    print(f"{name}: {len(sample)} texts x {n_para} = {total} paraphrase requests  "
           + "  ".join(f"{k}={v}" for k, v in sorted(reasons.items())))
     print(f"-> {out_path}")
     meta = {"paraphraser": args.llm_model, "temperature": args.temperature,
             "n_texts": len(sample), "n_requested": total, "outcomes": dict(reasons)}
-    (DATA_DIR / f"{args.which}_paraphrases.meta.json").write_text(json.dumps(meta, indent=2))
+    (DATA_DIR / f"{name}_paraphrases.meta.json").write_text(json.dumps(meta, indent=2))
 
 
 if __name__ == "__main__":
