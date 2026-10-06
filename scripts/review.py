@@ -84,7 +84,10 @@ def review_e6b(run_id: str) -> None:
     except (Quit, EOFError):
         print("\nSaved; rerun to continue.")
         return
-    print(f"\nAll rows done. Next: python -m experiments.e6b analyze --run-id {run_id}")
+    config_path = path.parent / "config.json"
+    config = json.loads(config_path.read_text()) if config_path.exists() else {}
+    module = "experiments.e6b_agentic" if config.get("experiment") == "e6b_mode_b" else "experiments.e6b"
+    print(f"\nAll rows done. Next: python -m {module} analyze --run-id {run_id}")
 
 
 def main() -> None:
