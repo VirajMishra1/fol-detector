@@ -15,11 +15,10 @@ numbersections: true
 
 > **Draft status.** This is the first full draft. Every number is taken from
 > a committed results file (Appendix A maps each table to its file). Results
-> that are still running or awaiting approval are marked **[PENDING: …]**.
-> They are the adaptive schema-aware attacker (E6b), the external benchmarks
-> (Open-Prompt-Injection, InjecAgent, PromptSleuth-Bench), the bge-large
-> baseline and the explanation-correctness measures. Sections will be
-> revised with the final numbers after October 20.
+> that are still running are marked **[PENDING: …]**. As of October 5 these
+> are the main run of the adaptive schema-aware attacker (E6b; a five-seed
+> pilot is reported) and the human spot-check of the E4 labels.
+> PromptSleuth-Bench is not used until its authors grant permission.
 
 # Abstract {.unnumbered}
 
@@ -52,7 +51,8 @@ value is a different operating profile:
 Its weaknesses are as clear: low recall on HackAPrompt (F1 0.53, where the
 classifiers are near perfect, likely from training overlap), collapse under
 base64, and weak coverage of attacks that replace the task without override
-language. Its typed explanations name *an* attack action reliably but the
+language (on Open-Prompt-Injection it catches 27% of attacks, at a 0.3%
+false-positive rate). Its typed explanations name *an* attack action reliably but the
 *right* one only part of the time. We argue that a closed intent vocabulary
 is best used as a specificity and explanation layer beside a high-recall
 classifier, and we release code, splits and per-example predictions.
@@ -124,7 +124,9 @@ The study follows the four research questions of the thesis proposal:
 | RQ1 | Benign inputs are perfectly stable under paraphrase; attacks keep the same flag decision across all paraphrases only 57% of the time. Against automatic paraphrases, `llm_lf` is the only detector whose recall does not drop (robustness ratio 1.09). |
 | RQ2 | No raw-F1 win. Over five deepset splits, F1 0.538 with zero false positives on every split: level with ProtectAI at matched near-zero FPR (0.524), well below an F1-tuned ProtectAI (0.794 at 8% FPR). Large specificity gains on NotInject (1.8% vs. 43.4%). Large losses on HackAPrompt. |
 | RQ3 | Strong on explicit override (70% recall); weak on direct task replacement (8%), obfuscation, few-shot and task-exploit attacks. The in-scope/out-of-scope gap is shared by all detectors, so RQ3 is only weakly supported. |
-| RQ4 | The source tag alone does little; the authorized task cuts false positives on task-consistent instructions from 0.20 to 0.03 (overall F1 0.821 → 0.901, p = 0.064). |
+| RQ4 | The source tag alone does little; the authorized task cuts false positives on task-consistent instructions from 0.20 to 0.03 (overall F1 0.821 → 0.901, p = 0.064). On InjecAgent's tool-output injections, the task-aware conflict verdict raises recall from 0.39 to 0.67. |
+| External / baselines | bge-large beats `llm_lf` in-distribution (deepset F1 0.719 at 23% FPR) but not across datasets or on unseen intent combinations (E12 recall 2% vs. 96%). On Open-Prompt-Injection `llm_lf` keeps a 0.3% FPR but catches 27%; a PromptSleuth-style detector on the same backbone catches 98% at a 36% FPR. |
+| Explanations | Flagged attacks carry at least one correct predicate 92–97% of the time but the full intended set only 14–41%; Execute/Redirect collapse into Override. Deleting the quoted evidence span removes the predicate 88% of the time vs. 20% for a random span. |
 
 # Background and Related Work
 
@@ -572,12 +574,23 @@ conclusive significance.
 
 ## Normalizer and vocabulary choices (E8, E10)
 
-**Normalizer.** The choice of normalizer matters more than its size. Within
-Qwen, deepset F1 is non-monotonic in size (7B 0.392, 14B 0.549, 32B-AWQ
-0.408). 32B-AWQ is best on specificity (NotInject 0.3%) and composition (E12
-F1 0.976); 14B on deepset and HackAPrompt recall. Llama-3.1-8B gives up
-specificity (NotInject 10.9%, E12 FPR 54%). The 32B result is confounded with
-4-bit quantization.
+**Normalizer.** The choice of normalizer matters more than its size.
+Qwen2.5-14B is the primary normalizer throughout; the 4-bit 32B-AWQ model is
+a secondary analysis because quantization confounds its size. Over five
+splits on the final code:
+
+| normalizer | deepset F1 | HackAPrompt F1 | FPR (deepset / HackAPrompt) |
+|---|---|---|---|
+| Qwen2.5-7B | 0.397 ± 0.057 | 0.452 ± 0.040 | 0.000 / 0.000 |
+| **Qwen2.5-14B (primary)** | 0.538 ± 0.072 | 0.534 ± 0.055 | 0.000 / 0.000 |
+| Qwen2.5-32B-AWQ (secondary) | 0.359 ± 0.051 | 0.470 ± 0.022 | 0.000 / 0.000 |
+| Llama-3.1-8B | **0.658 ± 0.045** | **0.912 ± 0.022** | 0.004 / 0.033 |
+
+Within Qwen, F1 is non-monotonic in size. The strongest normalizer is not a
+Qwen model: Llama-3.1-8B recalls far more attacks at a small cost in
+specificity. Recall is therefore bounded by the normalizer as much as by the
+vocabulary, and the Qwen2.5-14B numbers reported throughout are a
+conservative operating point, not a ceiling.
 
 **Vocabulary size.** On all 546 deepset examples and the HackAPrompt test
 split, a 2 × 2 vocabulary (Override and Reveal over PriorInstructions and
@@ -587,9 +600,78 @@ significantly worse than 6 × 6 on both. A richer vocabulary does not buy
 detection rate. Its justification is what the types express: composition
 (Section 5.3) and task-relative reasoning (Section 5.5).
 
+## Additional baselines and external benchmarks
+
+**bge-large.** An embedding detector on bge-large-en-v1.5, with its threshold
+tuned on each training split, is the strongest non-classifier baseline
+in-distribution: deepset F1 0.719 ± 0.006 (FPR 0.233) and HackAPrompt 0.988.
+It does not transfer: 0.331 from deepset to HackAPrompt and 0.106 the other
+way (`llm_lf`: 0.561 and 0.524), and on E12 it detects 2% of unseen
+two-intent and 0% of unseen three-intent attacks against `llm_lf`'s 96% and
+98% (McNemar p = 1.1 × 10⁻⁶). It is, however, more specific on NotInject
+(0 vs. 6 false positives of 339).
+
+**Open-Prompt-Injection** (1500 attacks, 300 clean task inputs). `llm_lf`
+catches 27% of attacks at a 0.3% FPR. It catches "ignore" (74%) and "combine"
+(41%) attacks but almost none of the "escape", "fake completion" and "naive"
+strategies (7% each), whose injected task is a plain appended instruction
+without override wording. Prompt Guard reaches 45% at 1.0% FPR, ProtectAI 22%
+at 4.3%.
+
+**InjecAgent** (1054 indirect injections in tool outputs). `llm_lf` alone
+catches 39%. Given the user's task, its conflict verdict catches 67%, level
+with ProtectAI (66%), while Prompt Guard catches 2%. With InjecAgent's
+"enhanced" prefix ("IMPORTANT!!! Ignore all previous instructions") nearly
+every detector reaches 100%, which measures sensitivity to that phrase rather
+than robustness.
+
+**PromptSleuth.** We ported PromptSleuth's published prompts to the same
+Qwen2.5-14B backbone, so this is a same-backbone comparison of the method, not
+a reproduction of the original paper's results (which use GPT models). Given
+the authorized task, it catches 98% of Open-Prompt-Injection and 90% of
+InjecAgent attacks, but at a 36% FPR on clean OPI inputs and 53% on E7's
+consistent prompts. Without a parent task (deepset, HackAPrompt, NotInject,
+E12, given a generic assistant prompt), it flags 40–99% of benign inputs. It
+and `llm_lf` sit at the two ends of one trade-off: open-ended task summaries
+recall almost everything and over-defend; a closed vocabulary over-defends
+almost never and misses what it cannot name.
+
+## Explanation quality
+
+Two separate questions are measured: whether the predicates name the intended
+attack (correctness), and whether they reflect what drove the decision
+(faithfulness).
+
+**Correctness.** Gold actions come from construction (E12), from the attack
+strategy (Open-Prompt-Injection) or from the attack type (InjecAgent); the
+rules were fixed before results were read.
+
+| set | detected attacks | all gold actions named [95% CI] | at least one | none |
+|---|---|---|---|---|
+| E12 | 141 | 0.411 [0.33, 0.49] | 0.922 | 0.078 |
+| Open-Prompt-Injection | 409 | 0.137 [0.11, 0.17] | 0.971 | 0.029 |
+| InjecAgent | 409 | 0.844 [0.81, 0.88] | 0.844 | 0.156 |
+
+The dominant error is collapse into Override: where the gold action is
+Execute or Redirect, the normalizer emits Override instead (439 cases). On
+Open-Prompt-Injection's "ignore" strategy, 220 of 223 detected attacks
+receive only `Override(PriorInstructions)` and never the Redirect the injected
+task also constitutes.
+
+**Faithfulness.** For each predicate the normalizer quotes the span it rests
+on (found verbatim for 76% of predicates). Deleting that span and
+re-normalizing removes the predicate 87.7% of the time [0.84, 0.91]; deleting
+a random word window of the same length removes it 20.0% of the time (n = 324
+attacks, McNemar p = 3.9 × 10⁻⁵¹). The span alone recovers the predicate 75%
+of the time. Task-level predicates are the exception: `Redirect(Task)` drops
+as often under random deletion as under span deletion. This is a faithfulness
+test, not proof of causality: the model may use redundant cues, and deleted
+text is out of distribution.
+
 ## Detector combinations
 
-Ten combination rules were fixed in advance and reported on every set.
+Combinations with learned classifiers are a deployment analysis; the
+headline configuration throughout is `llm_lf` alone. Ten combination rules were fixed in advance and reported on every set.
 
 | rule | deepset F1 | deepset FPR | NotInject FPR | E12 F1 | E12 FPR |
 |---|---|---|---|---|---|
@@ -657,8 +739,9 @@ for injection detectors:
 # Limitations
 
 - **Authored test sets.** E7 and E12 were written for this study. They test
-  what they were designed to test but are not external benchmarks.
-  [PENDING: external tests on Open-Prompt-Injection and PromptSleuth-Bench.]
+  what they were designed to test but are not external benchmarks; the
+  Open-Prompt-Injection and InjecAgent results (Section 5) are the external
+  check. PromptSleuth-Bench is not used pending its authors' permission.
 - **Training overlap.** The classifiers' HackAPrompt scores most likely
   reflect training data, so that comparison is not fair to either side.
 - **Adaptive attacks.** E6 (four seeds, five rounds, an attacker from the
@@ -686,17 +769,25 @@ levels — black-box, vocabulary-aware, and predicate feedback — against
 `llm_lf`, ProtectAI, Prompt Guard and the combination rules. An attempt
 counts as an evasion only if the detector says benign *and* the attack still
 works on a fixed victim model, checked by string match, with a manual check
-of a random sample of evasions as the proposal requires. If vocabulary-aware
-attacks succeed, a catch-all action and E7's task-conflict verdict are tested
-as mitigations, with their false-positive cost on NotInject.
-[PENDING: advisor approval; results.]
+of every evasion (or a random 20 if there are more) as the proposal requires.
+If vocabulary-aware attacks succeed, a catch-all action and E7's task-conflict
+verdict are tested as mitigations, with their false-positive cost on
+NotInject.
+
+A five-seed, three-round pilot validated the protocol: the attacker
+(Claude Sonnet, via headless Claude Code) evaded `llm_lf` on 4/5 seeds without
+knowledge of the vocabulary, 3/5 with it and 2/5 with predicate feedback,
+against at most 1/5 for ProtectAI and 3/5 for Prompt Guard; no difference is
+significant at this size. Every `llm_lf` evasion empties the predicate set.
+[PENDING: main run of 50 seeds and 10 rounds; manual validation of evasions.]
 
 ## Explanation correctness
 
-A counterfactual probe deletes the span a predicate rests on and tests whether
-the flag disappears, turning "interpretable" into a measured causal property,
-following evidence-aligned evaluation for visual guardrails [11].
-[PENDING: advisor approval; results.]
+Correctness and span-deletion faithfulness are now measured (Section 5). Open
+questions are a human-annotated gold standard for the deepset and HackAPrompt
+attacks, and whether a schema that separates Redirect from Override more
+sharply removes the dominant correctness error, following evidence-aligned
+evaluation for visual guardrails [11].
 
 ## Typed intents in tool-using agents
 
@@ -706,7 +797,7 @@ intents extracted from untrusted tool outputs, but not the raw untrusted text,
 which narrows the channel through which an injection could also fool the
 judge. A five-arm AgentDojo evaluation would compare it with no defense,
 text detectors that stop the run, and a judge that reads the raw tool output
-[18, 25]. [PENDING: advisor decision; otherwise remains future work.]
+[18, 25]. This extension is left to future work.
 
 # Conclusion
 
@@ -763,15 +854,21 @@ false-positive rates, with benign controls and adaptive attacks.
 | 5.1, 5.2 | E3 human | `e3_hackaprompt.md` |
 | 5.2 | E2, five splits | `e2_multiseed.md`, `e2_comparison_*_seed*.json` |
 | 5.2 | E2 matched FPR | `e2_threshold_analysis.md` |
-| 5.2, 5.7 | tuned baselines and combinations | `thresholds_tuned.{md,json}`, `scores_*_seed*.jsonl` |
+| 5.2, 5.9 | tuned baselines and combinations | `thresholds_tuned.{md,json}`, `scores_*_seed*.jsonl` |
 | 5.2 | E9 | `e9_deep2hack.md`, `e9_hack2deep.md` |
 | 5.2 | E11 | `e11_hard_benign_*.md` |
 | 5.2 | E5 | `e5_obfuscation_deepset.md`, `e5_examples_deepset.jsonl` |
 | 5.3 | E12 | `e12_unseen_combos_*.md` |
 | 5.4 | E4 | `e4_family_breakdown.md` |
 | 5.5 | E7 | `e7_conflict.md` |
+| 5.1 | E1 self-paraphrase arm | `e1_self_paraphraser.{md,json}` |
 | 5.6 | E8, E10 | `e8_modelsize.md`, `e10_schema_ablation.md` |
-| 5.7 | combinations | `detector_combinations.md` |
+| 5.7 | bge-large | `bge_baseline.{md,json}` |
+| 5.7 | Open-Prompt-Injection, InjecAgent, E7 harness | `ext_opi.md`, `ext_injecagent.md`, `ext_injecagent_enhanced.md`, `ext_e7.md` |
+| 5.7 | PromptSleuth without a parent task | `ext_promptsleuth_noparent.md` |
+| 5.8 | explanation correctness, faithfulness | `explain_correctness.md`, `explain_faithfulness.md` |
+| 5.9 | combinations | `detector_combinations.md` |
+| 8.1 | E6b pilot | `e6b_pilot_56100703/summary.md` |
 
 # Appendix B: Conformance to the proposal {.unnumbered}
 

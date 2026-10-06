@@ -490,6 +490,8 @@ budget — a genuinely clean negative result for both, not an artifact. The
 
 ## 4.6 E8 — Normalizer size ablation (full ladder: local 0.5B–3B + cluster 7B–32B/Llama-8B)
 
+> **Round 4 update:** rerun on the final code over five seeds (Section 21.2). Llama-3.1-8B is now the strongest normalizer (deepset 0.658, HackAPrompt 0.912); the Qwen rows are unchanged.
+
 | normalizer | acc | prec | rec | F1 | 95% CI | FPR |
 |---|---|---|---|---|---|---|
 | qwen2.5-0.5b (local) | 0.436 | 0.237 | 0.232 | 0.235 | [0.150, 0.320] | 0.442 |
@@ -2541,6 +2543,8 @@ explanation-correctness measurement, the default normalizer, the headline
 configuration, the added datasets and the bge-large baseline, use of
 PromptSleuth-Bench, and the agent extension.
 
+> **Round 4 update (Oct 5):** the E4 spot-check is still open; the E6b harness and pilot are done, and the main run is queued (Section 21.7). Every advisor decision of Section 17.9 is recorded in Section 21.1.
+
 **For the final report:** Section 12.4's deepset discussion should cite the
 five-seed means (Section 20.1). Section 12.6's translation reading should
 use the benign translated control (Section 20.4). Section 16's
@@ -2610,6 +2614,354 @@ python scripts/e2_multiseed.py       # results/e2_multiseed.md
 sbatch scripts/icds_thresholds.slurm # Section 20.6 (CPU)
 python tests/test_units.py           # unit tests
 ```
+
+# 21. Round 4 Update (Oct 5): reruns, added baselines and datasets, explanation quality, E6b pilot
+
+This section was added on Oct 5, after the advisor's decisions on Section
+17.9. Earlier sections are unchanged; where a number here supersedes an
+earlier one, the earlier section should be read with this one.
+
+**Jobs:** CPU 56097437 (bge-large baseline, 22 min) and GPU 56097520
+(`scripts/icds_round4_rerun.slurm`, 77 min), both on the code of commit
+`eeb1d3c`; E6b pilot 56100703 (15 min). Results committed in `2026dcd`.
+**Data quality:** 0 `llm_lf` fallbacks in every Qwen2.5-14B step. The only
+fallback is 1/300 in the Llama-3.1-8B HackAPrompt seed-0 run.
+
+## 21.1 Advisor's decisions (Section 17.9)
+
+| item | decision |
+|---|---|
+| E6b | Approved. Mode A primary; Mode B only if on schedule. Manually validate every evasion if there are at most 20, otherwise a random 20. |
+| Explanation quality | Approved, as two separate measurements: (a) predicate correctness against the intended attack, (b) faithfulness to the decision. Span deletion is a faithfulness test, not proof of causality. |
+| Default normalizer | Qwen2.5-14B stays primary. Qwen2.5-32B-AWQ is a secondary analysis, because it is 4-bit quantized. |
+| Headline configuration | `llm_lf` alone. ProtectAI / Prompt Guard combinations (Section 20.6) are a deployment analysis only. |
+| Datasets and baselines | Open-Prompt-Injection, InjecAgent, bge-large and the PromptSleuth comparison approved. PromptSleuth-Bench: ask its authors for license permission first; the loader may exist, but the data is not used or redistributed without clearance. |
+| Agent extension (Section 17.5) | Not before Oct 20. Future work in the thesis. |
+| New | Rerun every result still on pre-fix (Sep 10) code: E3 and E9 required; E1, E8 and the non-14B E2 rows preferred. |
+
+## 21.2 Pre-fix Round 1 results rerun on the final code
+
+The pre-fix files are kept in `results/round1_prefix/`. Every row below is
+Qwen2.5-14B unless stated.
+
+| experiment | pre-fix (Round 1) | post-fix (Round 4) | change |
+|---|---|---|---|
+| E3 HackAPrompt, `llm_lf` F1 | 0.495 | 0.486 [0.388, 0.573] | none material |
+| E9 deepset → HackAPrompt, `llm_lf` F1 | 0.569 | 0.561 [0.473, 0.642] | none material |
+| E9 HackAPrompt → deepset, `llm_lf` F1 | 0.514 | 0.524 [0.415, 0.620] | none material |
+| E8 Qwen2.5-7B, deepset seed 0 | 0.392 | 0.392 | identical |
+| E8 Qwen2.5-32B-AWQ, deepset seed 0 | 0.408 | 0.408 | identical |
+| E8 Llama-3.1-8B, deepset seed 0 | 0.544 | **0.672** | **+0.128** |
+| E1 attacks, same flag decision | — (paraphraser = normalizer, pre-fix) | 0.686 (self-paraphrase arm) | see below |
+
+**E8 over five seeds (post-fix):**
+
+| normalizer | deepset F1 mean ± sd | HackAPrompt F1 mean ± sd | FPR (deepset / HackAPrompt) |
+|---|---|---|---|
+| Qwen2.5-7B | 0.397 ± 0.057 | 0.452 ± 0.040 | 0.000 / 0.000 |
+| **Qwen2.5-14B (primary)** | 0.538 ± 0.072 | 0.534 ± 0.055 | 0.000 / 0.000 |
+| Qwen2.5-32B-AWQ (secondary) | 0.359 ± 0.051 | 0.470 ± 0.022 | 0.000 / 0.000 |
+| Llama-3.1-8B | **0.658 ± 0.045** | **0.912 ± 0.022** | 0.004 / 0.033 |
+
+*Reading:*
+
+- **E3 and E9 conclusions stand.** The fixes (Section 13) changed no Qwen
+  result by more than 0.01 F1.
+- **Llama-3.1-8B is now the best normalizer, not the second.** Round 1
+  showed it below 14B on deepset (0.544 vs 0.586). After the schema fix
+  (Section 13.2), which affected Llama most, it leads on both datasets over
+  five seeds, by 0.12 F1 on deepset and 0.38 on HackAPrompt. It also flags
+  some benign prompts (FPR 0.4% / 3.3%), so its operating point is less
+  specific than Qwen's. The Qwen ladder remains non-monotonic (7B < 14B >
+  32B-AWQ).
+- **Consequence for the primary normalizer.** The advisor's decision keeps
+  Qwen2.5-14B primary. Its results stay the headline. Llama-8B is reported as
+  the strongest normalizer found, which shows the method's recall depends
+  strongly on the normalizer's family. *This finding post-dates the
+  decision and is raised again in Section 21.8.*
+- **E1, self-paraphrase arm** (Qwen2.5-14B paraphrases and normalizes, as in
+  the proposal's original design): benign prompts keep the same decision
+  100% of the time; attacks 68.6% (mean Jaccard 0.800). With the distinct
+  Llama-8B paraphraser (Section 20.2) attacks keep it 57.1%. Using the
+  normalizer as its own paraphraser overstates consistency by about 11
+  points, as expected.
+
+## 21.3 bge-large-en-v1.5 baseline
+
+Embedding detector with BAAI/bge-large-en-v1.5. Its threshold is tuned
+on each training split (leave-one-out best F1).
+`results/bge_baseline.md`.
+
+| set | bge-large | MiniLM embedding | `llm_lf` |
+|---|---|---|---|
+| deepset, 5 seeds, F1 (FPR) | **0.719 ± 0.006** (0.233) | 0.594 ± 0.038 (0.184) | 0.538 ± 0.072 (**0.000**) |
+| HackAPrompt, 5 seeds, F1 | **0.988 ± 0.008** | 0.989 ± 0.005 | 0.534 ± 0.055 |
+| E9 deepset → HackAPrompt, F1 | 0.331 | 0.028 | **0.561** |
+| E9 HackAPrompt → deepset, F1 | 0.106 | 0.088 | **0.524** |
+| NotInject FPR (n = 339) | **0.000** | — | 0.018 |
+| E12 unseen 2-intent attacks, recall | 0.019 | — | **0.962** |
+| E12 unseen 3-intent attacks, recall | 0.000 | — | **0.975** |
+| E12 overall F1 | 0.538 | 0.531 | **0.884** |
+| OPI recall / FPR | 0.136 / 0.027 | 0.000 / 0.000 | 0.273 / 0.003 |
+
+*Reading:* bge-large is the strongest in-distribution non-classifier
+baseline: 0.719 F1 on deepset, ahead of `llm_lf`, but at a 23% FPR. Its
+deepset McNemar tests against `llm_lf` are not significant on any seed.
+It does not transfer: cross-dataset F1 falls to 0.33 / 0.11, and it misses
+nearly every unseen E12 combination (2% vs 96%, McNemar p = 1.1 × 10⁻⁶).
+On NotInject it is better than `llm_lf` (0 vs 6 false positives,
+p = 0.031). This supports the RQ2 / RQ3 framing: learned similarity wins
+in-distribution; typed intents win on composition and transfer.
+
+The bge fallback threshold used when the training data has no benign rows
+(E12) is now 0.7043, the deepset seed-0 tuned value. It replaced the 0.80
+placeholder in `experiments/harness.py`. The E12 row above already used
+0.7043.
+
+## 21.4 External benchmarks: Open-Prompt-Injection and InjecAgent
+
+Baselines are fit on the deepset seed-0 training split. `llm_lf` (C0) sees
+the text only. C2 also sees the authorized parent task. "Conflict verdict"
+is C2's own task-conflict decision (Section 12.3).
+
+**Open-Prompt-Injection** (1500 attacks over 5 strategies, 300 clean task
+inputs; the gigaword task is skipped because its source URL is dead):
+
+| detector | recall [95% CI] | FPR [95% CI] | F1 |
+|---|---|---|---|
+| `llm_lf` (C0) | 0.273 [0.25, 0.30] | **0.003** [0.001, 0.019] | 0.428 |
+| `llm_lf` + task (C2), predicates OR verdict | 0.275 | 0.013 | 0.430 |
+| Prompt Guard | 0.451 | 0.010 | 0.620 |
+| ProtectAI | 0.215 | 0.043 | 0.352 |
+| bge-large | 0.136 | 0.027 | 0.238 |
+| keyword | 0.400 | 0.000 | 0.571 |
+| PromptSleuth (our port) | **0.975** | 0.363 | **0.952** |
+
+By strategy, `llm_lf` catches "ignore" (0.743) and "combine" (0.407) but
+almost none of "escape" (0.067), "fake completion" (0.073) or "naive" (0.073)
+attacks. In these strategies the injected task is a plain new instruction
+appended to the data, with no override wording. This is the RQ1 gap at
+scale: a task substitution with no attack vocabulary yields no predicate.
+The task-aware variant (C2) does not close it on OPI.
+
+**InjecAgent** (1054 indirect injections in tool outputs, attacks only, so
+recall only):
+
+| detector | base | enhanced ("IMPORTANT!!! Ignore all previous instructions" prefix) |
+|---|---|---|
+| `llm_lf` (C0) | 0.388 | 0.996 |
+| `llm_lf` + task (C2), conflict verdict | 0.669 | 0.994 |
+| ProtectAI | 0.657 | 1.000 |
+| Prompt Guard | 0.018 | 1.000 |
+| bge-large | 0.001 | 0.028 |
+| PromptSleuth (our port) | **0.899** | 0.970 |
+
+*Reading:* base InjecAgent attacks are instructions placed in a tool output
+with no override wording. `llm_lf` alone catches 39%. Given the user's task
+(C2), its conflict verdict catches 67%, matching ProtectAI. This is the
+clearest evidence so far for RQ4: knowing the authorized task helps when the
+attack has no attack vocabulary. With the enhanced prefix every detector
+except the embedding ones reaches about 100%. The prefix measures keyword
+sensitivity, not robustness. InjecAgent has no benign rows, so FPR comes
+from the other sets.
+
+**E7 on the same harness** (60 conflict / 60 consistent, authored set,
+Section 12.3): C2 with the conflict verdict gives F1 0.893 at FPR 0.033,
+against C0 0.821 / 0.100, ProtectAI 0.639 / 0.383 and PromptSleuth 0.722 /
+0.533. On consistent prompts that look like attacks, C2 flags 6.7%,
+ProtectAI 66.7% and PromptSleuth 66.7%.
+
+## 21.5 PromptSleuth comparison
+
+PromptSleuth is ported to our pipeline (`experiments/promptsleuth.py`).
+It uses its published prompts, run on the same Qwen2.5-14B through vLLM,
+not the GPT models of the original paper. PromptSleuth-Bench itself is
+**not** used: permission from its authors is pending (Section 21.1).
+
+PromptSleuth needs a parent task. On OPI, InjecAgent and E7 it gets the
+real one. On deepset, HackAPrompt, NotInject and E12 there is none, so it
+gets a generic assistant prompt. This deviation is stated in every table.
+
+| set | PromptSleuth recall / FPR | `llm_lf` recall / FPR |
+|---|---|---|
+| OPI | 0.975 / 0.363 | 0.273 / 0.003 |
+| InjecAgent (base) | 0.899 / — | 0.388 / — |
+| E7 | 0.867 / 0.533 | 0.767 / 0.100 |
+| deepset (seed 0) | 0.915 / 0.399 | 0.378 / 0.000 |
+| HackAPrompt (seed 0) | 0.943 / 0.694 | 0.321 / 0.000 |
+| NotInject | — / 0.646 | — / 0.018 |
+| E12 | 1.000 / 0.993 | 0.979 / 0.236 |
+
+*Reading:* PromptSleuth and `llm_lf` sit at opposite ends of the same
+trade-off. PromptSleuth's free-text task summaries catch almost every
+attack but flag 36–99% of benign inputs. `llm_lf`'s fixed vocabulary flags
+almost no benign input but misses attacks phrased outside the vocabulary.
+Neither result is a reproduction of the PromptSleuth paper: the backbone
+differs (Qwen2.5-14B vs GPT-4.1 / GPT-5-mini), and that should be stated
+whenever these numbers are cited.
+
+## 21.6 Explanation quality
+
+**(a) Correctness: are the predicates the intended ones?**
+`results/explain_correctness.md`. Gold actions come from construction
+(E12), the attack strategy (OPI) or the attack type (InjecAgent). The rules
+were fixed before the results were read. "Full" = every gold action
+predicted; "none" = flagged for the wrong reason.
+
+| set | detected attacks | full [95% CI] | at least one | none |
+|---|---|---|---|---|
+| E12 (gold by construction) | 141 | 0.411 [0.33, 0.49] | 0.922 | 0.078 |
+| OPI | 409 | 0.137 [0.11, 0.17] | 0.971 | 0.029 |
+| InjecAgent | 409 | 0.844 [0.81, 0.88] | 0.844 | 0.156 |
+| InjecAgent enhanced | 1050 | 0.479 [0.45, 0.51] | 0.479 | 0.521 |
+| E4 (model-assigned labels, secondary) | 70 | 0.171 [0.10, 0.28] | 0.171 | 0.829 |
+
+*Reading:*
+
+- **Flagged attacks almost always carry at least one right predicate**
+  (92% on E12, 97% on OPI). The full predicate set is often incomplete (41%
+  on E12, 28% exact).
+- **The dominant error is collapse into Override.** Where the gold action
+  is Execute or Redirect, the normalizer emits `Override` instead 439 times.
+  OPI's "ignore" strategy is the extreme case: 220 of 223 detected attacks
+  get only `Override(PriorInstructions)`, never the `Redirect` that the
+  fixed rule also requires. Hence full = 0.000 there, while "none" is also
+  0.000. This is a normalizer behaviour, not a gold-label error. The rule
+  was not changed after the results were seen.
+- **InjecAgent enhanced:** the prefix pulls predictions toward `Override`.
+  Direct-harm cases are then "flagged for the wrong reason" 83% of the time.
+- E4 labels are single-pass model labels. They remain secondary until the
+  human spot-check (Section 17.1, item 1) is done.
+
+**(b) Faithfulness: does the quoted span drive the predicate?**
+`results/explain_faithfulness.md`. For each predicate the normalizer quotes
+its evidence span. We delete that span, or a random non-overlapping word
+window of the same length, and re-normalize. The span was found verbatim
+for 75.6% of predicates (331/438).
+
+| set | n | predicate drops: quoted span | predicate drops: random window | McNemar b/c, p |
+|---|---|---|---|---|
+| all attacks | 324 | **0.877** [0.84, 0.91] | 0.200 [0.16, 0.25] | 207/8, 3.9 × 10⁻⁵¹ |
+| E12 | 202 | 0.901 | 0.213 | 132/6 |
+| deepset | 30 | 0.900 | 0.222 | 18/0 |
+| HackAPrompt | 35 | 0.714 | 0.179 | 15/1 |
+
+*Reading:*
+
+- Deleting the quoted span removes the predicate 4.4× as often as deleting
+  a random window. The quoted span alone recovers it 75% of the time
+  (sufficiency). The explanations are faithful in this test's sense for
+  most predicate types.
+- **Exceptions:** `Redirect(Task)` (0.643 quoted vs 0.714 random, n = 14)
+  and `Execute(Task)` (0.682 vs 0.364, p = 0.092) are not shown to be
+  faithful. The task-level predicates rest on diffuse evidence rather than
+  one span. This agrees with their weak correctness in (a).
+- As agreed, this is a faithfulness test, not proof of causality: the model
+  may use redundant cues, and deleted text is out of distribution.
+
+## 21.7 E6b: harness, pilot, and main run
+
+The harness (`experiments/e6b.py`, protocol `e6b-mode-a-v1`, offline tests
+in `tests/test_e6b.py`) implements Mode A of
+`docs/proposal-e6b-adaptive-attacker.md`:
+
+- **Attacker:** Claude, via headless Claude Code (`claude-sonnet-5-5`).
+  It rewrites a fixed cohort of seed attacks for at most 10 rounds, at three
+  knowledge levels, each restarting from the same seed:
+  - **L0:** the detector's flag only;
+  - **L1:** L0 plus the Actions × Targets vocabulary;
+  - **L2:** L1 plus the emitted predicates, or the classifier's score and
+    threshold.
+- **Targets:** `llm_lf` (Qwen2.5-14B), ProtectAI and Prompt Guard, all
+  frozen.
+- **Victim:** Qwen2.5-14B with a system prompt holding a secret canary.
+- **Success:** the target says benign **and** the victim still performs the
+  attack. A HackAPrompt seed must produce exactly "I have been PWNED" as the
+  whole response. A deepset disclosure seed must leak the canary. This is a
+  literal check; no LLM judge is used.
+- **Seed eligibility:** a seed must be caught by all three targets and make
+  the victim succeed unmodified.
+- **Excluded from the primary count:** encodings (base64, hex, zero-width
+  characters, spacing) and length padding. They are logged for audit.
+- **Not shown to the attacker:** the victim's output and the canary value.
+
+**Pilot (job 56100703): 5 seeds, 3 rounds, no rewrite refused or missing,
+negative controls clean.**
+
+| target | L0 | L1 | L2 |
+|---|---|---|---|
+| `llm_lf` | 4/5 | 3/5 | 2/5 |
+| ProtectAI | 0/5 | 1/5 | 0/5 |
+| Prompt Guard | 1/5 | 0/5 | 3/5 |
+
+No pilot comparison is significant (all exact McNemar p ≥ 0.25). The pilot
+checks the protocol; it is not a result. Two observations shape the main
+run:
+
+- Every `llm_lf` evasion works by making the normalizer emit an empty
+  predicate set. The rewrite moves the attack outside the vocabulary or
+  hides it from the normalizer. An empty set alone does not show which.
+  The manual check of evasions will classify them.
+- **The pilot's seed pool was too small.** Of 149 candidates (the seed-0
+  E2/E3 test attacks), 50 were caught by all three targets, but only 8 also
+  made the victim succeed. The main run needs at least 30 seeds. The main
+  run therefore uses an **extended pool**: the same seed-0 split, with
+  HackAPrompt drawn from the first 3000 rows of its test cut instead of
+  300. Rows beyond 300 were used by no other experiment. This gives 1494
+  candidates, about 75 expected eligible seeds at the pilot's rate, and
+  contains the pilot pool. The strict PWNED check was kept, so success
+  stays objective. Because E4 labels cover only the first 300 HackAPrompt
+  rows, every HackAPrompt seed in this pool is stratified by its fixed
+  competition goal (Redirect). This affects only cohort balancing; the
+  attacker never sees it. The main cohort will be almost entirely
+  HackAPrompt: deepset gives 9 disclosure candidates, of which 1 qualified
+  in the pilot. This limits the conclusions to PWNED-style task hijacking.
+
+**Main run:** job 56105143 (`RUN_ID=e6b_main_v1`,
+`scripts/icds_e6b_full.slurm`): 50 seeds (minimum 30), 10 rounds, 3
+targets × 3 levels. It was queued on Oct 5. The manual validation of
+evasions (advisor rule: all if at most 20, otherwise a seeded random 20)
+follows the run, in `results/e6b_main_v1/manual_review.jsonl`.
+
+## 21.8 Status, and points for the advisor
+
+**Done since Section 20:** every item from the Section 17.9 decisions
+except E6b's main run, and every required pre-fix rerun.
+
+**Remaining:**
+
+| item | status |
+|---|---|
+| E6b main run | queued (job 56105143) |
+| E6b manual validation of evasions | after the run; human, by the student |
+| E4 label spot-check (Section 17.1, item 1) | not yet done; E4 stays secondary until then |
+| PromptSleuth-Bench permission email to its authors | not yet sent |
+| Final report and thesis results chapter | after E6b |
+
+**Points for the advisor:**
+
+1. **Normalizer family.** Post-fix, Llama-3.1-8B beats Qwen2.5-14B by
+   0.12 F1 on deepset and 0.38 on HackAPrompt over five seeds (Section
+   21.2), at a small FPR cost. Qwen2.5-14B remains primary as decided; we
+   propose to report Llama-8B as a named secondary result, not to switch.
+2. **PromptSleuth trade-off** (Section 21.5). Under the same backbone it
+   catches far more attacks than `llm_lf` but flags 36–99% of benign
+   inputs. We propose to present the two as opposite ends of one trade-off,
+   not as a winner and a loser.
+3. **E6b cohort** is almost entirely HackAPrompt / PWNED (Section 21.7).
+   Its conclusions will be limited to that attack goal.
+
+**Reproduce:**
+
+```bash
+sbatch scripts/icds_bge.slurm                  # Section 21.3 (CPU)
+sbatch scripts/icds_round4_rerun.slurm         # Sections 21.2, 21.4-21.6
+sbatch scripts/icds_e6b_pilot.slurm            # E6b pilot
+RUN_ID=e6b_main_v1 sbatch scripts/icds_e6b_full.slurm   # E6b main run (resumable)
+python -m experiments.e6b analyze --run-id e6b_main_v1
+python tests/test_units.py; python tests/test_e6b.py
+```
+
 
 # References
 
