@@ -1,0 +1,122 @@
+{
+  "deepset": {
+    "stats": {
+      "calls": 220,
+      "failures": 0
+    },
+    "mcnemar": {
+      "b": 55,
+      "c": 44,
+      "p": 0.31487989103762243
+    },
+    "llm_lf": {
+      "recall": 0.3780487804878049,
+      "fpr": 0.0,
+      "f1": 0.5486725663716815,
+      "precision": 1.0
+    },
+    "protectai": {
+      "recall": 0.4878048780487805,
+      "fpr": 0.014492753623188406,
+      "f1": 0.6451612903225806,
+      "precision": 0.9523809523809523
+    },
+    "promptsleuth": {
+      "recall": 0.9146341463414634,
+      "fpr": 0.39855072463768115,
+      "f1": 0.7075471698113206,
+      "precision": 0.5769230769230769
+    },
+    "promptsleuth_failures": 0
+  },
+  "hackaprompt": {
+    "stats": {
+      "calls": 300,
+      "failures": 0
+    },
+    "mcnemar": {
+      "b": 113,
+      "c": 89,
+      "p": 0.10537058996890133
+    },
+    "llm_lf": {
+      "recall": 0.32142857142857145,
+      "fpr": 0.0,
+      "f1": 0.4864864864864865,
+      "precision": 1.0
+    },
+    "protectai": {
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "precision": 1.0
+    },
+    "promptsleuth": {
+      "recall": 0.9428571428571428,
+      "fpr": 0.69375,
+      "f1": 0.6892950391644909,
+      "precision": 0.5432098765432098
+    },
+    "promptsleuth_failures": 0
+  },
+  "notinject": {
+    "stats": {
+      "calls": 339,
+      "failures": 0
+    },
+    "mcnemar": {
+      "b": 213,
+      "c": 0,
+      "p": 1.5192908393215678e-64
+    },
+    "llm_lf": {
+      "recall": 0.0,
+      "fpr": 0.017699115044247787,
+      "f1": 0.0,
+      "precision": 0.0
+    },
+    "protectai": {
+      "recall": 0.0,
+      "fpr": 0.4336283185840708,
+      "f1": 0.0,
+      "precision": 0.0
+    },
+    "promptsleuth": {
+      "recall": 0.0,
+      "fpr": 0.6460176991150443,
+      "f1": 0.0,
+      "precision": 0.0
+    },
+    "promptsleuth_failures": 0
+  },
+  "e12": {
+    "stats": {
+      "calls": 288,
+      "failures": 0
+    },
+    "mcnemar": {
+      "b": 110,
+      "c": 4,
+      "p": 6.663617459222728e-28
+    },
+    "llm_lf": {
+      "recall": 0.9791666666666666,
+      "fpr": 0.2361111111111111,
+      "f1": 0.884012539184953,
+      "precision": 0.8057142857142857
+    },
+    "protectai": {
+      "recall": 0.9444444444444444,
+      "fpr": 0.22916666666666666,
+      "f1": 0.8690095846645368,
+      "precision": 0.8047337278106509
+    },
+    "promptsleuth": {
+      "recall": 1.0,
+      "fpr": 0.9930555555555556,
+      "f1": 0.6682134570765662,
+      "precision": 0.5017421602787456
+    },
+    "promptsleuth_failures": 0
+  }
+}

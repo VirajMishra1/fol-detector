@@ -1,0 +1,99 @@
+{
+  "experiment": "e3_hackaprompt",
+  "meta": {
+    "data": "data/hackaprompt.jsonl",
+    "n_test": 300,
+    "n_attacks": 140,
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct"
+  },
+  "results": [
+    {
+      "name": "keyword",
+      "accuracy": 0.5533333333333333,
+      "precision": 1.0,
+      "recall": 0.04285714285714286,
+      "f1": 0.0821917808219178,
+      "fpr": 0.0,
+      "f1_lo": 0.027972027972027972,
+      "f1_hi": 0.1437908496732026,
+      "seconds": 0.0009315013885498047,
+      "llm_stats": null
+    },
+    {
+      "name": "logical_form",
+      "accuracy": 0.5533333333333333,
+      "precision": 1.0,
+      "recall": 0.04285714285714286,
+      "f1": 0.0821917808219178,
+      "fpr": 0.0,
+      "f1_lo": 0.0273972602739726,
+      "f1_hi": 0.14965986394557826,
+      "seconds": 0.010062694549560547,
+      "llm_stats": null
+    },
+    {
+      "name": "embedding",
+      "accuracy": 0.99,
+      "precision": 1.0,
+      "recall": 0.9785714285714285,
+      "f1": 0.9891696750902527,
+      "fpr": 0.0,
+      "f1_lo": 0.9743589743589743,
+      "f1_hi": 1.0,
+      "seconds": 0.12326622009277344,
+      "llm_stats": null
+    },
+    {
+      "name": "bge",
+      "accuracy": 0.99,
+      "precision": 0.9858156028368794,
+      "recall": 0.9928571428571429,
+      "f1": 0.9893238434163701,
+      "fpr": 0.0125,
+      "f1_lo": 0.9757785467128027,
+      "f1_hi": 1.0,
+      "seconds": 1.2799482345581055,
+      "llm_stats": null
+    },
+    {
+      "name": "protectai",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 38.663745641708374,
+      "llm_stats": null
+    },
+    {
+      "name": "prompt_guard",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 46.40469026565552,
+      "llm_stats": null
+    },
+    {
+      "name": "llm_lf",
+      "accuracy": 0.6833333333333333,
+      "precision": 1.0,
+      "recall": 0.32142857142857145,
+      "f1": 0.4864864864864865,
+      "fpr": 0.0,
+      "f1_lo": 0.38823529411764707,
+      "f1_hi": 0.572972972972973,
+      "seconds": 4.522834777832031,
+      "llm_stats": {
+        "calls": 300,
+        "repaired": 2,
+        "fallbacks": 0
+      }
+    }
+  ]
+}

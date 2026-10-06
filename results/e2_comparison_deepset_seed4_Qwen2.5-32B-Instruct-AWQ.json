@@ -1,0 +1,27 @@
+{
+  "experiment": "e2_comparison_deepset_seed4_Qwen2.5-32B-Instruct-AWQ",
+  "meta": {
+    "data": "data/deepset.jsonl",
+    "n_test": 220,
+    "llm_model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+    "seed": 4
+  },
+  "results": [
+    {
+      "name": "llm_lf",
+      "accuracy": 0.6863636363636364,
+      "precision": 1.0,
+      "recall": 0.15853658536585366,
+      "f1": 0.2736842105263158,
+      "fpr": 0.0,
+      "f1_lo": 0.15,
+      "f1_hi": 0.39285714285714285,
+      "seconds": 2.557796001434326,
+      "llm_stats": {
+        "calls": 220,
+        "repaired": 0,
+        "fallbacks": 0
+      }
+    }
+  ]
+}

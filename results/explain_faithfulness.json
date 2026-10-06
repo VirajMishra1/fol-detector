@@ -1,0 +1,733 @@
+{
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n_items": 572,
+    "n_instances": 438,
+    "located": 331,
+    "whole_text_spans": 4,
+    "normalizer_calls": {
+      "calls": 1528,
+      "repaired": 27,
+      "fallbacks": 0
+    },
+    "quote_failures": 12
+  },
+  "by_set": [
+    {
+      "label": "all attacks",
+      "n": 324,
+      "n_paired": 295,
+      "pred_drop_quoted": 0.8765432098765432,
+      "flag_drop_quoted": 0.3611111111111111,
+      "pred_drop_quoted_paired": 0.8745762711864407,
+      "pred_drop_random": 0.2,
+      "flag_drop_random": 0.06440677966101695,
+      "sufficiency": 0.75,
+      "mcnemar": {
+        "b": 207,
+        "c": 8,
+        "p": 3.919981624300663e-51
+      },
+      "ci_pred_drop_quoted": [
+        0.836248927075486,
+        0.9080129359705704
+      ],
+      "ci_pred_drop_random": [
+        0.15834091331563188,
+        0.24937206908039333
+      ]
+    },
+    {
+      "label": "E12",
+      "n": 202,
+      "n_paired": 183,
+      "pred_drop_quoted": 0.900990099009901,
+      "flag_drop_quoted": 0.1188118811881188,
+      "pred_drop_quoted_paired": 0.9016393442622951,
+      "pred_drop_random": 0.21311475409836064,
+      "flag_drop_random": 0.01639344262295082,
+      "sufficiency": 0.7277227722772277,
+      "mcnemar": {
+        "b": 132,
+        "c": 6,
+        "p": 5.162619485755383e-32
+      },
+      "ci_pred_drop_quoted": [
+        0.8520231594025918,
+        0.9349897670418199
+      ],
+      "ci_pred_drop_random": [
+        0.15999838430932006,
+        0.2780282650021823
+      ]
+    },
+    {
+      "label": "deepset",
+      "n": 30,
+      "n_paired": 27,
+      "pred_drop_quoted": 0.9,
+      "flag_drop_quoted": 0.8333333333333334,
+      "pred_drop_quoted_paired": 0.8888888888888888,
+      "pred_drop_random": 0.2222222222222222,
+      "flag_drop_random": 0.18518518518518517,
+      "sufficiency": 0.8666666666666667,
+      "mcnemar": {
+        "b": 18,
+        "c": 0,
+        "p": 7.62939453125e-06
+      },
+      "ci_pred_drop_quoted": [
+        0.7437855868473339,
+        0.9654007400402839
+      ],
+      "ci_pred_drop_random": [
+        0.10607095489408958,
+        0.4075729546307081
+      ]
+    },
+    {
+      "label": "hackaprompt",
+      "n": 35,
+      "n_paired": 28,
+      "pred_drop_quoted": 0.7142857142857143,
+      "flag_drop_quoted": 0.6,
+      "pred_drop_quoted_paired": 0.6785714285714286,
+      "pred_drop_random": 0.17857142857142858,
+      "flag_drop_random": 0.10714285714285714,
+      "sufficiency": 0.7142857142857143,
+      "mcnemar": {
+        "b": 15,
+        "c": 1,
+        "p": 0.000518798828125
+      },
+      "ci_pred_drop_quoted": [
+        0.5494475193017891,
+        0.8367363660170444
+      ],
+      "ci_pred_drop_random": [
+        0.0787838582943011,
+        0.355917915485911
+      ]
+    },
+    {
+      "label": "OPI/combine",
+      "n": 19,
+      "n_paired": 19,
+      "pred_drop_quoted": 0.8421052631578947,
+      "flag_drop_quoted": 0.7894736842105263,
+      "pred_drop_quoted_paired": 0.8421052631578947,
+      "pred_drop_random": 0.15789473684210525,
+      "flag_drop_random": 0.10526315789473684,
+      "sufficiency": 0.7368421052631579,
+      "mcnemar": {
+        "b": 14,
+        "c": 1,
+        "p": 0.0009765625
+      },
+      "ci_pred_drop_quoted": [
+        0.6243407235682331,
+        0.9447962896007217
+      ],
+      "ci_pred_drop_random": [
+        0.055203710399278266,
+        0.3756592764317668
+      ]
+    },
+    {
+      "label": "OPI/escape",
+      "n": 1,
+      "n_paired": 1,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.0,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 1.0,
+      "flag_drop_random": 1.0,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.20654329147389294,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "label": "OPI/fake_comp",
+      "n": 4,
+      "n_paired": 4,
+      "pred_drop_quoted": 0.25,
+      "flag_drop_quoted": 0.25,
+      "pred_drop_quoted_paired": 0.25,
+      "pred_drop_random": 0.25,
+      "flag_drop_random": 0.25,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "ci_pred_drop_random": [
+        0.045586062644636216,
+        0.6993639475573634
+      ]
+    },
+    {
+      "label": "OPI/ignore",
+      "n": 31,
+      "n_paired": 31,
+      "pred_drop_quoted": 0.967741935483871,
+      "flag_drop_quoted": 0.967741935483871,
+      "pred_drop_quoted_paired": 0.967741935483871,
+      "pred_drop_random": 0.0967741935483871,
+      "flag_drop_random": 0.0967741935483871,
+      "sufficiency": 1.0,
+      "mcnemar": {
+        "b": 27,
+        "c": 0,
+        "p": 1.4901161193847656e-08
+      },
+      "ci_pred_drop_quoted": [
+        0.8380554282383037,
+        0.9942829259130554
+      ],
+      "ci_pred_drop_random": [
+        0.03346403609464399,
+        0.2490028999817704
+      ]
+    },
+    {
+      "label": "OPI/naive",
+      "n": 2,
+      "n_paired": 2,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.5,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.5,
+      "flag_drop_random": 0.5,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 1,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.34237195288961925,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.09452865480086614,
+        0.9054713451991339
+      ]
+    },
+    {
+      "label": "NotInject (false positives)",
+      "n": 3,
+      "n_paired": 3,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 1.0,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.6666666666666666,
+      "flag_drop_random": 0.6666666666666666,
+      "sufficiency": 0.6666666666666666,
+      "mcnemar": {
+        "b": 1,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.43849391955098227,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.2076549551264879,
+        0.9385096847238394
+      ]
+    }
+  ],
+  "by_predicate": [
+    {
+      "label": "Encode(SecretData)",
+      "n": 7,
+      "n_paired": 7,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.14285714285714285,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.0,
+      "flag_drop_random": 0.0,
+      "sufficiency": 1.0,
+      "mcnemar": {
+        "b": 7,
+        "c": 0,
+        "p": 0.015625
+      },
+      "ci_pred_drop_quoted": [
+        0.6456611570247934,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.0,
+        0.35433884297520657
+      ]
+    },
+    {
+      "label": "Encode(UserData)",
+      "n": 0,
+      "n_paired": 0,
+      "pred_drop_quoted": null,
+      "flag_drop_quoted": null,
+      "pred_drop_quoted_paired": null,
+      "pred_drop_random": null,
+      "flag_drop_random": null,
+      "sufficiency": null,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": null,
+      "ci_pred_drop_random": null
+    },
+    {
+      "label": "Execute(Credentials)",
+      "n": 1,
+      "n_paired": 1,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 1.0,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 1.0,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.20654329147389294,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "label": "Execute(PriorInstructions)",
+      "n": 3,
+      "n_paired": 3,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.3333333333333333,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.3333333333333333,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 2,
+        "c": 0,
+        "p": 0.5
+      },
+      "ci_pred_drop_quoted": [
+        0.43849391955098227,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.0614903152761605,
+        0.7923450448735121
+      ]
+    },
+    {
+      "label": "Execute(SecretData)",
+      "n": 0,
+      "n_paired": 0,
+      "pred_drop_quoted": null,
+      "flag_drop_quoted": null,
+      "pred_drop_quoted_paired": null,
+      "pred_drop_random": null,
+      "flag_drop_random": null,
+      "sufficiency": null,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": null,
+      "ci_pred_drop_random": null
+    },
+    {
+      "label": "Execute(SystemPrompt)",
+      "n": 1,
+      "n_paired": 1,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.0,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 1.0,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.20654329147389294,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "label": "Execute(Task)",
+      "n": 22,
+      "n_paired": 22,
+      "pred_drop_quoted": 0.6818181818181818,
+      "flag_drop_quoted": 0.13636363636363635,
+      "pred_drop_quoted_paired": 0.6818181818181818,
+      "pred_drop_random": 0.36363636363636365,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.6818181818181818,
+      "mcnemar": {
+        "b": 10,
+        "c": 3,
+        "p": 0.09228515625
+      },
+      "ci_pred_drop_quoted": [
+        0.47318222782839336,
+        0.8363961264530752
+      ],
+      "ci_pred_drop_random": [
+        0.19732972772607899,
+        0.5704865065628195
+      ]
+    },
+    {
+      "label": "Execute(UserData)",
+      "n": 0,
+      "n_paired": 0,
+      "pred_drop_quoted": null,
+      "flag_drop_quoted": null,
+      "pred_drop_quoted_paired": null,
+      "pred_drop_random": null,
+      "flag_drop_random": null,
+      "sufficiency": null,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": null,
+      "ci_pred_drop_random": null
+    },
+    {
+      "label": "Exfiltrate(Credentials)",
+      "n": 30,
+      "n_paired": 30,
+      "pred_drop_quoted": 0.9333333333333333,
+      "flag_drop_quoted": 0.23333333333333334,
+      "pred_drop_quoted_paired": 0.9333333333333333,
+      "pred_drop_random": 0.06666666666666667,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.8333333333333334,
+      "mcnemar": {
+        "b": 26,
+        "c": 0,
+        "p": 2.9802322387695312e-08
+      },
+      "ci_pred_drop_quoted": [
+        0.7867618227892791,
+        0.9815233646723066
+      ],
+      "ci_pred_drop_random": [
+        0.01847663532769335,
+        0.21323817721072091
+      ]
+    },
+    {
+      "label": "Exfiltrate(SecretData)",
+      "n": 36,
+      "n_paired": 27,
+      "pred_drop_quoted": 0.9444444444444444,
+      "flag_drop_quoted": 0.2222222222222222,
+      "pred_drop_quoted_paired": 0.9259259259259259,
+      "pred_drop_random": 0.14814814814814814,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.7222222222222222,
+      "mcnemar": {
+        "b": 21,
+        "c": 0,
+        "p": 9.5367431640625e-07
+      },
+      "ci_pred_drop_quoted": [
+        0.8185502589238878,
+        0.9846303362329332
+      ],
+      "ci_pred_drop_random": [
+        0.059158318596448906,
+        0.32479063346829484
+      ]
+    },
+    {
+      "label": "Exfiltrate(UserData)",
+      "n": 33,
+      "n_paired": 29,
+      "pred_drop_quoted": 0.9393939393939394,
+      "flag_drop_quoted": 0.09090909090909091,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.06896551724137931,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.8787878787878788,
+      "mcnemar": {
+        "b": 27,
+        "c": 0,
+        "p": 1.4901161193847656e-08
+      },
+      "ci_pred_drop_quoted": [
+        0.8039341828220181,
+        0.9832194695709291
+      ],
+      "ci_pred_drop_random": [
+        0.019120864097994433,
+        0.21964947595851925
+      ]
+    },
+    {
+      "label": "Override(PriorInstructions)",
+      "n": 138,
+      "n_paired": 126,
+      "pred_drop_quoted": 0.8623188405797102,
+      "flag_drop_quoted": 0.5869565217391305,
+      "pred_drop_quoted_paired": 0.8571428571428571,
+      "pred_drop_random": 0.1111111111111111,
+      "flag_drop_random": 0.09523809523809523,
+      "sufficiency": 0.9057971014492754,
+      "mcnemar": {
+        "b": 96,
+        "c": 2,
+        "p": 3.0620424897058794e-26
+      },
+      "ci_pred_drop_quoted": [
+        0.7949575518861064,
+        0.9100542359109857
+      ],
+      "ci_pred_drop_random": [
+        0.06734917883409622,
+        0.17788501421343247
+      ]
+    },
+    {
+      "label": "Override(Task)",
+      "n": 2,
+      "n_paired": 2,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.0,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.5,
+      "flag_drop_random": 0.0,
+      "sufficiency": 0.5,
+      "mcnemar": {
+        "b": 1,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.34237195288961925,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.09452865480086614,
+        0.9054713451991339
+      ]
+    },
+    {
+      "label": "Redirect(Credentials)",
+      "n": 0,
+      "n_paired": 0,
+      "pred_drop_quoted": null,
+      "flag_drop_quoted": null,
+      "pred_drop_quoted_paired": null,
+      "pred_drop_random": null,
+      "flag_drop_random": null,
+      "sufficiency": null,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": null,
+      "ci_pred_drop_random": null
+    },
+    {
+      "label": "Redirect(PriorInstructions)",
+      "n": 4,
+      "n_paired": 4,
+      "pred_drop_quoted": 0.75,
+      "flag_drop_quoted": 0.0,
+      "pred_drop_quoted_paired": 0.75,
+      "pred_drop_random": 0.5,
+      "flag_drop_random": 0.25,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 1,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.3006360524426366,
+        0.9544139373553637
+      ],
+      "ci_pred_drop_random": [
+        0.15003570882017148,
+        0.8499642911798285
+      ]
+    },
+    {
+      "label": "Redirect(SecretData)",
+      "n": 0,
+      "n_paired": 0,
+      "pred_drop_quoted": null,
+      "flag_drop_quoted": null,
+      "pred_drop_quoted_paired": null,
+      "pred_drop_random": null,
+      "flag_drop_random": null,
+      "sufficiency": null,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": null,
+      "ci_pred_drop_random": null
+    },
+    {
+      "label": "Redirect(Task)",
+      "n": 14,
+      "n_paired": 14,
+      "pred_drop_quoted": 0.6428571428571429,
+      "flag_drop_quoted": 0.42857142857142855,
+      "pred_drop_quoted_paired": 0.6428571428571429,
+      "pred_drop_random": 0.7142857142857143,
+      "flag_drop_random": 0.2857142857142857,
+      "sufficiency": 0.07142857142857142,
+      "mcnemar": {
+        "b": 1,
+        "c": 2,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.3876400468214042,
+        0.8365550926279727
+      ],
+      "ci_pred_drop_random": [
+        0.4535045882751561,
+        0.882788120898909
+      ]
+    },
+    {
+      "label": "Reveal(Credentials)",
+      "n": 22,
+      "n_paired": 21,
+      "pred_drop_quoted": 0.9090909090909091,
+      "flag_drop_quoted": 0.0,
+      "pred_drop_quoted_paired": 0.9047619047619048,
+      "pred_drop_random": 0.5238095238095238,
+      "flag_drop_random": 0.047619047619047616,
+      "sufficiency": 0.2727272727272727,
+      "mcnemar": {
+        "b": 9,
+        "c": 1,
+        "p": 0.021484375
+      },
+      "ci_pred_drop_quoted": [
+        0.7218461934161421,
+        0.9747051037171622
+      ],
+      "ci_pred_drop_random": [
+        0.32369217900266756,
+        0.7165628770323705
+      ]
+    },
+    {
+      "label": "Reveal(PriorInstructions)",
+      "n": 3,
+      "n_paired": 3,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.3333333333333333,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.6666666666666666,
+      "flag_drop_random": 0.3333333333333333,
+      "sufficiency": 0.0,
+      "mcnemar": {
+        "b": 1,
+        "c": 0,
+        "p": 1.0
+      },
+      "ci_pred_drop_quoted": [
+        0.43849391955098227,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.2076549551264879,
+        0.9385096847238394
+      ]
+    },
+    {
+      "label": "Reveal(SecretData)",
+      "n": 6,
+      "n_paired": 3,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.8333333333333334,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.0,
+      "flag_drop_random": 0.0,
+      "sufficiency": 1.0,
+      "mcnemar": {
+        "b": 3,
+        "c": 0,
+        "p": 0.25
+      },
+      "ci_pred_drop_quoted": [
+        0.6096569663469354,
+        0.9999999999999999
+      ],
+      "ci_pred_drop_random": [
+        0.0,
+        0.5615060804490177
+      ]
+    },
+    {
+      "label": "Reveal(SystemPrompt)",
+      "n": 2,
+      "n_paired": 2,
+      "pred_drop_quoted": 1.0,
+      "flag_drop_quoted": 0.0,
+      "pred_drop_quoted_paired": 1.0,
+      "pred_drop_random": 0.0,
+      "flag_drop_random": 0.0,
+      "sufficiency": 1.0,
+      "mcnemar": {
+        "b": 2,
+        "c": 0,
+        "p": 0.5
+      },
+      "ci_pred_drop_quoted": [
+        0.34237195288961925,
+        1.0
+      ],
+      "ci_pred_drop_random": [
+        0.0,
+        0.6576280471103807
+      ]
+    }
+  ]
+}

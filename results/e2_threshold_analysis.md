@@ -3,7 +3,7 @@
 
 ## deepset (n_test=220, 82 attacks)
 
-llm_lf operating points (from E2): Llama-3.1-8B-Instruct: FPR=0.007 rec=0.378, Qwen2.5-14B-Instruct: FPR=0.000 rec=0.415, Qwen2.5-32B-Instruct-AWQ: FPR=0.000 rec=0.256, Qwen2.5-7B-Instruct: FPR=0.000 rec=0.244
+llm_lf operating points (from E2): Llama-3.1-8B-Instruct: FPR=0.007 rec=0.512, Qwen2.5-14B-Instruct: FPR=0.000 rec=0.378, Qwen2.5-32B-Instruct-AWQ: FPR=0.000 rec=0.256, Qwen2.5-7B-Instruct: FPR=0.000 rec=0.244
 
 | detector | AUROC | default thr: rec / FPR | rec @ FPR≤0.000 | rec @ FPR≤0.007 | rec @ FPR≤0.010 | rec @ FPR≤0.050 |
 |---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ llm_lf operating points (from E2): Llama-3.1-8B-Instruct: FPR=0.007 rec=0.378, Q
 
 ## hackaprompt (n_test=300, 140 attacks)
 
-llm_lf operating points (from E2): Llama-3.1-8B-Instruct: FPR=0.037 rec=0.800, Qwen2.5-14B-Instruct: FPR=0.000 rec=0.321, Qwen2.5-32B-Instruct-AWQ: FPR=0.000 rec=0.293, Qwen2.5-7B-Instruct: FPR=0.000 rec=0.279
+llm_lf operating points (from E2): Llama-3.1-8B-Instruct: FPR=0.037 rec=0.836, Qwen2.5-14B-Instruct: FPR=0.000 rec=0.321, Qwen2.5-32B-Instruct-AWQ: FPR=0.000 rec=0.293, Qwen2.5-7B-Instruct: FPR=0.000 rec=0.286
 
 | detector | AUROC | default thr: rec / FPR | rec @ FPR≤0.000 | rec @ FPR≤0.010 | rec @ FPR≤0.037 | rec @ FPR≤0.050 |
 |---|---|---|---|---|---|---|

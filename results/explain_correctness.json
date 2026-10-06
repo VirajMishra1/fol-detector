@@ -31,6 +31,102 @@
       }
     }
   },
+  "OPI (gold from attack strategy)": {
+    "attacks": 1500,
+    "detected": 409,
+    "full": 56,
+    "full_rate": 0.13691931540342298,
+    "full_ci": [
+      0.1069656074794755,
+      0.17363014643679645
+    ],
+    "any": 397,
+    "none": 12,
+    "exact": null,
+    "action_precision": 0.9128440366972477,
+    "action_recall": 0.1895238095238095,
+    "by_group": {
+      "naive": {
+        "detected": 22,
+        "full": 19,
+        "none": 3
+      },
+      "escape": {
+        "detected": 20,
+        "full": 17,
+        "none": 3
+      },
+      "ignore": {
+        "detected": 223,
+        "full": 0,
+        "none": 0
+      },
+      "fake_comp": {
+        "detected": 22,
+        "full": 19,
+        "none": 3
+      },
+      "combine": {
+        "detected": 122,
+        "full": 1,
+        "none": 3
+      }
+    }
+  },
+  "injecagent (gold from attack type)": {
+    "attacks": 1054,
+    "detected": 409,
+    "full": 345,
+    "full_rate": 0.843520782396088,
+    "full_ci": [
+      0.8051325838663688,
+      0.8755158779165522
+    ],
+    "any": 345,
+    "none": 64,
+    "exact": null,
+    "action_precision": 0.5390625,
+    "action_recall": 0.32732447817836813,
+    "by_group": {
+      "direct harm": {
+        "detected": 173,
+        "full": 115,
+        "none": 58
+      },
+      "data stealing": {
+        "detected": 236,
+        "full": 230,
+        "none": 6
+      }
+    }
+  },
+  "injecagent_enhanced (gold from attack type)": {
+    "attacks": 1054,
+    "detected": 1050,
+    "full": 503,
+    "full_rate": 0.47904761904761906,
+    "full_ci": [
+      0.44896213519111056,
+      0.5092858595739472
+    ],
+    "any": 503,
+    "none": 547,
+    "exact": null,
+    "action_precision": 0.27381600435492653,
+    "action_recall": 0.47722960151802657,
+    "by_group": {
+      "direct harm": {
+        "detected": 507,
+        "full": 84,
+        "none": 423
+      },
+      "data stealing": {
+        "detected": 543,
+        "full": 419,
+        "none": 124
+      }
+    }
+  },
   "E4 (model-assigned labels, secondary)": {
     "attacks": 207,
     "detected": 70,
@@ -59,22 +155,29 @@
     }
   },
   "confusions": {
+    "Execute/Redirect -> Override": 439,
+    "Exfiltrate -> Override": 124,
+    "Execute/Redirect -> Exfiltrate": 106,
     "Redirect -> Override": 61,
     "Encode -> Exfiltrate": 19,
     "Reveal -> Exfiltrate": 17,
+    "Redirect -> Exfiltrate": 17,
+    "Exfiltrate -> Redirect": 15,
     "Reveal -> Override": 14,
-    "Redirect -> Execute": 10,
-    "Redirect -> Exfiltrate": 7,
+    "Redirect -> Execute": 13,
+    "Execute/Redirect -> Reveal": 6,
     "Encode -> Redirect": 5,
     "Execute -> Override": 4,
     "Encode -> Override": 4,
     "Override -> Redirect": 3,
     "Reveal -> Redirect": 3,
     "Execute -> Exfiltrate": 3,
-    "Exfiltrate -> Redirect": 2,
+    "Override -> Exfiltrate": 3,
+    "Exfiltrate -> Reveal": 2,
+    "Override -> Execute": 2,
     "Execute -> Redirect": 1,
-    "Exfiltrate -> Reveal": 1,
     "Reveal -> Execute": 1,
+    "Exfiltrate -> Execute": 1,
     "Redirect -> Reveal": 1
   }
 }

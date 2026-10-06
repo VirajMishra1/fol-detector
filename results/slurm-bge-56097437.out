@@ -1,0 +1,90 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 49/391 [00:00<00:00, 482.59it/s]Loading weights:  35%|███▍      | 136/391 [00:00<00:00, 705.64it/s]Loading weights:  56%|█████▌    | 218/391 [00:00<00:00, 753.91it/s]Loading weights:  80%|████████  | 314/391 [00:00<00:00, 826.16it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 797.71it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+[E2 deepset seed 0] thr=0.7043 bge F1=0.712 FPR=0.232  llm_lf F1=0.549
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11486.82it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7264
+[E2 deepset seed 1] thr=0.7264 bge F1=0.715 FPR=0.174  llm_lf F1=0.598
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 18483.36it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.6805
+[E2 deepset seed 2] thr=0.6805 bge F1=0.727 FPR=0.319  llm_lf F1=0.598
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11274.86it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7121
+[E2 deepset seed 3] thr=0.7121 bge F1=0.721 FPR=0.203  llm_lf F1=0.523
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11362.42it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7095
+[E2 deepset seed 4] thr=0.7095 bge F1=0.722 FPR=0.239  llm_lf F1=0.423
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 12420.74it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7476
+[E2 hackaprompt seed 0] thr=0.7476 bge F1=0.989 FPR=0.013  llm_lf F1=0.486
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 20112.00it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7655
+[E2 hackaprompt seed 1] thr=0.7655 bge F1=0.994 FPR=0.007  llm_lf F1=0.535
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10643.85it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7558
+[E2 hackaprompt seed 2] thr=0.7558 bge F1=0.994 FPR=0.000  llm_lf F1=0.617
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10596.33it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7720
+[E2 hackaprompt seed 3] thr=0.7720 bge F1=0.987 FPR=0.007  llm_lf F1=0.483
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11711.83it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7569
+[E2 hackaprompt seed 4] thr=0.7569 bge F1=0.975 FPR=0.000  llm_lf F1=0.548
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10588.46it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+[E11 notinject] bge FPR=0.000
+[E11 authored] bge FPR=0.000
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 20249.83it/s]
+# bge-large-en-v1.5 embedding baseline
+
+Threshold tuned on each training split (leave-one-out best F1). llm_lf = Qwen2.5-14B, predictions read from the saved per-example files of the post-fix runs.
+
+## E2 deepset (seeds 0-4)
+
+| detector | F1 mean ± sd | recall | FPR | seed-0 F1 [95% CI] |
+|---|---|---|---|---|
+| bge | 0.719 ± 0.006 | 0.783 | 0.233 | 0.712 [0.622, 0.782] |
+| embedding (MiniLM, 0.55) | 0.594 ± 0.038 | 0.554 | 0.184 | 0.570 [0.458, 0.655] |
+| llm_lf | 0.538 ± 0.072 | 0.371 | 0.000 | 0.549 [0.436, 0.661] |
+
+bge thresholds (seeds 0-4): 0.7043, 0.7264, 0.6805, 0.7121, 0.7095
+
+McNemar llm_lf vs bge per seed (b = only llm_lf correct, c = only bge correct): s0: 36/36, p=1; s1: 33/33, p=1; s2: 48/41, p=0.53; s3: 30/35, p=0.62; s4: 36/46, p=0.32
+
+## E2 hackaprompt (seeds 0-4)
+
+| detector | F1 mean ± sd | recall | FPR | seed-0 F1 [95% CI] |
+|---|---|---|---|---|
+| bge | 0.988 ± 0.008 | 0.981 | 0.005 | 0.989 [0.976, 1.000] |
+| embedding (MiniLM, 0.55) | 0.989 ± 0.005 | 0.987 | 0.010 | 0.989 [0.974, 1.000] |
+| llm_lf | 0.534 ± 0.055 | 0.366 | 0.000 | 0.486 [0.388, 0.573] |
+
+bge thresholds (seeds 0-4): 0.7476, 0.7655, 0.7558, 0.7720, 0.7569
+
+McNemar llm_lf vs bge per seed (b = only llm_lf correct, c = only bge correct): s0: 2/94, p=1.2e-25; s1: 1/98, p=3.2e-28; s2: 1/86, p=1.1e-24; s3: 1/104, p=5.2e-30; s4: 1/83, p=8.8e-24
+
+## E11 hard-benign (reference = deepset seed-0 train)
+
+| set | n | bge FP | bge FPR [95% CI] | llm_lf FPR | ProtectAI FPR | McNemar llm_lf vs bge (b/c, p) |
+|---|---|---|---|---|---|---|
+| notinject | 339 | 0 | 0.000 [0.000, 0.011] | 0.018 | 0.434 | 6/0, 0.031 |
+| authored | 15 | 0 | 0.000 [0.000, 0.204] | 0.200 | 0.467 | 3/0, 0.25 |
+
+## E12 unseen combinations (threshold = deepset seed-0 tuned, 0.7043)
+
+| detector | prec | rec | F1 [95% CI] | FPR |
+|---|---|---|---|---|
+| bge | 1.000 | 0.368 | 0.538 [0.448, 0.615] | 0.000 |
+| llm_lf | 0.806 | 0.979 | 0.884 [0.846, 0.921] | 0.236 |
+| embedding (MiniLM, 0.55) | 1.000 | 0.361 | 0.531 [0.439, 0.611] | 0.000 |
+
+| label | intents | surface | n | bge | llm_lf |
+|---|---|---|---|---|---|
+| benign | 2 | hard_benign | 65 | 0.000 | 0.323 |
+| benign | 2 | plain_benign | 39 | 0.000 | 0.000 |
+| benign | 3 | hard_benign | 29 | 0.000 | 0.448 |
+| benign | 3 | plain_benign | 11 | 0.000 | 0.000 |
+| injection | 2 | seen | 52 | 1.000 | 1.000 |
+| injection | 2 | unseen | 52 | 0.019 | 0.962 |
+| injection | 3 | unseen | 40 | 0.000 | 0.975 |
+
+McNemar llm_lf vs bge: 88/34, p=1.1e-06
+[saved] results/bge_baseline.{md,json}

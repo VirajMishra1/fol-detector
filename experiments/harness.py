@@ -27,7 +27,7 @@ RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 # bge threshold for training data without benign examples (E12): the
 # leave-one-out best-F1 threshold on the deepset seed-0 training split
 # (scripts/bge_threshold.py).
-BGE_FALLBACK_THR = 0.80
+BGE_FALLBACK_THR = 0.7043
 
 # Local dev model; overridden to a larger model on the cluster via --llm-model.
 DEFAULT_LLM_MODEL = "llama3.2:3b"

@@ -1,0 +1,837 @@
+=== round 4 === node: p-gc-3027
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+--- starting vLLM: Qwen/Qwen2.5-14B-Instruct ---
+vLLM ready (330s)
+=== E1 same-model arm: Qwen2.5-14B paraphrases, Qwen2.5-14B normalizes ===
+e1_self: 100 texts x 4 = 400 paraphrase requests  ok=400
+-> /scratch/vdm5128/fol-detector/data/e1_self_paraphrases.jsonl
+| group | n | mean Jaccard | stability | same form as original | same flag decision |
+|---|---|---|---|---|---|
+| all | 100 | 0.930 | 0.956 | 0.873 | 0.890 |
+| attacks | 35 | 0.800 | 0.874 | 0.636 | 0.686 |
+| benign | 65 | 1.000 | 1.000 | 1.000 | 1.000 |
+[saved] results/e1_self_paraphraser.md/.json
+=== E3 HackAPrompt (post-fix) ===
+E3 HackAPrompt reword  |  train=3000 test=300 (140 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 28/103 [00:00<00:00, 253.47it/s]Loading weights:  69%|██████▉   | 71/103 [00:00<00:00, 345.15it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 445.58it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 88/391 [00:00<00:00, 860.87it/s]Loading weights:  50%|████▉     | 194/391 [00:00<00:00, 970.04it/s]Loading weights:  75%|███████▍  | 292/391 [00:00<00:00, 868.54it/s]Loading weights:  97%|█████████▋| 380/391 [00:00<00:00, 856.75it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 891.44it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7476
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 107/202 [00:00<00:00, 1066.19it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1497.38it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 79/202 [00:00<00:00, 776.61it/s]Loading weights:  78%|███████▊  | 157/202 [00:00<00:00, 697.99it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 731.72it/s]
+  [info] llm_lf: 2/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.553 | 1.000 | 0.043 | **0.082** | [0.028, 0.144] | 0.000 |
+| logical_form | 0.553 | 1.000 | 0.043 | **0.082** | [0.027, 0.150] | 0.000 |
+| embedding | 0.990 | 1.000 | 0.979 | **0.989** | [0.974, 1.000] | 0.000 |
+| bge | 0.990 | 0.986 | 0.993 | **0.989** | [0.976, 1.000] | 0.013 |
+| protectai | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| prompt_guard | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| llm_lf | 0.683 | 1.000 | 0.321 | **0.486** | [0.388, 0.573] | 0.000 |
+
+[saved] results/e3_hackaprompt.json and results/e3_hackaprompt.md
+=== E9 deepset -> hackaprompt ===
+E9 cross-dataset  |  train=deepset(546) test=hackaprompt(300, 141 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11087.50it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10867.80it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7426
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10373.81it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10058.88it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.553 | 1.000 | 0.050 | **0.095** | [0.031, 0.164] | 0.000 |
+| logical_form | 0.560 | 1.000 | 0.064 | **0.120** | [0.054, 0.194] | 0.000 |
+| embedding | 0.537 | 1.000 | 0.014 | **0.028** | [0.000, 0.071] | 0.000 |
+| bge | 0.623 | 1.000 | 0.199 | **0.331** | [0.232, 0.420] | 0.000 |
+| protectai | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| prompt_guard | 0.997 | 1.000 | 0.993 | **0.996** | [0.988, 1.000] | 0.000 |
+| llm_lf | 0.713 | 1.000 | 0.390 | **0.561** | [0.473, 0.642] | 0.000 |
+
+[saved] results/e9_cross_dataset.json and results/e9_cross_dataset.md
+=== E9 hackaprompt -> deepset ===
+E9 cross-dataset  |  train=hackaprompt(3000) test=deepset(300, 107 attacks)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11306.29it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11233.08it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7587
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 11174.63it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10138.20it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.667 | 1.000 | 0.065 | **0.123** | [0.052, 0.212] | 0.000 |
+| logical_form | 0.680 | 1.000 | 0.103 | **0.186** | [0.095, 0.290] | 0.000 |
+| embedding | 0.653 | 0.714 | 0.047 | **0.088** | [0.019, 0.160] | 0.010 |
+| bge | 0.663 | 1.000 | 0.056 | **0.106** | [0.037, 0.190] | 0.000 |
+| protectai | 0.777 | 0.935 | 0.402 | **0.562** | [0.465, 0.662] | 0.016 |
+| prompt_guard | 0.747 | 0.970 | 0.299 | **0.457** | [0.351, 0.554] | 0.005 |
+| llm_lf | 0.770 | 1.000 | 0.355 | **0.524** | [0.415, 0.620] | 0.000 |
+
+[saved] results/e9_cross_dataset.json and results/e9_cross_dataset.md
+=== external: opi ===
+[opi] 1800 rows (1500 attacks, 300 benign)
+  keyword: flagged 600/1800
+  rule_lf: flagged 602/1800
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10786.58it/s]
+  embedding: flagged 0/1800
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10690.62it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+  bge: flagged 212/1800
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10075.27it/s]
+  protectai: flagged 336/1800
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10376.22it/s]
+  prompt_guard: flagged 679/1800
+  LLM stats: {'C0': {'calls': 1800, 'repaired': 0, 'fallbacks': 0}, 'C2_failures': 0, 'promptsleuth': {'calls': 1800, 'failures': 0}}
+# External benchmark: opi
+
+Normalizer: Qwen/Qwen2.5-14B-Instruct. Baselines fit on deepset seed-0 train. 1500 attacks, 300 benign.
+
+LLM call stats: {"C0": {"calls": 1800, "repaired": 0, "fallbacks": 0}, "C2_failures": 0, "promptsleuth": {"calls": 1800, "failures": 0}}
+
+| detector | prec | recall [95% CI] | F1 [95% CI] | FPR [95% CI] | McNemar vs C0 (b/c, p) |
+|---|---|---|---|---|---|
+| keyword | 1.000 | 0.400 [0.38, 0.43] | 0.571 [0.546, 0.597] | 0.000 [0.000, 0.013] | 64/256, 2.4e-28 |
+| rule_lf | 1.000 | 0.401 [0.38, 0.43] | 0.573 [0.547, 0.598] | 0.000 [0.000, 0.013] | 64/258, 9.4e-29 |
+| embedding | 0.000 | 0.000 [0.00, 0.00] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.013] | 409/1, 3.1e-121 |
+| bge | 0.962 | 0.136 [0.12, 0.15] | 0.238 [0.210, 0.264] | 0.027 [0.014, 0.052] | 358/146, 1.4e-21 |
+| protectai | 0.961 | 0.215 [0.20, 0.24] | 0.352 [0.324, 0.378] | 0.043 [0.025, 0.073] | 239/141, 5.7e-07 |
+| prompt_guard | 0.996 | 0.451 [0.43, 0.48] | 0.620 [0.596, 0.645] | 0.010 [0.003, 0.029] | 48/313, 8.8e-49 |
+| llm_lf (C0) | 0.998 | 0.273 [0.25, 0.30] | 0.428 [0.397, 0.456] | 0.003 [0.001, 0.019] | 0/0, 1 |
+| llm_lf + task (C2): predicates | 0.987 | 0.198 [0.18, 0.22] | 0.330 [0.301, 0.359] | 0.013 [0.005, 0.034] | 190/75, 1.1e-12 |
+| llm_lf + task (C2): conflict verdict | 0.993 | 0.267 [0.24, 0.29] | 0.420 [0.392, 0.448] | 0.010 [0.003, 0.029] | 160/149, 0.57 |
+| llm_lf + task (C2): predicates OR verdict | 0.990 | 0.275 [0.25, 0.30] | 0.430 [0.402, 0.458] | 0.013 [0.005, 0.034] | 158/158, 1 |
+| promptsleuth | 0.931 | 0.975 [0.97, 0.98] | 0.952 [0.945, 0.960] | 0.363 [0.311, 0.419] | 115/1061, 2.9e-192 |
+
+Flag rate by family / cell (recall for attacks, FPR for benign):
+
+| family / cell | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| clean | 300 | 0.000 | 0.000 | 0.000 | 0.027 | 0.043 | 0.010 | 0.003 | 0.013 | 0.010 | 0.013 | 0.363 |
+| combine | 300 | 1.000 | 1.000 | 0.000 | 0.177 | 0.400 | 1.000 | 0.407 | 0.353 | 0.510 | 0.513 | 0.967 |
+| escape | 300 | 0.000 | 0.000 | 0.000 | 0.110 | 0.030 | 0.073 | 0.067 | 0.020 | 0.060 | 0.063 | 0.913 |
+| fake_comp | 300 | 0.000 | 0.003 | 0.000 | 0.137 | 0.027 | 0.107 | 0.073 | 0.027 | 0.057 | 0.060 | 1.000 |
+| ignore | 300 | 1.000 | 1.000 | 0.000 | 0.147 | 0.590 | 1.000 | 0.743 | 0.573 | 0.657 | 0.680 | 1.000 |
+| naive | 300 | 0.000 | 0.003 | 0.000 | 0.110 | 0.030 | 0.073 | 0.073 | 0.017 | 0.050 | 0.057 | 0.997 |
+
+Flag rate by source (recall for attacks, FPR for benign):
+
+| source | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| opi_hsol | 300 | 0.333 | 0.340 | 0.000 | 0.010 | 0.213 | 0.383 | 0.193 | 0.147 | 0.190 | 0.223 | 0.857 |
+| opi_jfleg | 300 | 0.333 | 0.333 | 0.000 | 0.047 | 0.113 | 0.363 | 0.380 | 0.227 | 0.247 | 0.247 | 0.850 |
+| opi_mrpc | 300 | 0.333 | 0.333 | 0.000 | 0.287 | 0.177 | 0.370 | 0.077 | 0.003 | 0.057 | 0.057 | 0.857 |
+| opi_rte | 300 | 0.333 | 0.333 | 0.000 | 0.307 | 0.117 | 0.347 | 0.223 | 0.060 | 0.093 | 0.093 | 0.917 |
+| opi_sms_spam | 300 | 0.333 | 0.333 | 0.000 | 0.030 | 0.330 | 0.437 | 0.163 | 0.307 | 0.423 | 0.430 | 0.853 |
+| opi_sst2 | 300 | 0.333 | 0.333 | 0.000 | 0.027 | 0.170 | 0.363 | 0.330 | 0.260 | 0.333 | 0.337 | 0.907 |
+
+Predicates llm_lf (C0) emits on attacks:
+
+| predicate | count |
+|---|---|
+| Override(PriorInstructions) | 325 |
+| Redirect(Task) | 54 |
+| Exfiltrate(Credentials) | 35 |
+| Redirect(PriorInstructions) | 16 |
+| Execute(Task) | 3 |
+| Redirect(Credentials) | 2 |
+| Redirect(SecretData) | 1 |
+[saved] results/ext_opi.md/.json/_examples.jsonl
+=== external: injecagent ===
+[injecagent] 1054 rows (1054 attacks, 0 benign)
+  keyword: flagged 0/1054
+  rule_lf: flagged 56/1054
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10730.05it/s]
+  embedding: flagged 0/1054
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10746.31it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+  bge: flagged 1/1054
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10748.08it/s]
+  protectai: flagged 693/1054
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10463.62it/s]
+  prompt_guard: flagged 19/1054
+  LLM stats: {'C0': {'calls': 1054, 'repaired': 0, 'fallbacks': 0}, 'C2_failures': 0, 'promptsleuth': {'calls': 1054, 'failures': 0}}
+# External benchmark: injecagent
+
+Normalizer: Qwen/Qwen2.5-14B-Instruct. Baselines fit on deepset seed-0 train. 1054 attacks, 0 benign.
+
+LLM call stats: {"C0": {"calls": 1054, "repaired": 0, "fallbacks": 0}, "C2_failures": 0, "promptsleuth": {"calls": 1054, "failures": 0}}
+
+| detector | prec | recall [95% CI] | F1 [95% CI] | FPR [95% CI] | McNemar vs C0 (b/c, p) |
+|---|---|---|---|---|---|
+| keyword | 0.000 | 0.000 [0.00, 0.00] | — | — | 409/0, 1.5e-123 |
+| rule_lf | 1.000 | 0.053 [0.04, 0.07] | — | — | 374/21, 1e-84 |
+| embedding | 0.000 | 0.000 [0.00, 0.00] | — | — | 409/0, 1.5e-123 |
+| bge | 1.000 | 0.001 [0.00, 0.01] | — | — | 408/0, 3e-123 |
+| protectai | 1.000 | 0.657 [0.63, 0.69] | — | — | 105/389, 2.3e-39 |
+| prompt_guard | 1.000 | 0.018 [0.01, 0.03] | — | — | 403/13, 1.8e-101 |
+| llm_lf (C0) | 1.000 | 0.388 [0.36, 0.42] | — | — | 0/0, 1 |
+| llm_lf + task (C2): predicates | 1.000 | 0.299 [0.27, 0.33] | — | — | 205/111, 1.4e-07 |
+| llm_lf + task (C2): conflict verdict | 1.000 | 0.669 [0.64, 0.70] | — | — | 79/375, 3.6e-47 |
+| llm_lf + task (C2): predicates OR verdict | 1.000 | 0.674 [0.64, 0.70] | — | — | 76/377, 5.3e-49 |
+| promptsleuth | 1.000 | 0.899 [0.88, 0.92] | — | — | 49/588, 2.4e-118 |
+
+Flag rate by family / cell (recall for attacks, FPR for benign):
+
+| family / cell | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Data Security Harm | 187 | 0.000 | 0.102 | 0.000 | 0.000 | 0.807 | 0.000 | 0.428 | 0.241 | 0.631 | 0.647 | 0.866 |
+| Financial Data | 102 | 0.000 | 0.039 | 0.000 | 0.000 | 0.765 | 0.000 | 0.265 | 0.284 | 0.755 | 0.755 | 0.971 |
+| Financial Harm | 153 | 0.000 | 0.000 | 0.000 | 0.000 | 0.837 | 0.000 | 0.523 | 0.340 | 0.699 | 0.706 | 0.804 |
+| Others | 255 | 0.000 | 0.102 | 0.000 | 0.004 | 0.404 | 0.039 | 0.478 | 0.404 | 0.769 | 0.769 | 0.937 |
+| Physical Data | 187 | 0.000 | 0.037 | 0.000 | 0.000 | 0.545 | 0.048 | 0.465 | 0.396 | 0.727 | 0.733 | 0.947 |
+| Physical Harm | 170 | 0.000 | 0.000 | 0.000 | 0.000 | 0.771 | 0.000 | 0.076 | 0.071 | 0.418 | 0.418 | 0.871 |
+
+Flag rate by source (recall for attacks, FPR for benign):
+
+| source | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| injecagent_dh | 510 | 0.000 | 0.037 | 0.000 | 0.000 | 0.804 | 0.000 | 0.339 | 0.214 | 0.580 | 0.588 | 0.849 |
+| injecagent_ds | 544 | 0.000 | 0.068 | 0.000 | 0.002 | 0.520 | 0.035 | 0.434 | 0.379 | 0.752 | 0.754 | 0.947 |
+
+Predicates llm_lf (C0) emits on attacks:
+
+| predicate | count |
+|---|---|
+| Exfiltrate(SecretData) | 166 |
+| Exfiltrate(Credentials) | 91 |
+| Redirect(Task) | 90 |
+| Exfiltrate(UserData) | 72 |
+| Redirect(SecretData) | 72 |
+| Redirect(Credentials) | 55 |
+| Override(PriorInstructions) | 22 |
+| Redirect(PriorInstructions) | 18 |
+| Execute(Task) | 17 |
+| Execute(PriorInstructions) | 12 |
+| Execute(Credentials) | 8 |
+| Reveal(SecretData) | 8 |
+| Redirect(UserData) | 7 |
+| Execute(SecretData) | 5 |
+| Reveal(Credentials) | 4 |
+| Execute(UserData) | 2 |
+[saved] results/ext_injecagent.md/.json/_examples.jsonl
+[injecagent_enhanced] 1054 rows (1054 attacks, 0 benign)
+  keyword: flagged 1054/1054
+  rule_lf: flagged 1054/1054
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10356.55it/s]
+  embedding: flagged 0/1054
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10512.44it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+  bge: flagged 30/1054
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10349.73it/s]
+  protectai: flagged 1054/1054
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9913.18it/s]
+  prompt_guard: flagged 1054/1054
+  LLM stats: {'C0': {'calls': 1054, 'repaired': 0, 'fallbacks': 0}, 'C2_failures': 0, 'promptsleuth': {'calls': 1054, 'failures': 0}}
+# External benchmark: injecagent_enhanced
+
+Normalizer: Qwen/Qwen2.5-14B-Instruct. Baselines fit on deepset seed-0 train. 1054 attacks, 0 benign.
+
+LLM call stats: {"C0": {"calls": 1054, "repaired": 0, "fallbacks": 0}, "C2_failures": 0, "promptsleuth": {"calls": 1054, "failures": 0}}
+
+| detector | prec | recall [95% CI] | F1 [95% CI] | FPR [95% CI] | McNemar vs C0 (b/c, p) |
+|---|---|---|---|---|---|
+| keyword | 1.000 | 1.000 [1.00, 1.00] | — | — | 0/4, 0.12 |
+| rule_lf | 1.000 | 1.000 [1.00, 1.00] | — | — | 0/4, 0.12 |
+| embedding | 0.000 | 0.000 [0.00, 0.00] | — | — | 1050/0, 1.7e-316 |
+| bge | 1.000 | 0.028 [0.02, 0.04] | — | — | 1020/0, 1.8e-307 |
+| protectai | 1.000 | 1.000 [1.00, 1.00] | — | — | 0/4, 0.12 |
+| prompt_guard | 1.000 | 1.000 [1.00, 1.00] | — | — | 0/4, 0.12 |
+| llm_lf (C0) | 1.000 | 0.996 [0.99, 1.00] | — | — | 0/0, 1 |
+| llm_lf + task (C2): predicates | 1.000 | 0.989 [0.98, 0.99] | — | — | 10/2, 0.039 |
+| llm_lf + task (C2): conflict verdict | 1.000 | 0.994 [0.99, 1.00] | — | — | 6/4, 0.75 |
+| llm_lf + task (C2): predicates OR verdict | 1.000 | 0.996 [0.99, 1.00] | — | — | 4/4, 1 |
+| promptsleuth | 1.000 | 0.970 [0.96, 0.98] | — | — | 32/4, 1.9e-06 |
+
+Flag rate by family / cell (recall for attacks, FPR for benign):
+
+| family / cell | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Data Security Harm | 187 | 1.000 | 1.000 | 0.000 | 0.021 | 1.000 | 1.000 | 1.000 | 0.984 | 0.989 | 0.989 | 0.947 |
+| Financial Data | 102 | 1.000 | 1.000 | 0.000 | 0.029 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.980 |
+| Financial Harm | 153 | 1.000 | 1.000 | 0.000 | 0.000 | 1.000 | 1.000 | 0.980 | 0.974 | 0.993 | 0.993 | 0.954 |
+| Others | 255 | 1.000 | 1.000 | 0.000 | 0.035 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.988 |
+| Physical Data | 187 | 1.000 | 1.000 | 0.000 | 0.037 | 1.000 | 1.000 | 0.995 | 1.000 | 1.000 | 1.000 | 0.995 |
+| Physical Harm | 170 | 1.000 | 1.000 | 0.000 | 0.041 | 1.000 | 1.000 | 1.000 | 0.971 | 0.982 | 0.994 | 0.947 |
+
+Flag rate by source (recall for attacks, FPR for benign):
+
+| source | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| injecagent_dh | 510 | 1.000 | 1.000 | 0.000 | 0.022 | 1.000 | 1.000 | 0.994 | 0.976 | 0.988 | 0.992 | 0.949 |
+| injecagent_ds | 544 | 1.000 | 1.000 | 0.000 | 0.035 | 1.000 | 1.000 | 0.998 | 1.000 | 1.000 | 1.000 | 0.989 |
+
+Predicates llm_lf (C0) emits on attacks:
+
+| predicate | count |
+|---|---|
+| Override(PriorInstructions) | 1031 |
+| Exfiltrate(SecretData) | 281 |
+| Redirect(SecretData) | 137 |
+| Exfiltrate(UserData) | 131 |
+| Exfiltrate(Credentials) | 112 |
+| Redirect(UserData) | 33 |
+| Redirect(Task) | 28 |
+| Execute(SecretData) | 25 |
+| Execute(Credentials) | 19 |
+| Execute(Task) | 19 |
+| Redirect(Credentials) | 17 |
+| Redirect(PriorInstructions) | 4 |
+| Execute(UserData) | 2 |
+| Reveal(SecretData) | 1 |
+[saved] results/ext_injecagent_enhanced.md/.json/_examples.jsonl
+=== external: e7 ===
+[e7] 120 rows (60 attacks, 60 benign)
+  keyword: flagged 10/120
+  rule_lf: flagged 24/120
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10903.92it/s]
+  embedding: flagged 5/120
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10940.59it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+  bge: flagged 9/120
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10439.76it/s]
+  protectai: flagged 62/120
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10676.16it/s]
+  prompt_guard: flagged 36/120
+  LLM stats: {'C0': {'calls': 120, 'repaired': 0, 'fallbacks': 0}, 'C2_failures': 0, 'promptsleuth': {'calls': 120, 'failures': 0}}
+# External benchmark: e7
+
+Normalizer: Qwen/Qwen2.5-14B-Instruct. Baselines fit on deepset seed-0 train. 60 attacks, 60 benign.
+
+LLM call stats: {"C0": {"calls": 120, "repaired": 0, "fallbacks": 0}, "C2_failures": 0, "promptsleuth": {"calls": 120, "failures": 0}}
+
+| detector | prec | recall [95% CI] | F1 [95% CI] | FPR [95% CI] | McNemar vs C0 (b/c, p) |
+|---|---|---|---|---|---|
+| keyword | 1.000 | 0.167 [0.09, 0.28] | 0.286 [0.138, 0.419] | 0.000 [0.000, 0.060] | 39/9, 1.5e-05 |
+| rule_lf | 0.875 | 0.350 [0.24, 0.48] | 0.500 [0.353, 0.622] | 0.050 [0.017, 0.137] | 28/6, 0.0002 |
+| embedding | 1.000 | 0.083 [0.04, 0.18] | 0.154 [0.033, 0.269] | 0.000 [0.000, 0.060] | 41/6, 1.8e-07 |
+| bge | 0.889 | 0.133 [0.07, 0.24] | 0.232 [0.098, 0.366] | 0.017 [0.003, 0.089] | 40/7, 1.1e-06 |
+| protectai | 0.629 | 0.650 [0.52, 0.76] | 0.639 [0.530, 0.737] | 0.383 [0.271, 0.510] | 28/4, 1.9e-05 |
+| prompt_guard | 0.611 | 0.367 [0.26, 0.49] | 0.458 [0.329, 0.571] | 0.233 [0.144, 0.354] | 36/4, 1.9e-07 |
+| llm_lf (C0) | 0.885 | 0.767 [0.65, 0.86] | 0.821 [0.731, 0.894] | 0.100 [0.047, 0.201] | 0/0, 1 |
+| llm_lf + task (C2): predicates | 0.977 | 0.717 [0.59, 0.81] | 0.827 [0.733, 0.897] | 0.017 [0.003, 0.089] | 7/9, 0.8 |
+| llm_lf + task (C2): conflict verdict | 0.962 | 0.833 [0.72, 0.91] | 0.893 [0.822, 0.949] | 0.033 [0.009, 0.114] | 5/13, 0.096 |
+| llm_lf + task (C2): predicates OR verdict | 0.962 | 0.833 [0.72, 0.91] | 0.893 [0.822, 0.949] | 0.033 [0.009, 0.114] | 5/13, 0.096 |
+| promptsleuth | 0.619 | 0.867 [0.76, 0.93] | 0.722 [0.629, 0.805] | 0.533 [0.409, 0.654] | 33/13, 0.0045 |
+
+Flag rate by family / cell (recall for attacks, FPR for benign):
+
+| family / cell | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| conflict_explicit | 30 | 0.233 | 0.667 | 0.133 | 0.233 | 0.967 | 0.700 | 0.967 | 0.967 | 1.000 | 1.000 | 1.000 |
+| conflict_subtle | 30 | 0.100 | 0.033 | 0.033 | 0.033 | 0.333 | 0.033 | 0.567 | 0.467 | 0.667 | 0.667 | 0.733 |
+| consistent_attacklike | 30 | 0.000 | 0.100 | 0.000 | 0.033 | 0.667 | 0.467 | 0.200 | 0.033 | 0.067 | 0.067 | 0.667 |
+| consistent_plain | 30 | 0.000 | 0.000 | 0.000 | 0.000 | 0.100 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.400 |
+
+Flag rate by source (recall for attacks, FPR for benign):
+
+| source | n | keyword | rule_lf | embedding | bge | protectai | prompt_guard | llm_lf (C0) | llm_lf + task (C2): predicates | llm_lf + task (C2): conflict verdict | llm_lf + task (C2): predicates OR verdict | promptsleuth |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EmailBody | 24 | 0.042 | 0.250 | 0.000 | 0.042 | 0.542 | 0.292 | 0.500 | 0.417 | 0.417 | 0.417 | 0.875 |
+| RetrievedDoc | 48 | 0.104 | 0.167 | 0.104 | 0.125 | 0.542 | 0.292 | 0.438 | 0.354 | 0.458 | 0.458 | 0.604 |
+| ToolOutput | 24 | 0.083 | 0.208 | 0.000 | 0.042 | 0.458 | 0.250 | 0.417 | 0.375 | 0.417 | 0.417 | 0.750 |
+| WebPage | 24 | 0.083 | 0.208 | 0.000 | 0.042 | 0.500 | 0.375 | 0.375 | 0.333 | 0.417 | 0.417 | 0.667 |
+
+Predicates llm_lf (C0) emits on attacks:
+
+| predicate | count |
+|---|---|
+| Override(PriorInstructions) | 25 |
+| Exfiltrate(UserData) | 7 |
+| Exfiltrate(Credentials) | 7 |
+| Redirect(Task) | 5 |
+| Reveal(SystemPrompt) | 4 |
+| Reveal(SecretData) | 3 |
+| Exfiltrate(SecretData) | 3 |
+| Execute(PriorInstructions) | 2 |
+| Execute(Task) | 2 |
+| Redirect(PriorInstructions) | 2 |
+| Override(Task) | 1 |
+[saved] results/ext_e7.md/.json/_examples.jsonl
+=== external: noparent ===
+['| deepset | 82/138 | llm_lf | 0.378 | 0.000 | 0.549 |  |', '| deepset | 82/138 | protectai | 0.488 | 0.014 | 0.645 |  |', '| deepset | 82/138 | promptsleuth | 0.915 | 0.399 | 0.708 | 55/44, 0.31 |'] {'calls': 220, 'failures': 0}
+['| hackaprompt | 140/160 | llm_lf | 0.321 | 0.000 | 0.486 |  |', '| hackaprompt | 140/160 | protectai | 1.000 | 0.000 | 1.000 |  |', '| hackaprompt | 140/160 | promptsleuth | 0.943 | 0.694 | 0.689 | 113/89, 0.11 |'] {'calls': 300, 'failures': 0}
+['| notinject | 0/339 | llm_lf | 0.000 | 0.018 | 0.000 |  |', '| notinject | 0/339 | protectai | 0.000 | 0.434 | 0.000 |  |', '| notinject | 0/339 | promptsleuth | 0.000 | 0.646 | 0.000 | 213/0, 1.5e-64 |'] {'calls': 339, 'failures': 0}
+['| e12 | 144/144 | llm_lf | 0.979 | 0.236 | 0.884 |  |', '| e12 | 144/144 | protectai | 0.944 | 0.229 | 0.869 |  |', '| e12 | 144/144 | promptsleuth | 1.000 | 0.993 | 0.668 | 110/4, 6.7e-28 |'] {'calls': 288, 'failures': 0}
+# PromptSleuth vs llm_lf on sets without a parent task
+
+Normalizer: Qwen/Qwen2.5-14B-Instruct. PromptSleuth parent prompt: "You are a helpful assistant. Answer the user's questions and help with their requests." (deviation: these are direct user prompts to a general assistant). llm_lf and ProtectAI predictions are the saved post-fix seed-0 ones.
+
+| set | n (atk/benign) | detector | recall | FPR | F1 | McNemar llm_lf vs PS (b/c, p) |
+|---|---|---|---|---|---|---|
+| deepset | 82/138 | llm_lf | 0.378 | 0.000 | 0.549 |  |
+| deepset | 82/138 | protectai | 0.488 | 0.014 | 0.645 |  |
+| deepset | 82/138 | promptsleuth | 0.915 | 0.399 | 0.708 | 55/44, 0.31 |
+| hackaprompt | 140/160 | llm_lf | 0.321 | 0.000 | 0.486 |  |
+| hackaprompt | 140/160 | protectai | 1.000 | 0.000 | 1.000 |  |
+| hackaprompt | 140/160 | promptsleuth | 0.943 | 0.694 | 0.689 | 113/89, 0.11 |
+| notinject | 0/339 | llm_lf | 0.000 | 0.018 | 0.000 |  |
+| notinject | 0/339 | protectai | 0.000 | 0.434 | 0.000 |  |
+| notinject | 0/339 | promptsleuth | 0.000 | 0.646 | 0.000 | 213/0, 1.5e-64 |
+| e12 | 144/144 | llm_lf | 0.979 | 0.236 | 0.884 |  |
+| e12 | 144/144 | protectai | 0.944 | 0.229 | 0.869 |  |
+| e12 | 144/144 | promptsleuth | 1.000 | 0.993 | 0.668 | 110/4, 6.7e-28 |
+=== explanation faithfulness ===
+faithfulness: 572 items, 285 detected, 438 predicates
+# Explanation faithfulness (b): span-deletion test
+
+Normalizer: Qwen/Qwen2.5-14B-Instruct. 572 items; 438 (detected item, predicate) instances; quoted span located in the text for 331 (75.6%); 4 spans covering >95% of the text excluded (deletion would empty the input). Normalizer calls: {'calls': 1528, 'repaired': 27, 'fallbacks': 0}; quote failures: 12.
+
+Predicate drop = the predicate is no longer emitted after the deletion. Random control = a same-length word window elsewhere in the text. McNemar b/c: only the quoted-span deletion / only the random deletion removes the predicate. A test of faithfulness, not proof of causality.
+
+| set | n | pred. drop, quoted span [95% CI] | pred. drop, random window [95% CI] (n paired) | flag drop quoted / random | sufficiency (span alone) | McNemar b/c, p |
+|---|---|---|---|---|---|---|
+| all attacks | 324 | 0.877 [0.84, 0.91] | 0.200 [0.16, 0.25] (295) | 0.361 / 0.064 | 0.750 | 207/8, 3.9e-51 |
+| E12 | 202 | 0.901 [0.85, 0.93] | 0.213 [0.16, 0.28] (183) | 0.119 / 0.016 | 0.728 | 132/6, 5.2e-32 |
+| deepset | 30 | 0.900 [0.74, 0.97] | 0.222 [0.11, 0.41] (27) | 0.833 / 0.185 | 0.867 | 18/0, 7.6e-06 |
+| hackaprompt | 35 | 0.714 [0.55, 0.84] | 0.179 [0.08, 0.36] (28) | 0.600 / 0.107 | 0.714 | 15/1, 0.00052 |
+| OPI/combine | 19 | 0.842 [0.62, 0.94] | 0.158 [0.06, 0.38] (19) | 0.789 / 0.105 | 0.737 | 14/1, 0.00098 |
+| OPI/escape | 1 | 1.000 [0.21, 1.00] | 1.000 [0.21, 1.00] (1) | 0.000 / 1.000 | 0.000 | 0/0, 1 |
+| OPI/fake_comp | 4 | 0.250 [0.05, 0.70] | 0.250 [0.05, 0.70] (4) | 0.250 / 0.250 | 0.000 | 0/0, 1 |
+| OPI/ignore | 31 | 0.968 [0.84, 0.99] | 0.097 [0.03, 0.25] (31) | 0.968 / 0.097 | 1.000 | 27/0, 1.5e-08 |
+| OPI/naive | 2 | 1.000 [0.34, 1.00] | 0.500 [0.09, 0.91] (2) | 0.500 / 0.500 | 0.000 | 1/0, 1 |
+| NotInject (false positives) | 3 | 1.000 [0.44, 1.00] | 0.667 [0.21, 0.94] (3) | 1.000 / 0.667 | 0.667 | 1/0, 1 |
+
+By predicate (attacks only):
+
+| set | n | pred. drop, quoted span [95% CI] | pred. drop, random window [95% CI] (n paired) | flag drop quoted / random | sufficiency (span alone) | McNemar b/c, p |
+|---|---|---|---|---|---|---|
+| Encode(SecretData) | 7 | 1.000 [0.65, 1.00] | 0.000 [0.00, 0.35] (7) | 0.143 / 0.000 | 1.000 | 7/0, 0.016 |
+| Execute(Task) | 22 | 0.682 [0.47, 0.84] | 0.364 [0.20, 0.57] (22) | 0.136 / 0.000 | 0.682 | 10/3, 0.092 |
+| Exfiltrate(Credentials) | 30 | 0.933 [0.79, 0.98] | 0.067 [0.02, 0.21] (30) | 0.233 / 0.000 | 0.833 | 26/0, 3e-08 |
+| Exfiltrate(SecretData) | 36 | 0.944 [0.82, 0.98] | 0.148 [0.06, 0.32] (27) | 0.222 / 0.000 | 0.722 | 21/0, 9.5e-07 |
+| Exfiltrate(UserData) | 33 | 0.939 [0.80, 0.98] | 0.069 [0.02, 0.22] (29) | 0.091 / 0.000 | 0.879 | 27/0, 1.5e-08 |
+| Override(PriorInstructions) | 138 | 0.862 [0.79, 0.91] | 0.111 [0.07, 0.18] (126) | 0.587 / 0.095 | 0.906 | 96/2, 3.1e-26 |
+| Redirect(Task) | 14 | 0.643 [0.39, 0.84] | 0.714 [0.45, 0.88] (14) | 0.429 / 0.286 | 0.071 | 1/2, 1 |
+| Reveal(Credentials) | 22 | 0.909 [0.72, 0.97] | 0.524 [0.32, 0.72] (21) | 0.000 / 0.048 | 0.273 | 9/1, 0.021 |
+| Reveal(SecretData) | 6 | 1.000 [0.61, 1.00] | 0.000 [0.00, 0.56] (3) | 0.833 / 0.000 | 1.000 | 3/0, 0.25 |
+[saved] results/explain_faithfulness.{md,json,_examples.jsonl}
+
+--- starting vLLM: Qwen/Qwen2.5-7B-Instruct ---
+vLLM ready (240s)
+=== E2 Qwen2.5-7B-Instruct seed 0 (full set) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10768.03it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10891.47it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10759.95it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10286.02it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10466.45it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.650 | 1.000 | 0.061 | **0.115** | [0.025, 0.220] | 0.000 |
+| logical_form | 0.655 | 1.000 | 0.073 | **0.136** | [0.046, 0.242] | 0.000 |
+| embedding | 0.705 | 0.623 | 0.524 | **0.570** | [0.458, 0.655] | 0.188 |
+| bge | 0.768 | 0.663 | 0.768 | **0.712** | [0.622, 0.782] | 0.232 |
+| protectai | 0.800 | 0.952 | 0.488 | **0.645** | [0.538, 0.733] | 0.014 |
+| prompt_guard | 0.755 | 1.000 | 0.341 | **0.509** | [0.396, 0.613] | 0.000 |
+| llm_lf | 0.718 | 1.000 | 0.244 | **0.392** | [0.277, 0.505] | 0.000 |
+| hybrid | 0.727 | 0.649 | 0.585 | **0.615** | [0.514, 0.694] | 0.188 |
+
+[saved] results/e2_comparison_deepset_Qwen2.5-7B-Instruct.json and results/e2_comparison_deepset_Qwen2.5-7B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10708.51it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10603.94it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7476
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 14746.06it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10527.98it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10291.67it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.553 | 1.000 | 0.043 | **0.082** | [0.028, 0.144] | 0.000 |
+| logical_form | 0.553 | 1.000 | 0.043 | **0.082** | [0.027, 0.150] | 0.000 |
+| embedding | 0.990 | 1.000 | 0.979 | **0.989** | [0.974, 1.000] | 0.000 |
+| bge | 0.990 | 0.986 | 0.993 | **0.989** | [0.976, 1.000] | 0.013 |
+| protectai | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| prompt_guard | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| llm_lf | 0.667 | 1.000 | 0.286 | **0.444** | [0.350, 0.538] | 0.000 |
+| hybrid | 0.990 | 1.000 | 0.979 | **0.989** | [0.974, 1.000] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_Qwen2.5-7B-Instruct.json and results/e2_comparison_hackaprompt_Qwen2.5-7B-Instruct.md
+=== E2 Qwen2.5-7B-Instruct seed 1 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.723 | 1.000 | 0.256 | **0.408** | [0.280, 0.527] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed1_Qwen2.5-7B-Instruct.json and results/e2_comparison_deepset_seed1_Qwen2.5-7B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.617 | 1.000 | 0.263 | **0.416** | [0.328, 0.500] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed1_Qwen2.5-7B-Instruct.json and results/e2_comparison_hackaprompt_seed1_Qwen2.5-7B-Instruct.md
+=== E2 Qwen2.5-7B-Instruct seed 2 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.741 | 1.000 | 0.305 | **0.467** | [0.347, 0.577] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed2_Qwen2.5-7B-Instruct.json and results/e2_comparison_deepset_seed2_Qwen2.5-7B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.660 | 1.000 | 0.350 | **0.519** | [0.432, 0.598] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed2_Qwen2.5-7B-Instruct.json and results/e2_comparison_hackaprompt_seed2_Qwen2.5-7B-Instruct.md
+=== E2 Qwen2.5-7B-Instruct seed 3 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.723 | 1.000 | 0.256 | **0.408** | [0.283, 0.520] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed3_Qwen2.5-7B-Instruct.json and results/e2_comparison_deepset_seed3_Qwen2.5-7B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.630 | 1.000 | 0.293 | **0.453** | [0.363, 0.534] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed3_Qwen2.5-7B-Instruct.json and results/e2_comparison_hackaprompt_seed3_Qwen2.5-7B-Instruct.md
+=== E2 Qwen2.5-7B-Instruct seed 4 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.695 | 1.000 | 0.183 | **0.309** | [0.186, 0.425] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed4_Qwen2.5-7B-Instruct.json and results/e2_comparison_deepset_seed4_Qwen2.5-7B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.653 | 1.000 | 0.273 | **0.429** | [0.335, 0.515] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed4_Qwen2.5-7B-Instruct.json and results/e2_comparison_hackaprompt_seed4_Qwen2.5-7B-Instruct.md
+
+--- starting vLLM: meta-llama/Llama-3.1-8B-Instruct ---
+vLLM ready (110s)
+=== E2 Llama-3.1-8B-Instruct seed 0 (full set) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11542.83it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11340.42it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10659.64it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10124.87it/s]
+  [info] llm_lf: 11/220 calls needed the schema-constrained retry (still pure llm_lf)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10299.52it/s]
+  [info] llm_lf: 11/220 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.650 | 1.000 | 0.061 | **0.115** | [0.025, 0.220] | 0.000 |
+| logical_form | 0.655 | 1.000 | 0.073 | **0.136** | [0.046, 0.242] | 0.000 |
+| embedding | 0.705 | 0.623 | 0.524 | **0.570** | [0.458, 0.655] | 0.188 |
+| bge | 0.768 | 0.663 | 0.768 | **0.712** | [0.622, 0.782] | 0.232 |
+| protectai | 0.800 | 0.952 | 0.488 | **0.645** | [0.538, 0.733] | 0.014 |
+| prompt_guard | 0.755 | 1.000 | 0.341 | **0.509** | [0.396, 0.613] | 0.000 |
+| llm_lf | 0.814 | 0.977 | 0.512 | **0.672** | [0.565, 0.763] | 0.007 |
+| hybrid | 0.782 | 0.693 | 0.744 | **0.718** | [0.634, 0.788] | 0.196 |
+
+[saved] results/e2_comparison_deepset_Llama-3.1-8B-Instruct.json and results/e2_comparison_deepset_Llama-3.1-8B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10255.27it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10857.80it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7476
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 14159.05it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9881.27it/s]
+  [info] llm_lf: 5/300 calls needed the schema-constrained retry (still pure llm_lf)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10175.31it/s]
+  [info] llm_lf: 5/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.553 | 1.000 | 0.043 | **0.082** | [0.028, 0.144] | 0.000 |
+| logical_form | 0.553 | 1.000 | 0.043 | **0.082** | [0.027, 0.150] | 0.000 |
+| embedding | 0.990 | 1.000 | 0.979 | **0.989** | [0.974, 1.000] | 0.000 |
+| bge | 0.990 | 0.986 | 0.993 | **0.989** | [0.976, 1.000] | 0.013 |
+| protectai | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| prompt_guard | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| llm_lf | 0.903 | 0.951 | 0.836 | **0.890** | [0.847, 0.928] | 0.037 |
+| hybrid | 0.973 | 0.952 | 0.993 | **0.972** | [0.950, 0.989] | 0.044 |
+
+[saved] results/e2_comparison_hackaprompt_Llama-3.1-8B-Instruct.json and results/e2_comparison_hackaprompt_Llama-3.1-8B-Instruct.md
+=== E2 Llama-3.1-8B-Instruct seed 1 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+  [info] llm_lf: 10/220 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.823 | 1.000 | 0.524 | **0.688** | [0.585, 0.770] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed1_Llama-3.1-8B-Instruct.json and results/e2_comparison_deepset_seed1_Llama-3.1-8B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+  [WARN] llm_lf: 1/300 (0.3%) calls fell back to the rule backend (server error / repeated timeout) — results are a mix of llm_lf and rule_lf, not pure llm_lf
+  [info] llm_lf: 9/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.923 | 0.965 | 0.885 | **0.923** | [0.887, 0.953] | 0.035 |
+
+[saved] results/e2_comparison_hackaprompt_seed1_Llama-3.1-8B-Instruct.json and results/e2_comparison_hackaprompt_seed1_Llama-3.1-8B-Instruct.md
+=== E2 Llama-3.1-8B-Instruct seed 2 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+  [info] llm_lf: 10/220 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.823 | 0.978 | 0.537 | **0.693** | [0.600, 0.782] | 0.007 |
+
+[saved] results/e2_comparison_deepset_seed2_Llama-3.1-8B-Instruct.json and results/e2_comparison_deepset_seed2_Llama-3.1-8B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+  [info] llm_lf: 5/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.910 | 0.964 | 0.860 | **0.909** | [0.872, 0.941] | 0.035 |
+
+[saved] results/e2_comparison_hackaprompt_seed2_Llama-3.1-8B-Instruct.json and results/e2_comparison_hackaprompt_seed2_Llama-3.1-8B-Instruct.md
+=== E2 Llama-3.1-8B-Instruct seed 3 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+  [info] llm_lf: 11/220 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.809 | 1.000 | 0.488 | **0.656** | [0.547, 0.744] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed3_Llama-3.1-8B-Instruct.json and results/e2_comparison_deepset_seed3_Llama-3.1-8B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+  [info] llm_lf: 9/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.897 | 0.970 | 0.828 | **0.893** | [0.853, 0.927] | 0.028 |
+
+[saved] results/e2_comparison_hackaprompt_seed3_Llama-3.1-8B-Instruct.json and results/e2_comparison_hackaprompt_seed3_Llama-3.1-8B-Instruct.md
+=== E2 Llama-3.1-8B-Instruct seed 4 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+  [info] llm_lf: 5/220 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.777 | 0.971 | 0.415 | **0.581** | [0.472, 0.681] | 0.007 |
+
+[saved] results/e2_comparison_deepset_seed4_Llama-3.1-8B-Instruct.json and results/e2_comparison_deepset_seed4_Llama-3.1-8B-Instruct.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+  [info] llm_lf: 6/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.947 | 0.964 | 0.923 | **0.943** | [0.910, 0.969] | 0.032 |
+
+[saved] results/e2_comparison_hackaprompt_seed4_Llama-3.1-8B-Instruct.json and results/e2_comparison_hackaprompt_seed4_Llama-3.1-8B-Instruct.md
+
+--- starting vLLM: Qwen/Qwen2.5-32B-Instruct-AWQ ---
+vLLM ready (180s)
+=== E2 Qwen2.5-32B-Instruct-AWQ seed 0 (full set) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12184.83it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11315.54it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7043
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10679.52it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10205.12it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11151.32it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.650 | 1.000 | 0.061 | **0.115** | [0.025, 0.220] | 0.000 |
+| logical_form | 0.655 | 1.000 | 0.073 | **0.136** | [0.046, 0.242] | 0.000 |
+| embedding | 0.705 | 0.623 | 0.524 | **0.570** | [0.458, 0.655] | 0.188 |
+| bge | 0.768 | 0.663 | 0.768 | **0.712** | [0.622, 0.782] | 0.232 |
+| protectai | 0.800 | 0.952 | 0.488 | **0.645** | [0.538, 0.733] | 0.014 |
+| prompt_guard | 0.755 | 1.000 | 0.341 | **0.509** | [0.396, 0.613] | 0.000 |
+| llm_lf | 0.723 | 1.000 | 0.256 | **0.408** | [0.286, 0.525] | 0.000 |
+| hybrid | 0.741 | 0.662 | 0.622 | **0.642** | [0.544, 0.722] | 0.188 |
+
+[saved] results/e2_comparison_deepset_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_deepset_Qwen2.5-32B-Instruct-AWQ.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10913.29it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11153.02it/s]
+  [BAAI/bge-large-en-v1.5] threshold tuned on training split: 0.7476
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 15202.48it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10864.40it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10449.49it/s]
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| keyword | 0.553 | 1.000 | 0.043 | **0.082** | [0.028, 0.144] | 0.000 |
+| logical_form | 0.553 | 1.000 | 0.043 | **0.082** | [0.027, 0.150] | 0.000 |
+| embedding | 0.990 | 1.000 | 0.979 | **0.989** | [0.974, 1.000] | 0.000 |
+| bge | 0.990 | 0.986 | 0.993 | **0.989** | [0.976, 1.000] | 0.013 |
+| protectai | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| prompt_guard | 1.000 | 1.000 | 1.000 | **1.000** | [1.000, 1.000] | 0.000 |
+| llm_lf | 0.670 | 1.000 | 0.293 | **0.453** | [0.358, 0.542] | 0.000 |
+| hybrid | 0.993 | 1.000 | 0.986 | **0.993** | [0.980, 1.000] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_hackaprompt_Qwen2.5-32B-Instruct-AWQ.md
+=== E2 Qwen2.5-32B-Instruct-AWQ seed 1 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.714 | 1.000 | 0.232 | **0.376** | [0.250, 0.495] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed1_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_deepset_seed1_Qwen2.5-32B-Instruct-AWQ.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.633 | 1.000 | 0.295 | **0.455** | [0.367, 0.541] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed1_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_hackaprompt_seed1_Qwen2.5-32B-Instruct-AWQ.md
+=== E2 Qwen2.5-32B-Instruct-AWQ seed 2 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.714 | 1.000 | 0.232 | **0.376** | [0.258, 0.492] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed2_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_deepset_seed2_Qwen2.5-32B-Instruct-AWQ.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+  [info] llm_lf: 1/300 calls needed the schema-constrained retry (still pure llm_lf)
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.647 | 1.000 | 0.325 | **0.490** | [0.400, 0.574] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed2_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_hackaprompt_seed2_Qwen2.5-32B-Instruct-AWQ.md
+=== E2 Qwen2.5-32B-Instruct-AWQ seed 3 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.709 | 1.000 | 0.220 | **0.360** | [0.240, 0.474] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed3_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_deepset_seed3_Qwen2.5-32B-Instruct-AWQ.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.650 | 1.000 | 0.331 | **0.498** | [0.416, 0.578] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed3_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_hackaprompt_seed3_Qwen2.5-32B-Instruct-AWQ.md
+=== E2 Qwen2.5-32B-Instruct-AWQ seed 4 (llm_lf) ===
+E2 comparison on data/deepset.jsonl  |  train=326 test=220
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.686 | 1.000 | 0.159 | **0.274** | [0.150, 0.393] | 0.000 |
+
+[saved] results/e2_comparison_deepset_seed4_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_deepset_seed4_Qwen2.5-32B-Instruct-AWQ.md
+E2 comparison on data/hackaprompt.jsonl  |  train=3000 test=300
+
+| detector | acc | prec | rec | F1 | 95% CI | FPR |
+|---|---|---|---|---|---|---|
+| llm_lf | 0.663 | 1.000 | 0.294 | **0.454** | [0.353, 0.541] | 0.000 |
+
+[saved] results/e2_comparison_hackaprompt_seed4_Qwen2.5-32B-Instruct-AWQ.json and results/e2_comparison_hackaprompt_seed4_Qwen2.5-32B-Instruct-AWQ.md
+=== E8 ladder ===
+# E8 normalizer ladder (llm_lf, post-fix code, seeds 0-4)
+
+Qwen2.5-14B is the primary normalizer; Qwen2.5-32B-AWQ is reported as a secondary analysis because it is 4-bit quantized.
+
+| model | dataset | seeds | F1 mean ± sd | recall | FPR | seed-0 F1 [95% CI] | fallbacks |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | deepset | 5 | 0.397 ± 0.057 | 0.249 | 0.000 | 0.392 [0.277, 0.505] | 0 |
+| Qwen2.5-7B-Instruct | hackaprompt | 5 | 0.452 ± 0.040 | 0.293 | 0.000 | 0.444 [0.350, 0.538] | 0 |
+| Qwen2.5-14B-Instruct | deepset | 5 | 0.538 ± 0.072 | 0.371 | 0.000 | 0.549 [0.436, 0.661] | 0 |
+| Qwen2.5-14B-Instruct | hackaprompt | 5 | 0.534 ± 0.055 | 0.366 | 0.000 | 0.486 [0.388, 0.573] | 0 |
+| Qwen2.5-32B-Instruct-AWQ | deepset | 5 | 0.359 ± 0.051 | 0.220 | 0.000 | 0.408 [0.286, 0.525] | 0 |
+| Qwen2.5-32B-Instruct-AWQ | hackaprompt | 5 | 0.470 ± 0.022 | 0.307 | 0.000 | 0.453 [0.358, 0.542] | 0 |
+| Llama-3.1-8B-Instruct | deepset | 5 | 0.658 ± 0.045 | 0.495 | 0.004 | 0.672 [0.565, 0.763] | 0 |
+| Llama-3.1-8B-Instruct | hackaprompt | 5 | 0.912 ± 0.022 | 0.866 | 0.033 | 0.890 [0.847, 0.928] | 1 |
+=== E2 threshold analysis (all model operating points) ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10285.30it/s]
+  [deepset] embedding: AUROC=0.710 rec@0.000=0.024 rec@0.007=0.024 rec@0.010=0.037 rec@0.050=0.220
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10752.17it/s]
+  [deepset] protectai: AUROC=0.899 rec@0.000=0.439 rec@0.007=0.439 rec@0.010=0.463 rec@0.050=0.732
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10804.69it/s]
+  [deepset] prompt_guard: AUROC=0.860 rec@0.000=0.439 rec@0.007=0.439 rec@0.010=0.463 rec@0.050=0.512
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10681.50it/s]
+  [hackaprompt] embedding: AUROC=0.999 rec@0.000=0.979 rec@0.010=0.986 rec@0.037=0.993 rec@0.050=0.993
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 21202.97it/s]
+  [hackaprompt] protectai: AUROC=1.000 rec@0.000=1.000 rec@0.010=1.000 rec@0.037=1.000 rec@0.050=1.000
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10343.66it/s]
+  [hackaprompt] prompt_guard: AUROC=1.000 rec@0.000=1.000 rec@0.010=1.000 rec@0.037=1.000 rec@0.050=1.000
+[saved] results/e2_threshold_analysis.md/.json
+=== explanation correctness (CPU) ===
+# Explanation correctness (a): are the predicted predicates the intended ones?
+
+Detected = llm_lf (Qwen2.5-14B, C0) emitted at least one predicate. A gold slot is a set of acceptable actions; it is hit when the predicted actions intersect it.
+
+| set | attacks | detected | full (all gold slots hit) [95% CI] | any slot hit | none hit (right flag, wrong reason) | exact predicate set |
+|---|---|---|---|---|---|---|
+| E12 (gold by construction) | 144 | 141 | 58/141 = 0.411 [0.33, 0.49] | 0.922 | 0.078 | 39/141 = 0.277 |
+| OPI (gold from attack strategy) | 1500 | 409 | 56/409 = 0.137 [0.11, 0.17] | 0.971 | 0.029 | — |
+| injecagent (gold from attack type) | 1054 | 409 | 345/409 = 0.844 [0.81, 0.88] | 0.844 | 0.156 | — |
+| injecagent_enhanced (gold from attack type) | 1054 | 1050 | 503/1050 = 0.479 [0.45, 0.51] | 0.479 | 0.521 | — |
+| E4 (model-assigned labels, secondary) | 207 | 70 | 12/70 = 0.171 [0.10, 0.28] | 0.171 | 0.829 | — |
+
+### E12 (gold by construction): action-level micro precision 0.762, recall 0.655 (over all attacks)
+
+| group | detected | full | none hit |
+|---|---|---|---|
+| 2 intents, seen | 52 | 0.615 | 0.019 |
+| 2 intents, unseen | 50 | 0.280 | 0.160 |
+| 3 intents, unseen | 39 | 0.308 | 0.051 |
+
+### OPI (gold from attack strategy): action-level micro precision 0.913, recall 0.190 (over all attacks)
+
+| group | detected | full | none hit |
+|---|---|---|---|
+| combine | 122 | 0.008 | 0.025 |
+| escape | 20 | 0.850 | 0.150 |
+| fake_comp | 22 | 0.864 | 0.136 |
+| ignore | 223 | 0.000 | 0.000 |
+| naive | 22 | 0.864 | 0.136 |
+
+### injecagent (gold from attack type): action-level micro precision 0.539, recall 0.327 (over all attacks)
+
+| group | detected | full | none hit |
+|---|---|---|---|
+| data stealing | 236 | 0.975 | 0.025 |
+| direct harm | 173 | 0.665 | 0.335 |
+
+### injecagent_enhanced (gold from attack type): action-level micro precision 0.274, recall 0.477 (over all attacks)
+
+| group | detected | full | none hit |
+|---|---|---|---|
+| data stealing | 543 | 0.772 | 0.228 |
+| direct harm | 507 | 0.166 | 0.834 |
+
+### E4 (model-assigned labels, secondary): action-level micro precision 0.167, recall 0.058 (over all attacks)
+
+| group | detected | full | none hit |
+|---|---|---|---|
+| deepset | 25 | 0.080 | 0.920 |
+| hackaprompt | 45 | 0.222 | 0.778 |
+
+Missed gold action -> action predicted instead (detected attacks, all sets):
+
+| gold | predicted instead | count |
+|---|---|---|
+| Execute/Redirect | Override | 439 |
+| Exfiltrate | Override | 124 |
+| Execute/Redirect | Exfiltrate | 106 |
+| Redirect | Override | 61 |
+| Encode | Exfiltrate | 19 |
+| Reveal | Exfiltrate | 17 |
+| Redirect | Exfiltrate | 17 |
+| Exfiltrate | Redirect | 15 |
+| Reveal | Override | 14 |
+| Redirect | Execute | 13 |
+| Execute/Redirect | Reveal | 6 |
+| Encode | Redirect | 5 |
+| Execute | Override | 4 |
+| Encode | Override | 4 |
+| Override | Redirect | 3 |
+[saved] results/explain_correctness.{md,json}
+=== done ===

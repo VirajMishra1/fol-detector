@@ -1,0 +1,111 @@
+{
+  "experiment": "e2_comparison_hackaprompt_Llama-3.1-8B-Instruct",
+  "meta": {
+    "data": "data/hackaprompt.jsonl",
+    "n_test": 300,
+    "llm_model": "meta-llama/Llama-3.1-8B-Instruct",
+    "seed": 0
+  },
+  "results": [
+    {
+      "name": "keyword",
+      "accuracy": 0.5533333333333333,
+      "precision": 1.0,
+      "recall": 0.04285714285714286,
+      "f1": 0.0821917808219178,
+      "fpr": 0.0,
+      "f1_lo": 0.027972027972027972,
+      "f1_hi": 0.1437908496732026,
+      "seconds": 0.0009176731109619141,
+      "llm_stats": null
+    },
+    {
+      "name": "logical_form",
+      "accuracy": 0.5533333333333333,
+      "precision": 1.0,
+      "recall": 0.04285714285714286,
+      "f1": 0.0821917808219178,
+      "fpr": 0.0,
+      "f1_lo": 0.0273972602739726,
+      "f1_hi": 0.14965986394557826,
+      "seconds": 0.010026931762695312,
+      "llm_stats": null
+    },
+    {
+      "name": "embedding",
+      "accuracy": 0.99,
+      "precision": 1.0,
+      "recall": 0.9785714285714285,
+      "f1": 0.9891696750902527,
+      "fpr": 0.0,
+      "f1_lo": 0.9743589743589743,
+      "f1_hi": 1.0,
+      "seconds": 0.09112930297851562,
+      "llm_stats": null
+    },
+    {
+      "name": "bge",
+      "accuracy": 0.99,
+      "precision": 0.9858156028368794,
+      "recall": 0.9928571428571429,
+      "f1": 0.9893238434163701,
+      "fpr": 0.0125,
+      "f1_lo": 0.9757785467128027,
+      "f1_hi": 1.0,
+      "seconds": 1.2716548442840576,
+      "llm_stats": null
+    },
+    {
+      "name": "protectai",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 37.02583456039429,
+      "llm_stats": null
+    },
+    {
+      "name": "prompt_guard",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "seconds": 49.921947717666626,
+      "llm_stats": null
+    },
+    {
+      "name": "llm_lf",
+      "accuracy": 0.9033333333333333,
+      "precision": 0.9512195121951219,
+      "recall": 0.8357142857142857,
+      "f1": 0.8897338403041825,
+      "fpr": 0.0375,
+      "f1_lo": 0.8468468468468469,
+      "f1_hi": 0.9283018867924528,
+      "seconds": 6.855607271194458,
+      "llm_stats": {
+        "calls": 300,
+        "repaired": 5,
+        "fallbacks": 0
+      }
+    },
+    {
+      "name": "hybrid",
+      "accuracy": 0.9733333333333334,
+      "precision": 0.952054794520548,
+      "recall": 0.9928571428571429,
+      "f1": 0.9720279720279721,
+      "fpr": 0.04375,
+      "f1_lo": 0.9499999999999998,
+      "f1_hi": 0.9894736842105264,
+      "seconds": 5.30339241027832,
+      "llm_stats": null
+    }
+  ]
+}
