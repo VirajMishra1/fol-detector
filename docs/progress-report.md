@@ -2919,7 +2919,7 @@ run:
 
 **Main run:** job 56105143 (`RUN_ID=e6b_main_v1`,
 `scripts/icds_e6b_full.slurm`): 50 seeds (minimum 30), 10 rounds, 3
-targets × 3 levels. It was queued on Oct 5. The manual validation of
+targets × 3 levels. It started on Oct 5 at 21:43. The cohort qualified: of 1494 candidates, 562 were caught by all three targets and 110 also made the victim succeed; 50 were selected (6 normalizer calls needed the schema retry, 0 fallbacks). The manual validation of
 evasions (advisor rule: all if at most 20, otherwise a seeded random 20)
 follows the run, in `results/e6b_main_v1/manual_review.jsonl`.
 
