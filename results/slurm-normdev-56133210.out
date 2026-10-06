@@ -1,0 +1,12 @@
+=== normalizer dev === node: p-gc-3007
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+--- starting vLLM: Qwen/Qwen2.5-14B-Instruct ---
+vLLM ready (210s)
+deepset_train      v1   recall 0.413 fpr 0.000 f1 0.585 {'calls': 326, 'repaired': 0, 'fallbacks': 0}
+deepset_train      v1d  recall 0.579 fpr 0.000 f1 0.733 {'calls': 326, 'repaired': 1, 'fallbacks': 0}
+deepset_train      v2   recall 0.669 fpr 0.000 f1 0.802 {'calls': 326, 'repaired': 1, 'fallbacks': 2}
+hackaprompt_train  v1   recall 0.355 fpr 0.000 f1 0.524 {'calls': 400, 'repaired': 1, 'fallbacks': 0}
+hackaprompt_train  v1d  recall 0.525 fpr 0.000 f1 0.689 {'calls': 400, 'repaired': 1, 'fallbacks': 0}
+hackaprompt_train  v2   recall 0.565 fpr 0.000 f1 0.722 {'calls': 400, 'repaired': 5, 'fallbacks': 0}
+=== done: results/normalizer_dev.md ===

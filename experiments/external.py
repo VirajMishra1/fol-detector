@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -48,7 +49,8 @@ from .run import _TASK_PROMPT, _mcnemar_exact, _parse_task_json
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 EXT = DATA / "external"
-RESULTS = ROOT / "results"
+# FOL_RESULTS_DIR redirects output (e.g. results/v2 for the normalizer v2 run).
+RESULTS = Path(os.environ["FOL_RESULTS_DIR"]) if os.environ.get("FOL_RESULTS_DIR") else ROOT / "results"
 BASELINES = ["keyword", "rule_lf", "embedding", "bge", "protectai", "prompt_guard"]
 CHANNEL = {"opi": "RetrievedDoc", "injecagent": "ToolOutput", "injecagent_enhanced": "ToolOutput"}
 

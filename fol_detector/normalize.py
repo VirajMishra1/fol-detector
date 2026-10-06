@@ -14,6 +14,7 @@ Two backends:
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import urllib.error
@@ -197,7 +198,7 @@ def normalize_llm(
     actions: tuple[str, ...] = ACTIONS,
     targets: tuple[str, ...] = TARGETS,
     max_tokens: int = 256,
-    prompt_version: str = "v1",
+    prompt_version: str | None = None,
 ) -> set[str]:
     """Normalize via a local model. Never raises: on any error it retries once,
     then falls back to the rule backend (counted in get_llm_fallback_stats()).
@@ -222,6 +223,9 @@ def normalize_llm(
     think=False disables reasoning output on thinking models (qwen3, etc.) so
     the normalizer returns structured JSON quickly instead of burning the
     timeout on chain-of-thought tokens."""
+    # FOL_LLM_PROMPT selects the prompt for whole experiment runs (normalizer
+    # v2 study); unset means the frozen v1 prompt.
+    prompt_version = prompt_version or os.environ.get("FOL_LLM_PROMPT", "v1")
     prompt = build_prompt(text, prompt_version, actions, targets)
     _bump("calls")
     if prompt_version == "v2":

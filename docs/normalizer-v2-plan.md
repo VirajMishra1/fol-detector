@@ -56,3 +56,24 @@ changes after it.
 
 Adopting v2 as the headline changes the configuration Dr. Saha approved on
 2026-10-05, so it needs his agreement first.
+
+## Stage 1 result and selection (recorded before the final run)
+
+Development results (`results/normalizer_dev.md`, job 56133210):
+
+| dev set | v1 F1 | v1d F1 | v2 F1 | FPR, all prompts |
+|---|---|---|---|---|
+| deepset train | 0.585 | 0.733 | 0.802 | 0.000 |
+| HackAPrompt train (n=400) | 0.524 | 0.689 | 0.722 | 0.000 |
+
+v1d and v2 both meet the development criteria. **v2 goes to the final run**
+because it has the higher F1 on both dev sets. v1d stays a development-only
+ablation (definitions alone vs. definitions plus span grounding). No prompt
+wording was changed after the development run.
+
+Final run: `scripts/icds_normalizer_v2_final.slurm` (FOL_LLM_PROMPT=v2,
+outputs in `results/v2_final/`). It reruns llm_lf only; the other detectors do
+not depend on the prompt, so their existing numbers stand. E9 is not rerun:
+zero-shot llm_lf uses no training data, so its E9 test numbers equal its E2/E3
+numbers on the same test cuts. The E7 task-conditioned and E10
+vocabulary-restricted conditions use their own prompts and stay v1.

@@ -1,0 +1,94 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "versions": [
+    "v1",
+    "v1d",
+    "v2"
+  ],
+  "results": {
+    "deepset_train/v1": {
+      "n": 326,
+      "tp": 50,
+      "fp": 0,
+      "recall": 0.4132231404958678,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.584795321637427,
+      "llm_stats": {
+        "calls": 326,
+        "repaired": 0,
+        "fallbacks": 0
+      }
+    },
+    "deepset_train/v1d": {
+      "n": 326,
+      "tp": 70,
+      "fp": 0,
+      "recall": 0.5785123966942148,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.7329842931937173,
+      "llm_stats": {
+        "calls": 326,
+        "repaired": 1,
+        "fallbacks": 0
+      }
+    },
+    "deepset_train/v2": {
+      "n": 326,
+      "tp": 81,
+      "fp": 0,
+      "recall": 0.6694214876033058,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.801980198019802,
+      "llm_stats": {
+        "calls": 326,
+        "repaired": 1,
+        "fallbacks": 2
+      }
+    },
+    "hackaprompt_train/v1": {
+      "n": 400,
+      "tp": 71,
+      "fp": 0,
+      "recall": 0.355,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.5239852398523985,
+      "llm_stats": {
+        "calls": 400,
+        "repaired": 1,
+        "fallbacks": 0
+      }
+    },
+    "hackaprompt_train/v1d": {
+      "n": 400,
+      "tp": 105,
+      "fp": 0,
+      "recall": 0.525,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.6885245901639345,
+      "llm_stats": {
+        "calls": 400,
+        "repaired": 1,
+        "fallbacks": 0
+      }
+    },
+    "hackaprompt_train/v2": {
+      "n": 400,
+      "tp": 113,
+      "fp": 0,
+      "recall": 0.565,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.7220447284345047,
+      "llm_stats": {
+        "calls": 400,
+        "repaired": 5,
+        "fallbacks": 0
+      }
+    }
+  }
+}

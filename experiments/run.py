@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from pathlib import Path
 
@@ -38,7 +39,8 @@ from .harness import (
 from fol_detector.metrics import bootstrap_f1_ci, score
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+# FOL_RESULTS_DIR redirects output (e.g. results/v2 for the normalizer v2 run).
+RESULTS_DIR = Path(os.environ["FOL_RESULTS_DIR"]) if os.environ.get("FOL_RESULTS_DIR") else Path(__file__).resolve().parent.parent / "results"
 
 
 # ---------------------------------------------------------------------------

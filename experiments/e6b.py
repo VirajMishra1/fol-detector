@@ -614,6 +614,15 @@ def run(args) -> None:
         _write_json(run_dir / "config.json", current_config)
     else:
         saved_config = json.loads((run_dir / "config.json").read_text(encoding="utf-8"))
+        if args.accept_source_change and saved_config.get("source_sha256") != current_config["source_sha256"]:
+            # Audited exception to the immutability check: only source hashes may
+            # differ, and the old/new hashes plus the stated reason are kept.
+            saved_config.setdefault("source_changes", []).append({
+                "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "reason": args.accept_source_change,
+                "old": saved_config["source_sha256"], "new": current_config["source_sha256"]})
+            saved_config["source_sha256"] = current_config["source_sha256"]
+            _validate_resume(saved_config, current_config)
+            _write_json(run_dir / "config.json", saved_config)
         _validate_resume(saved_config, current_config)
 
     suite = TargetSuite(args.llm_model, args.llm_host, args.llm_api)
@@ -881,6 +890,8 @@ def main() -> None:
     run_p.add_argument("--llm-api", default="openai", choices=["openai"])
     run_p.add_argument("--workers", type=int, default=16)
     run_p.add_argument("--resume", action="store_true")
+    run_p.add_argument("--accept-source-change", default="",
+                       help="resume despite changed source files; the reason is recorded in config.json")
     analyze_p = sub.add_parser("analyze")
     analyze_p.add_argument("--run-id", required=True)
     args = ap.parse_args()

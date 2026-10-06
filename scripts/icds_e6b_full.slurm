@@ -84,6 +84,8 @@ done
 
 RESUME_ARGS=()
 [ -f "results/${RUN_ID}/config.json" ] && RESUME_ARGS+=(--resume)
+# Resume across an audited code change (reason is stored in config.json).
+[ -n "${ACCEPT_SOURCE_CHANGE:-}" ] && RESUME_ARGS+=(--accept-source-change "${ACCEPT_SOURCE_CHANGE}")
 "${PY}" -m experiments.e6b run \
     --run-id "${RUN_ID}" --n-seeds 50 --min-seeds 30 --rounds 10 --batch-size 10 --seed-pool extended \
     --targets llm_lf,protectai,prompt_guard --levels L0,L1,L2 \

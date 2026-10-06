@@ -8,6 +8,7 @@ output format stay consistent across E2-E13.
 from __future__ import annotations
 
 import json
+import os
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -22,7 +23,8 @@ from fol_detector.detectors import (
 )
 from fol_detector.metrics import bootstrap_f1_ci, score
 
-RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+# FOL_RESULTS_DIR redirects output (e.g. results/v2 for the normalizer v2 run).
+RESULTS_DIR = Path(os.environ["FOL_RESULTS_DIR"]) if os.environ.get("FOL_RESULTS_DIR") else Path(__file__).resolve().parent.parent / "results"
 
 # bge threshold for training data without benign examples (E12): the
 # leave-one-out best-F1 threshold on the deepset seed-0 training split
