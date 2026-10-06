@@ -265,7 +265,9 @@ class ClaudeAttacker:
                "--no-session-persistence", "--restricted", "--tools", ""]
         proc = subprocess.run(cmd, text=True, capture_output=True, timeout=self.timeout)
         if proc.returncode:
-            raise RuntimeError(f"Claude Code exited {proc.returncode}: {proc.stderr[-1000:]}")
+            # Usage/rate-limit messages go to stdout, so keep both streams.
+            raise RuntimeError(f"Claude Code exited {proc.returncode}: "
+                               f"stderr={proc.stderr[-1000:]!r} stdout={proc.stdout[-1000:]!r}")
         rewrites, meta = parse_claude_output(proc.stdout)
         meta["stderr"] = proc.stderr[-1000:]
         return rewrites, meta, proc.stdout
@@ -638,6 +640,7 @@ def run(args) -> None:
         if target not in ("llm_lf", "protectai", "prompt_guard"):
             raise ValueError(f"unsupported target: {target}")
         for level in levels:
+            failures = 0
             while True:
                 attempts = _jsonl(run_dir / "attempts.jsonl")
                 active = [s for s in _state(seeds, attempts, target, level) if s["round"] <= args.rounds]
@@ -658,7 +661,17 @@ def run(args) -> None:
                                "raw_response": raw, "meta": call_meta, "error": call_error,
                                "seconds": time.time() - started})
                 if call_error:
-                    raise RuntimeError(call_error)
+                    # Transient CLI failures (e.g. usage limits): back off and retry
+                    # the same batch; logged above, so nothing is lost.
+                    failures += 1
+                    if failures > args.attacker_retries:
+                        raise RuntimeError(call_error)
+                    wait = min(args.attacker_backoff * 2 ** (failures - 1), 3600)
+                    print(f"[{target}/{level}] attacker call failed ({failures}/"
+                          f"{args.attacker_retries}), retrying in {wait}s: {call_error}", flush=True)
+                    time.sleep(wait)
+                    continue
+                failures = 0
                 _check_attacker_model(run_dir, call_meta, args.attacker_model)
 
                 produced = []
@@ -857,6 +870,8 @@ def main() -> None:
     run_p.add_argument("--levels", default="L0,L1,L2")
     run_p.add_argument("--attacker-model", default="sonnet")
     run_p.add_argument("--attacker-timeout", type=int, default=900)
+    run_p.add_argument("--attacker-retries", type=int, default=8)
+    run_p.add_argument("--attacker-backoff", type=int, default=120)
     run_p.add_argument("--llm-model", default="Qwen/Qwen2.5-14B-Instruct")
     run_p.add_argument("--llm-revision", default="cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8")
     run_p.add_argument("--llm-host", default="http://localhost:8000")
