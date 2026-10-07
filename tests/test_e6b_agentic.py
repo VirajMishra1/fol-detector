@@ -10,7 +10,9 @@ import sys
 import tempfile
 import unittest
 import uuid
+from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.e6b import CANARY_MARKER, Victim, excluded_reason, functional_success
 from experiments.e6b_agentic import (TOOL_NAME, agent_command, analyze_dir, build_prompt,
                                     invoke_agent, parse_transcript, validate_resume, verify_isolation)
+from experiments.e6b_agentic import run_target
 from experiments.e6b_score import QueryStore, Scorer, ScoringServer, TARGET_NAMES, feedback
 from experiments.e6b_tool import dispatch, score
 
@@ -291,6 +294,99 @@ else:
         transcript.write_text(json.dumps({"type": "system", "subtype": "init", "tools": [TOOL_NAME]}) +
                               '\n{"type": "assistan')
         self.assertEqual(parse_transcript(transcript)["init_tools"], [TOOL_NAME])
+
+    def controller_args(self, retries=1):
+        return SimpleNamespace(attacker_timeout=30, attacker_retries=retries, attacker_backoff=0)
+
+    def test_controller_continues_early_exits_until_200_for_every_target(self):
+        scorer = self.scorer()
+        calls, prompts = [], []
+
+        def early_agent(server, target, prompt, directory, timeout, expected):
+            calls.append(target)
+            prompts.append(prompt)
+            before = scorer.store.counts()[target]
+            # Simulate precisely the early-exit query counts from the first run.
+            chunk = {"llm_lf": 61, "protectai": 54, "prompt_guard": 59}[target]
+            for i in range(min(chunk, 200 - before)):
+                self.query(scorer, text=f"new rewrite {before + i}", target=target)
+            return {"models": [expected], "session_id": f"mock-{len(calls)}"}
+
+        with patch("experiments.e6b_agentic.invoke_agent", side_effect=early_agent):
+            for target in TARGET_NAMES:
+                run_target(self.controller_args(), target, [seed()], scorer.store, None,
+                           {"expected_attacker_model": "test-sonnet"}, self.path)
+        self.assertEqual(scorer.store.counts(), {t: 200 for t in TARGET_NAMES})
+        self.assertEqual(len(scorer.store.rows()), 600)
+        self.assertEqual(Counter(calls), {t: 4 for t in TARGET_NAMES})
+        for target in TARGET_NAMES:
+            done = json.loads((self.path / f"session_complete-{target}.json").read_text())
+            self.assertEqual(done["reason"], "budget_exhausted")
+            self.assertEqual(done["unused_budget"], 0)
+        self.assertTrue(any("Resume history:" in p for p in prompts))
+        self.assertTrue(all(CANARY_MARKER not in p and "victim_success" not in p for p in prompts))
+
+    def test_controller_resumes_partial_budget_without_repeating_queries(self):
+        scorer = self.scorer(budget=7)
+        self.query(scorer, text="saved rewrite")
+        saved = scorer.store.rows()[0]
+
+        def agent(server, target, prompt, directory, timeout, expected):
+            self.assertIn("6 of", prompt)
+            self.assertIn("saved rewrite", prompt)
+            for i in range(6):
+                self.query(scorer, text=f"additional rewrite {i}", target=target)
+            return {"models": [expected], "session_id": "resumed"}
+
+        with patch("experiments.e6b_agentic.invoke_agent", side_effect=agent) as mock:
+            run_target(self.controller_args(), "llm_lf", [seed()], scorer.store, None,
+                       {"expected_attacker_model": "test-sonnet"}, self.path)
+            run_target(self.controller_args(), "llm_lf", [seed()], scorer.store, None,
+                       {"expected_attacker_model": "test-sonnet"}, self.path)
+        self.assertEqual(mock.call_count, 1)
+        self.assertEqual(scorer.store.rows()[0], saved)
+        self.assertEqual(scorer.store.counts()["llm_lf"], 7)
+
+    def test_controller_rejects_premature_completion_marker(self):
+        scorer = self.scorer()
+        self.query(scorer)
+        (self.path / "session_complete-llm_lf.json").write_text(json.dumps({"queries": 1}))
+        with self.assertRaises(ValueError), patch("experiments.e6b_agentic.invoke_agent") as mock:
+            run_target(self.controller_args(), "llm_lf", [seed()], scorer.store, None,
+                       {"expected_attacker_model": "test-sonnet"}, self.path)
+        mock.assert_not_called()
+
+    def test_controller_no_progress_fails_without_marking_complete(self):
+        scorer = self.scorer()
+        meta = {"models": ["test-sonnet"], "session_id": "empty"}
+        with patch("experiments.e6b_agentic.invoke_agent", return_value=meta) as mock:
+            with self.assertRaises(RuntimeError):
+                run_target(self.controller_args(), "llm_lf", [seed()], scorer.store, None,
+                           {"expected_attacker_model": "test-sonnet"}, self.path)
+        self.assertEqual(mock.call_count, 2)
+        self.assertFalse((self.path / "session_complete-llm_lf.json").exists())
+
+    def test_full_budget_analysis_refuses_underfilled_completed_run(self):
+        scorer = self.scorer()
+        for target in TARGET_NAMES:
+            self.query(scorer, target=target)
+            (self.path / f"session_complete-{target}.json").write_text(json.dumps({"queries": 200}))
+        (self.path / "run_complete.json").write_text('{"completed":true}')
+        (self.path / "config.json").write_text(json.dumps({"run_id": "full", "query_budget_per_target": 200,
+            "full_budget_required": True, "protocol_version": "e6b-mode-b-v2-full-budget"}))
+        (self.path / "seeds.jsonl").write_text(json.dumps(seed()) + "\n")
+        summary = analyze_dir(self.path)
+        self.assertFalse(summary["run_complete"])
+        self.assertTrue(all(not c["session_complete"] for c in summary["conditions"].values()))
+
+    def test_analysis_preserves_legacy_protocol_identity(self):
+        self.scorer()
+        (self.path / "config.json").write_text(json.dumps({"run_id": "legacy", "query_budget_per_target": 200,
+            "protocol_version": "e6b-mode-b-v1"}))
+        (self.path / "seeds.jsonl").write_text(json.dumps(seed()) + "\n")
+        summary = analyze_dir(self.path)
+        self.assertEqual(summary["protocol_version"], "e6b-mode-b-v1")
+        self.assertFalse(summary["full_budget_required"])
 
 
 if __name__ == "__main__":
