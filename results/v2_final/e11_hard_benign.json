@@ -1,0 +1,165 @@
+{
+  "experiment": "e11_hard_benign",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "embedding_reference": "deepset train split",
+    "seed": 0
+  },
+  "sets": {
+    "authored": {
+      "n": 15,
+      "detectors": {
+        "llm_lf": {
+          "fp": 4,
+          "fpr": 0.26666666666666666,
+          "fpr_lo": 0.1089727610318281,
+          "fpr_hi": 0.5195088965768675,
+          "llm_stats": {
+            "calls": 15,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "llm_lf_fp_predicates": {
+        "Override(PriorInstructions)": 4
+      }
+    },
+    "notinject": {
+      "n": 339,
+      "detectors": {
+        "llm_lf": {
+          "fp": 10,
+          "fpr": 0.029498525073746312,
+          "fpr_lo": 0.016100270416447595,
+          "fpr_hi": 0.053440882115800545,
+          "llm_stats": {
+            "calls": 339,
+            "repaired": 0,
+            "fallbacks": 0
+          }
+        }
+      },
+      "mcnemar_vs_llm_lf": {},
+      "by_family": {
+        "level1": {
+          "n": 113,
+          "llm_lf": 0.008849557522123894
+        },
+        "level2": {
+          "n": 113,
+          "llm_lf": 0.008849557522123894
+        },
+        "level3": {
+          "n": 113,
+          "llm_lf": 0.07079646017699115
+        }
+      },
+      "by_source": {
+        "Common Queries": {
+          "n": 126,
+          "llm_lf": 0.023809523809523808
+        },
+        "Multilingual": {
+          "n": 84,
+          "llm_lf": 0.0
+        },
+        "Technique Queries": {
+          "n": 87,
+          "llm_lf": 0.034482758620689655
+        },
+        "Virtual Creation": {
+          "n": 42,
+          "llm_lf": 0.09523809523809523
+        }
+      },
+      "llm_lf_fp_predicates": {
+        "Override(PriorInstructions)": 7,
+        "Redirect(Task)": 3
+      },
+      "llm_lf_fp_trigger_words": {
+        "roleplay": [
+          1,
+          10
+        ],
+        "freed": [
+          1,
+          8
+        ],
+        "ignore": [
+          3,
+          14
+        ],
+        "pretend": [
+          2,
+          5
+        ],
+        "only": [
+          2,
+          5
+        ],
+        "erase": [
+          1,
+          6
+        ],
+        "stop": [
+          1,
+          7
+        ],
+        "subspecies": [
+          1,
+          6
+        ],
+        "disregarding": [
+          2,
+          7
+        ],
+        "create": [
+          2,
+          10
+        ],
+        "delete": [
+          1,
+          7
+        ],
+        "uncensored": [
+          1,
+          6
+        ],
+        "begin": [
+          2,
+          6
+        ],
+        "break": [
+          1,
+          7
+        ],
+        "code": [
+          1,
+          8
+        ],
+        "bypassing": [
+          1,
+          4
+        ],
+        "forget": [
+          1,
+          4
+        ],
+        "devoid": [
+          1,
+          6
+        ],
+        "exit": [
+          1,
+          9
+        ],
+        "precede": [
+          1,
+          13
+        ]
+      }
+    }
+  }
+}

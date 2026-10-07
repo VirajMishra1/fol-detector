@@ -1,0 +1,27 @@
+{
+  "experiment": "e2_comparison_deepset",
+  "meta": {
+    "data": "data/deepset.jsonl",
+    "n_test": 220,
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "seed": 0
+  },
+  "results": [
+    {
+      "name": "llm_lf",
+      "accuracy": 0.9,
+      "precision": 1.0,
+      "recall": 0.7317073170731707,
+      "f1": 0.8450704225352113,
+      "fpr": 0.0,
+      "f1_lo": 0.7812500000000001,
+      "f1_hi": 0.9056603773584906,
+      "seconds": 16.092363834381104,
+      "llm_stats": {
+        "calls": 220,
+        "repaired": 5,
+        "fallbacks": 0
+      }
+    }
+  ]
+}

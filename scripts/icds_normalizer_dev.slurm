@@ -19,7 +19,7 @@ mkdir -p results
 MAIN_MODEL="Qwen/Qwen2.5-14B-Instruct"
 PORT=8000
 HOST="http://localhost:${PORT}"
-echo "=== round 4 === node: $(hostname)"
+echo "=== normalizer dev === node: $(hostname)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
 PROJECT_DIR="$(pwd)"
@@ -48,7 +48,6 @@ export LD_LIBRARY_PATH="${CONDA_ENV_DIR}/lib:${LD_LIBRARY_PATH:-}"
 PY="${CONDA_ENV_DIR}/bin/python"
 export PYTHONUNBUFFERED=1
 
-    [ -f "$f" ] || { echo "missing $f — build it on the login node first (see scripts/build_*.py)"; exit 1; }
 
 VLLM_PID=""
 start_vllm() {

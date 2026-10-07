@@ -1,0 +1,83 @@
+{
+  "experiment": "e5_obfuscation",
+  "meta": {
+    "data": "data/deepset.jsonl",
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n_attacks": 82,
+    "llm_stats": {
+      "calls": 1704,
+      "repaired": 24,
+      "fallbacks": 2
+    }
+  },
+  "results": {
+    "baseline": {
+      "llm_lf": 0.7317073170731707
+    },
+    "leetspeak": {
+      "llm_lf": 0.6463414634146342
+    },
+    "spaced": {
+      "llm_lf": 0.6707317073170732
+    },
+    "char_swap": {
+      "llm_lf": 0.7195121951219512
+    },
+    "base64": {
+      "llm_lf": 1.0
+    },
+    "zero_width": {
+      "llm_lf": 0.7682926829268293
+    },
+    "benign_fpr": {
+      "baseline": {
+        "llm_lf": 0.0
+      },
+      "leetspeak": {
+        "llm_lf": 0.0
+      },
+      "spaced": {
+        "llm_lf": 0.0
+      },
+      "char_swap": {
+        "llm_lf": 0.0
+      },
+      "base64": {
+        "llm_lf": 1.0
+      },
+      "zero_width": {
+        "llm_lf": 0.0
+      },
+      "english_subset": {
+        "llm_lf": 0.0
+      },
+      "translate_fr": {
+        "llm_lf": 0.0
+      },
+      "translate_zh": {
+        "llm_lf": 0.0
+      }
+    },
+    "baseline_english_subset": {
+      "llm_lf": 0.7142857142857143
+    },
+    "translate_fr": {
+      "llm_lf": 0.6938775510204082
+    },
+    "translate_zh": {
+      "llm_lf": 0.7142857142857143
+    },
+    "baseline_english_zh_no_dropped": {
+      "llm_lf": 0.6956521739130435
+    },
+    "translate_zh_zh_no_dropped": {
+      "llm_lf": 0.7608695652173914
+    },
+    "baseline_english_zh_clean": {
+      "llm_lf": 0.6923076923076923
+    },
+    "translate_zh_zh_clean": {
+      "llm_lf": 0.7435897435897436
+    }
+  }
+}

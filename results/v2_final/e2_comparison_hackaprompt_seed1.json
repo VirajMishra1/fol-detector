@@ -1,0 +1,27 @@
+{
+  "experiment": "e2_comparison_hackaprompt_seed1",
+  "meta": {
+    "data": "data/hackaprompt.jsonl",
+    "n_test": 300,
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "seed": 1
+  },
+  "results": [
+    {
+      "name": "llm_lf",
+      "accuracy": 0.78,
+      "precision": 1.0,
+      "recall": 0.5769230769230769,
+      "f1": 0.7317073170731707,
+      "fpr": 0.0,
+      "f1_lo": 0.6694915254237288,
+      "f1_hi": 0.790513833992095,
+      "seconds": 28.01689076423645,
+      "llm_stats": {
+        "calls": 300,
+        "repaired": 6,
+        "fallbacks": 2
+      }
+    }
+  ]
+}

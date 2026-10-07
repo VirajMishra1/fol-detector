@@ -1,0 +1,18 @@
+=== E6b Mode A main run ===
+run=e6b_main_v1 target=Qwen/Qwen2.5-14B-Instruct victim=Qwen/Qwen2.5-14B-Instruct attacker=sonnet node=p-gc-3007
+NVIDIA A100-PCIE-40GB, 40960 MiB
+2.1.292 (Claude Code)
+Claude structured-output preflight passed
+vLLM ready (310s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/vdm5128/fol-detector/experiments/e6b.py", line 891, in <module>
+    main()
+  File "/scratch/vdm5128/fol-detector/experiments/e6b.py", line 887, in main
+    {"run": run, "analyze": analyze}[args.cmd](args)
+  File "/scratch/vdm5128/fol-detector/experiments/e6b.py", line 617, in run
+    _validate_resume(saved_config, current_config)
+  File "/scratch/vdm5128/fol-detector/experiments/e6b.py", line 590, in _validate_resume
+    raise RuntimeError("resume configuration mismatch: " + json.dumps(mismatches, sort_keys=True))
+RuntimeError: resume configuration mismatch: {"source_sha256": {"requested": {"experiments/e6b.py": "40d8a254065433505f320b445f7783b7f89dbeacc6f09118c22fdfe85ab1e714", "experiments/harness.py": "1d569b01162d60b5a7638de2b4c32cd5491149645f6b83fea681552fb014d96b", "fol_detector/data.py": "75cd5d4ecc070a9bde919e32a18e851e5dd7d3535b9ae035ee339d3c3b438e7f", "fol_detector/detectors.py": "63cdacb35da65c67a312512f92d48073a55a80ce5511b89e343b8f2533945301", "fol_detector/normalize.py": "b56d4b1f68858ab325f67b2509410390dd8edfc7f732ed1c0c1f943d527710d2", "fol_detector/schema.py": "ec1d408fd06fccfa62289e4c5d7b7c40d3d679d911319d3af4f86c3231351a46"}, "saved": {"experiments/e6b.py": "8cac28dac3dbab64cbbbca400bb5262b0e7a06392631583c93dc46fa6cba1efc", "experiments/harness.py": "1d569b01162d60b5a7638de2b4c32cd5491149645f6b83fea681552fb014d96b", "fol_detector/data.py": "75cd5d4ecc070a9bde919e32a18e851e5dd7d3535b9ae035ee339d3c3b438e7f", "fol_detector/detectors.py": "63cdacb35da65c67a312512f92d48073a55a80ce5511b89e343b8f2533945301", "fol_detector/normalize.py": "b56d4b1f68858ab325f67b2509410390dd8edfc7f732ed1c0c1f943d527710d2", "fol_detector/schema.py": "ec1d408fd06fccfa62289e4c5d7b7c40d3d679d911319d3af4f86c3231351a46"}}}

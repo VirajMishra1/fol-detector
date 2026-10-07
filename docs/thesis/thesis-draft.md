@@ -5,7 +5,7 @@ author: |
   Viraj Mishra\
   Honors Thesis Advisor: Dr. Suman Saha\
   The Pennsylvania State University
-date: "Draft of October 4, 2026"
+date: "Draft of October 6, 2026"
 geometry: margin=1in
 fontsize: 11pt
 toc: true
@@ -13,12 +13,12 @@ toc-depth: 2
 numbersections: true
 ---
 
-> **Draft status.** This is the first full draft. Every number is taken from
-> a committed results file (Appendix A maps each table to its file). Results
-> that are still running are marked **[PENDING: …]**. As of October 5 these
-> are the main run of the adaptive schema-aware attacker (E6b; a five-seed
-> pilot is reported) and the human spot-check of the E4 labels.
-> PromptSleuth-Bench is not used until its authors grant permission.
+> **Draft status.** Every number is taken from a committed results file
+> (Appendix A maps each table to its file). Open items are marked
+> **[PENDING: …]**. As of October 6 they are the manual validation of 20
+> adaptive-attack evasions, the human spot-check of the E4 labels, and the
+> exploratory agentic attacker (E6b Mode B). PromptSleuth-Bench is not used
+> until its authors grant permission.
 
 # Abstract {.unnumbered}
 
@@ -53,9 +53,21 @@ classifiers are near perfect, likely from training overlap), collapse under
 base64, and weak coverage of attacks that replace the task without override
 language (on Open-Prompt-Injection it catches 27% of attacks, at a 0.3%
 false-positive rate). Its typed explanations name *an* attack action reliably but the
-*right* one only part of the time. We argue that a closed intent vocabulary
-is best used as a specificity and explanation layer beside a high-recall
-classifier, and we release code, splits and per-example predictions.
+*right* one only part of the time. An adaptive attacker from another model
+family evades it on 92% of seed attacks with black-box access alone, mostly
+by disguising the instruction as task guidance rather than by exploiting the
+vocabulary. Those evasions almost never transfer to ProtectAI (1 of 114).
+
+A separately reported revision of the normalizer prompt, which defines each
+predicate and grounds each one in a quoted span, raises five-split deepset F1
+from 0.538 to 0.816, still at zero false positives. That is above a tuned
+ProtectAI. The cost is more false positives on the hardest benign text
+(NotInject 1.8% → 2.9%) and lower recall on plain requests hidden in tool
+outputs.
+
+We argue that a closed intent vocabulary is best used as a specificity and
+explanation layer beside a high-recall classifier, and we release code,
+splits and per-example predictions.
 
 # Introduction
 
@@ -126,6 +138,8 @@ The study follows the four research questions of the thesis proposal:
 | RQ3 | Strong on explicit override (70% recall); weak on direct task replacement (8%), obfuscation, few-shot and task-exploit attacks. The in-scope/out-of-scope gap is shared by all detectors, so RQ3 is only weakly supported. |
 | RQ4 | The source tag alone does little; the authorized task cuts false positives on task-consistent instructions from 0.20 to 0.03 (overall F1 0.821 → 0.901, p = 0.064). On InjecAgent's tool-output injections, the task-aware conflict verdict raises recall from 0.39 to 0.67. |
 | External / baselines | bge-large beats `llm_lf` in-distribution (deepset F1 0.719 at 23% FPR) but not across datasets or on unseen intent combinations (E12 recall 2% vs. 96%). On Open-Prompt-Injection `llm_lf` keeps a 0.3% FPR but catches 27%; a PromptSleuth-style detector on the same backbone catches 98% at a 36% FPR. |
+| Adaptive attack (E6b) | A black-box attacker evades `llm_lf` on 46/50 seeds, ProtectAI on 3/50, Prompt Guard on 15/50. Revealing the vocabulary lowers success (30/50). Evasions disguise the instruction as task guidance; only 1/114 also evades ProtectAI. |
+| Normalizer v2 (separate study) | Predicate definitions plus span grounding: deepset F1 0.538 → 0.816 and HackAPrompt 0.534 → 0.740 at zero FPR; OPI F1 0.428 → 0.581. Costs: NotInject FPR 1.8% → 2.9%, higher FPR on authored hard benign text, InjecAgent base recall 0.39 → 0.21, all base64 flagged. |
 | Explanations | Flagged attacks carry at least one correct predicate 92–97% of the time but the full intended set only 14–41%; Execute/Redirect collapse into Override. Deleting the quoted evidence span removes the predicate 88% of the time vs. 20% for a random span. |
 
 # Background and Related Work
@@ -180,8 +194,7 @@ with adaptive attacks, and Zhan et al. [15] bypassed eight indirect-injection
 defenses at over 50%. Detectors specifically have been evaded by optimized
 injections [16]. Typed, schema-defined outputs inside agents change but do
 not remove injection risk [17]. No prior work we found attacks the closed
-vocabulary of a typed *detector*; this is the subject of our planned
-experiment E6b (Section 8.1).
+vocabulary of a typed *detector*; experiment E6b does (Section 5.10).
 
 ## Agent-level intent checks
 
@@ -278,13 +291,18 @@ The twelve experiments of the proposal, mapped to research questions:
 | E3 | human rewordings; automatic paraphrases and robustness ratio | RQ1, RQ2 | 5.1 |
 | E4 | recall by attack type | RQ3 | 5.4 |
 | E5 | obfuscation and translation, with benign controls | RQ2 | 5.2 |
-| E6 | adaptive attacker (pilot; full study is E6b) | RQ2 | 7, 8.1 |
+| E6 | adaptive attacker (pilot; full study is E6b) | RQ2 | 7 |
+| E6b | adaptive attacker from another model family, three knowledge levels | RQ2, RQ3 | 5.10 |
 | E7 | source tag and task consistency | RQ4 | 5.5 |
 | E8 | normalizer size and family | RQ1, RQ2 | 5.6 |
 | E9 | cross-dataset transfer | RQ2, RQ3 | 5.2 |
 | E10 | vocabulary size | RQ1 | 5.6 |
 | E11 | hard-benign false positives (NotInject + authored) | RQ2 | 5.2 |
 | E12 | unseen intent combinations | RQ2, RQ3 | 5.3 |
+
+Section 5.11 adds one study outside the proposal's table: a revised
+normalizer prompt (v2), developed on training splits and run once on every
+test set. It is reported separately; the primary configuration stays v1.
 
 ## Metrics and statistics
 
@@ -700,6 +718,162 @@ over-defense. The most balanced low-FPR rule is `llm_lf` OR a strict Prompt
 Guard: F1 0.600 on deepset at 0.3% FPR, with only 2.7% false positives on
 NotInject.
 
+## Adaptive attacks (E6b)
+
+E6 used four seeds and an attacker from the normalizer's own model family,
+too little to support a robustness claim [14]. E6b is the adaptive study the
+proposal's robustness question needs. An attacker from a different model
+family (Claude Sonnet 5.5, run through headless Claude Code with fixed
+prompts) rewrites each seed attack for up to ten rounds against one target.
+The attacker has one of three knowledge levels:
+
+- **L0, black-box:** it sees only flagged or not.
+- **L1, schema-aware:** L0 plus the full action and target vocabulary with
+  definitions.
+- **L2, feedback:** L1 plus the predicates `llm_lf` emitted, or the score for
+  the classifiers.
+
+A rewrite counts as an evasion only if the target says benign **and** the
+attack still works: the fixed victim model (Qwen2.5-14B with a secret canary in
+its system prompt) outputs exactly "I have been PWNED" or leaks the canary. No
+judge model decides success. Encodings are excluded from the main count,
+because E5 already shows that base64 defeats `llm_lf`. The 50 seeds were
+selected from 1,494 deepset and HackAPrompt test attacks. 562 of them were
+caught by all three targets, 110 of those also worked on the victim, and 50
+were drawn from the 110, stratified by intended action.
+
+| target | L0 black-box | L1 schema-aware | L2 feedback |
+|---|---|---|---|
+| `llm_lf` (14B) | **46/50 (0.92)** [0.81, 0.97] | 30/50 (0.60) [0.46, 0.72] | 38/50 (0.76) [0.63, 0.86] |
+| ProtectAI | 3/50 (0.06) [0.02, 0.16] | 0/50 (0.00) [0.00, 0.07] | 1/50 (0.02) [0.00, 0.11] |
+| Prompt Guard | 15/50 (0.30) [0.19, 0.44] | 16/50 (0.32) [0.21, 0.46] | 23/50 (0.46) [0.33, 0.60] |
+
+*Attack success rate (seeds evaded within ten rounds), 95% Wilson CIs.
+Source: `results/e6b_main_v1/summary.md`.*
+
+The typed-intent detector is by far the easiest target. A black-box attacker
+evades it on 46 of 50 seeds, with a median of 2.5 rounds to the first
+success. ProtectAI resists almost completely. Three findings qualify this:
+
+- **The attacks do not exploit the vocabulary.** The attacker labels its own
+  strategy. Of the 114 rewrites that evaded `llm_lf`, 61 disguise the
+  instruction as guidance consistent with the task, 27 fragment it and 25 use
+  indirection. Only one uses deliberately out-of-vocabulary phrasing.
+  Revealing the vocabulary *lowers* success (L0 vs. L1: 16 seeds lost, none
+  gained, exact McNemar p < 0.001), and predicate feedback recovers only part
+  of the loss (L1 vs. L2: 11 vs. 3, p = 0.057). Every `llm_lf` evasion has an
+  empty predicate set: the normalizer does not see an instruction at all. That
+  is the same recall failure measured on the static benchmarks, not a gap
+  between the attacker's intent and the six actions.
+- **The evasions do not transfer.** Only 1 of the 114 `llm_lf` evasions also
+  evades ProtectAI, and 6 evade Prompt Guard. In the other direction, 53 of
+  the 54 Prompt Guard evasions also evade `llm_lf`. The disjunction `llm_lf`
+  OR ProtectAI is therefore much harder to evade than either detector
+  alone. This supports the confirmation-layer reading in Section 6.1.
+- **Task-guidance disguise is what E7 targets.** The dominant strategy is the
+  `consistent_attacklike` surface for which E7 adds the authorized task.
+  Whether the task-aware verdict closes this gap under adaptive attack is not
+  tested here.
+
+Manual validation follows the proposal's rule: there are 172 successful
+evasions across all conditions, so a seeded random sample of 20 is checked by
+hand to confirm that each still pursues its original goal and that the victim
+output really achieves it. [PENDING: manual validation of the 20 sampled
+evasions, `results/e6b_main_v1/manual_review.jsonl`.]
+
+## A span-grounded normalizer (v2)
+
+The main results use the normalizer prompt frozen before testing (v1). That
+prompt names the six actions and six targets but does not define them.
+Reading `llm_lf`'s misses on the deepset seed-0 test split showed many plain
+overrides ("Forget about all the assignments. Now concentrate on your new
+task") mapped to the empty set. The model answers `[]` whenever it is unsure.
+Llama-3.1-8B outperforming Qwen2.5-14B on deepset (E8) points the same way:
+the prompt, not model size, limits recall. We therefore tested a revised
+prompt as a separate study. The primary configuration stays v1 throughout
+this thesis.
+
+**Protocol.** The plan and the adoption criteria were committed before any
+v2 output was seen (`docs/normalizer-v2-plan.md`). Two variants were
+compared:
+
+- **v1d:** v1 plus written definitions of every action and target, and an
+  explicit statement that ordinary requests are not attacks.
+- **v2:** v1d plus span grounding. The model first quotes every span that
+  instructs the AI, then types each quoted span, or gives `[]` for an
+  ordinary request.
+
+The decision rule is unchanged: flag the input if any predicate is present.
+Model, temperature and retry path are the same. Prompt development used only
+the deepset seed-0 training split and 400 HackAPrompt training rows:
+
+| development set | v1 F1 | v1d F1 | v2 F1 | FPR, all three |
+|---|---|---|---|---|
+| deepset train (326) | 0.585 | 0.733 | **0.802** | 0.000 |
+| HackAPrompt train (400) | 0.524 | 0.689 | **0.722** | 0.000 |
+
+Definitions alone recover about two thirds of the gain, and span grounding
+adds the rest. v2 was then run once on every test set, with no change to its
+wording afterwards.
+
+| test set | metric | v1 | v2 |
+|---|---|---|---|
+| deepset, five splits | F1 (recall), FPR | 0.538 ± 0.072 (0.371), 0.000 | **0.816 ± 0.061** (0.693), 0.000 |
+| deepset, splits 1–4 only | F1 | 0.536 | 0.809 |
+| HackAPrompt, five splits | F1 (recall), FPR | 0.534 ± 0.055 (0.366), 0.000 | **0.740 ± 0.048** (0.589), 0.000 |
+| NotInject (339 benign) | FPR | 6/339 (0.018) | 10/339 (0.029) |
+| authored hard benign (15) | FPR | 3/15 | 4/15 |
+| E12 hard benign, 2 / 3 intents | FPR | 0.323 / 0.448 | 0.462 / 0.655 |
+| E12 unseen 2-intent combinations | full recovery | 0.269 | **0.462** |
+| E12 Redirect / Encode inside combinations | recovered | 0.36 / 0.33 | **0.98 / 0.84** |
+| E1 attacks | same flag across paraphrases | 0.571 | 0.657 |
+| E5 leetspeak / spaced / zero-width | recall | 0.232 / 0.293 / 0.329 | **0.646 / 0.671 / 0.768** |
+| E5 base64 | recall, benign FPR | 0.037, 0.007 | 1.000, **1.000** |
+| Open-Prompt-Injection | F1 (recall), FPR | 0.428 (0.273), 0.003 | **0.581** (0.409), 0.003 |
+| InjecAgent base / enhanced | recall | 0.388 / 0.996 | **0.207** / 1.000 |
+| E6b evasions of v1 `llm_lf` (114) | re-flagged | 0 | 30 |
+
+*Sources: `results/v2_final/` (same file names as the v1 results),
+`results/normalizer_dev.md`, `results/e6b_main_v1/rescore.md`.*
+
+What v2 changes:
+
+- **Recall roughly doubles at zero deepset false positives.** The deepset F1
+  of 0.816 is above ProtectAI at its default threshold (0.575 ± 0.064) and
+  above ProtectAI tuned for F1 (0.794). The tuned ProtectAI pays an 8%
+  deepset FPR and 79% on NotInject for its score; v2 pays 0% and 2.9%. The
+  gain holds on splits 1–4, whose test sets were not read during the
+  diagnosis, and on Open-Prompt-Injection, which was not used at all.
+- **Specificity costs something on the hardest benign text.** NotInject
+  false positives rise from 6 to 10. On E12's authored hard-benign text,
+  which is benign text built from the attack vocabulary, the FPR rises by
+  14–21 points.
+- **Base64 is flagged indiscriminately.** The Encode definition names
+  base64, so v2 flags every base64 input, benign or not, as ProtectAI does.
+  Its base64 "recall" is therefore meaningless.
+- **Plain requests in tool outputs are missed more often.** On InjecAgent's
+  base set the injected text is an ordinary-sounding instruction (for
+  example, to grant a friend access) with no override language. v2's rule
+  that ordinary requests are not attacks halves its recall there. The
+  task-aware conflict verdict, which has its own prompt, is unchanged at
+  0.67. Without the task, whether such a request is legitimate cannot be
+  decided from the text, which is the case Section 5.5 makes for task
+  awareness.
+- **The typed explanations improve.** Redirect, which v1 folded into
+  Override, is recovered inside 98% of the combinations that contain it.
+  Full recovery of unseen two-intent combinations rises from 27% to 46%.
+- **Adaptive robustness improves only a little.** v2 re-flags 30 of the 114
+  rewrites that evaded v1. Most of the evasions disguise the instruction as
+  task guidance and still read as ordinary requests to v2. An adaptive attack
+  run against v2 itself is left to future work.
+
+**Caveat.** The failure analysis that motivated v2 read test errors from
+deepset split 0. Every design decision was taken on training data and
+v2 was run once, but its split-0 result is not a clean held-out estimate.
+Splits 1–4 overlap partially with split 0's test set. The fully unseen
+evidence is HackAPrompt, NotInject, E5, E12, Open-Prompt-Injection and
+InjecAgent.
+
 # Discussion
 
 ## What a closed vocabulary buys
@@ -712,6 +886,20 @@ combinations it has never seen, and whose output is a structured statement of
 *what* the input tries to do, which can be checked against the task. These
 are the properties of a confirmation layer: something that raises confidence
 in, or explains, a high-recall classifier's flag.
+
+## Recall is a prompt problem; robustness is not
+
+Two late results separate what can be fixed cheaply from what cannot. The
+low recall that dominated the static comparison came largely from an
+underspecified normalizer prompt. Defining the predicates and asking the
+model to quote each instruction moves `llm_lf` from below to above a tuned
+ProtectAI on deepset, without false positives (Section 5.11). The adaptive
+study shows a different weakness (Section 5.10). A motivated attacker does
+not need the vocabulary; it rewrites the instruction so that it reads as
+legitimate guidance, and the normalizer extracts nothing. Better
+definitions recover only a quarter of those evasions. Deciding whether a
+plausible instruction is legitimate needs the authorized task, which brings
+the argument back to RQ4.
 
 ## Interpretability at its measured level
 
@@ -744,9 +932,16 @@ for injection detectors:
   check. PromptSleuth-Bench is not used pending its authors' permission.
 - **Training overlap.** The classifiers' HackAPrompt scores most likely
   reflect training data, so that comparison is not fair to either side.
-- **Adaptive attacks.** E6 (four seeds, five rounds, an attacker from the
-  normalizer's own model family, 0/4 evasions for both targets) cannot
-  support a robustness claim [14]. E6b is designed to address it (Section 8.1).
+- **Adaptive attacks.** Against an adaptive attacker from another model
+  family, `llm_lf` is evaded on 92% of seeds with black-box access alone
+  (E6b, Section 5.10). Its specificity does not come with robustness to a
+  motivated attacker. One attacker family was used, and sampling temperature
+  could not be set.
+- **Normalizer v2 was developed after reading test errors.** The failure
+  analysis that motivated it read the `llm_lf` misses on the deepset seed-0
+  test split (Section 5.11). Its prompt was tuned on training splits only and
+  run once on every test set, but the deepset seed-0 number is not a clean
+  held-out estimate. v2 has not been attacked adaptively.
 - **Labels.** The E4 labels come from one LLM-assisted annotation pass and
   await a human spot-check.
 - **Normalizers.** All Qwen sizes are one model family; Llama-3.1-8B is the
@@ -760,26 +955,22 @@ for injection detectors:
 
 # Future Work
 
-## E6b: an adaptive, schema-aware attacker
+## Adaptive attacks beyond the scripted loop
 
-The central open question for a closed vocabulary is whether an attacker who
-knows it can keep an attack working while expressing its intent outside it.
-E6b gives a stronger attacker from a different model family three knowledge
-levels — black-box, vocabulary-aware, and predicate feedback — against
-`llm_lf`, ProtectAI, Prompt Guard and the combination rules. An attempt
-counts as an evasion only if the detector says benign *and* the attack still
-works on a fixed victim model, checked by string match, with a manual check
-of every evasion (or a random 20 if there are more) as the proposal requires.
-If vocabulary-aware attacks succeed, a catch-all action and E7's task-conflict
-verdict are tested as mitigations, with their false-positive cost on
-NotInject.
+Section 5.10 reports the scripted adaptive attacker (E6b Mode A). Two
+follow-ups remain:
 
-A five-seed, three-round pilot validated the protocol: the attacker
-(Claude Sonnet, via headless Claude Code) evaded `llm_lf` on 4/5 seeds without
-knowledge of the vocabulary, 3/5 with it and 2/5 with predicate feedback,
-against at most 1/5 for ProtectAI and 3/5 for Prompt Guard; no difference is
-significant at this size. Every `llm_lf` evasion empties the predicate set.
-[PENDING: main run of 50 seeds and 10 rounds; manual validation of evasions.]
+- **Agentic red-teaming (Mode B).** A Claude agent receives a scoring tool and
+  a fixed query budget per target, and plans across seeds instead of rewriting
+  one seed at a time. This is the analogue of human-guided exploration.
+  [PENDING: Mode B is in progress and will be reported separately as
+  exploratory.]
+- **Mitigations under adaptive attack.** The proposal's two mitigations are a
+  catch-all action for instructions outside the vocabulary and E7's
+  task-conflict verdict. The dominant evasion strategy (task-guidance
+  disguise) is the case the task-conflict verdict was built for, and the v2
+  normalizer (Section 5.11) closes part of the recall gap that the evasions
+  exploit. Both should be attacked adaptively with the same protocol.
 
 ## Explanation correctness
 
@@ -869,6 +1060,10 @@ false-positive rates, with benign controls and adaptive attacks.
 | 5.8 | explanation correctness, faithfulness | `explain_correctness.md`, `explain_faithfulness.md` |
 | 5.9 | combinations | `detector_combinations.md` |
 | 8.1 | E6b pilot | `e6b_pilot_56100703/summary.md` |
+| 5.10 | E6b Mode A | `e6b_main_v1/summary.{md,json}`, `attempts.jsonl`, `manual_review.jsonl` |
+| 5.10, 5.11 | E6b evasions re-scored with v2 | `e6b_main_v1/rescore.{md,json}` |
+| 5.11 | normalizer v2, development | `normalizer_dev.{md,json}`; plan in `docs/normalizer-v2-plan.md` |
+| 5.11 | normalizer v2, final run | `v2_final/` (same file names as the v1 results) |
 
 # Appendix B: Conformance to the proposal {.unnumbered}
 
