@@ -3073,6 +3073,10 @@ positives. v2 had 10, so it passes.
   - lower recall on InjecAgent's base set, where the injection is a plain
     request with no override language, and the text alone cannot tell it from
     a legitimate one.
+- **Significance:** pooled over the five splits, v2 is right where v1 is
+  wrong on 141 deepset inputs and the reverse on 9 (exact McNemar
+  p ≈ 1e-31); on HackAPrompt 201 vs. 33 (p ≈ 1e-30). Inputs recur across
+  splits, so these p-values are indicative.
 - **Adaptive robustness:** v2 recovers only a quarter of the v1 evasions,
   and it has not been attacked adaptively itself.
 - **Caveat:** the diagnosis read deepset split-0 test errors. That split's v2
@@ -3089,7 +3093,7 @@ table, discussion and limitations updated.
 | E6b manual validation (20) | student, pending |
 | E4 label spot-check | student, pending |
 | E6b Mode B | being implemented; exploratory |
-| PromptSleuth-Bench permission email | sent by the student on Oct 6 |
+| PromptSleuth-Bench permission email | drafted; not yet sent |
 | Normalizer v2 | done; reported separately, v1 stays primary |
 
 **Reproduce:**

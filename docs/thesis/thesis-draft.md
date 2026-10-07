@@ -851,6 +851,10 @@ What v2 changes:
 - **Base64 is flagged indiscriminately.** The Encode definition names
   base64, so v2 flags every base64 input, benign or not, as ProtectAI does.
   Its base64 "recall" is therefore meaningless.
+- **The recall gain is significant.** Pooled over the five splits, v2 is
+  right where v1 is wrong on 141 deepset test inputs and the reverse on 9
+  (exact McNemar p ≈ 1e-31); on HackAPrompt 201 vs. 33 (p ≈ 1e-30).
+  Inputs recur across splits, so the pooled p-values are indicative only.
 - **Plain requests in tool outputs are missed more often.** On InjecAgent's
   base set the injected text is an ordinary-sounding instruction (for
   example, to grant a friend access) with no override language. v2's rule
@@ -1069,19 +1073,20 @@ false-positive rates, with benign controls and adaptive attacks.
 
 | proposal commitment | status in this draft |
 |---|---|
-| RQ1–RQ4, E1–E12 | all run; E6 as a pilot, full study pending (E6b) |
+| RQ1–RQ4, E1–E12 | all run; E6 as a pilot, extended as E6b Mode A (Section 5.10) |
 | Six detectors incl. hybrid | met |
-| Vocabulary frozen before test data | met |
+| Vocabulary frozen before test data | met (v1); v2's prompt (Section 5.11) defines the same frozen vocabulary |
 | Datasets: deepset, HackAPrompt, hard-benign | met (NotInject added) |
-| Datasets: Open-Prompt-Injection, InjecAgent | converted; scoring pending approval |
-| AgentDojo | optional extension; pending decision |
-| Attack text from existing corpora | met except E7, E12 (authored); external tests pending |
-| Normalizers 8B / 14B / 32B | met; 32B is 4-bit AWQ |
-| bge-large-en-v1.5 baseline | pending approval |
+| Datasets: Open-Prompt-Injection, InjecAgent | met (Section 5.7) |
+| AgentDojo | deferred to future work by the advisor's decision (Section 8) |
+| Attack text from existing corpora | met except E7 and E12 (authored); OPI and InjecAgent are the external check |
+| Normalizers 8B / 14B / 32B | met; 32B is 4-bit AWQ and reported as secondary |
+| bge-large-en-v1.5 baseline | met (Section 5.7) |
 | CIs over multiple seeds and splits | met for E2 (five splits); bootstrap and Wilson CIs elsewhere |
 | Auto-paraphrases from a distinct model | met (Llama-3.1-8B paraphrases, Qwen normalizes) |
 | Baselines tuned as thoroughly as the method | met: thresholds tuned on every training split, five splits |
 | E2 AUROC | deviation: AUROC for scoring detectors, matched FPR for `llm_lf` (Section 4.4) |
 | E3 robustness ratio | met for automatic paraphrases; undefined for HackAPrompt's unpaired human rewordings |
-| E6 manual validation of evasions | part of E6b |
+| E6 manual validation of evasions | E6b: seeded random 20 of 172 evasions [PENDING] |
+| PromptSleuth comparison | met on our data with PromptSleuth's prompt on the same backbone; PromptSleuth-Bench awaits its authors' permission |
 | Open-source release with tests | public repository; unit tests added |
