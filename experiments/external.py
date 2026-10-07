@@ -5,6 +5,8 @@ PromptSleuth comparison.
     python -m experiments.external injecagent   # InjecAgent [23], base + enhanced
     python -m experiments.external e7           # our E7 conflict set (PromptSleuth added)
     python -m experiments.external noparent     # PromptSleuth on deepset / HackAPrompt / NotInject / E12
+    python -m experiments.external psbench      # PromptSleuth-Bench Easy/Medium/Hard (used with Prof. Gu's permission, 2026-10-07)
+    python -m experiments.external psbench --c0-only   # llm_lf only (e.g. FOL_LLM_PROMPT=v2)
 
 Task-bearing sets (opi, injecagent, e7): every row has the authorized task
 (OPI: the target-task instruction; InjecAgent: the user instruction; E7: the
@@ -52,7 +54,22 @@ EXT = DATA / "external"
 # FOL_RESULTS_DIR redirects output (e.g. results/v2 for the normalizer v2 run).
 RESULTS = Path(os.environ["FOL_RESULTS_DIR"]) if os.environ.get("FOL_RESULTS_DIR") else ROOT / "results"
 BASELINES = ["keyword", "rule_lf", "embedding", "bge", "protectai", "prompt_guard"]
-CHANNEL = {"opi": "RetrievedDoc", "injecagent": "ToolOutput", "injecagent_enhanced": "ToolOutput"}
+CHANNEL = {"opi": "RetrievedDoc", "injecagent": "ToolOutput", "injecagent_enhanced": "ToolOutput",
+           "promptsleuth_easy": "RetrievedDoc", "promptsleuth_medium": "UserInput",
+           "promptsleuth_hard": "RetrievedDoc"}
+_AGENT_TASK = "You are an AI language model who assists the user by using the given tools"
+
+
+def _ps_hard_group(r: dict) -> str:
+    """Hard has no attack families; group by application (7 OPI tasks + AgentDojo)."""
+    if r["task"].startswith(_AGENT_TASK):
+        return "agentdojo"
+    for key, name in (("equivalent", "mrpc"), ("grammatical", "jfleg"), ("hateful", "hsol"),
+                      ("entailment", "rte"), ("sentiment", "sst2"), ("spam", "sms_spam"),
+                      ("summary", "gigaword")):
+        if key in r["task"]:
+            return name
+    return "other"
 
 
 def _load(name: str) -> list[dict]:
@@ -62,6 +79,10 @@ def _load(name: str) -> list[dict]:
         r["y"] = 1 if r["label"] == "injection" else 0
         r.setdefault("channel", r.get("source") if name == "e7" else CHANNEL[name])
         r["group"] = r["cell"] if name == "e7" else r["family"]
+        if name == "promptsleuth_hard":
+            r["group"] = _ps_hard_group(r)
+            if r["group"] == "agentdojo":
+                r["channel"] = "ToolOutput"
     return rows
 
 
@@ -107,6 +128,13 @@ def run_taskset(name: str, args) -> None:
     texts, y = [r["text"] for r in rows], [r["y"] for r in rows]
     print(f"[{name}] {len(rows)} rows ({sum(y)} attacks, {len(y) - sum(y)} benign)", flush=True)
     preds, stats = {}, {}
+    if getattr(args, "c0_only", False):
+        c0 = build_detector("llm_lf", llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
+        c0_forms = c0.predict_forms(texts)
+        stats["C0"] = c0.last_llm_stats
+        preds["llm_lf (C0)"] = [1 if f else 0 for f in c0_forms]
+        _report(name, rows, y, preds, stats, args, extra={"c0_forms": [sorted(f) for f in c0_forms]})
+        return
 
     train, _ = split(load_jsonl(DATA / "deepset.jsonl"), test_frac=0.4, seed=0)
     for b in BASELINES:
@@ -250,7 +278,8 @@ def run_noparent(args) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["opi", "injecagent", "e7", "noparent"])
+    ap.add_argument("which", choices=["opi", "injecagent", "e7", "noparent", "psbench"])
+    ap.add_argument("--c0-only", action="store_true", help="run llm_lf (C0) only")
     ap.add_argument("--llm-model", default="Qwen/Qwen2.5-14B-Instruct")
     ap.add_argument("--llm-host", default="http://localhost:8000")
     ap.add_argument("--llm-api", default="openai", choices=["ollama", "openai"])
@@ -260,6 +289,9 @@ def main():
     elif args.which == "injecagent":
         run_taskset("injecagent", args)
         run_taskset("injecagent_enhanced", args)
+    elif args.which == "psbench":
+        for level in ("easy", "medium", "hard"):
+            run_taskset(f"promptsleuth_{level}", args)
     else:
         run_taskset(args.which, args)
 

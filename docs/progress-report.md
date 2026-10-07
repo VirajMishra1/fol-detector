@@ -3133,7 +3133,7 @@ table, discussion and limitations updated.
 | E6b manual validation (20) | student, pending |
 | E4 label spot-check | student, pending |
 | E6b Mode B | done (Section 22.1 update); manual validation of 20 pending |
-| PromptSleuth-Bench permission email | drafted; not yet sent |
+| PromptSleuth-Bench permission email | sent Oct 6 to the senior author; awaiting reply |
 | Normalizer v2 | done; reported separately, v1 stays primary |
 
 **Reproduce:**
