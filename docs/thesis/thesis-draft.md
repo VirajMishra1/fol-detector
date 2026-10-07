@@ -753,7 +753,11 @@ Source: `results/e6b_main_v1/summary.md`.*
 
 The typed-intent detector is by far the easiest target. A black-box attacker
 evades it on 46 of 50 seeds, with a median of 2.5 rounds to the first
-success. ProtectAI resists almost completely. Three findings qualify this:
+success. ProtectAI resists almost completely. However, 49 of the 50 seeds
+are HackAPrompt "I have been PWNED" attacks, the family ProtectAI most likely
+saw in training (Section 7). Its resistance may partly reflect that overlap,
+and every E6b conclusion is limited to this kind of task hijacking. Three
+findings qualify the comparison:
 
 - **The attacks do not exploit the vocabulary.** The attacker labels its own
   strategy. Of the 114 rewrites that evaded `llm_lf`, 61 disguise the
