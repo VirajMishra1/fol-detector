@@ -1,0 +1,18 @@
+{
+  "run_id": "e6b_modeB_v1",
+  "job_id": 56137215,
+  "commit": "c00b383",
+  "state_at_submission": "PENDING",
+  "not_before": "2026-10-06T21:05:00-04:00",
+  "timezone": "America/New_York",
+  "wall_limit": "06:00:00",
+  "account": "open",
+  "offline_protocol_tests_passed": 17,
+  "mode_a_tests_passed": 8,
+  "live_preflight": "Tool inventory confirmed; actual scoring call blocked by Claude session limit until 9pm. Job repeats the full live preflight before starting vLLM.",
+  "slurm_script": "scripts/icds_e6b_modeB.slurm",
+  "output_log": "results/slurm-e6b-modeB-56137215.out",
+  "results_directory": "results/e6b_modeB_v1",
+  "auto_analysis": true,
+  "pushed": false
+}

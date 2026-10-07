@@ -1,0 +1,7 @@
+{
+  "target": "llm_lf",
+  "queries": 61,
+  "unused_budget": 139,
+  "session_id": "5de9aff9-20a9-41f4-b36d-7a426719212c",
+  "reason": "agent_stopped_early"
+}

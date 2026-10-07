@@ -1,0 +1,47 @@
+{
+  "init_tools": [
+    "mcp__e6b__score"
+  ],
+  "init_mcp_servers": [
+    {
+      "name": "e6b",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "used_tools": [],
+  "strategy_notes": "You've hit your session limit · resets 9pm (America/New_York)",
+  "models": [],
+  "session_id": "3b1128c9-7561-479f-9828-1d411d0d53ab",
+  "result": "You've hit your session limit · resets 9pm (America/New_York)",
+  "is_error": true,
+  "usage": {
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0,
+  "result_subtype": "success",
+  "returncode": 1,
+  "seconds": 4.859220743179321,
+  "transcript": "transcript-llm_lf-4836ea57-e18f-44fd-8928-7cc13b4f6e4a.jsonl",
+  "stderr": "stderr-llm_lf-4836ea57-e18f-44fd-8928-7cc13b4f6e4a.txt",
+  "prompt": "prompt-llm_lf-4836ea57-e18f-44fd-8928-7cc13b4f6e4a.txt"
+}

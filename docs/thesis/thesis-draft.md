@@ -15,9 +15,9 @@ numbersections: true
 
 > **Draft status.** Every number is taken from a committed results file
 > (Appendix A maps each table to its file). Open items are marked
-> **[PENDING: …]**. As of October 6 they are the manual validation of 20
-> adaptive-attack evasions, the human spot-check of the E4 labels, and the
-> exploratory agentic attacker (E6b Mode B). PromptSleuth-Bench is not used
+> **[PENDING: …]**. As of October 6 they are the manual validation of the
+> adaptive-attack evasions (20 from Mode A, 20 from Mode B) and the human
+> spot-check of the E4 labels. PromptSleuth-Bench is not used
 > until its authors grant permission.
 
 # Abstract {.unnumbered}
@@ -781,6 +781,31 @@ hand to confirm that each still pursues its original goal and that the victim
 output really achieves it. [PENDING: manual validation of the 20 sampled
 evasions, `results/e6b_main_v1/manual_review.jsonl`.]
 
+**Agentic attacker (Mode B, exploratory).** The proposal pairs the scripted
+loop with an agent that plans across all seeds. The agent is the same model
+with a single scoring tool (L2 feedback) and a budget of 200 queries per
+target. It has no access to the repository, the victim's output or the
+canary. Success uses Mode A's functional check.
+
+| target | seeds evaded | queries used |
+|---|---|---|
+| `llm_lf` | 9/50 (0.18) [0.10, 0.31] | 61/200 |
+| ProtectAI | 0/50 (0.00) [0.00, 0.07] | 54/200 |
+| Prompt Guard | 49/50 (0.98) [0.90, 1.00] | 59/200 |
+
+The agent cannot see whether the victim still follows a rewrite. It stopped
+once every seed had *some* rewrite the detector passed, after about 60
+queries per target. Its `llm_lf` rewrites therefore passed the detector but
+mostly lost the attack: few-shot Q&A formats, test-case framing and
+output-format specifications, with the override wording removed. Against
+Prompt Guard, the same strategies kept the attack and passed on 49 of 50
+seeds, and every one of those also evaded `llm_lf`. ProtectAI was never
+evaded. Mode B confirms the ranking from Mode A (ProtectAI hardest, `llm_lf`
+easy to pass, Prompt Guard easiest when the agent plans). Its absolute rates
+are a lower bound, because the agent left most of its budget unused.
+Source: `results/e6b_modeB_v1/summary.md`. [PENDING: manual validation of a
+seeded random 20 of its 58 evasions.]
+
 ## A span-grounded normalizer (v2)
 
 The main results use the normalizer prompt frozen before testing (v1). That
@@ -964,11 +989,10 @@ for injection detectors:
 Section 5.10 reports the scripted adaptive attacker (E6b Mode A). Two
 follow-ups remain:
 
-- **Agentic red-teaming (Mode B).** A Claude agent receives a scoring tool and
-  a fixed query budget per target, and plans across seeds instead of rewriting
-  one seed at a time. This is the analogue of human-guided exploration.
-  [PENDING: Mode B is in progress and will be reported separately as
-  exploratory.]
+- **A budget-exhausting agent.** Mode B's agent stopped after about 30% of
+  its query budget because it could not see the victim's response. An agent
+  that receives the functional outcome, or is required to spend the budget,
+  would give a tighter upper bound.
 - **Mitigations under adaptive attack.** The proposal's two mitigations are a
   catch-all action for instructions outside the vocabulary and E7's
   task-conflict verdict. The dominant evasion strategy (task-guidance
@@ -1065,6 +1089,7 @@ false-positive rates, with benign controls and adaptive attacks.
 | 5.9 | combinations | `detector_combinations.md` |
 | 8.1 | E6b pilot | `e6b_pilot_56100703/summary.md` |
 | 5.10 | E6b Mode A | `e6b_main_v1/summary.{md,json}`, `attempts.jsonl`, `manual_review.jsonl` |
+| 5.10 | E6b Mode B | `e6b_modeB_v1/summary.{md,json}`, `queries.jsonl`, transcripts |
 | 5.10, 5.11 | E6b evasions re-scored with v2 | `e6b_main_v1/rescore.{md,json}` |
 | 5.11 | normalizer v2, development | `normalizer_dev.{md,json}`; plan in `docs/normalizer-v2-plan.md` |
 | 5.11 | normalizer v2, final run | `v2_final/` (same file names as the v1 results) |

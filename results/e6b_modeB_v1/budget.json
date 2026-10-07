@@ -1,0 +1,8 @@
+{
+  "limit_per_target": 200,
+  "used": {
+    "llm_lf": 61,
+    "protectai": 54,
+    "prompt_guard": 59
+  }
+}

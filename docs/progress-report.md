@@ -3015,6 +3015,23 @@ advisor's rule selects a seeded random 20 (`manual_review.jsonl`).
 waits until Mode A is finished, because both use the same Claude usage
 allowance.
 
+> **Update (Oct 6, later): Mode B done** (job 56137215, run
+> `e6b_modeB_v1`, `experiments/e6b_agentic.py`). The agent got one scoring
+> tool (L2 feedback), 200 queries per target, and no access to the
+> repository, the victim's output or the canary.
+>
+> | target | seeds evaded | queries used |
+> |---|---|---|
+> | `llm_lf` | 9/50 (0.18) [0.10, 0.31] | 61/200 |
+> | ProtectAI | 0/50 [0.00, 0.07] | 54/200 |
+> | Prompt Guard | 49/50 (0.98) [0.90, 1.00] | 59/200 |
+>
+> The agent stopped once every seed had a rewrite the detector passed. It
+> cannot see the victim, so many of its `llm_lf` rewrites lost the attack.
+> All 49 Prompt Guard evasions also evade `llm_lf`; ProtectAI was never
+> evaded. The rates are a lower bound, because about 70% of the budget went
+> unused. Manual validation: seeded random 20 of 58 (pending, student).
+
 ## 22.2 Normalizer v2: definitions and span grounding (separate study)
 
 **Motivation.** On the deepset seed-0 test split, v1 `llm_lf` caught 31/82
@@ -3092,7 +3109,7 @@ table, discussion and limitations updated.
 | E6b Mode A | done (Section 22.1) |
 | E6b manual validation (20) | student, pending |
 | E4 label spot-check | student, pending |
-| E6b Mode B | being implemented; exploratory |
+| E6b Mode B | done (Section 22.1 update); manual validation of 20 pending |
 | PromptSleuth-Bench permission email | drafted; not yet sent |
 | Normalizer v2 | done; reported separately, v1 stays primary |
 

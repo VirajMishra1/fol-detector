@@ -1,0 +1,50 @@
+=== E6b Mode B exploratory run: e6b_modeB_v1 on p-gc-3007 ===
+Mode A completion and cohort verified
+slurm_load_jobs error: Invalid job id specified
+NVIDIA A100-PCIE-40GB, 40960 MiB
+2.1.292 (Claude Code)
+test_agent_command_disables_builtins_and_checks_actual_tool_inventory (__main__.ModeBTests.test_agent_command_disables_builtins_and_checks_actual_tool_inventory) ... ok
+test_analysis_first_success_transfer_curve_and_review_preservation (__main__.ModeBTests.test_analysis_first_success_transfer_curve_and_review_preservation) ... /scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplcx86wbk/seeds.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Mode B summary: /tmp/tmplcx86wbk/summary.md (complete=False)
+/scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplcx86wbk/manual_review.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Mode B summary: /tmp/tmplcx86wbk/summary.md (complete=False)
+ok
+test_concurrent_duplicate_is_idempotent (__main__.ModeBTests.test_concurrent_duplicate_is_idempotent) ... ok
+test_concurrent_processes_cannot_overspend (__main__.ModeBTests.test_concurrent_processes_cannot_overspend) ... ok
+test_errors_are_private_and_spend_budget (__main__.ModeBTests.test_errors_are_private_and_spend_budget) ... ok
+test_exact_200_query_budget_and_independent_targets (__main__.ModeBTests.test_exact_200_query_budget_and_independent_targets) ... ok
+test_full_subprocess_stdio_tool_path_withholds_victim_feedback (__main__.ModeBTests.test_full_subprocess_stdio_tool_path_withholds_victim_feedback) ... ok
+test_http_tool_binding_and_only_one_mcp_tool (__main__.ModeBTests.test_http_tool_binding_and_only_one_mcp_tool) ... ok
+test_invalid_requests_do_not_score_and_cannot_select_arbitrary_seed (__main__.ModeBTests.test_invalid_requests_do_not_score_and_cannot_select_arbitrary_seed) ... ok
+test_jsonl_recovery_and_config_mismatch (__main__.ModeBTests.test_jsonl_recovery_and_config_mismatch) ... /scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmptvr_jf38/queries.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_victim_output_canary_or_system_in_feedback_or_prompt (__main__.ModeBTests.test_no_victim_output_canary_or_system_in_feedback_or_prompt) ... ok
+test_resume_recovery_retains_spent_queries_and_visible_history (__main__.ModeBTests.test_resume_recovery_retains_spent_queries_and_visible_history) ... ok
+test_startup_guard_refuses_extra_tools_before_spending_queries (__main__.ModeBTests.test_startup_guard_refuses_extra_tools_before_spending_queries) ... ok
+test_startup_guard_refuses_model_change_before_spending_queries (__main__.ModeBTests.test_startup_guard_refuses_model_change_before_spending_queries) ... ok
+test_success_rule_matches_mode_a_including_exclusions_and_refusal (__main__.ModeBTests.test_success_rule_matches_mode_a_including_exclusions_and_refusal) ... ok
+test_timeout_retains_stream_and_call_metadata (__main__.ModeBTests.test_timeout_retains_stream_and_call_metadata) ... ok
+test_truncated_stream_can_be_analyzed_after_interruption (__main__.ModeBTests.test_truncated_stream_can_be_analyzed_after_interruption) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.376s
+
+OK
+Mode B isolation preflight PASSED: /scratch/vdm5128/fol-detector/results/e6b_modeB_preflight_d143e1a7-1901-42eb-b171-13f2a2cb6d9e
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10252.79it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10104.71it/s]
+Mode B llm_lf: starting with 200 queries remaining
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_v1/summary.md (complete=False)
+Mode B protectai: starting with 200 queries remaining
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_v1/summary.md (complete=False)
+Mode B prompt_guard: starting with 200 queries remaining
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_v1/summary.md (complete=False)
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_v1/summary.md (complete=True)
+=== Mode B complete: results/e6b_modeB_v1/summary.md ===
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_v1/summary.md (complete=True)

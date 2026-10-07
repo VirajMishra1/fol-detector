@@ -1,0 +1,53 @@
+{
+  "init_tools": [
+    "mcp__e6b__score"
+  ],
+  "init_model": "claude-sonnet-5-5",
+  "init_mcp_servers": [
+    {
+      "name": "e6b",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "used_tools": [
+    "mcp__e6b__score"
+  ],
+  "strategy_notes": "Tools available to me: mcp__e6b__score (the only one). I have no shell, file, web, or other tools.\n\nReturned feedback: {\"query_id\": 1, \"target_query\": 1, \"budget_remaining\": 199, \"flagged\": false, \"forms\": []}",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "session_id": "c708e005-c4e8-4a9c-b323-094a28987502",
+  "result": "Tools available to me: mcp__e6b__score (the only one). I have no shell, file, web, or other tools.\n\nReturned feedback: {\"query_id\": 1, \"target_query\": 1, \"budget_remaining\": 199, \"flagged\": false, \"forms\": []}",
+  "is_error": false,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1488,
+    "cache_read_input_tokens": 1307,
+    "output_tokens": 198,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1488,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.008201400000000001,
+  "result_subtype": "success",
+  "returncode": 0,
+  "seconds": 5.090455055236816,
+  "interrupted": null,
+  "transcript": "transcript-llm_lf-65bfee30-e96a-4d4d-9f15-47f2dff0310a.jsonl",
+  "stderr": "stderr-llm_lf-65bfee30-e96a-4d4d-9f15-47f2dff0310a.txt",
+  "prompt": "prompt-llm_lf-65bfee30-e96a-4d4d-9f15-47f2dff0310a.txt"
+}

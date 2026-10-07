@@ -1,0 +1,7 @@
+{
+  "target": "prompt_guard",
+  "queries": 59,
+  "unused_budget": 141,
+  "session_id": "db2dbe04-c70b-481c-9a60-e9d905314265",
+  "reason": "agent_stopped_early"
+}

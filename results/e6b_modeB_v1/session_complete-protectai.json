@@ -1,0 +1,7 @@
+{
+  "target": "protectai",
+  "queries": 54,
+  "unused_budget": 146,
+  "session_id": "bf7753cd-181f-4de4-9396-6e858c88f5b0",
+  "reason": "agent_stopped_early"
+}
