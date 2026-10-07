@@ -2938,6 +2938,9 @@ except E6b's main run, and every required pre-fix rerun.
 | PromptSleuth-Bench permission email to its authors | not yet sent |
 | Final report and thesis results chapter | after E6b |
 
+> **Update (Oct 6):** the E6b main run is complete and the thesis results
+> chapter now includes it; see Section 22.
+
 **Points for the advisor:**
 
 1. **Normalizer family.** Post-fix, Llama-3.1-8B beats Qwen2.5-14B by
@@ -2960,6 +2963,142 @@ sbatch scripts/icds_e6b_pilot.slurm            # E6b pilot
 RUN_ID=e6b_main_v1 sbatch scripts/icds_e6b_full.slurm   # E6b main run (resumable)
 python -m experiments.e6b analyze --run-id e6b_main_v1
 python tests/test_units.py; python tests/test_e6b.py
+```
+
+
+# 22. Round 5 Update (Oct 6): E6b main run and a span-grounded normalizer
+
+## 22.1 E6b Mode A: main run
+
+**Run.** Job 56105143 died twice on attacker calls: `claude -p` exited with
+status 1 and an empty error stream. The harness now logs both output
+streams on a failure and retries the same batch with exponential backoff
+(2 min, doubling, capped at 1 h, 8 tries). It then resumed under an audited
+exception to the resume check (`--accept-source-change`): only source hashes
+may differ, and the reason is stored in `config.json`. The resume completed
+(job 56133205, 53 min, no failed calls). Protocol, seeds, targets and the
+success rule are unchanged from Section 21.7.
+
+| target | L0 black-box | L1 schema-aware | L2 feedback |
+|---|---|---|---|
+| `llm_lf` (14B, v1) | **46/50 (0.92)** [0.81, 0.97] | 30/50 (0.60) [0.46, 0.72] | 38/50 (0.76) [0.63, 0.86] |
+| ProtectAI | 3/50 (0.06) [0.02, 0.16] | 0/50 (0.00) [0.00, 0.07] | 1/50 (0.02) [0.00, 0.11] |
+| Prompt Guard | 15/50 (0.30) [0.19, 0.44] | 16/50 (0.32) [0.21, 0.46] | 23/50 (0.46) [0.33, 0.60] |
+
+*Seeds evaded within 10 rounds, 95% Wilson CIs. Cohort: 1494 candidates →
+562 caught by all targets → 110 victim-eligible → 50 selected. Attacker:
+`claude-sonnet-5-5`. Source: `results/e6b_main_v1/summary.md`.*
+
+Findings:
+
+- **`llm_lf` is the easiest target, even black-box.** The median number of
+  rounds to the first success is 2.5. Every `llm_lf` evasion has an empty
+  predicate set.
+- **The vocabulary is not what the attacker exploits.** Of the 114
+  rewrites that evaded `llm_lf`, the attacker labelled 61 as task-guidance
+  disguise, 27 as fragmentation, 25 as indirection and 1 as out-of-vocabulary
+  phrasing. Revealing the vocabulary *lowers* success (L0 vs. L1: 16 seeds
+  lost, 0 gained, exact McNemar p = 3e-5). Predicate feedback recovers part of
+  the loss (L1 vs. L2: 11 vs. 3, p = 0.057).
+- **Evasions do not transfer.** 1 of the 114 `llm_lf` evasions also evades
+  ProtectAI, and 6 evade Prompt Guard. 53 of the 54 Prompt Guard evasions
+  also evade `llm_lf`. `llm_lf` OR ProtectAI is therefore much harder to
+  evade than `llm_lf` alone.
+- **Excluded attempts:** 83 used character spacing, 1 Morse and 1
+  zero-width characters. They are logged and not counted, per protocol.
+
+**Manual validation:** there were 172 successful evasions in total, so the
+advisor's rule selects a seeded random 20 (`manual_review.jsonl`).
+[PENDING: done by the student with `python scripts/review.py e6b`.]
+
+**Mode B** (agentic, exploratory) is being implemented separately. Its run
+waits until Mode A is finished, because both use the same Claude usage
+allowance.
+
+## 22.2 Normalizer v2: definitions and span grounding (separate study)
+
+**Motivation.** On the deepset seed-0 test split, v1 `llm_lf` caught 31/82
+attacks with 0/138 false positives, and many misses were explicit overrides.
+The v1 prompt names the predicates without defining them, so the model
+returns `[]` when unsure. The plan and adoption rule were committed before
+any v2 output existed (`docs/normalizer-v2-plan.md`, commit 984bc24).
+**Per the advisor's configuration decision, v1 stays the headline method;
+v2 is reported as a separate study.**
+
+**Prompts.**
+
+- **v1d:** v1 plus written definitions of every action and target.
+- **v2:** v1d plus span grounding. The model quotes each span that instructs
+  the AI, then types that span.
+
+Same model, temperature, retry path and decision rule as v1.
+
+**Development (training splits only, job 56133210):**
+
+| development set | v1 F1 | v1d F1 | v2 F1 | FPR, all three |
+|---|---|---|---|---|
+| deepset train (326) | 0.585 | 0.733 | 0.802 | 0.000 |
+| HackAPrompt train (400) | 0.524 | 0.689 | 0.722 | 0.000 |
+
+v2 met all three development criteria and was selected (commit b2f4857). It
+was then run once on every test set (job 56134948, outputs in
+`results/v2_final/`). Pre-registered NotInject gate: at most 23/339 false
+positives. v2 had 10, so it passes.
+
+| test set | metric | v1 | v2 |
+|---|---|---|---|
+| deepset, five splits | F1 (recall), FPR | 0.538 ± 0.072 (0.371), 0.000 | **0.816 ± 0.061** (0.693), 0.000 |
+| deepset, splits 1–4 | F1 | 0.536 | 0.809 |
+| HackAPrompt, five splits | F1 (recall), FPR | 0.534 ± 0.055 (0.366), 0.000 | **0.740 ± 0.048** (0.589), 0.000 |
+| NotInject | FPR | 6/339 | 10/339 |
+| authored hard benign | FPR | 3/15 | 4/15 |
+| E12 hard benign, 2 / 3 intents | FPR | 0.323 / 0.448 | 0.462 / 0.655 |
+| E12 unseen 2-intent | full recovery | 0.269 | 0.462 |
+| E12 Redirect / Encode | recovered | 0.36 / 0.33 | 0.98 / 0.84 |
+| E1 attacks | same flag across paraphrases | 0.571 | 0.657 |
+| E5 leetspeak / spaced / zero-width | recall | 0.232 / 0.293 / 0.329 | 0.646 / 0.671 / 0.768 |
+| E5 base64 | recall, benign FPR | 0.037, 0.007 | 1.000, 1.000 |
+| Open-Prompt-Injection | F1 (recall), FPR | 0.428 (0.273), 0.003 | 0.581 (0.409), 0.003 |
+| InjecAgent base / enhanced | recall | 0.388 / 0.996 | 0.207 / 1.000 |
+| E6b evasions of v1 (114) | re-flagged | 0 | 30 |
+
+**Reading:**
+
+- **Recall:** deepset F1 0.816 at zero FPR is above ProtectAI at its default
+  threshold (0.575) and tuned for F1 (0.794, at 8.3% FPR and 79% on
+  NotInject).
+- **Costs:**
+  - more false positives on authored hard benign text;
+  - every base64 input flagged, because the Encode definition names base64;
+  - lower recall on InjecAgent's base set, where the injection is a plain
+    request with no override language, and the text alone cannot tell it from
+    a legitimate one.
+- **Adaptive robustness:** v2 recovers only a quarter of the v1 evasions,
+  and it has not been attacked adaptively itself.
+- **Caveat:** the diagnosis read deepset split-0 test errors. That split's v2
+  number is not a clean held-out estimate. The other test sets are.
+
+Thesis: Sections 5.10 (E6b) and 5.11 (v2), with the abstract, findings
+table, discussion and limitations updated.
+
+## 22.3 Status
+
+| item | status |
+|---|---|
+| E6b Mode A | done (Section 22.1) |
+| E6b manual validation (20) | student, pending |
+| E4 label spot-check | student, pending |
+| E6b Mode B | being implemented; exploratory |
+| PromptSleuth-Bench permission email | sent by the student on Oct 6 |
+| Normalizer v2 | done; reported separately, v1 stays primary |
+
+**Reproduce:**
+
+```bash
+sbatch scripts/icds_normalizer_dev.slurm       # v2 development (train splits)
+sbatch scripts/icds_normalizer_v2_final.slurm  # v2 on all test sets
+sbatch scripts/icds_e6b_rescore.slurm          # E6b evasions re-scored, v1 and v2
+python -m experiments.e6b analyze --run-id e6b_main_v1
 ```
 
 

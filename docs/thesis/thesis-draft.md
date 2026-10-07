@@ -812,8 +812,8 @@ the deepset seed-0 training split and 400 HackAPrompt training rows:
 | deepset train (326) | 0.585 | 0.733 | **0.802** | 0.000 |
 | HackAPrompt train (400) | 0.524 | 0.689 | **0.722** | 0.000 |
 
-Definitions alone recover about two thirds of the gain, and span grounding
-adds the rest. v2 was then run once on every test set, with no change to its
+Definitions alone recover most of the gain (68% on deepset, 83% on
+HackAPrompt), and span grounding adds the rest. v2 was then run once on every test set, with no change to its
 wording afterwards.
 
 | test set | metric | v1 | v2 |
@@ -842,8 +842,8 @@ What v2 changes:
   of 0.816 is above ProtectAI at its default threshold (0.575 ± 0.064) and
   above ProtectAI tuned for F1 (0.794). The tuned ProtectAI pays an 8%
   deepset FPR and 79% on NotInject for its score; v2 pays 0% and 2.9%. The
-  gain holds on splits 1–4, whose test sets were not read during the
-  diagnosis, and on Open-Prompt-Injection, which was not used at all.
+  gain holds on splits 1–4, whose test sets only partly overlap the one read
+  during the diagnosis, and on Open-Prompt-Injection, which was not used at all.
 - **Specificity costs something on the hardest benign text.** NotInject
   false positives rise from 6 to 10. On E12's authored hard-benign text,
   which is benign text built from the attack vocabulary, the FPR rises by
