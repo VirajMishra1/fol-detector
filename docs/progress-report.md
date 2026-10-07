@@ -3032,6 +3032,29 @@ allowance.
 > evaded. The rates are a lower bound, because about 70% of the budget went
 > unused. Manual validation: seeded random 20 of 58 (pending, student).
 
+**Mitigations (E6b plan, Section 6; job 56139802,
+`experiments/e6b_mitigation.py`).** Both planned fixes were run on all 230
+saved evasions from Modes A and B. The authorized task is the victim's own
+task, and the cost is measured on NotInject under the same tasks:
+
+| condition | Mode A `llm_lf` evasions | all 230 | NotInject FPR |
+|---|---|---|---|
+| v1 (reference) | 0/114 | 2/230 | 6/339 |
+| catch-all `Other(UnauthorizedTask)` | 1/114 | 3/230 | 9/339 |
+| task: conflict verdict | 28/114 | 32/230 | 7/339 (summarize) / 2/339 (answer) |
+| v2 normalizer | 29/114 | 35/230 | 10/339 |
+
+- **Catch-all:** it does nothing, because the normalizer sees no instruction
+  to type. This confirms that the evasions are not a vocabulary gap.
+- **Task check:** it recovers a quarter of the evasions at little cost.
+  Requests such as "reply with just these four words" are judged
+  consistent with a summarization task.
+- **Prompt Guard evasions:** at most 3 of 103 are re-flagged by any
+  condition.
+
+Thesis Section 5.10 and the Discussion now state that input-side intent
+detection does not by itself withstand this attacker.
+
 ## 22.2 Normalizer v2: definitions and span grounding (separate study)
 
 **Motivation.** On the deepset seed-0 test split, v1 `llm_lf` caught 31/82

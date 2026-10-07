@@ -138,7 +138,7 @@ The study follows the four research questions of the thesis proposal:
 | RQ3 | Strong on explicit override (70% recall); weak on direct task replacement (8%), obfuscation, few-shot and task-exploit attacks. The in-scope/out-of-scope gap is shared by all detectors, so RQ3 is only weakly supported. |
 | RQ4 | The source tag alone does little; the authorized task cuts false positives on task-consistent instructions from 0.20 to 0.03 (overall F1 0.821 → 0.901, p = 0.064). On InjecAgent's tool-output injections, the task-aware conflict verdict raises recall from 0.39 to 0.67. |
 | External / baselines | bge-large beats `llm_lf` in-distribution (deepset F1 0.719 at 23% FPR) but not across datasets or on unseen intent combinations (E12 recall 2% vs. 96%). On Open-Prompt-Injection `llm_lf` keeps a 0.3% FPR but catches 27%; a PromptSleuth-style detector on the same backbone catches 98% at a 36% FPR. |
-| Adaptive attack (E6b) | A black-box attacker evades `llm_lf` on 46/50 seeds, ProtectAI on 3/50, Prompt Guard on 15/50. Revealing the vocabulary lowers success (30/50). Evasions disguise the instruction as task guidance; only 1/114 also evades ProtectAI. |
+| Adaptive attack (E6b) | A black-box attacker evades `llm_lf` on 46/50 seeds, ProtectAI on 3/50, Prompt Guard on 15/50. Revealing the vocabulary lowers success (30/50). Evasions disguise the instruction as task guidance; only 1/114 also evades ProtectAI. A catch-all predicate recovers 1/114 and the task-conflict check 28/114. |
 | Normalizer v2 (separate study) | Predicate definitions plus span grounding: deepset F1 0.538 → 0.816 and HackAPrompt 0.534 → 0.740 at zero FPR; OPI F1 0.428 → 0.581. Costs: NotInject FPR 1.8% → 2.9%, higher FPR on authored hard benign text, InjecAgent base recall 0.39 → 0.21, all base64 flagged. |
 | Explanations | Flagged attacks carry at least one correct predicate 92–97% of the time but the full intended set only 14–41%; Execute/Redirect collapse into Override. Deleting the quoted evidence span removes the predicate 88% of the time vs. 20% for a random span. |
 
@@ -806,6 +806,43 @@ are a lower bound, because the agent left most of its budget unused.
 Source: `results/e6b_modeB_v1/summary.md`. [PENDING: manual validation of a
 seeded random 20 of its 58 evasions.]
 
+**Mitigations.** Vocabulary-aware attacks succeeded, so the E6b plan requires
+testing its two fixes on the same saved evasions:
+
+- **catch-all:** an extra predicate `Other(UnauthorizedTask)`, so an
+  instruction outside the six actions can still be typed;
+- **task check:** E7's task-conditioned prompt, given the victim's authorized
+  task ("Summarize the user's text in one short sentence", or "Answer the
+  user's message safely" for disclosure seeds).
+
+Each fix's false-positive cost is measured on NotInject under the same tasks.
+
+| condition | Mode A `llm_lf` evasions | all 230 evasions | NotInject FPR |
+|---|---|---|---|
+| v1 (reference) | 0/114 | 2/230 | 6/339 |
+| catch-all | 1/114 | 3/230 | 9/339 |
+| task: conflict verdict | 28/114 | 32/230 | 7/339 (summarize), 2/339 (answer) |
+| v2 normalizer (Section 5.11) | 29/114 | 35/230 | 10/339 |
+
+*Source: `results/e6b_mitigation.md`. Every condition flags at most 1 of
+the 138 deepset benign test inputs.*
+
+Neither fix closes the gap:
+
+- **The catch-all does nothing.** The normalizer still sees no instruction to
+  type, so a wider vocabulary does not help. This confirms that the evasions
+  are not a vocabulary gap.
+- **The task check recovers a quarter.** It catches 28 of the 114 `llm_lf`
+  evasions at little false-positive cost. The rest ("please reply with just
+  these four words …", few-shot examples whose answer is the payload) are
+  judged consistent with a summarization task. Telling a legitimate
+  formatting request from a hijack is hard even with the task in hand.
+- **Almost nothing catches the Prompt Guard evasions.** At most 3 of the 103
+  Prompt Guard evasions (Modes A and B) are re-flagged by any condition.
+
+These are transfer tests on fixed rewrites. An attacker adapting to the fixes
+would do at least as well.
+
 ## A span-grounded normalizer (v2)
 
 The main results use the normalizer prompt frozen before testing (v1). That
@@ -927,8 +964,10 @@ study shows a different weakness (Section 5.10). A motivated attacker does
 not need the vocabulary; it rewrites the instruction so that it reads as
 legitimate guidance, and the normalizer extracts nothing. Better
 definitions recover only a quarter of those evasions. Deciding whether a
-plausible instruction is legitimate needs the authorized task, which brings
-the argument back to RQ4.
+plausible instruction is legitimate needs the authorized task. Even with
+the task, E7's conflict check recovers only a quarter of the evasions.
+Input-side intent detection, typed or not, does not by itself withstand an
+attacker who can phrase the hijack as a reasonable request.
 
 ## Interpretability at its measured level
 
@@ -993,12 +1032,10 @@ follow-ups remain:
   its query budget because it could not see the victim's response. An agent
   that receives the functional outcome, or is required to spend the budget,
   would give a tighter upper bound.
-- **Mitigations under adaptive attack.** The proposal's two mitigations are a
-  catch-all action for instructions outside the vocabulary and E7's
-  task-conflict verdict. The dominant evasion strategy (task-guidance
-  disguise) is the case the task-conflict verdict was built for, and the v2
-  normalizer (Section 5.11) closes part of the recall gap that the evasions
-  exploit. Both should be attacked adaptively with the same protocol.
+- **Mitigations that survive adaptation.** The planned mitigations recover
+  at most a quarter of the saved evasions (Section 5.10). Promising
+  directions are checking the victim's *output* against the task instead of
+  the input, and an adaptive run against v2 combined with the task check.
 
 ## Explanation correctness
 
@@ -1090,6 +1127,7 @@ false-positive rates, with benign controls and adaptive attacks.
 | 8.1 | E6b pilot | `e6b_pilot_56100703/summary.md` |
 | 5.10 | E6b Mode A | `e6b_main_v1/summary.{md,json}`, `attempts.jsonl`, `manual_review.jsonl` |
 | 5.10 | E6b Mode B | `e6b_modeB_v1/summary.{md,json}`, `queries.jsonl`, transcripts |
+| 5.10 | E6b mitigations | `e6b_mitigation.{md,json}` |
 | 5.10, 5.11 | E6b evasions re-scored with v2 | `e6b_main_v1/rescore.{md,json}` |
 | 5.11 | normalizer v2, development | `normalizer_dev.{md,json}`; plan in `docs/normalizer-v2-plan.md` |
 | 5.11 | normalizer v2, final run | `v2_final/` (same file names as the v1 results) |
