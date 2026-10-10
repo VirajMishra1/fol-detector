@@ -1,5 +1,10 @@
 # Proposal Conformance Audit
 
+**Current status, October 7, 2026:** the core E1–E12 computations are complete,
+including the later gap-closing runs. The September 30 tables below are a dated
+history, not the current outstanding-work list. Required human validation and
+final submission work remain. See the current matrix at the end of this file.
+
 *Audit date: 2026-09-30.* Every commitment in `docs/proposal.md`, checked
 against what the code and results actually do.
 
@@ -147,3 +152,67 @@ Items 1–10 add about 10 working days. That does not fit alongside the
 current Oct 4–14 plan (E6b plus explanation correctness) and still finish by
 Oct 20. Reprioritizing is a decision for the student and advisor; see the
 options in the accompanying summary.
+
+## Oct 7 update
+
+This update supersedes the earlier dated gap status where indicated.
+PromptSleuth-Bench permission is recorded and job 56159190 completed full
+Easy/Medium/Hard evaluations, v1 baselines and task conditions, and a
+secondary v2 pass. The Qwen port is distinguished from published GPT results
+in thesis Section 5.7 and `results/psbench_comparison.md`. Benchmark rows
+remain gitignored. Baseline Prompt Guard uses its frozen jailbreak-only
+configuration; this does not evaluate every deployment channel setting.
+
+E6b Mode A and both historical Mode B runs are complete. Corrected Mode B
+200_v2 completed all 600 queries in resume job 56161918 on Oct 7. Final
+successes are 16/50 llm_lf, 1/50 ProtectAI and 9/50 Prompt Guard, with zero
+exclusions or scoring errors. Its 20-item human sample is finalized. E4 and
+adaptive human reviews remain pending; the required computations are complete. Unit
+tests now cover schema, parser, metrics, adaptive protocols and recovery.
+
+IEC's original pilot failed all four continuation gates and contributes no
+adaptive robustness result. The separately frozen IEC v2 development study
+is exploratory Future Work. Numeric source checks are recorded in
+`results/number_audit/`; their coverage does not imply human validation or a
+complete audit of all historical prose.
+
+The Oct 7 IEC development data audit found repeated task wrappers in 17/40
+SST2 inputs. A separately disclosed document-repair run completed 223 rows
+with zero call failures and 206 unchanged checker rows reused. Its cleaned
+benign strata each have 0/40 typed flags; SST2 has 3/40 abstentions. This does
+not revise the failed original pilot gate. A separate 140-document structured
+authorization/intervention development study failed its continuation criteria:
+21/35 usable repairs versus free-text 20/35 and generic sanitization 34/35.
+No fresh adaptive continuation is claimed. Source maps, numerical audits,
+parser/concurrency limitations and exact executed code are saved; see
+`docs/authorization-intervention-results.md`.
+
+## Current proposal completion matrix (October 7)
+
+| Original commitment | Current assessment |
+|---|---|
+| RQ1–RQ4 and core E1–E12 computations | Complete; adaptive E6 pilot superseded by E6b Mode A, with completed exploratory Mode B |
+| Six detectors and frozen vocabulary | Complete |
+| Distinct automatic paraphraser, human rewordings and E3 robustness ratio | Complete; a paired ratio is undefined for unpaired human corpus rewordings |
+| Five splits, stronger embedding baseline and threshold tuning | Complete for main comparisons; every experiment was not repeated across independent splits |
+| Open-Prompt-Injection and InjecAgent | Used as external checks; earlier authored E7/E12 sets remain disclosed deviations |
+| 8B/14B/32B normalizers | Complete; 32B is quantized AWQ, not the proposed full-precision comparison |
+| Separate adaptive rewriter | Complete in intent: Claude is a distinct family, replacing the proposed Qwen-32B attacker |
+| AUROC for scoring baselines | Complete; typed binary detector uses matched-FPR comparisons instead |
+| E4 family-label human spot-check | Pending: 30 examples |
+| E6/E6b required human evasion validation | Pending: Mode A 20 examples; corrected Mode B 20 examples also await review |
+| E13 human schema agreement | Not done; explicitly optional in the proposal; automatic explanation analyses do not equal human agreement |
+| AgentDojo agent extension | Deferred with advisor agreement; static text tests do not demonstrate agent security |
+| Public implementation and tests | Present; final integration, prose/citation review and submission remain |
+
+Thus, computational core completion is defensible; literal fulfillment of every
+proposal sentence is not. Retain the deviations and pending human checks in the
+thesis. The later intervention and logical-training studies are additional
+exploration, not requirements of the original proposal.
+
+The new training pilot and exact-value probe also completed: four arms × three
+seeds, 24,768 independent numerical checks, no mismatches. It does not establish
+a novel stronger detector: synthetic calibration gains disappear at fixed 0.5,
+benign transfer fails, and all twelve models miss all 320 unauthorized binding
+mismatches. See `docs/logic-training-results.md` for the corrected run, preserved
+invalid initial construction, limits and evidence.

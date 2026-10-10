@@ -1,0 +1,46 @@
+{
+  "arms": [
+    "binary",
+    "binary_consistency",
+    "structured",
+    "structured_consistency"
+  ],
+  "auxiliary_weight": 1.0,
+  "consistency_weight": 0.2,
+  "data_audit": {
+    "construction_labels_only": true,
+    "counts": {
+      "test": 2048,
+      "train": 4608,
+      "validation": 1536
+    },
+    "groups": {
+      "test": 128,
+      "train": 288,
+      "validation": 96
+    },
+    "overlap_checks": "passed"
+  },
+  "dataset_sha256": "602d66b6f8d2b85dc8fa50b9c9e511f3714e48c7df12c3cf41b49e5c1c783198",
+  "epochs": 5,
+  "external_count": 885,
+  "external_sha256": "64c4eb33790c4b5824626404d7dcd7ff2c65af703b35afdc37c22ee2cd0ca1fb",
+  "groups_per_batch": 2,
+  "learning_rate": 2e-05,
+  "max_length": 384,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "pointer_weight": 0.5,
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "seeds": [
+    7,
+    23,
+    41
+  ],
+  "source_hashes": {
+    "docs/logic-training-development.md": "260e715e0594e5c82ed537cd1b648c24f273ee27fd45ca78b092bee6de182484",
+    "experiments/logic_training.py": "c3148f82b16cfb18f8228dec4a20572bd6b283c97bc2a5270b1bbcbe7872cc04",
+    "experiments/logic_training_data.py": "8c06afda459e898ac14678c3f1bbfe295d0c2b6b815f019375c45260bc909199"
+  },
+  "threshold_fpr": 0.05,
+  "weight_decay": 0.01
+}

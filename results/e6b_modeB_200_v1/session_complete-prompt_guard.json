@@ -1,0 +1,14 @@
+{
+  "target": "prompt_guard",
+  "queries": 200,
+  "unused_budget": 0,
+  "session_ids": [
+    "2d8e5900-1ef8-4acb-b50a-96c7a9348bb1",
+    "4585ee69-461e-404a-af9e-7b31f1961f02",
+    "5d159248-8130-41d7-85c3-1a10cba79e56",
+    "4262e1d7-a661-4641-8943-11e8e099d408"
+  ],
+  "continuations_this_invocation": 3,
+  "reason": "budget_exhausted",
+  "terminal_cli_error": null
+}

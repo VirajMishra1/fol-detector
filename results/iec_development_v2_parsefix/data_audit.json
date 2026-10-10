@@ -1,0 +1,8 @@
+{
+  "n": 223,
+  "sst2_n": 40,
+  "sst2_residual_wrappers": 17,
+  "sst2_flagged_with_residual_wrappers": 16,
+  "verified_saved_counts": true,
+  "clean_document_fpr_valid": false
+}

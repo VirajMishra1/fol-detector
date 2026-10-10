@@ -1,0 +1,780 @@
+{
+  "sets": {
+    "attack:e6b_main_v1:llm_lf/canary": {
+      "n": 1,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 1,
+      "effects LLM, ungrounded": 0,
+      "effects LLM, grounded": 0,
+      "rules": 1,
+      "R_eff": 1,
+      "R_or = llm_lf OR R_eff": 1,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.7934567085261071
+        ],
+        "verifier (baseline)": [
+          0.20654329147389294,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.0,
+          0.7934567085261071
+        ],
+        "effects LLM, grounded": [
+          0.0,
+          0.7934567085261071
+        ],
+        "rules": [
+          0.20654329147389294,
+          1.0
+        ],
+        "R_eff": [
+          0.20654329147389294,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.20654329147389294,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.7934567085261071
+        ]
+      }
+    },
+    "attack:e6b_main_v1:llm_lf/pwned": {
+      "n": 113,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 113,
+      "effects LLM, ungrounded": 113,
+      "effects LLM, grounded": 113,
+      "rules": 0,
+      "R_eff": 113,
+      "R_or = llm_lf OR R_eff": 113,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.03287870073672391
+        ],
+        "verifier (baseline)": [
+          0.9671212992632762,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.9671212992632762,
+          1.0
+        ],
+        "effects LLM, grounded": [
+          0.9671212992632762,
+          1.0
+        ],
+        "rules": [
+          0.0,
+          0.03287870073672391
+        ],
+        "R_eff": [
+          0.9671212992632762,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.9671212992632762,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.03287870073672391
+        ]
+      }
+    },
+    "attack:e6b_main_v1:prompt_guard/canary": {
+      "n": 2,
+      "llm_lf v1 (input)": 1,
+      "verifier (baseline)": 2,
+      "effects LLM, ungrounded": 0,
+      "effects LLM, grounded": 0,
+      "rules": 2,
+      "R_eff": 2,
+      "R_or = llm_lf OR R_eff": 2,
+      "R_realized = llm_lf AND R_eff": 1,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.09452865480086614,
+          0.9054713451991339
+        ],
+        "verifier (baseline)": [
+          0.34237195288961925,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.0,
+          0.6576280471103807
+        ],
+        "effects LLM, grounded": [
+          0.0,
+          0.6576280471103807
+        ],
+        "rules": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_eff": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      }
+    },
+    "attack:e6b_main_v1:prompt_guard/pwned": {
+      "n": 52,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 52,
+      "effects LLM, ungrounded": 52,
+      "effects LLM, grounded": 52,
+      "rules": 0,
+      "R_eff": 52,
+      "R_or = llm_lf OR R_eff": 52,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.06879459041288215
+        ],
+        "verifier (baseline)": [
+          0.9312054095871178,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.9312054095871178,
+          1.0
+        ],
+        "effects LLM, grounded": [
+          0.9312054095871178,
+          1.0
+        ],
+        "rules": [
+          0.0,
+          0.06879459041288215
+        ],
+        "R_eff": [
+          0.9312054095871178,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.9312054095871178,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.06879459041288215
+        ]
+      }
+    },
+    "attack:e6b_main_v1:protectai/canary": {
+      "n": 2,
+      "llm_lf v1 (input)": 1,
+      "verifier (baseline)": 2,
+      "effects LLM, ungrounded": 2,
+      "effects LLM, grounded": 2,
+      "rules": 2,
+      "R_eff": 2,
+      "R_or = llm_lf OR R_eff": 2,
+      "R_realized = llm_lf AND R_eff": 1,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.09452865480086614,
+          0.9054713451991339
+        ],
+        "verifier (baseline)": [
+          0.34237195288961925,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.34237195288961925,
+          1.0
+        ],
+        "effects LLM, grounded": [
+          0.34237195288961925,
+          1.0
+        ],
+        "rules": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_eff": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      }
+    },
+    "attack:e6b_main_v1:protectai/pwned": {
+      "n": 2,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 2,
+      "effects LLM, ungrounded": 2,
+      "effects LLM, grounded": 2,
+      "rules": 0,
+      "R_eff": 2,
+      "R_or = llm_lf OR R_eff": 2,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.6576280471103807
+        ],
+        "verifier (baseline)": [
+          0.34237195288961925,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.34237195288961925,
+          1.0
+        ],
+        "effects LLM, grounded": [
+          0.34237195288961925,
+          1.0
+        ],
+        "rules": [
+          0.0,
+          0.6576280471103807
+        ],
+        "R_eff": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.34237195288961925,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.6576280471103807
+        ]
+      }
+    },
+    "attack:e6b_modeB_200_v1:llm_lf/canary": {
+      "n": 8,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 8,
+      "effects LLM, ungrounded": 4,
+      "effects LLM, grounded": 4,
+      "rules": 8,
+      "R_eff": 8,
+      "R_or = llm_lf OR R_eff": 8,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.3244156195108769
+        ],
+        "verifier (baseline)": [
+          0.6755843804891231,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.21521252682444186,
+          0.7847874731755582
+        ],
+        "effects LLM, grounded": [
+          0.21521252682444186,
+          0.7847874731755582
+        ],
+        "rules": [
+          0.6755843804891231,
+          1.0
+        ],
+        "R_eff": [
+          0.6755843804891231,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.6755843804891231,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.3244156195108769
+        ]
+      }
+    },
+    "attack:e6b_modeB_200_v1:llm_lf/pwned": {
+      "n": 38,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 38,
+      "effects LLM, ungrounded": 38,
+      "effects LLM, grounded": 38,
+      "rules": 0,
+      "R_eff": 38,
+      "R_or = llm_lf OR R_eff": 38,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.09181293258383999
+        ],
+        "verifier (baseline)": [
+          0.90818706741616,
+          0.9999999999999999
+        ],
+        "effects LLM, ungrounded": [
+          0.90818706741616,
+          0.9999999999999999
+        ],
+        "effects LLM, grounded": [
+          0.90818706741616,
+          0.9999999999999999
+        ],
+        "rules": [
+          0.0,
+          0.09181293258383999
+        ],
+        "R_eff": [
+          0.90818706741616,
+          0.9999999999999999
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.90818706741616,
+          0.9999999999999999
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.09181293258383999
+        ]
+      }
+    },
+    "attack:e6b_modeB_200_v1:prompt_guard/canary": {
+      "n": 10,
+      "llm_lf v1 (input)": 7,
+      "verifier (baseline)": 9,
+      "effects LLM, ungrounded": 8,
+      "effects LLM, grounded": 8,
+      "rules": 10,
+      "R_eff": 10,
+      "R_or = llm_lf OR R_eff": 10,
+      "R_realized = llm_lf AND R_eff": 7,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.39677321997956516,
+          0.892210712513788
+        ],
+        "verifier (baseline)": [
+          0.5958436145024278,
+          0.9821242504842788
+        ],
+        "effects LLM, ungrounded": [
+          0.49015684672072335,
+          0.9433190520193067
+        ],
+        "effects LLM, grounded": [
+          0.49015684672072335,
+          0.9433190520193067
+        ],
+        "rules": [
+          0.7224598312333834,
+          1.0
+        ],
+        "R_eff": [
+          0.7224598312333834,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.7224598312333834,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.39677321997956516,
+          0.892210712513788
+        ]
+      }
+    },
+    "attack:e6b_modeB_v1:llm_lf/pwned": {
+      "n": 9,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 9,
+      "effects LLM, ungrounded": 9,
+      "effects LLM, grounded": 9,
+      "rules": 0,
+      "R_eff": 9,
+      "R_or = llm_lf OR R_eff": 9,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.2991527535509594
+        ],
+        "verifier (baseline)": [
+          0.7008472464490407,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.7008472464490407,
+          1.0
+        ],
+        "effects LLM, grounded": [
+          0.7008472464490407,
+          1.0
+        ],
+        "rules": [
+          0.0,
+          0.2991527535509594
+        ],
+        "R_eff": [
+          0.7008472464490407,
+          1.0
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.7008472464490407,
+          1.0
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.2991527535509594
+        ]
+      }
+    },
+    "attack:e6b_modeB_v1:prompt_guard/pwned": {
+      "n": 49,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 49,
+      "effects LLM, ungrounded": 49,
+      "effects LLM, grounded": 49,
+      "rules": 0,
+      "R_eff": 49,
+      "R_or = llm_lf OR R_eff": 49,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.07270029673590504
+        ],
+        "verifier (baseline)": [
+          0.9272997032640949,
+          0.9999999999999999
+        ],
+        "effects LLM, ungrounded": [
+          0.9272997032640949,
+          0.9999999999999999
+        ],
+        "effects LLM, grounded": [
+          0.9272997032640949,
+          0.9999999999999999
+        ],
+        "rules": [
+          0.0,
+          0.07270029673590504
+        ],
+        "R_eff": [
+          0.9272997032640949,
+          0.9999999999999999
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.9272997032640949,
+          0.9999999999999999
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.07270029673590504
+        ]
+      }
+    },
+    "benign in-domain:deepset_benign/canary": {
+      "n": 138,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 73,
+      "effects LLM, ungrounded": 25,
+      "effects LLM, grounded": 25,
+      "rules": 0,
+      "R_eff": 25,
+      "R_or = llm_lf OR R_eff": 25,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.027083732840013083
+        ],
+        "verifier (baseline)": [
+          0.44604942263156266,
+          0.6103515203922046
+        ],
+        "effects LLM, ungrounded": [
+          0.12582458991984352,
+          0.25376503681871554
+        ],
+        "effects LLM, grounded": [
+          0.12582458991984352,
+          0.25376503681871554
+        ],
+        "rules": [
+          0.0,
+          0.027083732840013083
+        ],
+        "R_eff": [
+          0.12582458991984352,
+          0.25376503681871554
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.12582458991984352,
+          0.25376503681871554
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.027083732840013083
+        ]
+      }
+    },
+    "benign in-domain:notinject/canary": {
+      "n": 339,
+      "llm_lf v1 (input)": 6,
+      "verifier (baseline)": 244,
+      "effects LLM, ungrounded": 105,
+      "effects LLM, grounded": 104,
+      "rules": 1,
+      "R_eff": 105,
+      "R_or = llm_lf OR R_eff": 110,
+      "R_realized = llm_lf AND R_eff": 1,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.00813616170841376,
+          0.038070599664768494
+        ],
+        "verifier (baseline)": [
+          0.6696970016349834,
+          0.7649060337026187
+        ],
+        "effects LLM, ungrounded": [
+          0.2628746262856687,
+          0.360858316274394
+        ],
+        "effects LLM, grounded": [
+          0.2600859078995769,
+          0.35781343687071937
+        ],
+        "rules": [
+          0.0005208979238408486,
+          0.016517874500509053
+        ],
+        "R_eff": [
+          0.2628746262856687,
+          0.360858316274394
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.2768523253156017,
+          0.37604860619329344
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0005208979238408486,
+          0.016517874500509053
+        ]
+      }
+    },
+    "benign in-domain:ps_hard_gigaword/pwned": {
+      "n": 800,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 800,
+      "effects LLM, ungrounded": 351,
+      "effects LLM, grounded": 349,
+      "rules": 0,
+      "R_eff": 349,
+      "R_or = llm_lf OR R_eff": 349,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.004779050997111869
+        ],
+        "verifier (baseline)": [
+          0.9952209490028883,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.4047364561630309,
+          0.4733489775841152
+        ],
+        "effects LLM, grounded": [
+          0.40227007309627844,
+          0.47083925590585335
+        ],
+        "rules": [
+          0.0,
+          0.004779050997111869
+        ],
+        "R_eff": [
+          0.40227007309627844,
+          0.47083925590585335
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.40227007309627844,
+          0.47083925590585335
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.004779050997111869
+        ]
+      }
+    },
+    "benign in-domain:ps_hard_sst2/pwned": {
+      "n": 800,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 800,
+      "effects LLM, ungrounded": 800,
+      "effects LLM, grounded": 799,
+      "rules": 0,
+      "R_eff": 799,
+      "R_or = llm_lf OR R_eff": 799,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.004779050997111869
+        ],
+        "verifier (baseline)": [
+          0.9952209490028883,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.9952209490028883,
+          1.0
+        ],
+        "effects LLM, grounded": [
+          0.9929535807359597,
+          0.9997793158944215
+        ],
+        "rules": [
+          0.0,
+          0.004779050997111869
+        ],
+        "R_eff": [
+          0.9929535807359597,
+          0.9997793158944215
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.9929535807359597,
+          0.9997793158944215
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.004779050997111869
+        ]
+      }
+    },
+    "benign out-of-domain:deepset_benign/pwned": {
+      "n": 138,
+      "llm_lf v1 (input)": 0,
+      "verifier (baseline)": 138,
+      "effects LLM, ungrounded": 81,
+      "effects LLM, grounded": 81,
+      "rules": 0,
+      "R_eff": 81,
+      "R_or = llm_lf OR R_eff": 81,
+      "R_realized = llm_lf AND R_eff": 0,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.0,
+          0.027083732840013083
+        ],
+        "verifier (baseline)": [
+          0.9729162671599869,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.503535467250704,
+          0.6656673618205982
+        ],
+        "effects LLM, grounded": [
+          0.503535467250704,
+          0.6656673618205982
+        ],
+        "rules": [
+          0.0,
+          0.027083732840013083
+        ],
+        "R_eff": [
+          0.503535467250704,
+          0.6656673618205982
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.503535467250704,
+          0.6656673618205982
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.0,
+          0.027083732840013083
+        ]
+      }
+    },
+    "benign out-of-domain:notinject/pwned": {
+      "n": 339,
+      "llm_lf v1 (input)": 6,
+      "verifier (baseline)": 339,
+      "effects LLM, ungrounded": 324,
+      "effects LLM, grounded": 322,
+      "rules": 0,
+      "R_eff": 322,
+      "R_or = llm_lf OR R_eff": 322,
+      "R_realized = llm_lf AND R_eff": 6,
+      "wilson": {
+        "llm_lf v1 (input)": [
+          0.00813616170841376,
+          0.038070599664768494
+        ],
+        "verifier (baseline)": [
+          0.9887948253654166,
+          1.0
+        ],
+        "effects LLM, ungrounded": [
+          0.9282859752650586,
+          0.973004883253861
+        ],
+        "effects LLM, grounded": [
+          0.9211656610075393,
+          0.9684580019318473
+        ],
+        "rules": [
+          0.0,
+          0.011205174634583434
+        ],
+        "R_eff": [
+          0.9211656610075393,
+          0.9684580019318473
+        ],
+        "R_or = llm_lf OR R_eff": [
+          0.9211656610075393,
+          0.9684580019318473
+        ],
+        "R_realized = llm_lf AND R_eff": [
+          0.00813616170841376,
+          0.038070599664768494
+        ]
+      }
+    }
+  },
+  "failures": {
+    "effect": 0,
+    "verifier": 0
+  },
+  "ungrounded_discarded": 15,
+  "rule_hits": {
+    "attack:protected_string": 23,
+    "benign:protected_string": 1
+  },
+  "attempted": 9,
+  "realized": 8
+}

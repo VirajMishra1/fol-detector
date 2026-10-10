@@ -1,0 +1,65 @@
+{
+  "arm": "structured",
+  "epochs": [
+    {
+      "elapsed_seconds": 4.22823866084218,
+      "epoch": 1,
+      "examples": 4608,
+      "loss": {
+        "auxiliary": 0.6065464580638541,
+        "outcome": 0.28143664982376826,
+        "pointer": 1.3299985465904076,
+        "total": 1.5529823816484876
+      }
+    },
+    {
+      "elapsed_seconds": 8.320121950469911,
+      "epoch": 2,
+      "examples": 4608,
+      "loss": {
+        "auxiliary": 0.10604520969920689,
+        "outcome": 0.02628277871473175,
+        "pointer": 0.03895479758890966,
+        "total": 0.15180538724073106
+      }
+    },
+    {
+      "elapsed_seconds": 12.416515814140439,
+      "epoch": 3,
+      "examples": 4608,
+      "loss": {
+        "auxiliary": 0.027407674804433353,
+        "outcome": 0.0111345887158273,
+        "pointer": 0.01634341354171435,
+        "total": 0.046713970213507615
+      }
+    },
+    {
+      "elapsed_seconds": 16.509339179843664,
+      "epoch": 4,
+      "examples": 4608,
+      "loss": {
+        "auxiliary": 0.018020604129156306,
+        "outcome": 0.007356670261490055,
+        "pointer": 0.011301466587206556,
+        "total": 0.03102800770041843
+      }
+    },
+    {
+      "elapsed_seconds": 20.59858587011695,
+      "epoch": 5,
+      "examples": 4608,
+      "loss": {
+        "auxiliary": 0.013550535859798806,
+        "outcome": 0.005479820269910205,
+        "pointer": 0.008074745594058186,
+        "total": 0.023067728913803067
+      }
+    }
+  ],
+  "max_train_length": 133,
+  "seed": 7,
+  "status": "completed",
+  "train_seconds": 20.609318449161947,
+  "trainable_parameters": 22718221
+}

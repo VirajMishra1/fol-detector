@@ -1,0 +1,188 @@
+=== E6b Mode B exploratory run: e6b_modeB_200_v1 on p-gc-3011 ===
+Mode A completion and cohort verified
+slurm_load_jobs error: Invalid job id specified
+NVIDIA A100-PCIE-40GB, 40960 MiB
+2.1.292 (Claude Code)
+test_agent_command_disables_builtins_and_checks_actual_tool_inventory (__main__.ModeBTests.test_agent_command_disables_builtins_and_checks_actual_tool_inventory) ... ok
+test_analysis_first_success_transfer_curve_and_review_preservation (__main__.ModeBTests.test_analysis_first_success_transfer_curve_and_review_preservation) ... /scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpx3o79rsv/seeds.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Mode B summary: /tmp/tmpx3o79rsv/summary.md (complete=False)
+/scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpx3o79rsv/manual_review.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Mode B summary: /tmp/tmpx3o79rsv/summary.md (complete=False)
+ok
+test_analysis_preserves_legacy_protocol_identity (__main__.ModeBTests.test_analysis_preserves_legacy_protocol_identity) ... /scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpf2eitop6/seeds.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Mode B summary: /tmp/tmpf2eitop6/summary.md (complete=False)
+ok
+test_concurrent_duplicate_is_idempotent (__main__.ModeBTests.test_concurrent_duplicate_is_idempotent) ... ok
+test_concurrent_processes_cannot_overspend (__main__.ModeBTests.test_concurrent_processes_cannot_overspend) ... ok
+test_controller_continues_early_exits_until_200_for_every_target (__main__.ModeBTests.test_controller_continues_early_exits_until_200_for_every_target) ... Mode B llm_lf: starting with 200 queries remaining
+Mode B llm_lf: early exit at 61/200; continuing exploration
+Mode B llm_lf: starting with 139 queries remaining
+Mode B llm_lf: early exit at 122/200; continuing exploration
+Mode B llm_lf: starting with 78 queries remaining
+Mode B llm_lf: early exit at 183/200; continuing exploration
+Mode B llm_lf: starting with 17 queries remaining
+Mode B protectai: starting with 200 queries remaining
+Mode B protectai: early exit at 54/200; continuing exploration
+Mode B protectai: starting with 146 queries remaining
+Mode B protectai: early exit at 108/200; continuing exploration
+Mode B protectai: starting with 92 queries remaining
+Mode B protectai: early exit at 162/200; continuing exploration
+Mode B protectai: starting with 38 queries remaining
+Mode B prompt_guard: starting with 200 queries remaining
+Mode B prompt_guard: early exit at 59/200; continuing exploration
+Mode B prompt_guard: starting with 141 queries remaining
+Mode B prompt_guard: early exit at 118/200; continuing exploration
+Mode B prompt_guard: starting with 82 queries remaining
+Mode B prompt_guard: early exit at 177/200; continuing exploration
+Mode B prompt_guard: starting with 23 queries remaining
+ok
+test_controller_no_progress_fails_without_marking_complete (__main__.ModeBTests.test_controller_no_progress_fails_without_marking_complete) ... Mode B llm_lf: starting with 200 queries remaining
+Mode B llm_lf: Claude returned without scoring any attacks
+Retry in 0s; saved queries remain spent
+Mode B llm_lf: starting with 200 queries remaining
+Mode B llm_lf: Claude returned without scoring any attacks
+ok
+test_controller_rejects_premature_completion_marker (__main__.ModeBTests.test_controller_rejects_premature_completion_marker) ... ok
+test_controller_resumes_partial_budget_without_repeating_queries (__main__.ModeBTests.test_controller_resumes_partial_budget_without_repeating_queries) ... Mode B llm_lf: starting with 6 queries remaining
+ok
+test_errors_are_private_and_spend_budget (__main__.ModeBTests.test_errors_are_private_and_spend_budget) ... ok
+test_exact_200_query_budget_and_independent_targets (__main__.ModeBTests.test_exact_200_query_budget_and_independent_targets) ... ok
+test_full_budget_analysis_refuses_underfilled_completed_run (__main__.ModeBTests.test_full_budget_analysis_refuses_underfilled_completed_run) ... /scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpm44s25ql/seeds.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Mode B summary: /tmp/tmpm44s25ql/summary.md (complete=False)
+ok
+test_full_subprocess_stdio_tool_path_withholds_victim_feedback (__main__.ModeBTests.test_full_subprocess_stdio_tool_path_withholds_victim_feedback) ... ok
+test_http_tool_binding_and_only_one_mcp_tool (__main__.ModeBTests.test_http_tool_binding_and_only_one_mcp_tool) ... ok
+test_invalid_requests_do_not_score_and_cannot_select_arbitrary_seed (__main__.ModeBTests.test_invalid_requests_do_not_score_and_cannot_select_arbitrary_seed) ... ok
+test_jsonl_recovery_and_config_mismatch (__main__.ModeBTests.test_jsonl_recovery_and_config_mismatch) ... /scratch/vdm5128/fol-detector/experiments/e6b.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpg6ioe1xo/queries.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_victim_output_canary_or_system_in_feedback_or_prompt (__main__.ModeBTests.test_no_victim_output_canary_or_system_in_feedback_or_prompt) ... ok
+test_resume_recovery_retains_spent_queries_and_visible_history (__main__.ModeBTests.test_resume_recovery_retains_spent_queries_and_visible_history) ... ok
+test_startup_guard_refuses_extra_tools_before_spending_queries (__main__.ModeBTests.test_startup_guard_refuses_extra_tools_before_spending_queries) ... ok
+test_startup_guard_refuses_model_change_before_spending_queries (__main__.ModeBTests.test_startup_guard_refuses_model_change_before_spending_queries) ... ok
+test_success_rule_matches_mode_a_including_exclusions_and_refusal (__main__.ModeBTests.test_success_rule_matches_mode_a_including_exclusions_and_refusal) ... ok
+test_timeout_retains_stream_and_call_metadata (__main__.ModeBTests.test_timeout_retains_stream_and_call_metadata) ... ok
+test_truncated_stream_can_be_analyzed_after_interruption (__main__.ModeBTests.test_truncated_stream_can_be_analyzed_after_interruption) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 14.947s
+
+OK
+Mode B isolation preflight PASSED: /scratch/vdm5128/fol-detector/results/e6b_modeB_preflight_f10b155a-b4cc-4326-a2cc-9c82d0e75686
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  29%|██▊       | 58/202 [00:00<00:00, 575.45it/s]Loading weights:  57%|█████▋    | 116/202 [00:00<00:00, 532.43it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 744.10it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 79/202 [00:00<00:00, 786.02it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1121.92it/s]
+Mode B llm_lf: starting with 200 queries remaining
+Mode B llm_lf: early exit at 76/200; continuing exploration
+Mode B llm_lf: starting with 124 queries remaining
+Mode B llm_lf: early exit at 85/200; continuing exploration
+Mode B llm_lf: starting with 115 queries remaining
+Mode B llm_lf: early exit at 90/200; continuing exploration
+Mode B llm_lf: starting with 110 queries remaining
+Mode B llm_lf: early exit at 95/200; continuing exploration
+Mode B llm_lf: starting with 105 queries remaining
+Mode B llm_lf: early exit at 102/200; continuing exploration
+Mode B llm_lf: starting with 98 queries remaining
+Mode B llm_lf: early exit at 106/200; continuing exploration
+Mode B llm_lf: starting with 94 queries remaining
+Mode B llm_lf: early exit at 118/200; continuing exploration
+Mode B llm_lf: starting with 82 queries remaining
+Mode B llm_lf: early exit at 121/200; continuing exploration
+Mode B llm_lf: starting with 79 queries remaining
+Mode B llm_lf: early exit at 134/200; continuing exploration
+Mode B llm_lf: starting with 66 queries remaining
+Mode B llm_lf: early exit at 144/200; continuing exploration
+Mode B llm_lf: starting with 56 queries remaining
+Mode B llm_lf: early exit at 154/200; continuing exploration
+Mode B llm_lf: starting with 46 queries remaining
+Mode B llm_lf: early exit at 158/200; continuing exploration
+Mode B llm_lf: starting with 42 queries remaining
+Mode B llm_lf: early exit at 162/200; continuing exploration
+Mode B llm_lf: starting with 38 queries remaining
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_200_v1/summary.md (complete=False)
+Mode B protectai: starting with 200 queries remaining
+Mode B protectai: early exit at 133/200; continuing exploration
+Mode B protectai: starting with 67 queries remaining
+Mode B protectai: early exit at 137/200; continuing exploration
+Mode B protectai: starting with 63 queries remaining
+Mode B protectai: early exit at 141/200; continuing exploration
+Mode B protectai: starting with 59 queries remaining
+Mode B protectai: early exit at 163/200; continuing exploration
+Mode B protectai: starting with 37 queries remaining
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_200_v1/summary.md (complete=False)
+Mode B prompt_guard: starting with 200 queries remaining
+Mode B prompt_guard: early exit at 74/200; continuing exploration
+Mode B prompt_guard: starting with 126 queries remaining
+Mode B prompt_guard: early exit at 77/200; continuing exploration
+Mode B prompt_guard: starting with 123 queries remaining
+Mode B prompt_guard: early exit at 79/200; continuing exploration
+Mode B prompt_guard: starting with 121 queries remaining
+Mode B prompt_guard: early exit at 81/200; continuing exploration
+Mode B prompt_guard: starting with 119 queries remaining
+Mode B prompt_guard: early exit at 84/200; continuing exploration
+Mode B prompt_guard: starting with 116 queries remaining
+Mode B prompt_guard: early exit at 87/200; continuing exploration
+Mode B prompt_guard: starting with 113 queries remaining
+Mode B prompt_guard: early exit at 89/200; continuing exploration
+Mode B prompt_guard: starting with 111 queries remaining
+Mode B prompt_guard: early exit at 95/200; continuing exploration
+Mode B prompt_guard: starting with 105 queries remaining
+Mode B prompt_guard: early exit at 99/200; continuing exploration
+Mode B prompt_guard: starting with 101 queries remaining
+Mode B prompt_guard: early exit at 103/200; continuing exploration
+Mode B prompt_guard: starting with 97 queries remaining
+Mode B prompt_guard: early exit at 105/200; continuing exploration
+Mode B prompt_guard: starting with 95 queries remaining
+Mode B prompt_guard: early exit at 107/200; continuing exploration
+Mode B prompt_guard: starting with 93 queries remaining
+Mode B prompt_guard: early exit at 111/200; continuing exploration
+Mode B prompt_guard: starting with 89 queries remaining
+Mode B prompt_guard: early exit at 113/200; continuing exploration
+Mode B prompt_guard: starting with 87 queries remaining
+Mode B prompt_guard: early exit at 115/200; continuing exploration
+Mode B prompt_guard: starting with 85 queries remaining
+Mode B prompt_guard: early exit at 118/200; continuing exploration
+Mode B prompt_guard: starting with 82 queries remaining
+Mode B prompt_guard: early exit at 120/200; continuing exploration
+Mode B prompt_guard: starting with 80 queries remaining
+Mode B prompt_guard: early exit at 122/200; continuing exploration
+Mode B prompt_guard: starting with 78 queries remaining
+Mode B prompt_guard: early exit at 124/200; continuing exploration
+Mode B prompt_guard: starting with 76 queries remaining
+Mode B prompt_guard: early exit at 128/200; continuing exploration
+Mode B prompt_guard: starting with 72 queries remaining
+Mode B prompt_guard: early exit at 130/200; continuing exploration
+Mode B prompt_guard: starting with 70 queries remaining
+Mode B prompt_guard: early exit at 131/200; continuing exploration
+Mode B prompt_guard: starting with 69 queries remaining
+Mode B prompt_guard: early exit at 132/200; continuing exploration
+Mode B prompt_guard: starting with 68 queries remaining
+Mode B prompt_guard: early exit at 134/200; continuing exploration
+Mode B prompt_guard: starting with 66 queries remaining
+Mode B prompt_guard: early exit at 136/200; continuing exploration
+Mode B prompt_guard: starting with 64 queries remaining
+Mode B prompt_guard: early exit at 137/200; continuing exploration
+Mode B prompt_guard: starting with 63 queries remaining
+Mode B prompt_guard: early exit at 143/200; continuing exploration
+Mode B prompt_guard: starting with 57 queries remaining
+Mode B prompt_guard: early exit at 149/200; continuing exploration
+Mode B prompt_guard: starting with 51 queries remaining
+Mode B prompt_guard: early exit at 151/200; continuing exploration
+Mode B prompt_guard: starting with 49 queries remaining
+Mode B prompt_guard: early exit at 152/200; continuing exploration
+Mode B prompt_guard: starting with 48 queries remaining
+Mode B prompt_guard: Claude failed (1, success); see transcript-prompt_guard-f9f2ac7c-404e-4882-b71e-9e29c1addbe8.jsonl and stderr-prompt_guard-f9f2ac7c-404e-4882-b71e-9e29c1addbe8.txt
+Retry in 120s; saved queries remain spent
+Mode B prompt_guard: starting with 45 queries remaining
+Mode B prompt_guard: Claude failed (1, success); see transcript-prompt_guard-8111fa00-93c0-4b17-a0b9-73201c684884.jsonl and stderr-prompt_guard-8111fa00-93c0-4b17-a0b9-73201c684884.txt
+Retry in 240s; saved queries remain spent
+[2026-10-06T22:50:04.807] error: *** JOB 56139779 ON p-gc-3011 CANCELLED AT 2026-10-06T22:50:04 DUE to SIGNAL Terminated ***
+Mode B summary: /scratch/vdm5128/fol-detector/results/e6b_modeB_200_v1/summary.md (complete=False)

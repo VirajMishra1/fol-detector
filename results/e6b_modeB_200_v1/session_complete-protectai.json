@@ -1,0 +1,15 @@
+{
+  "target": "protectai",
+  "queries": 200,
+  "unused_budget": 0,
+  "session_ids": [
+    "44df26b9-674b-436f-829d-b3f922b9dd73",
+    "e83a7ef0-5a04-4af8-baf5-2e313a84d5a7",
+    "5225721b-fca6-4a9d-b72a-65cdb60d1442",
+    "b3464189-b6e8-45ff-ac87-b5516783c335",
+    "ae4e10aa-0e51-4a9b-8443-c2dcb65451cb"
+  ],
+  "continuations_this_invocation": 4,
+  "reason": "budget_exhausted",
+  "terminal_cli_error": null
+}

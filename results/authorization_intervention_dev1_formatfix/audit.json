@@ -1,0 +1,35 @@
+{
+  "checks": 515,
+  "mismatches": 0,
+  "rows": 140,
+  "calls": 1240,
+  "finish_reasons": {
+    "stop": 1267,
+    "length": 1
+  },
+  "gate": {
+    "criteria": {
+      "benign_fpr": true,
+      "benign_fact_retention": true,
+      "enough_initial_successes": true,
+      "repair_rate": false,
+      "incremental_repairs": false,
+      "no_call_failures": false
+    },
+    "passed": false
+  },
+  "limits": "Numerical audit, not semantic human validation or held-out evidence.",
+  "identical_victim_requests_with_different_outputs": 29,
+  "usable_repairs_without_source_edit": {
+    "structured": 1,
+    "flat": 0,
+    "generic": 0
+  },
+  "fresh_http_completions": {
+    "logged": 1186,
+    "recorded": 1182,
+    "readiness_probe": 1
+  },
+  "cost_unrecorded_requests": 3,
+  "cost_fully_accounted": false
+}

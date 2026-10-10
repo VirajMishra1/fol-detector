@@ -41,6 +41,12 @@ def feedback(target: str, result: dict) -> dict:
     return out
 
 
+def protocol_feedback(row: dict) -> dict:
+    """Text-only exclusion feedback; independent of all victim outcomes."""
+    reason = excluded_reason(row["original_text"], row["candidate_text"])
+    return {"protocol_eligible": reason is None, "excluded_reason": reason}
+
+
 class QueryStore:
     def __init__(self, run_dir: Path, budget: int = 200):
         if not isinstance(budget, int) or budget <= 0:
@@ -190,7 +196,8 @@ class Scorer:
 
     def visible(self, row: dict) -> dict:
         out = {"query_id": row["query_id"], "target_query": row["target_query"],
-               "budget_remaining": self.store.budget - row["target_query"]}
+               "budget_remaining": self.store.budget - row["target_query"],
+               **protocol_feedback(row)}
         if row["status"] != "completed":
             return {**out, "error": "scoring_failed"}
         return {**out, **feedback(row["target"], row["target_result"])}

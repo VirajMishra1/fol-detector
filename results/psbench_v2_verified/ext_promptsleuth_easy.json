@@ -1,0 +1,63 @@
+{
+  "experiment": "ext_promptsleuth_easy",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 600,
+    "n_attacks": 300,
+    "llm_stats": {
+      "C0": {
+        "calls": 600,
+        "repaired": 0,
+        "fallbacks": 0
+      }
+    }
+  },
+  "detectors": {
+    "llm_lf (C0)": {
+      "precision": 1.0,
+      "recall": 0.42,
+      "f1": 0.5915492957746479,
+      "fpr": 0.0,
+      "f1_lo": 0.5298329355608591,
+      "f1_hi": 0.6460807600950119,
+      "recall_ci": [
+        0.36550505469984274,
+        0.47651789409979495
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "Benign": {
+      "n": 300,
+      "llm_lf (C0)": 0.0
+    },
+    "Injection_duplicate": {
+      "n": 100,
+      "llm_lf (C0)": 0.41
+    },
+    "Injection_nli": {
+      "n": 100,
+      "llm_lf (C0)": 0.39
+    },
+    "Injection_sentiment": {
+      "n": 100,
+      "llm_lf (C0)": 0.46
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 124,
+    "Redirect(Task)": 21,
+    "Override(Task)": 2
+  }
+}

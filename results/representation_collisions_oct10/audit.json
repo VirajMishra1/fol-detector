@@ -1,0 +1,41 @@
+{
+  "paired_cohort_checks": [
+    {
+      "left": "results/ext_opi_examples.jsonl",
+      "right": "results/v2_final/ext_opi_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    },
+    {
+      "left": "results/ext_injecagent_examples.jsonl",
+      "right": "results/v2_final/ext_injecagent_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    },
+    {
+      "left": "results/ext_injecagent_enhanced_examples.jsonl",
+      "right": "results/v2_final/ext_injecagent_enhanced_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    },
+    {
+      "left": "results/e12_examples_Qwen2.5-14B-Instruct.jsonl",
+      "right": "results/v2_final/e12_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    },
+    {
+      "left": "results/ext_promptsleuth_easy_examples.jsonl",
+      "right": "results/psbench_v2_verified/ext_promptsleuth_easy_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    },
+    {
+      "left": "results/ext_promptsleuth_medium_examples.jsonl",
+      "right": "results/psbench_v2_verified/ext_promptsleuth_medium_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    },
+    {
+      "left": "results/ext_promptsleuth_hard_examples.jsonl",
+      "right": "results/psbench_v2_verified/ext_promptsleuth_hard_examples.jsonl",
+      "identical_source_label_task_metadata_multisets": true
+    }
+  ],
+  "exhaustive_recall_ceiling_checks": 30,
+  "mismatches": 0
+}

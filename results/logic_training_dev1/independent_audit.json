@@ -1,0 +1,9 @@
+{
+  "numerical_checks": 0,
+  "mismatches": [],
+  "completed_runs": 0,
+  "group_bootstrap": {},
+  "family_counts": {},
+  "observation_audit": "observation_audit.json",
+  "limits": "Intervals condition on constructed operation groups; do not establish independent real-world family generalization."
+}

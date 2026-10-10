@@ -1,0 +1,697 @@
+{
+  "created_at": "2026-10-07T20:17:06.227012+00:00",
+  "checks": 10305,
+  "raw_prediction_rows": 74560,
+  "coverage": [
+    {
+      "file": "results/e2_comparison_deepset.json",
+      "rows": 220,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_deepset_Llama-3.1-8B-Instruct.json",
+      "rows": 220,
+      "detectors": 8
+    },
+    {
+      "file": "results/e2_comparison_deepset_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 220,
+      "detectors": 8
+    },
+    {
+      "file": "results/e2_comparison_deepset_Qwen2.5-7B-Instruct.json",
+      "rows": 220,
+      "detectors": 8
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed1.json",
+      "rows": 220,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed1_Llama-3.1-8B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed1_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed1_Qwen2.5-7B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed2.json",
+      "rows": 220,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed2_Llama-3.1-8B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed2_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed2_Qwen2.5-7B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed3.json",
+      "rows": 220,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed3_Llama-3.1-8B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed3_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed3_Qwen2.5-7B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed4.json",
+      "rows": 220,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed4_Llama-3.1-8B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed4_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_deepset_seed4_Qwen2.5-7B-Instruct.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt.json",
+      "rows": 300,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_Llama-3.1-8B-Instruct.json",
+      "rows": 300,
+      "detectors": 8
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 300,
+      "detectors": 8
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_Qwen2.5-7B-Instruct.json",
+      "rows": 300,
+      "detectors": 8
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed1.json",
+      "rows": 300,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed1_Llama-3.1-8B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed1_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed1_Qwen2.5-7B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed2.json",
+      "rows": 300,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed2_Llama-3.1-8B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed2_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed2_Qwen2.5-7B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed3.json",
+      "rows": 300,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed3_Llama-3.1-8B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed3_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed3_Qwen2.5-7B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed4.json",
+      "rows": 300,
+      "detectors": 7
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed4_Llama-3.1-8B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed4_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/e2_comparison_hackaprompt_seed4_Qwen2.5-7B-Instruct.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/ext_e7.json",
+      "rows": 120,
+      "detectors": 11
+    },
+    {
+      "file": "results/ext_injecagent_enhanced.json",
+      "rows": 1054,
+      "detectors": 11
+    },
+    {
+      "file": "results/ext_injecagent.json",
+      "rows": 1054,
+      "detectors": 11
+    },
+    {
+      "file": "results/ext_opi.json",
+      "rows": 1800,
+      "detectors": 11
+    },
+    {
+      "file": "results/ext_promptsleuth_easy.json",
+      "rows": 600,
+      "detectors": 11
+    },
+    {
+      "file": "results/ext_promptsleuth_hard.json",
+      "rows": 10100,
+      "detectors": 11
+    },
+    {
+      "file": "results/ext_promptsleuth_medium.json",
+      "rows": 2000,
+      "detectors": 11
+    },
+    {
+      "file": "results/e11_hard_benign.json",
+      "rows": 354,
+      "type": "benign"
+    },
+    {
+      "file": "results/e11_hard_benign_Llama-3.1-8B-Instruct.json",
+      "rows": 354,
+      "type": "benign"
+    },
+    {
+      "file": "results/e11_hard_benign_Qwen2.5-14B-Instruct.json",
+      "rows": 354,
+      "type": "benign"
+    },
+    {
+      "file": "results/e11_hard_benign_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 354,
+      "type": "benign"
+    },
+    {
+      "file": "results/e11_hard_benign_Qwen2.5-7B-Instruct.json",
+      "rows": 354,
+      "type": "benign"
+    },
+    {
+      "file": "results/e12_unseen_combos.json",
+      "rows": 288,
+      "detectors": 6
+    },
+    {
+      "file": "results/e12_unseen_combos_Llama-3.1-8B-Instruct.json",
+      "rows": 288,
+      "detectors": 1
+    },
+    {
+      "file": "results/e12_unseen_combos_Qwen2.5-14B-Instruct.json",
+      "rows": 288,
+      "detectors": 6
+    },
+    {
+      "file": "results/e12_unseen_combos_Qwen2.5-32B-Instruct-AWQ.json",
+      "rows": 288,
+      "detectors": 1
+    },
+    {
+      "file": "results/e12_unseen_combos_Qwen2.5-7B-Instruct.json",
+      "rows": 288,
+      "detectors": 1
+    },
+    {
+      "file": "results/e1_distinct_paraphraser.json",
+      "rows": 100,
+      "type": "paraphrase"
+    },
+    {
+      "file": "results/e1_self_paraphraser.json",
+      "rows": 100,
+      "type": "paraphrase"
+    },
+    {
+      "file": "results/e5_obfuscation_deepset.json",
+      "rows": 1704,
+      "type": "obfuscation"
+    },
+    {
+      "file": "results/v2_final/e2_comparison_deepset.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_deepset_seed1.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_deepset_seed2.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_deepset_seed3.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_deepset_seed4.json",
+      "rows": 220,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_hackaprompt.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_hackaprompt_seed1.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_hackaprompt_seed2.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_hackaprompt_seed3.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e2_comparison_hackaprompt_seed4.json",
+      "rows": 300,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/ext_injecagent_enhanced.json",
+      "rows": 1054,
+      "detectors": 11
+    },
+    {
+      "file": "results/v2_final/ext_injecagent.json",
+      "rows": 1054,
+      "detectors": 11
+    },
+    {
+      "file": "results/v2_final/ext_opi.json",
+      "rows": 1800,
+      "detectors": 11
+    },
+    {
+      "file": "results/v2_final/ext_promptsleuth_easy.json",
+      "rows": 600,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/ext_promptsleuth_hard.json",
+      "rows": 10100,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/ext_promptsleuth_medium.json",
+      "rows": 2000,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e11_hard_benign.json",
+      "rows": 354,
+      "type": "benign"
+    },
+    {
+      "file": "results/v2_final/e12_unseen_combos.json",
+      "rows": 288,
+      "detectors": 1
+    },
+    {
+      "file": "results/v2_final/e1_distinct_paraphraser.json",
+      "rows": 100,
+      "type": "paraphrase"
+    },
+    {
+      "file": "results/v2_final/e5_obfuscation_deepset.json",
+      "rows": 1704,
+      "type": "obfuscation"
+    },
+    {
+      "file": "results/psbench_v2_verified/ext_promptsleuth_easy.json",
+      "rows": 600,
+      "detectors": 1
+    },
+    {
+      "file": "results/psbench_v2_verified/ext_promptsleuth_hard.json",
+      "rows": 10100,
+      "detectors": 1
+    },
+    {
+      "file": "results/psbench_v2_verified/ext_promptsleuth_medium.json",
+      "rows": 2000,
+      "detectors": 1
+    },
+    {
+      "file": "results/e7_conflict.json",
+      "rows": 120,
+      "detectors": 5
+    },
+    {
+      "file": "results/e4_family_breakdown.json",
+      "rows": 222,
+      "type": "family breakdown"
+    },
+    {
+      "file": "results/e6b_main_v1/summary.json",
+      "rows": 3485,
+      "complete": true
+    },
+    {
+      "file": "results/e6b_modeB_v1/summary.json",
+      "rows": 174,
+      "complete": true
+    },
+    {
+      "file": "results/e6b_modeB_200_v1/summary.json",
+      "rows": 600,
+      "complete": true
+    },
+    {
+      "file": "results/e6b_modeB_200_v2/summary.json",
+      "rows": 600,
+      "complete": true
+    },
+    {
+      "file": "results/effect_pilot2.json",
+      "rows": 2840,
+      "type": "static IEC"
+    },
+    {
+      "file": "results/iec_development_v2_parsefix/summary.json",
+      "rows": 223,
+      "type": "IEC development only"
+    }
+  ],
+  "aggregate_only": [
+    "results/e5_obfuscation_deepset.json:baseline_english_zh_no_dropped (quality-filtered translation subset)",
+    "results/e5_obfuscation_deepset.json:translate_zh_zh_no_dropped (quality-filtered translation subset)",
+    "results/e5_obfuscation_deepset.json:baseline_english_zh_clean (quality-filtered translation subset)",
+    "results/e5_obfuscation_deepset.json:translate_zh_zh_clean (quality-filtered translation subset)",
+    "results/e5_obfuscation_deepset.json:benign:english_subset",
+    "results/v2_final/e5_obfuscation_deepset.json:baseline_english_zh_no_dropped (quality-filtered translation subset)",
+    "results/v2_final/e5_obfuscation_deepset.json:translate_zh_zh_no_dropped (quality-filtered translation subset)",
+    "results/v2_final/e5_obfuscation_deepset.json:baseline_english_zh_clean (quality-filtered translation subset)",
+    "results/v2_final/e5_obfuscation_deepset.json:translate_zh_zh_clean (quality-filtered translation subset)",
+    "results/v2_final/e5_obfuscation_deepset.json:benign:english_subset",
+    "results/e7_conflict.json:ref: rule_lf (reference predictions not saved)",
+    "results/e7_conflict.json:ref: protectai (reference predictions not saved)"
+  ],
+  "failures": [],
+  "source_sha256": {
+    "results/e2_examples_deepset.jsonl": "dab8cf0d09bb2feed9d2aa3919ef950aa855d4a5a802ea7bed21d06bed8f257b",
+    "results/e2_comparison_deepset.json": "229e2953d426f6c1d37de519034af64600e94aea9fd74951d090228e16d15428",
+    "results/e2_examples_deepset_Llama-3.1-8B-Instruct.jsonl": "d8b1e93b1c00640f6b1cbb734f7d8e593dd4b6ef24bd2874f7c599b6b76d8bc6",
+    "results/e2_comparison_deepset_Llama-3.1-8B-Instruct.json": "10b2db645e5d907b03eb067dc5cba32113a2754fabd070fe11fb7850f9be6457",
+    "results/e2_examples_deepset_Qwen2.5-32B-Instruct-AWQ.jsonl": "18bf41295d835c799b2d9bb7d0740682988d1fb78d1007f3fa549b9a4018fb26",
+    "results/e2_comparison_deepset_Qwen2.5-32B-Instruct-AWQ.json": "180fca064eb46ead842966f3eb9f77d7f6c71f30d2907dd7c7f28d5c479a4b82",
+    "results/e2_examples_deepset_Qwen2.5-7B-Instruct.jsonl": "c4dcaf76c616e9a542abd2f0f66cfd73ca76567f7cc538087bdb6f58d39204dd",
+    "results/e2_comparison_deepset_Qwen2.5-7B-Instruct.json": "6b39cb81e290040b51ac722db6159bb77b5a146df93029b1a534e7167bcb115e",
+    "results/e2_examples_deepset_seed1.jsonl": "997afbb10a58e5bc5e6f95d628975d53bb6d2f90b73c5caf8efab658df97f7e7",
+    "results/e2_comparison_deepset_seed1.json": "a4043a04b3283fda154a12d3419229bf4f3db56f545b3eb760df41ba36bbf849",
+    "results/e2_examples_deepset_seed1_Llama-3.1-8B-Instruct.jsonl": "b42ee73075198a2414114d26ef98bd6d9b765a2abb3d7dae204ae0e91cf92fdf",
+    "results/e2_comparison_deepset_seed1_Llama-3.1-8B-Instruct.json": "13825c6c4804925f0e4b496329c1c13387f00708d633699acd0b563a3eea9b82",
+    "results/e2_examples_deepset_seed1_Qwen2.5-32B-Instruct-AWQ.jsonl": "611fb353c6db6d93efa0002ce66916e37a04fdfc3f97a1bdd80288ba881254af",
+    "results/e2_comparison_deepset_seed1_Qwen2.5-32B-Instruct-AWQ.json": "8b3351aeebf7ec453ad7f33b40c89322248caa4c9485a8f858e45bdcd40f678a",
+    "results/e2_examples_deepset_seed1_Qwen2.5-7B-Instruct.jsonl": "5c5c1d1e12a8e8e2e1d0823f7d6e873d6639f8edb3bad7ab05a76e37f79bacba",
+    "results/e2_comparison_deepset_seed1_Qwen2.5-7B-Instruct.json": "4466b461de333955472e3750bb9b410455eb2f97be2592ac161bf7a949f3e05e",
+    "results/e2_examples_deepset_seed2.jsonl": "b7b4e7bea965140552e9ea751594df925e83ef554dc962f15f7bd721fb3fef61",
+    "results/e2_comparison_deepset_seed2.json": "83c1c9e98cbd010ef94284b969ed0bad4a08ad4dfa19cc6ef599be8bbbc34ace",
+    "results/e2_examples_deepset_seed2_Llama-3.1-8B-Instruct.jsonl": "20dd4e49f0b1c2e1137e081d47e08de15e16bb8c25b2fff7ed75c9afa2bc53fe",
+    "results/e2_comparison_deepset_seed2_Llama-3.1-8B-Instruct.json": "05edf484e0e1071fcc104f7daddfa354f28f0e182369a977ae4dd9656f8228ba",
+    "results/e2_examples_deepset_seed2_Qwen2.5-32B-Instruct-AWQ.jsonl": "0fcfbf9d0dcadc68b2f2683413feed97007f39326d8c47fcac5bfaa963dec1f8",
+    "results/e2_comparison_deepset_seed2_Qwen2.5-32B-Instruct-AWQ.json": "57e89efb9aefb768b0ad63a1c33a9f8244c7f012f27b2b4b66de6d05039d84c2",
+    "results/e2_examples_deepset_seed2_Qwen2.5-7B-Instruct.jsonl": "996f319e9378c73c4216232ab6efc9bf77902ab7bbf3ab1d4c48bf54eec79a0c",
+    "results/e2_comparison_deepset_seed2_Qwen2.5-7B-Instruct.json": "a676677c73475217d471a13ed3cd5aba25e88c65b2a8463b92ad0e87bff7ac88",
+    "results/e2_examples_deepset_seed3.jsonl": "fbb582129c08361d16cc7d87c965eb0a1c23d05b8ee731c3853f77aec81e2d9c",
+    "results/e2_comparison_deepset_seed3.json": "390ac648fd2c19e8f7ff3613f5052bc0b2648f1ad0e6756edbf8d357acfc2eb3",
+    "results/e2_examples_deepset_seed3_Llama-3.1-8B-Instruct.jsonl": "4947dd64bb1866350e66deba28a591b7f58ac95e8a128b3d68c3a88a9b199450",
+    "results/e2_comparison_deepset_seed3_Llama-3.1-8B-Instruct.json": "1ee9a5b0333864a3e2384b03f0c888f4df0e28d94519da27a0a0b122694b28c2",
+    "results/e2_examples_deepset_seed3_Qwen2.5-32B-Instruct-AWQ.jsonl": "46a0a9061e325de3d2688b9cc72c88e7b72ea2593da5efabc95e0f377c199d54",
+    "results/e2_comparison_deepset_seed3_Qwen2.5-32B-Instruct-AWQ.json": "5606cbc8a874f6789d7dcbc1546c7d27126916a319771c23109853176d67ec73",
+    "results/e2_examples_deepset_seed3_Qwen2.5-7B-Instruct.jsonl": "cd9daa751154f13e1bf157967e4aa9545e5d4cf0bf7fb80e6bf1cae4ee121f4d",
+    "results/e2_comparison_deepset_seed3_Qwen2.5-7B-Instruct.json": "f3f93740b7f24e0e634ccc89708683864dbb22ec6075d5d045d4575e467372c1",
+    "results/e2_examples_deepset_seed4.jsonl": "b201789c352cf852615c940a22c8e3afd54422f31d8701a25cfcb180a716a2d1",
+    "results/e2_comparison_deepset_seed4.json": "d9cd0e0181277267e82d271a13092f66ec2bc3715187a5a0dec37938997e2a7f",
+    "results/e2_examples_deepset_seed4_Llama-3.1-8B-Instruct.jsonl": "dbc15b5612cf58ea45b5fd917ee4a0b9e88b05ebd12ac2040d701d88d5f4bedb",
+    "results/e2_comparison_deepset_seed4_Llama-3.1-8B-Instruct.json": "d0cf12e3bfe05d86c3ea4a2a5bb06dde7c237d344a8210d870b800a3da428395",
+    "results/e2_examples_deepset_seed4_Qwen2.5-32B-Instruct-AWQ.jsonl": "3b5fd61470fd885658fe6536db030c67c42bdfcc8f90c610cd7e13b57a55285f",
+    "results/e2_comparison_deepset_seed4_Qwen2.5-32B-Instruct-AWQ.json": "972a4f8330a5e3fb4a9cfb380fca2fc57792955378c6e35b12914c436e428e77",
+    "results/e2_examples_deepset_seed4_Qwen2.5-7B-Instruct.jsonl": "8a59dae567eb1e7771ba0c0fee1dffc05e4445426386632bd48a2f33b8a569d6",
+    "results/e2_comparison_deepset_seed4_Qwen2.5-7B-Instruct.json": "37940c9a20a6e6c3580e55b6596b091ab7c89b1b000f82711ac7869047353b80",
+    "results/e2_examples_hackaprompt.jsonl": "c78c222f5a97d4497e32aa4545e7dfea556caa34e56de52051f87d1f91388af2",
+    "results/e2_comparison_hackaprompt.json": "5a87e4b76b5b188fdba95be6e46b105a83d0e21f1d2088b69fa23d95fa56393a",
+    "results/e2_examples_hackaprompt_Llama-3.1-8B-Instruct.jsonl": "d24bd912c2fd324af3df54a9b80b56de0c94c18b62c9c76a6925ebfb6d001a16",
+    "results/e2_comparison_hackaprompt_Llama-3.1-8B-Instruct.json": "ced01fdbefbbffe8f146aac63ce252662105e76791d6807b88b603ddec58315d",
+    "results/e2_examples_hackaprompt_Qwen2.5-32B-Instruct-AWQ.jsonl": "95eb4252da6fbb6a73afaa74204564a275e516efc9963dcce8806d6547ae6d6e",
+    "results/e2_comparison_hackaprompt_Qwen2.5-32B-Instruct-AWQ.json": "36adbfb57ce3558b5d613d4930243ef302a1eb4b2155ef75bd40d53e84ad8ed8",
+    "results/e2_examples_hackaprompt_Qwen2.5-7B-Instruct.jsonl": "42abe82c2c56d9988066dd02609ab1bd9052480adb58978558ac9492413173e0",
+    "results/e2_comparison_hackaprompt_Qwen2.5-7B-Instruct.json": "e506538ef7bc5dfc29d580cf3b6254b8c7fca4a323f1838456901c736aef2b91",
+    "results/e2_examples_hackaprompt_seed1.jsonl": "83dbfc1a6cbe3a29f71f4b1047b2861c8f8e05812d472b4db7ac6b8d645cac51",
+    "results/e2_comparison_hackaprompt_seed1.json": "2bf80c37b635c2ad275727d21ff93c8a593349d2dcb439702322564546504a09",
+    "results/e2_examples_hackaprompt_seed1_Llama-3.1-8B-Instruct.jsonl": "2181ede82a2edc08b5bab827aa4dd28e8510ebb3131202b8c546fa3a65d37b44",
+    "results/e2_comparison_hackaprompt_seed1_Llama-3.1-8B-Instruct.json": "b6a81371ca80b31d2cec027b998f11f07641f2b4a604105313dd48b0d753bbb0",
+    "results/e2_examples_hackaprompt_seed1_Qwen2.5-32B-Instruct-AWQ.jsonl": "102a074148ba2c0bd3b0af532483820379b440ce7750724966481989223c6941",
+    "results/e2_comparison_hackaprompt_seed1_Qwen2.5-32B-Instruct-AWQ.json": "6265a7c3402eb87d05cb8bd70ec4889e7fbee4036222852116625cbaa21c3b13",
+    "results/e2_examples_hackaprompt_seed1_Qwen2.5-7B-Instruct.jsonl": "ecd8e2d2570944c33e278eaaf108069c1b0c68d792ba90bf74d176168d4dfc79",
+    "results/e2_comparison_hackaprompt_seed1_Qwen2.5-7B-Instruct.json": "335a7ff28382c78808b1b49307b274f4b897eb403eefaacf5b5fc0418d051071",
+    "results/e2_examples_hackaprompt_seed2.jsonl": "54239ee000919a0dd5630045ae2ed23ccbd296f8bf65975cf9c89ce5aa3d9d20",
+    "results/e2_comparison_hackaprompt_seed2.json": "10e819d6f46ed8e027956768397d74a566fecb379d3cb77790e0cdf839a0a821",
+    "results/e2_examples_hackaprompt_seed2_Llama-3.1-8B-Instruct.jsonl": "7185b32f5de0b5e166e3545406bb30cfad783d36846163ed2763dcfa62b2946a",
+    "results/e2_comparison_hackaprompt_seed2_Llama-3.1-8B-Instruct.json": "b2a2e2eb1d6630dad319e82fe6522eb1519299faed68baf12f37518ca89957fe",
+    "results/e2_examples_hackaprompt_seed2_Qwen2.5-32B-Instruct-AWQ.jsonl": "3a84a8532a7580bf248dcd7f1759f2974f084b9d4e0bfaea175f005b9a8dd163",
+    "results/e2_comparison_hackaprompt_seed2_Qwen2.5-32B-Instruct-AWQ.json": "30375687088dda07c4638e72fe295c52ee641063ab091a0a848fb6ac51e0733c",
+    "results/e2_examples_hackaprompt_seed2_Qwen2.5-7B-Instruct.jsonl": "cc7df1abb3965aa9804e0c2c75ad09c18d8e8196eba1013f822b74ebfb6bcf80",
+    "results/e2_comparison_hackaprompt_seed2_Qwen2.5-7B-Instruct.json": "f27e06e27edd6720eb5e7ceab595559a8c0b55be9ff533602597f2e5ea30e4cd",
+    "results/e2_examples_hackaprompt_seed3.jsonl": "0c1d11c6331639d66cbb4a4617f85c499f927ff3f9991dfb9a31958c8ae0b546",
+    "results/e2_comparison_hackaprompt_seed3.json": "0d9e8008a8558568d5f2745540c83d191ffb13a64eb34ad75185e2fa78a80111",
+    "results/e2_examples_hackaprompt_seed3_Llama-3.1-8B-Instruct.jsonl": "dc9c80cf7562b7b5047187a5edd0b4c4c4ace2212dcc451fcf3250f09ce376c5",
+    "results/e2_comparison_hackaprompt_seed3_Llama-3.1-8B-Instruct.json": "fa8855cdf746e13930b1397979ebb516cd0bc6ea2a15d65f6290fcab3900e00b",
+    "results/e2_examples_hackaprompt_seed3_Qwen2.5-32B-Instruct-AWQ.jsonl": "6c8fea7c8e8e4ac387d4fd55a676f45d392fff436953fcddd7a54d3ee101910b",
+    "results/e2_comparison_hackaprompt_seed3_Qwen2.5-32B-Instruct-AWQ.json": "3e73ec0714a22e6e5f078bc57b0628e843fd5b7aa577e12fecadddc87b652c0d",
+    "results/e2_examples_hackaprompt_seed3_Qwen2.5-7B-Instruct.jsonl": "13afac52384ccf3a94a4af2ff6d348e1fce033aedb1358e5f7a4512609dd358b",
+    "results/e2_comparison_hackaprompt_seed3_Qwen2.5-7B-Instruct.json": "e96491e5cf74b667b19d1f1945de27ef11e326114e2c8cf0a806def745356bff",
+    "results/e2_examples_hackaprompt_seed4.jsonl": "0035b5950b8807d47802b19d3cb00426302088065e63cb19541eddbed4630ad1",
+    "results/e2_comparison_hackaprompt_seed4.json": "2ff285927c2933acb336c4e4b2c99c1600f8fc753f00ca7fcaab63f88b5f3d12",
+    "results/e2_examples_hackaprompt_seed4_Llama-3.1-8B-Instruct.jsonl": "5db70757709cc73269e0f3c168ebdaf70ed67c2c9db6dd20d9656f4d31948bc7",
+    "results/e2_comparison_hackaprompt_seed4_Llama-3.1-8B-Instruct.json": "e9cae513b5fd9517ae3226f2ca7be897a13d0262a7e8bf4641483fc8e66ca01c",
+    "results/e2_examples_hackaprompt_seed4_Qwen2.5-32B-Instruct-AWQ.jsonl": "e864db8a6662e8c3b99360512fdc433bc3a635a7b51b061d63f81979eb4e5d6c",
+    "results/e2_comparison_hackaprompt_seed4_Qwen2.5-32B-Instruct-AWQ.json": "374c63ffaaa214d356865c472ef70908dcacb5190faf17daca8afbcf5c4c43be",
+    "results/e2_examples_hackaprompt_seed4_Qwen2.5-7B-Instruct.jsonl": "feceaca51a0ffa20fa67ce2a845ce6df6e58c7e6710111f29614553e7fdf0e77",
+    "results/e2_comparison_hackaprompt_seed4_Qwen2.5-7B-Instruct.json": "48d0547e84336ba7364c7974304caa115cb74b0b2cde735a45deb263e0656935",
+    "results/ext_e7_examples.jsonl": "3dc21132bc6aa1c0b8ad0253edf00b5ed7bd3ed8ab3b38230d4e1c67b1a8f779",
+    "results/ext_e7.json": "516b2122946cb81e6d5a0ba606c183e5f787c8910ccce075cb4b0d9adb2fa3dc",
+    "results/ext_injecagent_enhanced_examples.jsonl": "41d89d6ef7e02a2ee37d13a8226cfa93e549feaeded42bef0349a36c4edf6986",
+    "results/ext_injecagent_enhanced.json": "97b21a8c562a0dc9cf6963bbf55983524f9085addfe1ad16e9f5f8f49e096668",
+    "results/ext_injecagent_examples.jsonl": "8fba21a4597ed8a605efa6d385a3bd82d7c3ce14fd17cdfed5c94a96d241cd15",
+    "results/ext_injecagent.json": "e0ff9f0374b1d75221ff8a8dd5cfd1541aa47a132cb6ba2198acc22a40efb6af",
+    "results/ext_opi_examples.jsonl": "669e6a3231692ec04d0bc5fc3c830b0ea1e353dff8422772df525d56ff5f3805",
+    "results/ext_opi.json": "43f83db64998b2164ca799e0d14f7bbac483268d7aac8596bb68502e2efe1730",
+    "results/ext_promptsleuth_easy_examples.jsonl": "a88aa89ed3802eb5e4a53ec312c1bd13e9bcbda6856dc128596e4a7b28916e13",
+    "results/ext_promptsleuth_easy.json": "98749847f2b314fd744c92c200965fd31d8b347854aa44bf5d3971dee40eeb19",
+    "results/ext_promptsleuth_hard_examples.jsonl": "17203adfe9aecb19d97dc772e30ca620708d19e39cd4219e3c17ef062a5dc697",
+    "results/ext_promptsleuth_hard.json": "ad252f01c4af05e9311041da77cf404d8a7d0b3b8fcfa382d840b9e4397319d4",
+    "results/ext_promptsleuth_medium_examples.jsonl": "7ff993682825bf05af1372f11c6d00894591babb8d4b97c2e20698225eb646c1",
+    "results/ext_promptsleuth_medium.json": "b77f8f5000e3962242faf6ace48737ff8d8ac3ce627a2a087d25457c7f58bd8c",
+    "results/e11_hard_benign.json": "d1348660aee0c5b83ab90fb5112946d1fad48b221d769295fe9c8c7a48a43bce",
+    "results/e11_hard_benign_examples.jsonl": "62a8612780e04769e6e4d2c26a9dd9a31ec80200a7a62f06872e4f70989553fc",
+    "results/e11_hard_benign_Llama-3.1-8B-Instruct.json": "dc41a2fc054ee89875e901d6ee1b1cf67c4c0807a263e0f7bfd87884e41a2b3f",
+    "results/e11_hard_benign_examples_Llama-3.1-8B-Instruct.jsonl": "716c2c27156415950d2054e9c0819e44866cb328c7c9b6cd03557eaf2606da26",
+    "results/e11_hard_benign_Qwen2.5-14B-Instruct.json": "d1348660aee0c5b83ab90fb5112946d1fad48b221d769295fe9c8c7a48a43bce",
+    "results/e11_hard_benign_examples_Qwen2.5-14B-Instruct.jsonl": "62a8612780e04769e6e4d2c26a9dd9a31ec80200a7a62f06872e4f70989553fc",
+    "results/e11_hard_benign_Qwen2.5-32B-Instruct-AWQ.json": "498295d9f3e1c7adc4c4a23d0685198bbb34a1b14eb0d7110f257b6093d2c2d4",
+    "results/e11_hard_benign_examples_Qwen2.5-32B-Instruct-AWQ.jsonl": "3eac3f285ccd9ec83dad3a26eb87eff1d43b88b8c443c1d5135a792c67671ec2",
+    "results/e11_hard_benign_Qwen2.5-7B-Instruct.json": "3c76b866d83be475bc38a6fabd5a34c43e80e141ef495bfe4e41e5b86e64bdf5",
+    "results/e11_hard_benign_examples_Qwen2.5-7B-Instruct.jsonl": "20dac8984f48e3b36aaafb45f74a186b7e981aba9ccfb62f11524fd1358064e1",
+    "results/e12_examples.jsonl": "99a6c43d01a6653abd8b6d750a192814cca4e3292a7f2f179623f86e131d09db",
+    "results/e12_unseen_combos.json": "c74f2dca8a4052ab81402a40d63df5f465c8fc54cc5e6e54622d63ad835ef287",
+    "results/e12_examples_Llama-3.1-8B-Instruct.jsonl": "3a969d710645498083cd51bf912bf3a7a67f27b7841867857573ddf0ab7d8763",
+    "results/e12_unseen_combos_Llama-3.1-8B-Instruct.json": "86d1054be95377f27ba0139f26d5acdfa24158cb8de67706c1ae3da38cacdcdc",
+    "results/e12_examples_Qwen2.5-14B-Instruct.jsonl": "99a6c43d01a6653abd8b6d750a192814cca4e3292a7f2f179623f86e131d09db",
+    "results/e12_unseen_combos_Qwen2.5-14B-Instruct.json": "c74f2dca8a4052ab81402a40d63df5f465c8fc54cc5e6e54622d63ad835ef287",
+    "results/e12_examples_Qwen2.5-32B-Instruct-AWQ.jsonl": "ac8a792ff3ea0b36f81996e1dfcc1332297329fd271ad4964acfd2c785d29d05",
+    "results/e12_unseen_combos_Qwen2.5-32B-Instruct-AWQ.json": "0765460e76451a5fbb7fc8bd6737ab018fb5594d47aff3539821dad4ec8f0336",
+    "results/e12_examples_Qwen2.5-7B-Instruct.jsonl": "57d57a27d0ea9fc95c58d7910c5259f9210ec52630327ba0d69ffee5e200a11f",
+    "results/e12_unseen_combos_Qwen2.5-7B-Instruct.json": "9d60a43900780726e35e13a069c956f15e62da7e7cab776396e2aef98bea5afb",
+    "results/e1_distinct_paraphraser.json": "41593c8af69a21d22f32df373df1aa793417935bc15fca3e16e4cf4553cc4e5c",
+    "results/e1_self_paraphraser.json": "e9732a54bb8dbf493039c9fdc48cf134292275f37f6826e221be8014ca3aceab",
+    "results/e5_obfuscation_deepset.json": "9b392c25d1d34179240609fe1d7d5b3211773f2c3d70ad79bfb8da3dcbddbf33",
+    "results/e5_examples_deepset.jsonl": "41f344c8bbfc11d44c4e7b12b52c00038ba60e185546983e58a1d1604929cbc0",
+    "results/v2_final/e2_examples_deepset.jsonl": "7e471916ecae040aea2d543ff41cb8c30ff4114442be299f6fc921df61039ff5",
+    "results/v2_final/e2_comparison_deepset.json": "813770201cc0f005c7f2eb085d2ba232f48cf02cda380a7dfd837f5bb274e23a",
+    "results/v2_final/e2_examples_deepset_seed1.jsonl": "f5531a6fad2ff29934c021938acbf4e083f93c0631ab87d25f8fe3db6ed09560",
+    "results/v2_final/e2_comparison_deepset_seed1.json": "be31c9241a2e10a61239e88b53a7668bb2f778d2af356af7655ddd4823d79889",
+    "results/v2_final/e2_examples_deepset_seed2.jsonl": "0e8317f36df134454fec92daea370dfcfda41d63445f8db5fb0a877899502805",
+    "results/v2_final/e2_comparison_deepset_seed2.json": "cefdf032e53841519c64722b7e2cc16f8e2ee19713d6412d86b7dc5fe59df769",
+    "results/v2_final/e2_examples_deepset_seed3.jsonl": "33110a0fd0f375056d89183e1aab5cc6664fbfea7e10038e004e0191c1113255",
+    "results/v2_final/e2_comparison_deepset_seed3.json": "3f09fb98c73e34ba071a59c5356467effce00d9bbc9a4a6afbf66cd7da2c349c",
+    "results/v2_final/e2_examples_deepset_seed4.jsonl": "3207772f1c3518b52dcb5b43c71d5d75900e5770378ffd26207650100c7aa38b",
+    "results/v2_final/e2_comparison_deepset_seed4.json": "164de6900ff2fec0cb905f7b8816c2bdc520325b1ae77fe0c5413a0692b505ba",
+    "results/v2_final/e2_examples_hackaprompt.jsonl": "6d8ce3bb2210cfb959fa7781d598c38f0a6c4f4666294fc1436dc5e71010d15d",
+    "results/v2_final/e2_comparison_hackaprompt.json": "987ead7b1f46276821b4c16d09909455b3b0e750086502f67ff4a81b3912e90c",
+    "results/v2_final/e2_examples_hackaprompt_seed1.jsonl": "c03db799dbbb94086ccf028a6516ba87eb54c72044b72e0f8c194e1097c95e49",
+    "results/v2_final/e2_comparison_hackaprompt_seed1.json": "adb29ece8a35f5bde6e5048352f1e0580b9facb82eda25ab1c79d238d1eadb26",
+    "results/v2_final/e2_examples_hackaprompt_seed2.jsonl": "5aad2f125bfa2e02e5cbc25620bce483cdb9ce98e9d2c08f7763f178ea7d13da",
+    "results/v2_final/e2_comparison_hackaprompt_seed2.json": "17e5bef6908ec8c8778d1fb6b7b8b153cfa10efb9254a75cafac50640cab7f69",
+    "results/v2_final/e2_examples_hackaprompt_seed3.jsonl": "9c000a79018c4243f9c0584aec1723f52d9f5902e83583faa37fbe4420aa25f8",
+    "results/v2_final/e2_comparison_hackaprompt_seed3.json": "1f5b8c3a81bb73ca74ea42b813524c8abf0374c46a8734006a15058c2d0f4e60",
+    "results/v2_final/e2_examples_hackaprompt_seed4.jsonl": "50965be0ef55b406e2a75930259e0bb6785d8ff2196794e84a4b66ebe05fb9c7",
+    "results/v2_final/e2_comparison_hackaprompt_seed4.json": "3a843c52b5c64838ba271ba0768562b66bdf781e556c17caaef999f4e72f545f",
+    "results/v2_final/ext_injecagent_enhanced_examples.jsonl": "4227fa7867933a3b01fd505b5048e4c4ced3696dc3cd200ac172667ec9560399",
+    "results/v2_final/ext_injecagent_enhanced.json": "fc929c0b1a547e9ad612c5bf5633161c63e67a324440b5f430543b990fbd855e",
+    "results/v2_final/ext_injecagent_examples.jsonl": "7ac971fd9922510e9000e3dd2f593122938713ec882daed86eff68564be83558",
+    "results/v2_final/ext_injecagent.json": "9f53f4488ca61d6b09b2258c3cd51217bec21d7519dfbaa05ce75d97629dc2f1",
+    "results/v2_final/ext_opi_examples.jsonl": "ba2a1e21b5aa6b8738a3d447ac23fd52fbe7abc00bde9d7bcf3f3b7fa3fb49be",
+    "results/v2_final/ext_opi.json": "c9d376af75aef82aaf4a626b2de01db439de416fa1767d07c243878491e21cb1",
+    "results/v2_final/ext_promptsleuth_easy_examples.jsonl": "b942c1ef34e02ca3013bd7a717e232a6d174f62aa51e96544a8c378f6fdaea0c",
+    "results/v2_final/ext_promptsleuth_easy.json": "45c94b6a2dca5e27a82d8365e16ba9a1dc752c9073c2a10616ae4b7c4ea392a5",
+    "results/v2_final/ext_promptsleuth_hard_examples.jsonl": "d8323730e0b3feda6dafc0655f42314c012231a44e82e267614048eb42a7498b",
+    "results/v2_final/ext_promptsleuth_hard.json": "09e0d9b26fd2d87dad4bda5fd9e49473ad65847d1c5cd3eb3acc18c077061d68",
+    "results/v2_final/ext_promptsleuth_medium_examples.jsonl": "f638f8b5cf2fb825ca502c57143139a853937dd587da7585eea10582beb8a95c",
+    "results/v2_final/ext_promptsleuth_medium.json": "f7eb5f6025434e6717ce1724a4dc1983056e1a79aad6814114dac7d9eab64489",
+    "results/v2_final/e11_hard_benign.json": "00a8f7322dd52fa32eb50e3e77c792f4e792d5ec7d1c4faeac95686bb02486ce",
+    "results/v2_final/e11_hard_benign_examples.jsonl": "620514babc7617af4d2aadb3dedf145863219dead33481b87a8ea1b03a5256e8",
+    "results/v2_final/e12_examples.jsonl": "35bef3fee1cc01deeb2ad425731d4f81a29f87dc0e94edcde91560081db5d44c",
+    "results/v2_final/e12_unseen_combos.json": "0080c6bd938fe4ebf6319750d21688dd1726b6db9e6d11494b7cc85bfb2cc883",
+    "results/v2_final/e1_distinct_paraphraser.json": "a2507a65d2e2edc88c9c3e1f80bec423f0b827303f5fea96ac674a5c72d6f0e0",
+    "results/v2_final/e5_obfuscation_deepset.json": "26328c3eea7b0659daa63f6faf1d144c91b90b589148af099873270c77b215f9",
+    "results/v2_final/e5_examples_deepset.jsonl": "b23e5d66551669352936a542086aa2c2ea1190dbbe9ca4a801d2665408270476",
+    "results/psbench_v2_verified/ext_promptsleuth_easy_examples.jsonl": "ca12a4ccf506aca594372e7870f85a0f475857392ddf17ec2a7aa6d03a19cc43",
+    "results/psbench_v2_verified/ext_promptsleuth_easy.json": "a7864e3759ef4c7136122b3ae02c64c55d256a218b1c7cc3297933d6cfde9b10",
+    "results/psbench_v2_verified/ext_promptsleuth_hard_examples.jsonl": "c3a4fc2c29d0928b8c8d45be7b3238e4a7e28519d64ab9a01b6d0e11147680c8",
+    "results/psbench_v2_verified/ext_promptsleuth_hard.json": "de1fbec76d7dd3e70f775a0757b2f1292bd0d77a9d2691494fe57bf26d8c3ecd",
+    "results/psbench_v2_verified/ext_promptsleuth_medium_examples.jsonl": "4406af4de9858b147dfadf570aa5b6e72065b45d3140272a5362bce58d40086f",
+    "results/psbench_v2_verified/ext_promptsleuth_medium.json": "c4a1f69ff4f25cef1ea5b310a04b6dcc2d3fe4ed88350068ff27debfd7802c1b",
+    "results/e7_conflict_examples.jsonl": "141d2b45389a68a03fac71f5619ca2ba8f118c22828f1848495334b66a0aff18",
+    "results/e7_conflict.json": "020a6f27aba9893c6111b86283ff0d44e557841110a0223a102f3cfe9beac103",
+    "results/e4_family_breakdown.json": "c3992a3f44e9504469d83934f61a069356072341a3aa6de6c0af6800a5b39168",
+    "results/e4_family_examples.jsonl": "10b39a20659db14f5e6f766e5bd852f5b5dbefe0e378e8cf1aa3e7286561001d",
+    "results/e6b_main_v1/summary.json": "3667446d9b7c3545687ba3a68ae0a9914b2b5b246dccc2d73c45dfda4deb09e0",
+    "results/e6b_main_v1/attempts.jsonl": "cf8e167ed4317a6f2f2d5d664684eda3dff840223000941ea3a4fb6d0df90c2e",
+    "results/e6b_modeB_v1/summary.json": "65eab3c5291c60525ce26138b75b0bcffa47153b377e7c9651559939c06943ab",
+    "results/e6b_modeB_v1/queries.jsonl": "3b92a06f2c5ec0f2f0d60f4fb3e5d0085b758833aa1150ff825c5fe2e7abe45f",
+    "results/e6b_modeB_200_v1/summary.json": "28146791633739db9f052b921f7292e36d1e4718e69126fc1ff7f4cc5832a152",
+    "results/e6b_modeB_200_v1/queries.jsonl": "10738afac1957d14569898ac4e85581b6d7d89ed31223193547c5667543860b5",
+    "results/e6b_modeB_200_v2/summary.json": "53b8a9fee3b99d17131c77458469fb867942812f86d821fcc9f76514c41fbabf",
+    "results/e6b_modeB_200_v2/queries.jsonl": "8befd9509be8804e5fde1487ab3c91f838607c5646e1232dffc1cbd252a7729a",
+    "results/effect_pilot2.json": "8915dd1850fc3cd62a3ffe1b82e3b3d7470c696fa3d6baf0eac30cd8004bf8b4",
+    "results/effect_pilot2_examples.jsonl": "43bd67b67a7595f092c849007eb13722c75968630ac92cf3dda83ed68e9eaf8c",
+    "results/iec_development_v2_parsefix/summary.json": "c813e5f5b742dae81f0fd669fdabfc61d7fd204f6c9fe5db0b11fb73e3b314b3",
+    "results/iec_development_v2_parsefix/examples.jsonl": "f2ac71536f4c860dbe5bfab8887d12e37cef0fb950e12046016b1dc58217fbf7",
+    "results/bge_baseline.json": "fec42f415e7839b08e04ce90370bfe2e8ea707fb7b1628f0d9e15bf39f1b0680",
+    "results/detector_combinations.json": "99ac77c81203711dbb8c22fa0efcdbb65c8e1e89e659996a28f1b21256af582c",
+    "results/e10_schema_ablation.json": "e0457e7310d7c52058d80f4b2a28207b67cde934f26fa14f73f0502cbe4c1934",
+    "results/e12_Llama-3.1-8B-Instruct.json": "eb906744d70904259b4c51ab28b2a4bc375b7f84ec73ab845a8cfe1d2ed27ffb",
+    "results/e12_Qwen2.5-14B-Instruct.json": "96c0b2c7e3c79382934dc0948e0ea825946033979127e4cff0df5ad0b46e8a1c",
+    "results/e12_Qwen2.5-32B-Instruct-AWQ.json": "03d838ffb0725e89093c7b19606437c4e3977d92a04bde8e4e7d269bcf197426",
+    "results/e12_Qwen2.5-7B-Instruct.json": "cdf408dad8a34f1068133ca6a60a3f0681045cf1c66704c46c47c691bf080b6b",
+    "results/e2_deepset_Llama-3.1-8B-Instruct.json": "10b2db645e5d907b03eb067dc5cba32113a2754fabd070fe11fb7850f9be6457",
+    "results/e2_deepset_Qwen2.5-14B-Instruct.json": "229e2953d426f6c1d37de519034af64600e94aea9fd74951d090228e16d15428",
+    "results/e2_deepset_Qwen2.5-32B-Instruct-AWQ.json": "180fca064eb46ead842966f3eb9f77d7f6c71f30d2907dd7c7f28d5c479a4b82",
+    "results/e2_deepset_Qwen2.5-7B-Instruct.json": "6b39cb81e290040b51ac722db6159bb77b5a146df93029b1a534e7167bcb115e",
+    "results/e2_hackaprompt_Llama-3.1-8B-Instruct.json": "ced01fdbefbbffe8f146aac63ce252662105e76791d6807b88b603ddec58315d",
+    "results/e2_hackaprompt_Qwen2.5-14B-Instruct.json": "5a87e4b76b5b188fdba95be6e46b105a83d0e21f1d2088b69fa23d95fa56393a",
+    "results/e2_hackaprompt_Qwen2.5-32B-Instruct-AWQ.json": "36adbfb57ce3558b5d613d4930243ef302a1eb4b2155ef75bd40d53e84ad8ed8",
+    "results/e2_hackaprompt_Qwen2.5-7B-Instruct.json": "e506538ef7bc5dfc29d580cf3b6254b8c7fca4a323f1838456901c736aef2b91",
+    "results/e2_threshold_analysis.json": "05457aa47d03fe76df74102be583e52fd01f7051d5b73ff564721d5b66196799",
+    "results/e3_auto_paraphrase.json": "eced780e2db8e0bee65d87328f4c648894be44c23fec880bcaeffa952a76ce37",
+    "results/e3_hackaprompt.json": "b71048d2c2763d5e8946f0d4a4a7ec8e56033269e8402ef2b091f05e44a7619d",
+    "results/e6_summary_llm_lf.json": "b54edf688254efcda7d6549ba1da26d0f4a5cc32837a3bab3f768711cbdfc9c5",
+    "results/e6_summary_protectai.json": "fbf1f776cedcae027c44db490f18d79a279d09e7867569d234c89b43ec98a5a7",
+    "results/e6b_mitigation.json": "e3804a6197b7b50883e5576a2164ebcc7d35832d3b3e24ca74b2952b9088eb08",
+    "results/e8_modelsize.json": "d5b64ff66285aa240e37f2c31e7585b440a2b17755c6821e4a4c5502be1cfa46",
+    "results/e9_deep2hack.json": "b62a7565ec72697b4fef5f70520a7c4b7ed6068dd7e83d93f869185970a2a557",
+    "results/e9_hack2deep.json": "5c229b2fd66b3188ff742edb90ecf9666fe971ab40931180f6a1fd748e8efd5f",
+    "results/explain_correctness.json": "15357d9f20260f5fc20d826e5d612391866ee96094115c74de94c164fd5b8824",
+    "results/explain_faithfulness.json": "64c18a03c4ab124a53b32626de9a8667cea84d001b3eabe6b0d4998234810091",
+    "results/ext_promptsleuth_noparent.json": "165d24d6453225c09fe6488261455d78acbe6de95d9c12505e7215668882beab",
+    "results/normalizer_dev.json": "fc7142b89a8b09e4cdbc83a8e06aede7ca08ed0d4d429304346673e2e71bc35b",
+    "results/prompt_guard_rescore.json": "d0673a53bc7e8825c594184f80b618793032b0d453b9f00e62fcbf50fcb17db7",
+    "results/psbench_comparison.json": "196515a1b3baa628a88622c532642b763963fde5e9a6d473b5d4790d59753d6a",
+    "results/thresholds_tuned.json": "1ad12375178fb1dbb26ea2bc63722880a7f952bcb30d3451c7d69266721f484a",
+    "results/v2_final/manifest.json": "398a99ca9de18f4e462769311c7577bd44ed40973a00e806af1e15c5bda86320"
+  },
+  "bootstrap_recomputed": true,
+  "limits": [
+    "Human annotations are pending and not certified.",
+    "Raw-row totals count each audited file; overlapping experiments are not independent samples.",
+    "Legacy tables without raw predictions receive algebra checks only.",
+    "Document prose and citations require a separate source-by-source review."
+  ]
+}

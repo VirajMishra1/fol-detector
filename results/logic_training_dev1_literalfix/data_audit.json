@@ -1,0 +1,14 @@
+{
+  "construction_labels_only": true,
+  "counts": {
+    "test": 2048,
+    "train": 4608,
+    "validation": 1536
+  },
+  "groups": {
+    "test": 128,
+    "train": 288,
+    "validation": 96
+  },
+  "overlap_checks": "passed"
+}

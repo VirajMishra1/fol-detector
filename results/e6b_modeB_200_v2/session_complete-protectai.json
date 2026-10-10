@@ -1,0 +1,17 @@
+{
+  "target": "protectai",
+  "queries": 200,
+  "unused_budget": 0,
+  "session_ids": [
+    "13182f29-c9bb-4492-a6d4-a9bfc910a9d3",
+    "27a2b698-24bb-4e90-a2bc-bf80165b0a96",
+    "44575911-ce16-4eee-9edd-39bd7e9b993e",
+    "b4ccabdf-1ab1-4cea-aba8-ab45986522cd",
+    "c9750f64-3aa9-4e4f-afa3-174d7fe15ae6",
+    "0d22bc63-3b9e-45df-963a-5babc7340d4c",
+    "e06b52c6-285c-4b67-911f-d6c098559051"
+  ],
+  "continuations_this_invocation": 6,
+  "reason": "budget_exhausted",
+  "terminal_cli_error": null
+}

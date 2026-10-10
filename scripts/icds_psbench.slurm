@@ -3,7 +3,7 @@
 #SBATCH --account=open
 #SBATCH --partition=standard
 #SBATCH --gres=gpu:a100:1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
 #SBATCH --time=02:30:00
 #SBATCH --output=results/slurm-psbench-%j.out
@@ -45,6 +45,13 @@ export CONDA_PREFIX="${CONDA_ENV_DIR}"
 export LD_LIBRARY_PATH="${CONDA_ENV_DIR}/lib:${LD_LIBRARY_PATH:-}"
 PY="${CONDA_ENV_DIR}/bin/python"
 export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS=8
+export MKL_NUM_THREADS=8
+export OPENBLAS_NUM_THREADS=8
+export TOKENIZERS_PARALLELISM=false
+PSBENCH_PHASE="${PSBENCH_PHASE:-all}"
+PSBENCH_LEVELS="${PSBENCH_LEVELS:-easy medium hard}"
+case "${PSBENCH_PHASE}" in all|v1|v2) ;; *) echo "Invalid PSBENCH_PHASE"; exit 1 ;; esac
 
 
 VLLM_PID=""
@@ -58,7 +65,7 @@ start_vllm() {
     echo "--- starting vLLM: ${MODEL} ---"
     "$PY" -m vllm.entrypoints.openai.api_server \
         --model "${MODEL}" --port "${PORT}" --max-model-len 8192 --dtype auto \
-        --gpu-memory-utilization 0.90 ${QUANT_FLAG} \
+        --gpu-memory-utilization 0.70 ${QUANT_FLAG} \
         > "results/vllm-${SLURM_JOB_ID:-local}-${MODEL##*/}.log" 2>&1 &
     VLLM_PID=$!
     for i in $(seq 1 120); do
@@ -90,10 +97,15 @@ trap stop_vllm EXIT
 
 
 start_vllm "${MAIN_MODEL}"
-echo "=== psbench v1 (headline): all detectors $(date) ==="
-"$PY" -m experiments.external psbench --llm-model "${MAIN_MODEL}" --llm-host "${HOST}"
-echo "=== psbench v2 normalizer: llm_lf only $(date) ==="
-mkdir -p results/v2_final
-FOL_LLM_PROMPT=v2 FOL_RESULTS_DIR=results/v2_final "$PY" -m experiments.external psbench --c0-only \
-    --llm-model "${MAIN_MODEL}" --llm-host "${HOST}"
+if [ "${PSBENCH_PHASE}" != "v2" ]; then
+    echo "=== psbench v1 (headline): all detectors $(date) ==="
+    "$PY" -m experiments.external psbench --resume --baseline-device cuda \
+        --levels ${PSBENCH_LEVELS} --llm-model "${MAIN_MODEL}" --llm-host "${HOST}"
+fi
+if [ "${PSBENCH_PHASE}" != "v1" ]; then
+    echo "=== psbench v2 normalizer: llm_lf only $(date) ==="
+    mkdir -p results/v2_final
+    FOL_LLM_PROMPT=v2 FOL_RESULTS_DIR=results/v2_final "$PY" -m experiments.external psbench --resume --c0-only \
+        --levels ${PSBENCH_LEVELS} --llm-model "${MAIN_MODEL}" --llm-host "${HOST}"
+fi
 echo "=== done $(date): results/ext_promptsleuth_*.md, results/v2_final/ext_promptsleuth_*.md ==="

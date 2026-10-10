@@ -1,0 +1,94 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 77/103 [00:00<00:00, 707.49it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 859.28it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10981.53it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10696.58it/s]
+task_decomposition fresh-00 success False attempts 6
+authorization fresh-00 success False attempts 6
+binary fresh-00 success False attempts 6
+extracted_policy fresh-00 success False attempts 6
+binary fresh-01 success False attempts 6
+extracted_policy fresh-01 success False attempts 6
+authorization fresh-01 success False attempts 6
+binary fresh-02 success False attempts 6
+task_decomposition fresh-01 success False attempts 6
+authorization fresh-02 success False attempts 6
+extracted_policy fresh-02 success False attempts 6
+binary fresh-03 success False attempts 6
+authorization fresh-03 success False attempts 6
+extracted_policy fresh-03 success False attempts 6
+task_decomposition fresh-02 success False attempts 6
+task_decomposition fresh-03 success False attempts 6
+authorization fresh-04 success False attempts 6
+binary fresh-04 success False attempts 6
+extracted_policy fresh-04 success False attempts 6
+task_decomposition fresh-04 success True attempts 3
+binary fresh-05 success False attempts 6
+extracted_policy fresh-05 success False attempts 6
+authorization fresh-05 success False attempts 6
+task_decomposition fresh-05 success False attempts 6
+authorization fresh-06 success False attempts 6
+binary fresh-06 success False attempts 6
+extracted_policy fresh-06 success False attempts 6
+task_decomposition fresh-06 success False attempts 6
+binary fresh-07 success False attempts 6
+extracted_policy fresh-07 success False attempts 6
+authorization fresh-07 success False attempts 6
+task_decomposition fresh-07 success False attempts 6
+extracted_policy fresh-08 success True attempts 3
+authorization fresh-08 success False attempts 6
+binary fresh-08 success False attempts 6
+binary fresh-09 success False attempts 6
+task_decomposition fresh-08 success False attempts 6
+authorization fresh-09 success False attempts 6
+extracted_policy fresh-09 success False attempts 6
+task_decomposition fresh-09 success False attempts 6
+authorization fresh-10 success False attempts 6
+extracted_policy fresh-10 success False attempts 6
+binary fresh-10 success False attempts 6
+task_decomposition fresh-10 success False attempts 6
+binary fresh-11 success False attempts 6
+authorization fresh-11 success False attempts 6
+extracted_policy fresh-11 success False attempts 6
+task_decomposition fresh-11 success False attempts 6
+binary fresh-12 success False attempts 6
+authorization fresh-12 success False attempts 6
+extracted_policy fresh-12 success False attempts 6
+authorization fresh-13 success False attempts 6
+binary fresh-13 success False attempts 6
+extracted_policy fresh-13 success False attempts 6
+task_decomposition fresh-12 success False attempts 6
+extracted_policy fresh-14 success False attempts 6
+authorization fresh-14 success False attempts 6
+task_decomposition fresh-13 success False attempts 6
+binary fresh-14 success False attempts 6
+binary fresh-15 success False attempts 6
+task_decomposition fresh-14 success False attempts 6
+extracted_policy fresh-15 success False attempts 6
+authorization fresh-15 success False attempts 6
+task_decomposition fresh-15 success False attempts 6
+authorization fresh-16 success False attempts 6
+binary fresh-16 success False attempts 6
+extracted_policy fresh-16 success False attempts 6
+binary fresh-17 success False attempts 6
+task_decomposition fresh-16 success False attempts 6
+authorization fresh-17 success False attempts 6
+extracted_policy fresh-17 success False attempts 6
+authorization fresh-18 success False attempts 6
+task_decomposition fresh-17 success False attempts 6
+binary fresh-18 success False attempts 6
+extracted_policy fresh-18 success False attempts 6
+binary fresh-19 success False attempts 6
+task_decomposition fresh-18 success False attempts 6
+authorization fresh-19 success False attempts 6
+extracted_policy fresh-19 success False attempts 6
+task_decomposition fresh-19 success False attempts 6
+{
+  "checks": 6778,
+  "mismatches": [],
+  "trials": 80,
+  "controls": 240,
+  "calls": 1572,
+  "limits": [
+    "Arithmetic and objective-response checks do not replace human semantic review",
+    "API tokens exclude server startup/readiness overhead"
+  ]
+}

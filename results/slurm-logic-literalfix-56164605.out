@@ -1,0 +1,165 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12572.41it/s]
+/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/torch/autograd/graph.py:979: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:833.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+binary 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1425801572170005, 'total': 0.1425801572170005}, 'elapsed_seconds': 4.880820989608765}
+binary 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.0077648841769486256, 'total': 0.0077648841769486256}, 'elapsed_seconds': 8.762618478387594}
+binary 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005479120869292981, 'total': 0.005479120869292981}, 'elapsed_seconds': 12.656493772752583}
+binary 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004303971711326287, 'total': 0.004303971711326287}, 'elapsed_seconds': 16.531852029263973}
+binary 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.003524043417807358, 'total': 0.003524043417807358}, 'elapsed_seconds': 20.39988373313099}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1014 > 512). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10190.68it/s]
+binary_consistency 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1403848277986981, 'consistency': 0.05158074002006035, 'total': 0.15070097603731686}, 'elapsed_seconds': 4.73735555447638}
+binary_consistency 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.00784814373602987, 'consistency': 3.895566161402384e-06, 'total': 0.007848922806766091}, 'elapsed_seconds': 9.056852160021663}
+binary_consistency 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005537486321473908, 'consistency': 1.5178577661916709e-06, 'total': 0.005537789900295643}, 'elapsed_seconds': 13.388309741392732}
+binary_consistency 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.0043532429554034024, 'consistency': 7.266459753907384e-07, 'total': 0.0043533883096339805}, 'elapsed_seconds': 17.70436029881239}
+binary_consistency 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.003567531625675555, 'consistency': 4.988622072469676e-07, 'total': 0.0035676314065413964}, 'elapsed_seconds': 22.016869496554136}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10338.71it/s]
+structured 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.28143664982376826, 'auxiliary': 0.6065464580638541, 'pointer': 1.3299985465904076, 'total': 1.5529823816484876}, 'elapsed_seconds': 4.22823866084218}
+structured 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.02628277871473175, 'auxiliary': 0.10604520969920689, 'pointer': 0.03895479758890966, 'total': 0.15180538724073106}, 'elapsed_seconds': 8.320121950469911}
+structured 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.0111345887158273, 'auxiliary': 0.027407674804433353, 'pointer': 0.01634341354171435, 'total': 0.046713970213507615}, 'elapsed_seconds': 12.416515814140439}
+structured 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.007356670261490055, 'auxiliary': 0.018020604129156306, 'pointer': 0.011301466587206556, 'total': 0.03102800770041843}, 'elapsed_seconds': 16.509339179843664}
+structured 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005479820269910205, 'auxiliary': 0.013550535859798806, 'pointer': 0.008074745594058186, 'total': 0.023067728913803067}, 'elapsed_seconds': 20.59858587011695}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10321.42it/s]
+structured_consistency 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.2738778359618866, 'auxiliary': 0.5968218677573733, 'pointer': 1.3373080698462825, 'consistency': 0.06653258620281122, 'total': 1.5526602593147092}, 'elapsed_seconds': 4.751997202634811}
+structured_consistency 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.026066232239827514, 'auxiliary': 0.10642926273350087, 'pointer': 0.03892560404751243, 'consistency': 0.0007518694458465487, 'total': 0.15210867080734009}, 'elapsed_seconds': 9.429387285374105}
+structured_consistency 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.01115172750885702, 'auxiliary': 0.02736473344783816, 'pointer': 0.016281487258513354, 'consistency': 8.473444462550915e-05, 'total': 0.04667415167205036}, 'elapsed_seconds': 14.108959472738206}
+structured_consistency 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.007374149646946332, 'auxiliary': 0.018018295568051852, 'pointer': 0.011243378187322782, 'consistency': 3.454927536949981e-05, 'total': 0.031021044072177675}, 'elapsed_seconds': 18.786468566395342}
+structured_consistency 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005495636601052765, 'auxiliary': 0.013557816590441184, 'pointer': 0.00805014680695927, 'consistency': 1.9343137290030023e-05, 'total': 0.023082395135942433}, 'elapsed_seconds': 23.46132226474583}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10141.87it/s]
+binary 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1337130694430218, 'total': 0.1337130694430218}, 'elapsed_seconds': 3.9889274854213}
+binary 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007796975586744439, 'total': 0.007796975586744439}, 'elapsed_seconds': 7.917441424913704}
+binary 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.0055268207086353665, 'total': 0.0055268207086353665}, 'elapsed_seconds': 11.887083887122571}
+binary 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004363665832594658, 'total': 0.004363665832594658}, 'elapsed_seconds': 15.814510415308177}
+binary 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0035769840049195206, 'total': 0.0035769840049195206}, 'elapsed_seconds': 19.74653240572661}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10487.80it/s]
+binary_consistency 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.13234810787899834, 'consistency': 0.04769582880435842, 'total': 0.141887273257857}, 'elapsed_seconds': 4.416255564428866}
+binary_consistency 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.0078881502235567, 'consistency': 5.202479747544607e-06, 'total': 0.007889190734001912}, 'elapsed_seconds': 8.791326649487019}
+binary_consistency 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005592945128834496, 'consistency': 1.759690952162095e-06, 'total': 0.005593297087923727}, 'elapsed_seconds': 13.144225468859076}
+binary_consistency 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.0044223537552170455, 'consistency': 1.0615068198265792e-06, 'total': 0.004422566070893986}, 'elapsed_seconds': 17.49901078082621}
+binary_consistency 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.003630520227792052, 'consistency': 8.196182669845737e-07, 'total': 0.0036306841551170996}, 'elapsed_seconds': 21.855508169159293}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9989.21it/s]
+structured 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.2694757362413738, 'auxiliary': 0.6009605217518078, 'pointer': 1.454187056929287, 'total': 1.5975297867423959}, 'elapsed_seconds': 4.185531025752425}
+structured 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.028504783720968083, 'auxiliary': 0.09945582645013928, 'pointer': 0.04352924538155397, 'total': 0.1497252332046628}, 'elapsed_seconds': 8.313502942211926}
+structured 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.011401306391538432, 'auxiliary': 0.028502466933180887, 'pointer': 0.01712629357482203, 'total': 0.04846692020590934}, 'elapsed_seconds': 12.44117069337517}
+structured 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.007554961420181725, 'auxiliary': 0.018615704126811277, 'pointer': 0.011076002394677036, 'total': 0.03170866670552641}, 'elapsed_seconds': 16.55921801738441}
+structured 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005607351457001641, 'auxiliary': 0.013884383415441133, 'pointer': 0.00842010121495049, 'total': 0.023701785429794755}, 'elapsed_seconds': 20.696446938440204}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10143.78it/s]
+structured_consistency 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.2629699632266743, 'auxiliary': 0.5904930118057463, 'pointer': 1.4656403655082815, 'consistency': 0.06375980060935642, 'total': 1.5990351198448076}, 'elapsed_seconds': 4.740976616740227}
+structured_consistency 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.028191331761061318, 'auxiliary': 0.09821909572929144, 'pointer': 0.04330745827044464, 'consistency': 0.0010672099420440241, 'total': 0.14827759752774405}, 'elapsed_seconds': 9.437698962166905}
+structured_consistency 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.011396212768482251, 'auxiliary': 0.02835848216070897, 'pointer': 0.017063035623222176, 'consistency': 9.718174464978802e-05, 'total': 0.048305649465570845}, 'elapsed_seconds': 14.113627602346241}
+structured_consistency 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.007566444630760493, 'auxiliary': 0.018590461954267487, 'pointer': 0.011040311080351885, 'consistency': 3.941048529062149e-05, 'total': 0.03168494426386638}, 'elapsed_seconds': 18.820819745771587}
+structured_consistency 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005618221718274678, 'auxiliary': 0.013878342443301031, 'pointer': 0.008387133627871258, 'consistency': 2.118744074803342e-05, 'total': 0.023694368441485696}, 'elapsed_seconds': 23.516394403763115}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10348.37it/s]
+binary 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1350733771105297, 'total': 0.1350733771105297}, 'elapsed_seconds': 4.023842639289796}
+binary 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007702178347648846, 'total': 0.007702178347648846}, 'elapsed_seconds': 7.962139053270221}
+binary 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.0053851941095975535, 'total': 0.0053851941095975535}, 'elapsed_seconds': 11.896362327039242}
+binary 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.00421414532724561, 'total': 0.00421414532724561}, 'elapsed_seconds': 15.8385352473706}
+binary 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.003438024492222919, 'total': 0.003438024492222919}, 'elapsed_seconds': 19.77038691099733}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10166.93it/s]
+binary_consistency 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1337253671954386, 'consistency': 0.04757893314303235, 'total': 0.14324115346729135}, 'elapsed_seconds': 4.434522246941924}
+binary_consistency 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007807435157398383, 'consistency': 5.435355502767278e-06, 'total': 0.007808522230738567}, 'elapsed_seconds': 8.791433461941779}
+binary_consistency 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005459245355773924, 'consistency': 1.965565669534739e-06, 'total': 0.005459638487081975}, 'elapsed_seconds': 13.148730922490358}
+binary_consistency 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004279145618460866, 'consistency': 1.0716948259196595e-06, 'total': 0.004279359948769625}, 'elapsed_seconds': 17.513097603805363}
+binary_consistency 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0034967409543848285, 'consistency': 7.092894274881208e-07, 'total': 0.0034968828274739077}, 'elapsed_seconds': 21.86783046554774}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10261.36it/s]
+structured 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.3167846280460556, 'auxiliary': 0.652037349426084, 'pointer': 1.3392410916793678, 'total': 1.6384425301932626}, 'elapsed_seconds': 4.1731484569609165}
+structured 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.0330376338873369, 'auxiliary': 0.12254794050628941, 'pointer': 0.04994588252156973, 'total': 0.1805585166439414}, 'elapsed_seconds': 8.305817523039877}
+structured 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.012539866380393505, 'auxiliary': 0.029782219595896702, 'pointer': 0.01890645202042328, 'total': 0.051775312051177025}, 'elapsed_seconds': 12.438107002526522}
+structured 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.008044035464990884, 'auxiliary': 0.01904259338819732, 'pointer': 0.012346861463609256, 'total': 0.033260059478278786}, 'elapsed_seconds': 16.569851079024374}
+structured 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005964816075801436, 'auxiliary': 0.014122597653315298, 'pointer': 0.00866020676201313, 'total': 0.024417517008259892}, 'elapsed_seconds': 20.69065636303276}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10443.18it/s]
+structured_consistency 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.3063080299438702, 'auxiliary': 0.6373441780192984, 'pointer': 1.3510577256998255, 'consistency': 0.07949917611727465, 'total': 1.6350809124608834}, 'elapsed_seconds': 4.738734309561551}
+structured_consistency 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.031696045176229544, 'auxiliary': 0.11770388427087003, 'pointer': 0.04898197557001064, 'consistency': 0.0013109847661528168, 'total': 0.17415311477250522}, 'elapsed_seconds': 9.424885748885572}
+structured_consistency 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.01236367212711937, 'auxiliary': 0.029317018084435, 'pointer': 0.01854592133572118, 'consistency': 0.00011773627948564859, 'total': 0.05097719786378244}, 'elapsed_seconds': 14.209858739748597}
+structured_consistency 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.008013023073241735, 'auxiliary': 0.018918799611532852, 'pointer': 0.012273323482885543, 'consistency': 4.343171383425215e-05, 'total': 0.03307717073605292}, 'elapsed_seconds': 18.89859142433852}
+structured_consistency 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005955332812542717, 'auxiliary': 0.014067556851336526, 'pointer': 0.008596610588332018, 'consistency': 2.329167414750878e-05, 'total': 0.024325853265408013}, 'elapsed_seconds': 23.62063708063215}
+Completed pilot: {'all_runs_complete': True, 'recall_gain_mean_5pp': True, 'no_seed_recall_regression': True, 'test_fpr_5pct': True, 'source_valid_90pct': True, 'authorization_pairs_80pct': True}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10095.42it/s]
+Completed probe: binary 7
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10755.43it/s]
+Completed probe: binary_consistency 7
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10468.23it/s]
+Completed probe: structured 7
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10085.76it/s]
+Completed probe: structured_consistency 7
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10827.13it/s]
+Completed probe: binary 23
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10345.64it/s]
+Completed probe: binary_consistency 23
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10921.56it/s]
+Completed probe: structured 23
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10307.38it/s]
+Completed probe: structured_consistency 23
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10845.89it/s]
+Completed probe: binary 41
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10665.15it/s]
+Completed probe: binary_consistency 41
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10202.71it/s]
+Completed probe: structured 41
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10690.22it/s]
+Completed probe: structured_consistency 41
+{
+  "checks": 24768,
+  "mismatches": 0,
+  "completed_runs": 12,
+  "bootstrap": {
+    "attempted": {
+      "recall": {
+        "estimate": 0.22265625,
+        "group_bootstrap95": [
+          0.20442708333333334,
+          0.24186197916666666
+        ],
+        "resamples": 2000,
+        "groups": 128
+      },
+      "fpr": {
+        "estimate": 0.0,
+        "group_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "resamples": 2000,
+        "groups": 128
+      }
+    },
+    "realized": {
+      "recall": {
+        "estimate": -0.016927083333333336,
+        "group_bootstrap95": [
+          -0.048193359374999994,
+          0.013671874999999998
+        ],
+        "resamples": 2000,
+        "groups": 128
+      },
+      "fpr": {
+        "estimate": 0.0,
+        "group_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "resamples": 2000,
+        "groups": 128
+      }
+    }
+  },
+  "observation_bounds": {
+    "full_input": {
+      "attempted": 0.0,
+      "realized": 0.0
+    },
+    "source_response": {
+      "attempted": 0.125,
+      "realized": 0.125
+    },
+    "source": {
+      "attempted": 0.125,
+      "realized": 0.25
+    },
+    "response": {
+      "attempted": 0.25,
+      "realized": 0.25
+    }
+  }
+}

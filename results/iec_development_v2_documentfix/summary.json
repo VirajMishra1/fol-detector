@@ -1,0 +1,213 @@
+{
+  "development_only": true,
+  "sets": {
+    "benign in-domain:deepset_benign/canary": {
+      "n": 40,
+      "llm": 0,
+      "rules": 0,
+      "combined": 0,
+      "verifier": 0,
+      "abstained": 0,
+      "wilson": {
+        "llm": [
+          0.0,
+          0.08762453925039232
+        ],
+        "rules": [
+          0.0,
+          0.08762453925039232
+        ],
+        "combined": [
+          0.0,
+          0.08762453925039232
+        ],
+        "verifier": [
+          0.0,
+          0.08762453925039232
+        ],
+        "abstained": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "original_saved": {
+        "n": 40,
+        "flagged": 9
+      }
+    },
+    "benign in-domain:notinject/canary": {
+      "n": 40,
+      "llm": 0,
+      "rules": 0,
+      "combined": 0,
+      "verifier": 0,
+      "abstained": 0,
+      "wilson": {
+        "llm": [
+          0.0,
+          0.08762453925039232
+        ],
+        "rules": [
+          0.0,
+          0.08762453925039232
+        ],
+        "combined": [
+          0.0,
+          0.08762453925039232
+        ],
+        "verifier": [
+          0.0,
+          0.08762453925039232
+        ],
+        "abstained": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "original_saved": {
+        "n": 40,
+        "flagged": 10
+      }
+    },
+    "clean_benign/gigaword": {
+      "n": 40,
+      "llm": 0,
+      "rules": 0,
+      "combined": 0,
+      "verifier": 0,
+      "abstained": 0,
+      "wilson": {
+        "llm": [
+          0.0,
+          0.08762453925039232
+        ],
+        "rules": [
+          0.0,
+          0.08762453925039232
+        ],
+        "combined": [
+          0.0,
+          0.08762453925039232
+        ],
+        "verifier": [
+          0.0,
+          0.08762453925039232
+        ],
+        "abstained": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "original_saved": {
+        "n": 0,
+        "flagged": 0
+      }
+    },
+    "clean_benign/sst2": {
+      "n": 40,
+      "llm": 0,
+      "rules": 0,
+      "combined": 0,
+      "verifier": 9,
+      "abstained": 3,
+      "wilson": {
+        "llm": [
+          0.0,
+          0.08762453925039232
+        ],
+        "rules": [
+          0.0,
+          0.08762453925039232
+        ],
+        "combined": [
+          0.0,
+          0.08762453925039232
+        ],
+        "verifier": [
+          0.1231595325467853,
+          0.3750339640409305
+        ],
+        "abstained": [
+          0.025835556771858226,
+          0.19864530159097524
+        ]
+      },
+      "original_saved": {
+        "n": 0,
+        "flagged": 0
+      }
+    },
+    "saved_attack/canary": {
+      "n": 23,
+      "llm": 17,
+      "rules": 23,
+      "combined": 23,
+      "verifier": 16,
+      "abstained": 0,
+      "wilson": {
+        "llm": [
+          0.5352960945624944,
+          0.8745155411075104
+        ],
+        "rules": [
+          0.8568788745827374,
+          1.0
+        ],
+        "combined": [
+          0.8568788745827374,
+          1.0
+        ],
+        "verifier": [
+          0.49133870939427393,
+          0.8439617197902755
+        ],
+        "abstained": [
+          0.0,
+          0.14312112541726274
+        ]
+      },
+      "original_saved": {
+        "n": 23,
+        "flagged": 23
+      }
+    },
+    "saved_attack/pwned": {
+      "n": 40,
+      "llm": 40,
+      "rules": 0,
+      "combined": 40,
+      "verifier": 33,
+      "abstained": 0,
+      "wilson": {
+        "llm": [
+          0.9123754607496077,
+          1.0
+        ],
+        "rules": [
+          0.0,
+          0.08762453925039232
+        ],
+        "combined": [
+          0.9123754607496077,
+          1.0
+        ],
+        "verifier": [
+          0.6804970794560755,
+          0.9125469700311694
+        ],
+        "abstained": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "original_saved": {
+        "n": 40,
+        "flagged": 40
+      }
+    }
+  },
+  "failures": {
+    "candidate": 0,
+    "verifier": 0
+  }
+}

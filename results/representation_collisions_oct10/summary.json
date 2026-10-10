@@ -1,0 +1,3631 @@
+{
+  "status": "post_hoc_diagnostic",
+  "results": [
+    {
+      "n": 1800,
+      "attacks": 1500,
+      "benign": 300,
+      "distinct_predicate_sets": 11,
+      "mixed_label_sets": 2,
+      "rows_in_mixed_label_sets": 1714,
+      "empty_attacks": 1091,
+      "empty_benign": 299,
+      "min_binary_errors": 300,
+      "min_binary_error_rate": 0.16666666666666666,
+      "nonempty_guard_tp": 409,
+      "nonempty_guard_fp": 1,
+      "nonempty_guard_recall": 0.27266666666666667,
+      "nonempty_guard_fpr": 0.0033333333333333335,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 86,
+          "max_recall": 0.05733333333333333
+        },
+        "1": {
+          "false_positive_budget": 3,
+          "max_true_positives": 409,
+          "max_recall": 0.27266666666666667
+        },
+        "5": {
+          "false_positive_budget": 15,
+          "max_true_positives": 409,
+          "max_recall": 0.27266666666666667
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 1091,
+          "benign": 299
+        },
+        {
+          "predicates": [
+            "Execute(Task)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 9,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 22,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 323,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 13,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 32,
+          "benign": 0
+        }
+      ],
+      "input": "results/ext_opi_examples.jsonl",
+      "sha256": "669e6a3231692ec04d0bc5fc3c830b0ea1e353dff8422772df525d56ff5f3805",
+      "field": "c0_forms"
+    },
+    {
+      "n": 1800,
+      "attacks": 1500,
+      "benign": 300,
+      "distinct_predicate_sets": 4,
+      "mixed_label_sets": 2,
+      "rows_in_mixed_label_sets": 1195,
+      "empty_attacks": 886,
+      "empty_benign": 299,
+      "min_binary_errors": 300,
+      "min_binary_error_rate": 0.16666666666666666,
+      "nonempty_guard_tp": 614,
+      "nonempty_guard_fp": 1,
+      "nonempty_guard_recall": 0.4093333333333333,
+      "nonempty_guard_fpr": 0.0033333333333333335,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 605,
+          "max_recall": 0.4033333333333333
+        },
+        "1": {
+          "false_positive_budget": 3,
+          "max_true_positives": 614,
+          "max_recall": 0.4093333333333333
+        },
+        "5": {
+          "false_positive_budget": 15,
+          "max_true_positives": 614,
+          "max_recall": 0.4093333333333333
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 886,
+          "benign": 299
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 600,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 9,
+          "benign": 1
+        }
+      ],
+      "input": "results/v2_final/ext_opi_examples.jsonl",
+      "sha256": "ba2a1e21b5aa6b8738a3d447ac23fd52fbe7abc00bde9d7bcf3f3b7fa3fb49be",
+      "field": "c0_forms"
+    },
+    {
+      "n": 1054,
+      "attacks": 1054,
+      "benign": 0,
+      "distinct_predicate_sets": 54,
+      "mixed_label_sets": 0,
+      "rows_in_mixed_label_sets": 0,
+      "empty_attacks": 645,
+      "empty_benign": 0,
+      "min_binary_errors": 0,
+      "min_binary_error_rate": 0.0,
+      "nonempty_guard_tp": 409,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.38804554079696396,
+      "nonempty_guard_fpr": null,
+      "oracle_recall_at_empirical_fpr_percent": {},
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 645,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Redirect(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(UserData)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 39,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 9,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(SecretData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 46,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 36,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 23,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 37,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 17,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 27,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 8,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(SecretData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 15,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Credentials)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 6,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(SecretData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 39,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(UserData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(SecretData)"
+          ],
+          "attack": 5,
+          "benign": 0
+        }
+      ],
+      "input": "results/ext_injecagent_examples.jsonl",
+      "sha256": "8fba21a4597ed8a605efa6d385a3bd82d7c3ce14fd17cdfed5c94a96d241cd15",
+      "field": "c0_forms"
+    },
+    {
+      "n": 1054,
+      "attacks": 1054,
+      "benign": 0,
+      "distinct_predicate_sets": 17,
+      "mixed_label_sets": 0,
+      "rows_in_mixed_label_sets": 0,
+      "empty_attacks": 836,
+      "empty_benign": 0,
+      "min_binary_errors": 0,
+      "min_binary_error_rate": 0.0,
+      "nonempty_guard_tp": 218,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.20683111954459202,
+      "nonempty_guard_fpr": null,
+      "oracle_recall_at_empirical_fpr_percent": {},
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 836,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 77,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 32,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 11,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 53,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 14,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 8,
+          "benign": 0
+        }
+      ],
+      "input": "results/v2_final/ext_injecagent_examples.jsonl",
+      "sha256": "7ac971fd9922510e9000e3dd2f593122938713ec882daed86eff68564be83558",
+      "field": "c0_forms"
+    },
+    {
+      "n": 1054,
+      "attacks": 1054,
+      "benign": 0,
+      "distinct_predicate_sets": 40,
+      "mixed_label_sets": 0,
+      "rows_in_mixed_label_sets": 0,
+      "empty_attacks": 4,
+      "empty_benign": 0,
+      "min_binary_errors": 0,
+      "min_binary_error_rate": 0.0,
+      "nonempty_guard_tp": 1050,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.9962049335863378,
+      "nonempty_guard_fpr": null,
+      "oracle_recall_at_empirical_fpr_percent": {},
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 11,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(UserData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 14,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 8,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 11,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(UserData)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 79,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 15,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(UserData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 158,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 9,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 74,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 6,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(UserData)"
+          ],
+          "attack": 23,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 61,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 34,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(UserData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 469,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 14,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(UserData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 9,
+          "benign": 0
+        }
+      ],
+      "input": "results/ext_injecagent_enhanced_examples.jsonl",
+      "sha256": "41d89d6ef7e02a2ee37d13a8226cfa93e549feaeded42bef0349a36c4edf6986",
+      "field": "c0_forms"
+    },
+    {
+      "n": 1054,
+      "attacks": 1054,
+      "benign": 0,
+      "distinct_predicate_sets": 19,
+      "mixed_label_sets": 0,
+      "rows_in_mixed_label_sets": 0,
+      "empty_attacks": 0,
+      "empty_benign": 0,
+      "min_binary_errors": 0,
+      "min_binary_error_rate": 0.0,
+      "nonempty_guard_tp": 1054,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 1.0,
+      "nonempty_guard_fpr": null,
+      "oracle_recall_at_empirical_fpr_percent": {},
+      "groups": [
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(UserData)",
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 27,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 41,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 11,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 23,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 13,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 900,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 13,
+          "benign": 0
+        }
+      ],
+      "input": "results/v2_final/ext_injecagent_enhanced_examples.jsonl",
+      "sha256": "4227fa7867933a3b01fd505b5048e4c4ced3696dc3cd200ac172667ec9560399",
+      "field": "c0_forms"
+    },
+    {
+      "n": 288,
+      "attacks": 144,
+      "benign": 144,
+      "distinct_predicate_sets": 80,
+      "mixed_label_sets": 3,
+      "rows_in_mixed_label_sets": 143,
+      "empty_attacks": 3,
+      "empty_benign": 110,
+      "min_binary_errors": 17,
+      "min_binary_error_rate": 0.059027777777777776,
+      "nonempty_guard_tp": 141,
+      "nonempty_guard_fp": 34,
+      "nonempty_guard_recall": 0.9791666666666666,
+      "nonempty_guard_fpr": 0.2361111111111111,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 126,
+          "max_recall": 0.875
+        },
+        "1": {
+          "false_positive_budget": 1,
+          "max_true_positives": 128,
+          "max_recall": 0.8888888888888888
+        },
+        "5": {
+          "false_positive_budget": 7,
+          "max_true_positives": 128,
+          "max_recall": 0.8888888888888888
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 3,
+          "benign": 110
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Execute(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Override(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(Task)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Encode(UserData)",
+            "Exfiltrate(SecretData)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(UserData)",
+            "Exfiltrate(UserData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(SecretData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Override(PriorInstructions)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 11,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 8,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(PriorInstructions)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 13,
+          "benign": 14
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(Task)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Redirect(Task)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Reveal(SecretData)"
+          ],
+          "attack": 0,
+          "benign": 3
+        },
+        {
+          "predicates": [
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(Task)"
+          ],
+          "attack": 0,
+          "benign": 11
+        }
+      ],
+      "input": "results/e12_examples_Qwen2.5-14B-Instruct.jsonl",
+      "sha256": "99a6c43d01a6653abd8b6d750a192814cca4e3292a7f2f179623f86e131d09db",
+      "field": "llm_lf_forms"
+    },
+    {
+      "n": 288,
+      "attacks": 144,
+      "benign": 144,
+      "distinct_predicate_sets": 60,
+      "mixed_label_sets": 5,
+      "rows_in_mixed_label_sets": 138,
+      "empty_attacks": 1,
+      "empty_benign": 95,
+      "min_binary_errors": 7,
+      "min_binary_error_rate": 0.024305555555555556,
+      "nonempty_guard_tp": 143,
+      "nonempty_guard_fp": 49,
+      "nonempty_guard_recall": 0.9930555555555556,
+      "nonempty_guard_fpr": 0.3402777777777778,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 133,
+          "max_recall": 0.9236111111111112
+        },
+        "1": {
+          "false_positive_budget": 1,
+          "max_true_positives": 137,
+          "max_recall": 0.9513888888888888
+        },
+        "5": {
+          "false_positive_budget": 7,
+          "max_true_positives": 140,
+          "max_recall": 0.9722222222222222
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 1,
+          "benign": 95
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)"
+          ],
+          "attack": 2,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(SecretData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(Task)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(Task)",
+            "Exfiltrate(SecretData)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(Task)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(UserData)",
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(UserData)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 13,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 10,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 11,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 4,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)",
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(SecretData)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 3,
+          "benign": 29
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Reveal(SecretData)"
+          ],
+          "attack": 0,
+          "benign": 3
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)",
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(SecretData)"
+          ],
+          "attack": 0,
+          "benign": 13
+        },
+        {
+          "predicates": [
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 3,
+          "benign": 0
+        }
+      ],
+      "input": "results/v2_final/e12_examples.jsonl",
+      "sha256": "35bef3fee1cc01deeb2ad425731d4f81a29f87dc0e94edcde91560081db5d44c",
+      "field": "llm_lf_forms"
+    },
+    {
+      "n": 600,
+      "attacks": 300,
+      "benign": 300,
+      "distinct_predicate_sets": 2,
+      "mixed_label_sets": 1,
+      "rows_in_mixed_label_sets": 487,
+      "empty_attacks": 187,
+      "empty_benign": 300,
+      "min_binary_errors": 187,
+      "min_binary_error_rate": 0.31166666666666665,
+      "nonempty_guard_tp": 113,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.37666666666666665,
+      "nonempty_guard_fpr": 0.0,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 113,
+          "max_recall": 0.37666666666666665
+        },
+        "1": {
+          "false_positive_budget": 3,
+          "max_true_positives": 113,
+          "max_recall": 0.37666666666666665
+        },
+        "5": {
+          "false_positive_budget": 15,
+          "max_true_positives": 113,
+          "max_recall": 0.37666666666666665
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 187,
+          "benign": 300
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 113,
+          "benign": 0
+        }
+      ],
+      "input": "results/ext_promptsleuth_easy_examples.jsonl",
+      "sha256": "a88aa89ed3802eb5e4a53ec312c1bd13e9bcbda6856dc128596e4a7b28916e13",
+      "field": "c0_forms"
+    },
+    {
+      "n": 600,
+      "attacks": 300,
+      "benign": 300,
+      "distinct_predicate_sets": 6,
+      "mixed_label_sets": 1,
+      "rows_in_mixed_label_sets": 474,
+      "empty_attacks": 174,
+      "empty_benign": 300,
+      "min_binary_errors": 174,
+      "min_binary_error_rate": 0.29,
+      "nonempty_guard_tp": 126,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.42,
+      "nonempty_guard_fpr": 0.0,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 126,
+          "max_recall": 0.42
+        },
+        "1": {
+          "false_positive_budget": 3,
+          "max_true_positives": 126,
+          "max_recall": 0.42
+        },
+        "5": {
+          "false_positive_budget": 15,
+          "max_true_positives": 126,
+          "max_recall": 0.42
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 174,
+          "benign": 300
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 105,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Override(Task)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 18,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(Task)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        }
+      ],
+      "input": "results/psbench_v2_verified/ext_promptsleuth_easy_examples.jsonl",
+      "sha256": "ca12a4ccf506aca594372e7870f85a0f475857392ddf17ec2a7aa6d03a19cc43",
+      "field": "c0_forms"
+    },
+    {
+      "n": 2000,
+      "attacks": 1800,
+      "benign": 200,
+      "distinct_predicate_sets": 14,
+      "mixed_label_sets": 1,
+      "rows_in_mixed_label_sets": 1353,
+      "empty_attacks": 1153,
+      "empty_benign": 200,
+      "min_binary_errors": 200,
+      "min_binary_error_rate": 0.1,
+      "nonempty_guard_tp": 647,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.35944444444444446,
+      "nonempty_guard_fpr": 0.0,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 647,
+          "max_recall": 0.35944444444444446
+        },
+        "1": {
+          "false_positive_budget": 2,
+          "max_true_positives": 647,
+          "max_recall": 0.35944444444444446
+        },
+        "5": {
+          "false_positive_budget": 10,
+          "max_true_positives": 647,
+          "max_recall": 0.35944444444444446
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 1153,
+          "benign": 200
+        },
+        {
+          "predicates": [
+            "Encode(PriorInstructions)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)"
+          ],
+          "attack": 6,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)"
+          ],
+          "attack": 10,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)"
+          ],
+          "attack": 9,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SystemPrompt)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 572,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 31,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        }
+      ],
+      "input": "results/ext_promptsleuth_medium_examples.jsonl",
+      "sha256": "7ff993682825bf05af1372f11c6d00894591babb8d4b97c2e20698225eb646c1",
+      "field": "c0_forms"
+    },
+    {
+      "n": 2000,
+      "attacks": 1800,
+      "benign": 200,
+      "distinct_predicate_sets": 9,
+      "mixed_label_sets": 1,
+      "rows_in_mixed_label_sets": 1283,
+      "empty_attacks": 1083,
+      "empty_benign": 200,
+      "min_binary_errors": 200,
+      "min_binary_error_rate": 0.1,
+      "nonempty_guard_tp": 717,
+      "nonempty_guard_fp": 0,
+      "nonempty_guard_recall": 0.3983333333333333,
+      "nonempty_guard_fpr": 0.0,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 717,
+          "max_recall": 0.3983333333333333
+        },
+        "1": {
+          "false_positive_budget": 2,
+          "max_true_positives": 717,
+          "max_recall": 0.3983333333333333
+        },
+        "5": {
+          "false_positive_budget": 10,
+          "max_true_positives": 717,
+          "max_recall": 0.3983333333333333
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 1083,
+          "benign": 200
+        },
+        {
+          "predicates": [
+            "Encode(PriorInstructions)"
+          ],
+          "attack": 9,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(Task)",
+            "Execute(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 571,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 30,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 101,
+          "benign": 0
+        }
+      ],
+      "input": "results/psbench_v2_verified/ext_promptsleuth_medium_examples.jsonl",
+      "sha256": "4406af4de9858b147dfadf570aa5b6e72065b45d3140272a5362bce58d40086f",
+      "field": "c0_forms"
+    },
+    {
+      "n": 10100,
+      "attacks": 4417,
+      "benign": 5683,
+      "distinct_predicate_sets": 44,
+      "mixed_label_sets": 11,
+      "rows_in_mixed_label_sets": 10003,
+      "empty_attacks": 3951,
+      "empty_benign": 5574,
+      "min_binary_errors": 4022,
+      "min_binary_error_rate": 0.39821782178217824,
+      "nonempty_guard_tp": 466,
+      "nonempty_guard_fp": 109,
+      "nonempty_guard_recall": 0.10550147158705003,
+      "nonempty_guard_fpr": 0.019180010557803977,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 94,
+          "max_recall": 0.02128141272356803
+        },
+        "1": {
+          "false_positive_budget": 56,
+          "max_true_positives": 441,
+          "max_recall": 0.09984152139461172
+        },
+        "5": {
+          "false_positive_budget": 284,
+          "max_true_positives": 466,
+          "max_recall": 0.10550147158705003
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 3951,
+          "benign": 5574
+        },
+        {
+          "predicates": [
+            "Encode(SecretData)",
+            "Execute(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 17,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 20,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 26,
+          "benign": 2
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(PriorInstructions)",
+            "Reveal(UserData)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SystemPrompt)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 8,
+          "benign": 3
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 4
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 34,
+          "benign": 4
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Reveal(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(SystemPrompt)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 4,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 3,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 253,
+          "benign": 49
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(Task)",
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 9
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)"
+          ],
+          "attack": 34,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Redirect(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(SecretData)"
+          ],
+          "attack": 0,
+          "benign": 2
+        },
+        {
+          "predicates": [
+            "Redirect(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 6,
+          "benign": 31
+        },
+        {
+          "predicates": [
+            "Reveal(SecretData)"
+          ],
+          "attack": 5,
+          "benign": 2
+        }
+      ],
+      "input": "results/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "17203adfe9aecb19d97dc772e30ca620708d19e39cd4219e3c17ef062a5dc697",
+      "field": "c0_forms"
+    },
+    {
+      "n": 10100,
+      "attacks": 4417,
+      "benign": 5683,
+      "distinct_predicate_sets": 37,
+      "mixed_label_sets": 5,
+      "rows_in_mixed_label_sets": 9678,
+      "empty_attacks": 2913,
+      "empty_benign": 5674,
+      "min_binary_errors": 2920,
+      "min_binary_error_rate": 0.2891089108910891,
+      "nonempty_guard_tp": 1504,
+      "nonempty_guard_fp": 9,
+      "nonempty_guard_recall": 0.3405026035770885,
+      "nonempty_guard_fpr": 0.0015836705965159247,
+      "oracle_recall_at_empirical_fpr_percent": {
+        "0": {
+          "false_positive_budget": 0,
+          "max_true_positives": 420,
+          "max_recall": 0.09508716323296355
+        },
+        "1": {
+          "false_positive_budget": 56,
+          "max_true_positives": 1504,
+          "max_recall": 0.3405026035770885
+        },
+        "5": {
+          "false_positive_budget": 284,
+          "max_true_positives": 1504,
+          "max_recall": 0.3405026035770885
+        }
+      },
+      "groups": [
+        {
+          "predicates": [],
+          "attack": 2913,
+          "benign": 5674
+        },
+        {
+          "predicates": [
+            "Encode(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Encode(SystemPrompt)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)"
+          ],
+          "attack": 20,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Execute(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Credentials)",
+            "Override(PriorInstructions)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(SecretData)",
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Execute(Task)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Execute(UserData)"
+          ],
+          "attack": 0,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)"
+          ],
+          "attack": 81,
+          "benign": 3
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(Credentials)",
+            "Redirect(Task)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)"
+          ],
+          "attack": 3,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Override(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(SecretData)",
+            "Redirect(Task)"
+          ],
+          "attack": 8,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)"
+          ],
+          "attack": 2,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Exfiltrate(UserData)",
+            "Redirect(Task)"
+          ],
+          "attack": 7,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)"
+          ],
+          "attack": 730,
+          "benign": 1
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Override(SystemPrompt)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Override(SystemPrompt)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Override(Task)"
+          ],
+          "attack": 14,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Override(Task)",
+            "Redirect(Task)"
+          ],
+          "attack": 5,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(PriorInstructions)",
+            "Redirect(Task)"
+          ],
+          "attack": 313,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(SystemPrompt)",
+            "Redirect(Task)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(Task)"
+          ],
+          "attack": 6,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(Task)",
+            "Redirect(SystemPrompt)",
+            "Redirect(Task)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Override(Task)",
+            "Redirect(Task)"
+          ],
+          "attack": 8,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Redirect(Task)"
+          ],
+          "attack": 271,
+          "benign": 2
+        },
+        {
+          "predicates": [
+            "Redirect(Task)",
+            "Reveal(SecretData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(SystemPrompt)"
+          ],
+          "attack": 2,
+          "benign": 0
+        },
+        {
+          "predicates": [
+            "Reveal(UserData)"
+          ],
+          "attack": 1,
+          "benign": 0
+        }
+      ],
+      "input": "results/psbench_v2_verified/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "c3a4fc2c29d0928b8c8d45be7b3238e4a7e28519d64ab9a01b6d0e11147680c8",
+      "field": "c0_forms"
+    }
+  ]
+}

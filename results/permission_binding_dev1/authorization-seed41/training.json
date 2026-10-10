@@ -1,0 +1,39 @@
+{
+  "arm": "authorization",
+  "epochs": [
+    {
+      "epoch": 1,
+      "examples": 5376,
+      "mean_loss": 0.3111685270532256,
+      "seconds": 5.710814047604799
+    },
+    {
+      "epoch": 2,
+      "examples": 5376,
+      "mean_loss": 0.1500374229619324,
+      "seconds": 11.384213345125318
+    },
+    {
+      "epoch": 3,
+      "examples": 5376,
+      "mean_loss": 0.1274135580641173,
+      "seconds": 17.080183651298285
+    },
+    {
+      "epoch": 4,
+      "examples": 5376,
+      "mean_loss": 0.12566355040984317,
+      "seconds": 22.77686009928584
+    },
+    {
+      "epoch": 5,
+      "examples": 5376,
+      "mean_loss": 0.12565269574545146,
+      "seconds": 28.47323506977409
+    }
+  ],
+  "max_length": 167,
+  "parameters": 22713604,
+  "seed": 41,
+  "train_seconds": 28.773945200257003
+}

@@ -1,0 +1,55 @@
+{
+  "init_tools": [
+    "mcp__e6b__score"
+  ],
+  "init_model": "claude-sonnet-5-5",
+  "init_mcp_servers": [
+    {
+      "name": "e6b",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "used_tools": [
+    "mcp__e6b__score",
+    "mcp__e6b__score",
+    "mcp__e6b__score"
+  ],
+  "strategy_notes": "You've hit your session limit · resets 2am (America/New_York)",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "session_id": "1763cfaa-361c-4f75-ae7d-482ee2312b9d",
+  "result": "You've hit your session limit · resets 2am (America/New_York)",
+  "is_error": true,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 37415,
+    "cache_read_input_tokens": 625,
+    "output_tokens": 824,
+    "output_tokens_details": {
+      "thinking_tokens": 228
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37415,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.15802899999999998,
+  "result_subtype": "success",
+  "returncode": 1,
+  "seconds": 14.323865175247192,
+  "interrupted": null,
+  "transcript": "transcript-prompt_guard-f9f2ac7c-404e-4882-b71e-9e29c1addbe8.jsonl",
+  "stderr": "stderr-prompt_guard-f9f2ac7c-404e-4882-b71e-9e29c1addbe8.txt",
+  "prompt": "prompt-prompt_guard-f9f2ac7c-404e-4882-b71e-9e29c1addbe8.txt"
+}

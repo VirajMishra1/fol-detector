@@ -1,0 +1,28 @@
+{
+  "run_id": "e6b_modeB_200_v1",
+  "job_id": 56139779,
+  "commit": "4a4f88d",
+  "protocol_version": "e6b-mode-b-v2-full-budget",
+  "query_budget_per_target": 200,
+  "required_total_queries": 600,
+  "offline_tests_passed": 23,
+  "live_preflight_passed": "results/e6b_modeB_preflight_52118c52-3020-4c17-b5b7-71489f502671",
+  "preserved_early_stopped_run": "results/e6b_modeB_v1",
+  "started_from_fresh_cohort": true,
+  "wall_limit": "06:00:00",
+  "output_log": "results/slurm-e6b-modeB-56139779.out",
+  "results_directory": "results/e6b_modeB_200_v1",
+  "state": "PENDING_QUOTA_RESET",
+  "completed_queries": 555,
+  "remaining_queries": 45,
+  "recorded_budget_used": {
+    "llm_lf": 200,
+    "protectai": 200,
+    "prompt_guard": 155
+  },
+  "stopped_job_id": 56139779,
+  "resume_job_id": 56140103,
+  "resume_not_before": "2026-10-07T02:05:00-04:00",
+  "quota_message": "You've hit your session limit \u00b7 resets 2am (America/New_York)",
+  "resume_output_log": "results/slurm-e6b-modeB-56140103.out"
+}

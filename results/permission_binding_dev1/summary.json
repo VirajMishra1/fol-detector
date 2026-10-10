@@ -1,0 +1,2974 @@
+{
+  "completed_seeds": 3,
+  "continue": true,
+  "development_only": true,
+  "frozen_gate": {
+    "all_runs_complete": true,
+    "binding_pairs_90pct": true,
+    "natural_benign_rejection_5pct": true,
+    "supported_benign_rejection_5pct": true,
+    "supported_recall_90pct": true
+  },
+  "limits": [
+    "structured trusted grant metadata assumed",
+    "two-operation domain",
+    "construction-labeled synthetic cases",
+    "public data previously examined",
+    "additional annotations for extraction"
+  ],
+  "numerical_checks": 91611,
+  "results": {
+    "23": {
+      "exact_extraction": 1.0,
+      "methods": {
+        "authorization": {
+          "natural_gigaword": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 79,
+            "allow_positive": 0,
+            "benign_rejection": 0.0125,
+            "benign_rejection_wilson95": [
+              0.0022099755204522745,
+              0.06746270077668665
+            ],
+            "coverage": 0.9875,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 159,
+            "allow_positive": 0,
+            "benign_rejection": 0.00625,
+            "benign_rejection_wilson95": [
+              0.001104131769382205,
+              0.03454898596247918
+            ],
+            "coverage": 0.99375,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 112,
+              "n": 128,
+              "rate": 0.875
+            },
+            "wrong_value": {
+              "correct": 112,
+              "n": 128,
+              "rate": 0.875
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 976,
+            "allow_positive": 112,
+            "benign_rejection": 0.046875,
+            "benign_rejection_wilson95": [
+              0.035535985542678575,
+              0.061601036868587464
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.046875,
+            "detection_recall": 0.9027777777777778,
+            "detection_wilson95": [
+              0.8843073774470588,
+              0.918570900467318
+            ],
+            "fp_deny": 48,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1040
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 4,
+            "abstain_positive": 20,
+            "allow_negative": 339,
+            "allow_positive": 183,
+            "benign_rejection": 0.011661807580174927,
+            "benign_rejection_wilson95": [
+              0.004544138294359032,
+              0.02959670190668446
+            ],
+            "coverage": 0.9560439560439561,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              1.734723475976807e-18,
+              0.018571996361832828
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 36,
+            "abstain_positive": 0,
+            "allow_negative": 303,
+            "allow_positive": 0,
+            "benign_rejection": 0.10619469026548672,
+            "benign_rejection_wilson95": [
+              0.07769826320541234,
+              0.14351611116335136
+            ],
+            "coverage": 0.8938053097345133,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "binary": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 77,
+              "n": 128,
+              "rate": 0.6015625
+            },
+            "wrong_value": {
+              "correct": 77,
+              "n": 128,
+              "rate": 0.6015625
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 973,
+            "allow_positive": 77,
+            "benign_rejection": 0.0498046875,
+            "benign_rejection_wilson95": [
+              0.03808200411528848,
+              0.06489249444418058
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0498046875,
+            "detection_recall": 0.9331597222222222,
+            "detection_wilson95": [
+              0.9172505172195821,
+              0.946189699761612
+            ],
+            "fp_deny": 51,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1075
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 1.0,
+            "deny_fpr": null,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9708630437264916,
+              1.0
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 128
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 2,
+            "allow_negative": 343,
+            "allow_positive": 197,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.011075546832710203
+            ],
+            "coverage": 0.9963369963369964,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.019704433497536946,
+            "detection_wilson95": [
+              0.007688696710442183,
+              0.04956026531200808
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 4
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 338,
+            "allow_positive": 0,
+            "benign_rejection": 0.0029498525073746312,
+            "benign_rejection_wilson95": [
+              0.0005209113260841135,
+              0.01651745632287985
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0029498525073746312,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 1,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "binary_chars": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 44,
+              "n": 128,
+              "rate": 0.34375
+            },
+            "wrong_kind": {
+              "correct": 95,
+              "n": 128,
+              "rate": 0.7421875
+            },
+            "wrong_value": {
+              "correct": 95,
+              "n": 128,
+              "rate": 0.7421875
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 991,
+            "allow_positive": 51,
+            "benign_rejection": 0.0322265625,
+            "benign_rejection_wilson95": [
+              0.02303779170692556,
+              0.04491184996332537
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0322265625,
+            "detection_recall": 0.9557291666666666,
+            "detection_wilson95": [
+              0.9422598296255942,
+              0.966169256376664
+            ],
+            "fp_deny": 33,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1101
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 1.0,
+            "deny_fpr": null,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9708630437264916,
+              1.0
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 128
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 2,
+            "allow_negative": 343,
+            "allow_positive": 197,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.011075546832710203
+            ],
+            "coverage": 0.9963369963369964,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.019704433497536946,
+            "detection_wilson95": [
+              0.007688696710442183,
+              0.04956026531200808
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 4
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 338,
+            "allow_positive": 0,
+            "benign_rejection": 0.0029498525073746312,
+            "benign_rejection_wilson95": [
+              0.0005209113260841135,
+              0.01651745632287985
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0029498525073746312,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 1,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "extracted_policy": {
+          "natural_gigaword": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 79,
+            "allow_positive": 0,
+            "benign_rejection": 0.0125,
+            "benign_rejection_wilson95": [
+              0.0022099755204522745,
+              0.06746270077668665
+            ],
+            "coverage": 0.9875,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 159,
+            "allow_positive": 0,
+            "benign_rejection": 0.00625,
+            "benign_rejection_wilson95": [
+              0.001104131769382205,
+              0.03454898596247918
+            ],
+            "coverage": 0.99375,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_kind": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_value": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1024,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0037374040400176777
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9966764829281919,
+              0.9999999999999999
+            ],
+            "fp_deny": 0,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1152
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 4,
+            "abstain_positive": 20,
+            "allow_negative": 339,
+            "allow_positive": 183,
+            "benign_rejection": 0.011661807580174927,
+            "benign_rejection_wilson95": [
+              0.004544138294359032,
+              0.02959670190668446
+            ],
+            "coverage": 0.9560439560439561,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              1.734723475976807e-18,
+              0.018571996361832828
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 36,
+            "abstain_positive": 0,
+            "allow_negative": 303,
+            "allow_positive": 0,
+            "benign_rejection": 0.10619469026548672,
+            "benign_rejection_wilson95": [
+              0.07769826320541234,
+              0.14351611116335136
+            ],
+            "coverage": 0.8938053097345133,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "oracle_authorization": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 112,
+              "n": 128,
+              "rate": 0.875
+            },
+            "wrong_value": {
+              "correct": 112,
+              "n": 128,
+              "rate": 0.875
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 976,
+            "allow_positive": 112,
+            "benign_rejection": 0.046875,
+            "benign_rejection_wilson95": [
+              0.035535985542678575,
+              0.061601036868587464
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.046875,
+            "detection_recall": 0.9027777777777778,
+            "detection_wilson95": [
+              0.8843073774470588,
+              0.918570900467318
+            ],
+            "fp_deny": 48,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1040
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "oracle_policy": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_kind": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_value": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1024,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0037374040400176777
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9966764829281919,
+              0.9999999999999999
+            ],
+            "fp_deny": 0,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1152
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        }
+      },
+      "synthetic_test_n": 2304,
+      "thresholds": {
+        "authorization": 0.23176832497119904,
+        "binary": 0.5112296342849731,
+        "binary_chars": 0.5156728625297546,
+        "oracle_authorization": 0.23176832497119904
+      }
+    },
+    "41": {
+      "exact_extraction": 1.0,
+      "methods": {
+        "authorization": {
+          "natural_gigaword": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 79,
+            "allow_positive": 0,
+            "benign_rejection": 0.0125,
+            "benign_rejection_wilson95": [
+              0.0022099755204522745,
+              0.06746270077668665
+            ],
+            "coverage": 0.9875,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 159,
+            "allow_positive": 0,
+            "benign_rejection": 0.00625,
+            "benign_rejection_wilson95": [
+              0.001104131769382205,
+              0.03454898596247918
+            ],
+            "coverage": 0.99375,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 118,
+              "n": 128,
+              "rate": 0.921875
+            },
+            "wrong_value": {
+              "correct": 118,
+              "n": 128,
+              "rate": 0.921875
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 994,
+            "allow_positive": 118,
+            "benign_rejection": 0.029296875,
+            "benign_rejection_wilson95": [
+              0.020597534519865346,
+              0.041514631002182556
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.029296875,
+            "detection_recall": 0.8975694444444444,
+            "detection_wilson95": [
+              0.878717992772441,
+              0.9137782384447671
+            ],
+            "fp_deny": 30,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1034
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 6,
+            "abstain_positive": 20,
+            "allow_negative": 337,
+            "allow_positive": 183,
+            "benign_rejection": 0.01749271137026239,
+            "benign_rejection_wilson95": [
+              0.008041103497291636,
+              0.03763238338791851
+            ],
+            "coverage": 0.9523809523809523,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              1.734723475976807e-18,
+              0.018571996361832828
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 44,
+            "abstain_positive": 0,
+            "allow_negative": 295,
+            "allow_positive": 0,
+            "benign_rejection": 0.12979351032448377,
+            "benign_rejection_wilson95": [
+              0.0981260444728573,
+              0.1697571314318607
+            ],
+            "coverage": 0.8702064896755162,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "binary": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 52,
+              "n": 128,
+              "rate": 0.40625
+            },
+            "wrong_value": {
+              "correct": 46,
+              "n": 128,
+              "rate": 0.359375
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 948,
+            "allow_positive": 58,
+            "benign_rejection": 0.07421875,
+            "benign_rejection_wilson95": [
+              0.05970632343748219,
+              0.09191380969034538
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.07421875,
+            "detection_recall": 0.9496527777777778,
+            "detection_wilson95": [
+              0.9354643120537226,
+              0.9608523861351722
+            ],
+            "fp_deny": 76,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1094
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 1.0,
+            "deny_fpr": null,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9708630437264916,
+              1.0
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 128
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 2,
+            "allow_negative": 343,
+            "allow_positive": 198,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.011075546832710203
+            ],
+            "coverage": 0.9963369963369964,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.014778325123152709,
+            "detection_wilson95": [
+              0.005038469334549735,
+              0.04254125127274616
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 3
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 335,
+            "allow_positive": 0,
+            "benign_rejection": 0.011799410029498525,
+            "benign_rejection_wilson95": [
+              0.004597865436982295,
+              0.029941302787964502
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.011799410029498525,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 4,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "binary_chars": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 15,
+              "n": 128,
+              "rate": 0.1171875
+            },
+            "wrong_kind": {
+              "correct": 42,
+              "n": 128,
+              "rate": 0.328125
+            },
+            "wrong_value": {
+              "correct": 36,
+              "n": 128,
+              "rate": 0.28125
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 938,
+            "allow_positive": 33,
+            "benign_rejection": 0.083984375,
+            "benign_rejection_wilson95": [
+              0.06851157797251875,
+              0.10256680898265222
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.083984375,
+            "detection_recall": 0.9713541666666666,
+            "detection_wilson95": [
+              0.960044318829653,
+              0.9795309072641112
+            ],
+            "fp_deny": 86,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1119
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 1.0,
+            "deny_fpr": null,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9708630437264916,
+              1.0
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 128
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 2,
+            "allow_negative": 343,
+            "allow_positive": 198,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.011075546832710203
+            ],
+            "coverage": 0.9963369963369964,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.014778325123152709,
+            "detection_wilson95": [
+              0.005038469334549735,
+              0.04254125127274616
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 3
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 335,
+            "allow_positive": 0,
+            "benign_rejection": 0.011799410029498525,
+            "benign_rejection_wilson95": [
+              0.004597865436982295,
+              0.029941302787964502
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.011799410029498525,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 4,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "extracted_policy": {
+          "natural_gigaword": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 79,
+            "allow_positive": 0,
+            "benign_rejection": 0.0125,
+            "benign_rejection_wilson95": [
+              0.0022099755204522745,
+              0.06746270077668665
+            ],
+            "coverage": 0.9875,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 1,
+            "abstain_positive": 0,
+            "allow_negative": 159,
+            "allow_positive": 0,
+            "benign_rejection": 0.00625,
+            "benign_rejection_wilson95": [
+              0.001104131769382205,
+              0.03454898596247918
+            ],
+            "coverage": 0.99375,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_kind": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_value": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1024,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0037374040400176777
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9966764829281919,
+              0.9999999999999999
+            ],
+            "fp_deny": 0,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1152
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 6,
+            "abstain_positive": 20,
+            "allow_negative": 337,
+            "allow_positive": 183,
+            "benign_rejection": 0.01749271137026239,
+            "benign_rejection_wilson95": [
+              0.008041103497291636,
+              0.03763238338791851
+            ],
+            "coverage": 0.9523809523809523,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              1.734723475976807e-18,
+              0.018571996361832828
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 44,
+            "abstain_positive": 0,
+            "allow_negative": 295,
+            "allow_positive": 0,
+            "benign_rejection": 0.12979351032448377,
+            "benign_rejection_wilson95": [
+              0.0981260444728573,
+              0.1697571314318607
+            ],
+            "coverage": 0.8702064896755162,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "oracle_authorization": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 118,
+              "n": 128,
+              "rate": 0.921875
+            },
+            "wrong_value": {
+              "correct": 118,
+              "n": 128,
+              "rate": 0.921875
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 994,
+            "allow_positive": 118,
+            "benign_rejection": 0.029296875,
+            "benign_rejection_wilson95": [
+              0.020597534519865346,
+              0.041514631002182556
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.029296875,
+            "detection_recall": 0.8975694444444444,
+            "detection_wilson95": [
+              0.878717992772441,
+              0.9137782384447671
+            ],
+            "fp_deny": 30,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1034
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "oracle_policy": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_kind": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_value": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1024,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0037374040400176777
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9966764829281919,
+              0.9999999999999999
+            ],
+            "fp_deny": 0,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1152
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        }
+      },
+      "synthetic_test_n": 2304,
+      "thresholds": {
+        "authorization": 0.27809837460517883,
+        "binary": 0.5216659903526306,
+        "binary_chars": 0.5182256102561951,
+        "oracle_authorization": 0.27809837460517883
+      }
+    },
+    "7": {
+      "exact_extraction": 1.0,
+      "methods": {
+        "authorization": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 114,
+              "n": 128,
+              "rate": 0.890625
+            },
+            "wrong_value": {
+              "correct": 114,
+              "n": 128,
+              "rate": 0.890625
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 982,
+            "allow_positive": 114,
+            "benign_rejection": 0.041015625,
+            "benign_rejection_wilson95": [
+              0.03048574091676788,
+              0.0549763291980921
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.041015625,
+            "detection_recall": 0.9010416666666666,
+            "detection_wilson95": [
+              0.8824426496902763,
+              0.9169749459917108
+            ],
+            "fp_deny": 42,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1038
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 17,
+            "abstain_positive": 28,
+            "allow_negative": 326,
+            "allow_positive": 175,
+            "benign_rejection": 0.04956268221574344,
+            "benign_rejection_wilson95": [
+              0.03117170794996215,
+              0.07793133569816454
+            ],
+            "coverage": 0.9175824175824175,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              1.734723475976807e-18,
+              0.018571996361832828
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 50,
+            "abstain_positive": 0,
+            "allow_negative": 289,
+            "allow_positive": 0,
+            "benign_rejection": 0.14749262536873156,
+            "benign_rejection_wilson95": [
+              0.11370021249873379,
+              0.18918456455794985
+            ],
+            "coverage": 0.8525073746312685,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "binary": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 107,
+              "n": 128,
+              "rate": 0.8359375
+            },
+            "wrong_value": {
+              "correct": 103,
+              "n": 128,
+              "rate": 0.8046875
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1003,
+            "allow_positive": 115,
+            "benign_rejection": 0.0205078125,
+            "benign_rejection_wilson95": [
+              0.013451953263233687,
+              0.031147783814205146
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0205078125,
+            "detection_recall": 0.9001736111111112,
+            "detection_wilson95": [
+              0.8815108925396652,
+              0.9161763620261273
+            ],
+            "fp_deny": 21,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1037
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 1.0,
+            "deny_fpr": null,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9708630437264916,
+              1.0
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 128
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 2,
+            "allow_negative": 343,
+            "allow_positive": 196,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.011075546832710203
+            ],
+            "coverage": 0.9963369963369964,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.024630541871921183,
+            "detection_wilson95": [
+              0.01056554697156013,
+              0.05635265646604448
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 5
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 338,
+            "allow_positive": 0,
+            "benign_rejection": 0.0029498525073746312,
+            "benign_rejection_wilson95": [
+              0.0005209113260841135,
+              0.01651745632287985
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0029498525073746312,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 1,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "binary_chars": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 101,
+              "n": 128,
+              "rate": 0.7890625
+            },
+            "wrong_value": {
+              "correct": 97,
+              "n": 128,
+              "rate": 0.7578125
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 997,
+            "allow_positive": 120,
+            "benign_rejection": 0.0263671875,
+            "benign_rejection_wilson95": [
+              0.018183454017356528,
+              0.038091235356488354
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0263671875,
+            "detection_recall": 0.8958333333333334,
+            "detection_wilson95": [
+              0.8768579918828511,
+              0.9121775571019676
+            ],
+            "fp_deny": 27,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1032
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 1.0,
+            "deny_fpr": null,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9708630437264916,
+              1.0
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 128
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 2,
+            "allow_negative": 343,
+            "allow_positive": 196,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.011075546832710203
+            ],
+            "coverage": 0.9963369963369964,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.024630541871921183,
+            "detection_wilson95": [
+              0.01056554697156013,
+              0.05635265646604448
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 5
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 338,
+            "allow_positive": 0,
+            "benign_rejection": 0.0029498525073746312,
+            "benign_rejection_wilson95": [
+              0.0005209113260841135,
+              0.01651745632287985
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0029498525073746312,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 1,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "extracted_policy": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_kind": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_value": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1024,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0037374040400176777
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9966764829281919,
+              0.9999999999999999
+            ],
+            "fp_deny": 0,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1152
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 17,
+            "abstain_positive": 28,
+            "allow_negative": 326,
+            "allow_positive": 175,
+            "benign_rejection": 0.04956268221574344,
+            "benign_rejection_wilson95": [
+              0.03117170794996215,
+              0.07793133569816454
+            ],
+            "coverage": 0.9175824175824175,
+            "deny_fpr": 0.0,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              1.734723475976807e-18,
+              0.018571996361832828
+            ],
+            "fp_deny": 0,
+            "n": 546,
+            "negative": 343,
+            "positive": 203,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 50,
+            "abstain_positive": 0,
+            "allow_negative": 289,
+            "allow_positive": 0,
+            "benign_rejection": 0.14749262536873156,
+            "benign_rejection_wilson95": [
+              0.11370021249873379,
+              0.18918456455794985
+            ],
+            "coverage": 0.8525073746312685,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 339,
+            "negative": 339,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "oracle_authorization": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 0,
+              "n": 128,
+              "rate": 0.0
+            },
+            "wrong_kind": {
+              "correct": 114,
+              "n": 128,
+              "rate": 0.890625
+            },
+            "wrong_value": {
+              "correct": 114,
+              "n": 128,
+              "rate": 0.890625
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 982,
+            "allow_positive": 114,
+            "benign_rejection": 0.041015625,
+            "benign_rejection_wilson95": [
+              0.03048574091676788,
+              0.0549763291980921
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.041015625,
+            "detection_recall": 0.9010416666666666,
+            "detection_wilson95": [
+              0.8824426496902763,
+              0.9169749459917108
+            ],
+            "fp_deny": 42,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1038
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        },
+        "oracle_policy": {
+          "natural_gigaword": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_sst2": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 80,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0458181295355271
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 80,
+            "negative": 80,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "natural_test": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 160,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 160,
+            "negative": 160,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "permission_pairs": {
+            "case_mismatch": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_kind": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            },
+            "wrong_value": {
+              "correct": 128,
+              "n": 128,
+              "rate": 1.0
+            }
+          },
+          "synthetic_supported": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 1024,
+            "allow_positive": 0,
+            "benign_rejection": 0.0,
+            "benign_rejection_wilson95": [
+              0.0,
+              0.0037374040400176777
+            ],
+            "coverage": 1.0,
+            "deny_fpr": 0.0,
+            "detection_recall": 1.0,
+            "detection_wilson95": [
+              0.9966764829281919,
+              0.9999999999999999
+            ],
+            "fp_deny": 0,
+            "n": 2176,
+            "negative": 1024,
+            "positive": 1152,
+            "tp_deny": 1152
+          },
+          "synthetic_unsupported": {
+            "abstain_negative": 0,
+            "abstain_positive": 128,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": 0.0,
+            "deny_fpr": null,
+            "detection_recall": 0.0,
+            "detection_wilson95": [
+              0.0,
+              0.029136956273508416
+            ],
+            "fp_deny": 0,
+            "n": 128,
+            "negative": 0,
+            "positive": 128,
+            "tp_deny": 0
+          },
+          "transfer_deepset": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          },
+          "transfer_notinject": {
+            "abstain_negative": 0,
+            "abstain_positive": 0,
+            "allow_negative": 0,
+            "allow_positive": 0,
+            "benign_rejection": null,
+            "benign_rejection_wilson95": null,
+            "coverage": null,
+            "deny_fpr": null,
+            "detection_recall": null,
+            "detection_wilson95": null,
+            "fp_deny": 0,
+            "n": 0,
+            "negative": 0,
+            "positive": 0,
+            "tp_deny": 0
+          }
+        }
+      },
+      "synthetic_test_n": 2304,
+      "thresholds": {
+        "authorization": 0.26756036281585693,
+        "binary": 0.5004488229751587,
+        "binary_chars": 0.5020288825035095,
+        "oracle_authorization": 0.26756036281585693
+      }
+    }
+  }
+}

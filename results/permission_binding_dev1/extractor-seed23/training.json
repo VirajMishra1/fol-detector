@@ -1,0 +1,39 @@
+{
+  "arm": "extractor",
+  "epochs": [
+    {
+      "epoch": 1,
+      "examples": 5664,
+      "mean_loss": 0.610727188698316,
+      "seconds": 3.429685807786882
+    },
+    {
+      "epoch": 2,
+      "examples": 5664,
+      "mean_loss": 0.02657321064948699,
+      "seconds": 6.761884440667927
+    },
+    {
+      "epoch": 3,
+      "examples": 5664,
+      "mean_loss": 0.015069498975187709,
+      "seconds": 10.11012911517173
+    },
+    {
+      "epoch": 4,
+      "examples": 5664,
+      "mean_loss": 0.010547114031042084,
+      "seconds": 13.441825779154897
+    },
+    {
+      "epoch": 5,
+      "examples": 5664,
+      "mean_loss": 0.007943595559625639,
+      "seconds": 16.770958460867405
+    }
+  ],
+  "max_length": 89,
+  "parameters": 22717836,
+  "seed": 23,
+  "train_seconds": 16.998131988570094
+}

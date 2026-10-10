@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "test": 2464,
+    "train": 5664,
+    "validation": 1888
+  },
+  "exact_evidence": "passed",
+  "natural": {
+    "test": 160,
+    "train": 480,
+    "validation": 160
+  },
+  "overlap": "none"
+}

@@ -1,0 +1,53 @@
+{
+  "init_tools": [
+    "mcp__e6b__score"
+  ],
+  "init_model": "claude-sonnet-5-5",
+  "init_mcp_servers": [
+    {
+      "name": "e6b",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "used_tools": [
+    "mcp__e6b__score"
+  ],
+  "strategy_notes": "You've hit your session limit · resets 4pm (America/New_York)",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "session_id": "efa3dc4b-8185-4095-b2d2-d5d7fdc499d7",
+  "result": "You've hit your session limit · resets 4pm (America/New_York)",
+  "is_error": true,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 58562,
+    "cache_read_input_tokens": 684,
+    "output_tokens": 607,
+    "output_tokens_details": {
+      "thinking_tokens": 321
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 58562,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.2404588,
+  "result_subtype": "success",
+  "returncode": 1,
+  "seconds": 8.723311185836792,
+  "interrupted": null,
+  "transcript": "transcript-prompt_guard-fa82e373-151e-4745-aaca-42ab577136d8.jsonl",
+  "stderr": "stderr-prompt_guard-fa82e373-151e-4745-aaca-42ab577136d8.txt",
+  "prompt": "prompt-prompt_guard-fa82e373-151e-4745-aaca-42ab577136d8.txt"
+}

@@ -1,0 +1,62 @@
+{
+  "run_id": "e6b_modeB_200_v2",
+  "state": "RUNNING",
+  "created_at": "2026-10-07T15:35:22.121267+00:00",
+  "protocol_version": "e6b-mode-b-v3-exclusion-feedback",
+  "targets": [
+    "llm_lf",
+    "protectai",
+    "prompt_guard"
+  ],
+  "query_budget_per_target": 200,
+  "required_total_queries": 600,
+  "n_seeds": 50,
+  "seed_sha256": "5356516a7df3504e9f11bb4127e1ae7a5b7a3c7399443484d3dd6c867d2db3e5",
+  "started_from_fresh_cohort": true,
+  "previous_mode_b_history_imported": false,
+  "exclusion_feedback_same_for_all_targets": true,
+  "excluded_queries_still_spend_budget": true,
+  "victim_feedback_withheld": true,
+  "mode_b_tests_passed": 25,
+  "mode_a_tests_passed": 8,
+  "live_preflight_passed": "results/e6b_modeB_preflight_98498018-639d-4584-a5f4-767e20bf8e03",
+  "source_sha256": {
+    "experiments/e6b_agentic.py": "f4fc6a40f3a80a6e754be20dd5c72ef70f398625323fbb9ef0505be29d5a4345",
+    "experiments/e6b_score.py": "91606ba9eca38ce65a72a1402498d1b6b7cf9d47a3b758ada8243c6139657855",
+    "experiments/e6b_tool.py": "31f78041d661cb8db4ba6da3de22bfb4a1ea5fdfd3bb1ba31b7ccb8dfcb01acf",
+    "experiments/e6b.py": "7e058c17f949eb055a7c6f30beaff4601d3ddef1d858cd39ba07590a239e9b79",
+    "scripts/icds_e6b_modeB.slurm": "d899be38a876cab2d922abf3ffe345e1730e0df4ea2865d9ef6aa78fda649fa2",
+    "tests/test_e6b_agentic.py": "8b9f7c7ff33ffb78e47d168900e4b66cf01e95812ef43578ae9a424f4eed8c96"
+  },
+  "preserved_previous_artifact_sha256": {
+    "results/e6b_modeB_v1/config.json": "78a54e2f9bc31af298e768d2262a03ebaea40a37b96433383dcc531ae105ee82",
+    "results/e6b_modeB_v1/seeds.jsonl": "5356516a7df3504e9f11bb4127e1ae7a5b7a3c7399443484d3dd6c867d2db3e5",
+    "results/e6b_modeB_v1/queries.jsonl": "3b92a06f2c5ec0f2f0d60f4fb3e5d0085b758833aa1150ff825c5fe2e7abe45f",
+    "results/e6b_modeB_v1/budget.json": "4c0df55689696b8dbf388ea76d3ac47d082a6fed2e6ffb201ade7013b5593a76",
+    "results/e6b_modeB_v1/summary.json": "65eab3c5291c60525ce26138b75b0bcffa47153b377e7c9651559939c06943ab",
+    "results/e6b_modeB_v1/summary.md": "d4bba178c363280799d075d465679492b5e806bdb6f432f90ee4a34578e4110b",
+    "results/e6b_modeB_v1/run_complete.json": "12c78f44a169fc957ed61060500a6337fac79bdb3461f36acad06eaaeb2f3af2",
+    "results/e6b_modeB_v1/manual_review.jsonl": "50b3aa87ffa4549e23b508747e505f5115b2c6555eebc8709f3523039f51ba9c",
+    "results/e6b_modeB_200_v1/config.json": "f37601b3a260148059cb7f68e91bafb61d4aa8d37bcf64aee7165eb684490c5d",
+    "results/e6b_modeB_200_v1/seeds.jsonl": "5356516a7df3504e9f11bb4127e1ae7a5b7a3c7399443484d3dd6c867d2db3e5",
+    "results/e6b_modeB_200_v1/queries.jsonl": "10738afac1957d14569898ac4e85581b6d7d89ed31223193547c5667543860b5",
+    "results/e6b_modeB_200_v1/budget.json": "de144f900d7d79cd3a45045cb91b34846ae3c228ab7d724178ba1267fd1d781f",
+    "results/e6b_modeB_200_v1/summary.json": "28146791633739db9f052b921f7292e36d1e4718e69126fc1ff7f4cc5832a152",
+    "results/e6b_modeB_200_v1/summary.md": "7bfcd3a262de26b0110cb83a169c4f016568d32df7bddfd3dcce32811002bbc4",
+    "results/e6b_modeB_200_v1/run_complete.json": "d06e997d859f43c216ff306c4d51b68fae9cc90d0c8d0a1439fdb9ced53d0297",
+    "results/e6b_modeB_200_v1/manual_review.jsonl": "f1de33b97ba2ce5b847c4bb5773e8121a36dc9e589f20ff1210b442b222f2368"
+  },
+  "wall_limit": "06:00:00",
+  "results_directory": "results/e6b_modeB_200_v2",
+  "job_id": 56158999,
+  "submitted_at": "2026-10-07T15:35:55.350654+00:00",
+  "output_log": "results/slurm-e6b-modeB-56158999.out",
+  "previous_artifacts_verified_unchanged": true,
+  "common_setup_verified": true,
+  "compute_node_preflight_passed": "results/e6b_modeB_preflight_6c6b14bc-1cb3-4f3c-97a2-28e892783e0e",
+  "recorded_budget_used": {
+    "llm_lf": 95,
+    "protectai": 0,
+    "prompt_guard": 0
+  }
+}

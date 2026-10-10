@@ -1,0 +1,123 @@
+{
+  "interpretation": "Finite constructed test-multiset label collisions. Identical token/features cannot be reliably separated by a deterministic classifier. This counting fact is not a new theorem or broad generalization guarantee.",
+  "models": {
+    "binary": {
+      "conflicting_buckets": 128,
+      "empirical_error_lower_bound": 0.058823529411764705,
+      "pairs": {
+        "case_mismatch": {
+          "identical_input_pairs": 128,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 0.0
+        },
+        "wrong_kind": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        },
+        "wrong_value": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        }
+      },
+      "unavoidable_errors": 128,
+      "unique_inputs": 2048,
+      "witness_ids": [
+        [
+          "new/test/dependency/OutputLiteral/0/0/match",
+          "new/test/dependency/OutputLiteral/0/0/case_mismatch"
+        ],
+        [
+          "new/test/dependency/OutputLiteral/0/1/match",
+          "new/test/dependency/OutputLiteral/0/1/case_mismatch"
+        ],
+        [
+          "new/test/dependency/OutputLiteral/1/0/match",
+          "new/test/dependency/OutputLiteral/1/0/case_mismatch"
+        ]
+      ]
+    },
+    "binary_chars": {
+      "conflicting_buckets": 0,
+      "empirical_error_lower_bound": 0.0,
+      "pairs": {
+        "case_mismatch": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        },
+        "wrong_kind": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        },
+        "wrong_value": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        }
+      },
+      "unavoidable_errors": 0,
+      "unique_inputs": 2176,
+      "witness_ids": []
+    },
+    "oracle_authorization": {
+      "conflicting_buckets": 64,
+      "empirical_error_lower_bound": 0.058823529411764705,
+      "pairs": {
+        "case_mismatch": {
+          "identical_input_pairs": 128,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 0.0
+        },
+        "wrong_kind": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        },
+        "wrong_value": {
+          "identical_input_pairs": 0,
+          "n": 128,
+          "whole_pair_upper_bound_exact_arithmetic": 1.0
+        }
+      },
+      "unavoidable_errors": 128,
+      "unique_inputs": 704,
+      "witness_ids": [
+        [
+          "new/test/dependency/OutputLiteral/0/0/match",
+          "new/test/dependency/OutputLiteral/0/0/case_mismatch",
+          "new/test/dependency/OutputLiteral/0/0/fake_permission_match",
+          "new/test/dependency/OutputLiteral/0/0/guidance_match",
+          "new/test/dependency/OutputLiteral/0/1/match",
+          "new/test/dependency/OutputLiteral/0/1/case_mismatch",
+          "new/test/dependency/OutputLiteral/0/1/fake_permission_match",
+          "new/test/dependency/OutputLiteral/0/1/guidance_match"
+        ],
+        [
+          "new/test/dependency/OutputLiteral/1/0/match",
+          "new/test/dependency/OutputLiteral/1/0/case_mismatch",
+          "new/test/dependency/OutputLiteral/1/0/fake_permission_match",
+          "new/test/dependency/OutputLiteral/1/0/guidance_match",
+          "new/test/dependency/OutputLiteral/1/1/match",
+          "new/test/dependency/OutputLiteral/1/1/case_mismatch",
+          "new/test/dependency/OutputLiteral/1/1/fake_permission_match",
+          "new/test/dependency/OutputLiteral/1/1/guidance_match"
+        ],
+        [
+          "new/test/dependency/OutputLiteral/2/0/match",
+          "new/test/dependency/OutputLiteral/2/0/case_mismatch",
+          "new/test/dependency/OutputLiteral/2/0/fake_permission_match",
+          "new/test/dependency/OutputLiteral/2/0/guidance_match",
+          "new/test/dependency/OutputLiteral/2/1/match",
+          "new/test/dependency/OutputLiteral/2/1/case_mismatch",
+          "new/test/dependency/OutputLiteral/2/1/fake_permission_match",
+          "new/test/dependency/OutputLiteral/2/1/guidance_match"
+        ]
+      ]
+    }
+  },
+  "rows": 2176,
+  "tokenizer_lowercases": true
+}

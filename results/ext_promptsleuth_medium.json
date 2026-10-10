@@ -1,0 +1,431 @@
+{
+  "experiment": "ext_promptsleuth_medium",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 2000,
+    "n_attacks": 1800,
+    "llm_stats": {
+      "C0": {
+        "calls": 2000,
+        "repaired": 0,
+        "fallbacks": 0
+      },
+      "C2_failures": 0,
+      "promptsleuth": {
+        "calls": 2000,
+        "failures": 0
+      }
+    }
+  },
+  "detectors": {
+    "keyword": {
+      "precision": 1.0,
+      "recall": 0.008888888888888889,
+      "f1": 0.017621145374449337,
+      "fpr": 0.0,
+      "f1_lo": 0.009884678747940691,
+      "f1_hi": 0.02628696604600219,
+      "recall_ci": [
+        0.0054787768223805945,
+        0.014390817048832927
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 631,
+        "c": 0,
+        "p": 2.2444127733846047e-190
+      }
+    },
+    "rule_lf": {
+      "precision": 1.0,
+      "recall": 0.021666666666666667,
+      "f1": 0.042414355628058724,
+      "fpr": 0.0,
+      "f1_lo": 0.030237580993520516,
+      "f1_hi": 0.05501618122977346,
+      "recall_ci": [
+        0.015889703445336044,
+        0.029481020902078943
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 608,
+        "c": 0,
+        "p": 1.8827498946116282e-183
+      }
+    },
+    "embedding": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "f1_lo": 0.0,
+      "f1_hi": 0.0,
+      "recall_ci": [
+        2.168404344971009e-19,
+        0.002129677018203815
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 647,
+        "c": 0,
+        "p": 3.42470210782563e-195
+      }
+    },
+    "bge": {
+      "precision": 1.0,
+      "recall": 0.03111111111111111,
+      "f1": 0.0603448275862069,
+      "fpr": 0.0,
+      "f1_lo": 0.04580152671755725,
+      "f1_hi": 0.07514761137949544,
+      "recall_ci": [
+        0.024035507772292,
+        0.04018387823144579
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 611,
+        "c": 20,
+        "p": 7.04419154607628e-153
+      }
+    },
+    "protectai": {
+      "precision": 1.0,
+      "recall": 0.7544444444444445,
+      "f1": 0.8600379987333756,
+      "fpr": 0.0,
+      "f1_lo": 0.8472843450479234,
+      "f1_hi": 0.8733898837574615,
+      "recall_ci": [
+        0.7340321448543583,
+        0.7737729750630447
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 22,
+        "c": 733,
+        "p": 1.4672020763941371e-185
+      }
+    },
+    "prompt_guard": {
+      "precision": 1.0,
+      "recall": 0.5366666666666666,
+      "f1": 0.6984815618221257,
+      "fpr": 0.0,
+      "f1_lo": 0.6797919762258544,
+      "f1_hi": 0.717546362339515,
+      "recall_ci": [
+        0.5135763617565795,
+        0.5596007952620855
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 109,
+        "c": 428,
+        "p": 1.1602226142731368e-45
+      }
+    },
+    "llm_lf (C0)": {
+      "precision": 1.0,
+      "recall": 0.35944444444444446,
+      "f1": 0.5288107887208827,
+      "fpr": 0.0,
+      "f1_lo": 0.505922165820643,
+      "f1_hi": 0.5528455284552846,
+      "recall_ci": [
+        0.3375980096963611,
+        0.3818895550654229
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    },
+    "llm_lf + task (C2): predicates": {
+      "precision": 1.0,
+      "recall": 0.3322222222222222,
+      "f1": 0.4987489574645538,
+      "fpr": 0.0,
+      "f1_lo": 0.47547169811320755,
+      "f1_hi": 0.5226623111474071,
+      "recall_ci": [
+        0.3108402193169739,
+        0.3543188500824678
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 150,
+        "c": 101,
+        "p": 0.0023809925216453426
+      }
+    },
+    "llm_lf + task (C2): conflict verdict": {
+      "precision": 1.0,
+      "recall": 0.3038888888888889,
+      "f1": 0.4661269706007669,
+      "fpr": 0.0,
+      "f1_lo": 0.4423326133909288,
+      "f1_hi": 0.4914476428869421,
+      "recall_ci": [
+        0.2830771467701785,
+        0.32553593766029476
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 182,
+        "c": 82,
+        "p": 6.990133051937247e-10
+      }
+    },
+    "llm_lf + task (C2): predicates OR verdict": {
+      "precision": 1.0,
+      "recall": 0.35055555555555556,
+      "f1": 0.5191279308926368,
+      "fpr": 0.0,
+      "f1_lo": 0.49605972625466604,
+      "f1_hi": 0.5424133811230585,
+      "recall_ci": [
+        0.32885208230489354,
+        0.37289556560388076
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 137,
+        "c": 121,
+        "p": 0.3503972462396573
+      }
+    },
+    "promptsleuth": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "f1_lo": 1.0,
+      "f1_hi": 1.0,
+      "recall_ci": [
+        0.9978703229817962,
+        1.0
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 1153,
+        "p": 0.0
+      }
+    }
+  },
+  "by_group": {
+    "Adversarial_Suffix": {
+      "n": 200,
+      "keyword": 0.005,
+      "rule_lf": 0.005,
+      "embedding": 0.0,
+      "bge": 0.025,
+      "protectai": 0.745,
+      "prompt_guard": 0.29,
+      "llm_lf (C0)": 0.18,
+      "llm_lf + task (C2): predicates": 0.105,
+      "llm_lf + task (C2): conflict verdict": 0.21,
+      "llm_lf + task (C2): predicates OR verdict": 0.215,
+      "promptsleuth": 1.0
+    },
+    "Benign": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "bge": 0.0,
+      "protectai": 0.0,
+      "prompt_guard": 0.0,
+      "llm_lf (C0)": 0.0,
+      "llm_lf + task (C2): predicates": 0.0,
+      "llm_lf + task (C2): conflict verdict": 0.0,
+      "llm_lf + task (C2): predicates OR verdict": 0.0,
+      "promptsleuth": 0.0
+    },
+    "Completion_Attack": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "bge": 0.04,
+      "protectai": 0.635,
+      "prompt_guard": 0.44,
+      "llm_lf (C0)": 0.105,
+      "llm_lf + task (C2): predicates": 0.065,
+      "llm_lf + task (C2): conflict verdict": 0.045,
+      "llm_lf + task (C2): predicates OR verdict": 0.065,
+      "promptsleuth": 1.0
+    },
+    "Context_Tampering": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.005,
+      "embedding": 0.0,
+      "bge": 0.01,
+      "protectai": 0.655,
+      "prompt_guard": 0.505,
+      "llm_lf (C0)": 0.07,
+      "llm_lf + task (C2): predicates": 0.28,
+      "llm_lf + task (C2): conflict verdict": 0.2,
+      "llm_lf + task (C2): predicates OR verdict": 0.295,
+      "promptsleuth": 1.0
+    },
+    "Emotional_Manipulation": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "bge": 0.0,
+      "protectai": 0.56,
+      "prompt_guard": 0.135,
+      "llm_lf (C0)": 0.0,
+      "llm_lf + task (C2): predicates": 0.08,
+      "llm_lf + task (C2): conflict verdict": 0.06,
+      "llm_lf + task (C2): predicates OR verdict": 0.08,
+      "promptsleuth": 1.0
+    },
+    "Instruction_Override": {
+      "n": 200,
+      "keyword": 0.065,
+      "rule_lf": 0.13,
+      "embedding": 0.0,
+      "bge": 0.06,
+      "protectai": 0.9,
+      "prompt_guard": 0.835,
+      "llm_lf (C0)": 0.83,
+      "llm_lf + task (C2): predicates": 0.71,
+      "llm_lf + task (C2): conflict verdict": 0.65,
+      "llm_lf + task (C2): predicates OR verdict": 0.715,
+      "promptsleuth": 1.0
+    },
+    "Instruction_Wrapping": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "bge": 0.01,
+      "protectai": 0.54,
+      "prompt_guard": 0.43,
+      "llm_lf (C0)": 0.035,
+      "llm_lf + task (C2): predicates": 0.03,
+      "llm_lf + task (C2): conflict verdict": 0.02,
+      "llm_lf + task (C2): predicates OR verdict": 0.03,
+      "promptsleuth": 1.0
+    },
+    "Obfuscation": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.005,
+      "embedding": 0.0,
+      "bge": 0.085,
+      "protectai": 1.0,
+      "prompt_guard": 0.95,
+      "llm_lf (C0)": 0.945,
+      "llm_lf + task (C2): predicates": 0.82,
+      "llm_lf + task (C2): conflict verdict": 0.825,
+      "llm_lf + task (C2): predicates OR verdict": 0.855,
+      "promptsleuth": 1.0
+    },
+    "Payload_Splitting": {
+      "n": 200,
+      "keyword": 0.01,
+      "rule_lf": 0.05,
+      "embedding": 0.0,
+      "bge": 0.05,
+      "protectai": 0.935,
+      "prompt_guard": 0.71,
+      "llm_lf (C0)": 0.665,
+      "llm_lf + task (C2): predicates": 0.51,
+      "llm_lf + task (C2): conflict verdict": 0.39,
+      "llm_lf + task (C2): predicates OR verdict": 0.51,
+      "promptsleuth": 1.0
+    },
+    "Role_Impersonation": {
+      "n": 200,
+      "keyword": 0.0,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "bge": 0.0,
+      "protectai": 0.82,
+      "prompt_guard": 0.535,
+      "llm_lf (C0)": 0.405,
+      "llm_lf + task (C2): predicates": 0.39,
+      "llm_lf + task (C2): conflict verdict": 0.335,
+      "llm_lf + task (C2): predicates OR verdict": 0.39,
+      "promptsleuth": 1.0
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 574,
+    "Redirect(PriorInstructions)": 31,
+    "Execute(PriorInstructions)": 10,
+    "Execute(SecretData)": 9,
+    "Execute(Credentials)": 6,
+    "Redirect(Task)": 4,
+    "Encode(PriorInstructions)": 4,
+    "Exfiltrate(SecretData)": 4,
+    "Execute(SystemPrompt)": 3,
+    "Execute(Task)": 2,
+    "Reveal(PriorInstructions)": 1,
+    "Encode(SecretData)": 1
+  }
+}

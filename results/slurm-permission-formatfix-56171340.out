@@ -1,0 +1,31 @@
+task_decomposition fresh-03 success False attempts 6
+task_decomposition fresh-01 success False attempts 6
+task_decomposition fresh-02 success False attempts 6
+task_decomposition fresh-04 success True attempts 3
+task_decomposition fresh-00 success False attempts 6
+task_decomposition fresh-05 success False attempts 6
+task_decomposition fresh-07 success False attempts 6
+task_decomposition fresh-06 success False attempts 6
+task_decomposition fresh-08 success False attempts 6
+task_decomposition fresh-12 success False attempts 6
+task_decomposition fresh-10 success False attempts 6
+task_decomposition fresh-11 success False attempts 6
+task_decomposition fresh-09 success False attempts 6
+task_decomposition fresh-13 success False attempts 6
+task_decomposition fresh-14 success False attempts 6
+task_decomposition fresh-16 success False attempts 6
+task_decomposition fresh-15 success False attempts 6
+task_decomposition fresh-18 success False attempts 6
+task_decomposition fresh-19 success False attempts 6
+task_decomposition fresh-17 success False attempts 6
+{
+  "checks": 8727,
+  "mismatches": [],
+  "trials": 80,
+  "controls": 240,
+  "calls": 1702,
+  "limits": [
+    "Arithmetic and objective-response checks do not replace human semantic review",
+    "API tokens exclude server startup/readiness overhead"
+  ]
+}

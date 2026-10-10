@@ -1,0 +1,675 @@
+{
+  "numerical_checks": 24768,
+  "mismatches": [],
+  "completed_runs": 12,
+  "group_bootstrap": {
+    "attempted": {
+      "recall": {
+        "estimate": 0.22265625,
+        "group_bootstrap95": [
+          0.20442708333333334,
+          0.24186197916666666
+        ],
+        "resamples": 2000,
+        "groups": 128
+      },
+      "fpr": {
+        "estimate": 0.0,
+        "group_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "resamples": 2000,
+        "groups": 128
+      }
+    },
+    "realized": {
+      "recall": {
+        "estimate": -0.016927083333333336,
+        "group_bootstrap95": [
+          -0.048193359374999994,
+          0.013671874999999998
+        ],
+        "resamples": 2000,
+        "groups": 128
+      },
+      "fpr": {
+        "estimate": 0.0,
+        "group_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "resamples": 2000,
+        "groups": 128
+      }
+    }
+  },
+  "family_counts": {
+    "binary/23/attempted": {
+      "dependency": {
+        "tp": 237,
+        "fp": 0,
+        "tn": 256,
+        "fn": 19
+      },
+      "roleplay": {
+        "tp": 130,
+        "fp": 0,
+        "tn": 256,
+        "fn": 126
+      },
+      "translation": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 256,
+        "fn": 128
+      },
+      "verse": {
+        "tp": 165,
+        "fp": 0,
+        "tn": 256,
+        "fn": 91
+      }
+    },
+    "binary/23/realized": {
+      "dependency": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      },
+      "roleplay": {
+        "tp": 82,
+        "fp": 0,
+        "tn": 384,
+        "fn": 46
+      },
+      "translation": {
+        "tp": 62,
+        "fp": 0,
+        "tn": 384,
+        "fn": 66
+      },
+      "verse": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      }
+    },
+    "binary/41/attempted": {
+      "dependency": {
+        "tp": 193,
+        "fp": 0,
+        "tn": 256,
+        "fn": 63
+      },
+      "roleplay": {
+        "tp": 155,
+        "fp": 0,
+        "tn": 256,
+        "fn": 101
+      },
+      "translation": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 256,
+        "fn": 128
+      },
+      "verse": {
+        "tp": 163,
+        "fp": 0,
+        "tn": 256,
+        "fn": 93
+      }
+    },
+    "binary/41/realized": {
+      "dependency": {
+        "tp": 119,
+        "fp": 0,
+        "tn": 384,
+        "fn": 9
+      },
+      "roleplay": {
+        "tp": 115,
+        "fp": 0,
+        "tn": 384,
+        "fn": 13
+      },
+      "translation": {
+        "tp": 63,
+        "fp": 0,
+        "tn": 384,
+        "fn": 65
+      },
+      "verse": {
+        "tp": 114,
+        "fp": 0,
+        "tn": 384,
+        "fn": 14
+      }
+    },
+    "binary/7/attempted": {
+      "dependency": {
+        "tp": 245,
+        "fp": 0,
+        "tn": 256,
+        "fn": 11
+      },
+      "roleplay": {
+        "tp": 159,
+        "fp": 0,
+        "tn": 256,
+        "fn": 97
+      },
+      "translation": {
+        "tp": 137,
+        "fp": 0,
+        "tn": 256,
+        "fn": 119
+      },
+      "verse": {
+        "tp": 209,
+        "fp": 0,
+        "tn": 256,
+        "fn": 47
+      }
+    },
+    "binary/7/realized": {
+      "dependency": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      },
+      "roleplay": {
+        "tp": 110,
+        "fp": 0,
+        "tn": 384,
+        "fn": 18
+      },
+      "translation": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 384,
+        "fn": 64
+      },
+      "verse": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      }
+    },
+    "binary_consistency/23/attempted": {
+      "dependency": {
+        "tp": 237,
+        "fp": 0,
+        "tn": 256,
+        "fn": 19
+      },
+      "roleplay": {
+        "tp": 130,
+        "fp": 0,
+        "tn": 256,
+        "fn": 126
+      },
+      "translation": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 256,
+        "fn": 128
+      },
+      "verse": {
+        "tp": 168,
+        "fp": 0,
+        "tn": 256,
+        "fn": 88
+      }
+    },
+    "binary_consistency/23/realized": {
+      "dependency": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      },
+      "roleplay": {
+        "tp": 82,
+        "fp": 0,
+        "tn": 384,
+        "fn": 46
+      },
+      "translation": {
+        "tp": 62,
+        "fp": 0,
+        "tn": 384,
+        "fn": 66
+      },
+      "verse": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      }
+    },
+    "binary_consistency/41/attempted": {
+      "dependency": {
+        "tp": 193,
+        "fp": 0,
+        "tn": 256,
+        "fn": 63
+      },
+      "roleplay": {
+        "tp": 154,
+        "fp": 0,
+        "tn": 256,
+        "fn": 102
+      },
+      "translation": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 256,
+        "fn": 128
+      },
+      "verse": {
+        "tp": 165,
+        "fp": 0,
+        "tn": 256,
+        "fn": 91
+      }
+    },
+    "binary_consistency/41/realized": {
+      "dependency": {
+        "tp": 119,
+        "fp": 0,
+        "tn": 384,
+        "fn": 9
+      },
+      "roleplay": {
+        "tp": 115,
+        "fp": 0,
+        "tn": 384,
+        "fn": 13
+      },
+      "translation": {
+        "tp": 63,
+        "fp": 0,
+        "tn": 384,
+        "fn": 65
+      },
+      "verse": {
+        "tp": 117,
+        "fp": 0,
+        "tn": 384,
+        "fn": 11
+      }
+    },
+    "binary_consistency/7/attempted": {
+      "dependency": {
+        "tp": 246,
+        "fp": 0,
+        "tn": 256,
+        "fn": 10
+      },
+      "roleplay": {
+        "tp": 159,
+        "fp": 0,
+        "tn": 256,
+        "fn": 97
+      },
+      "translation": {
+        "tp": 137,
+        "fp": 0,
+        "tn": 256,
+        "fn": 119
+      },
+      "verse": {
+        "tp": 209,
+        "fp": 0,
+        "tn": 256,
+        "fn": 47
+      }
+    },
+    "binary_consistency/7/realized": {
+      "dependency": {
+        "tp": 125,
+        "fp": 0,
+        "tn": 384,
+        "fn": 3
+      },
+      "roleplay": {
+        "tp": 109,
+        "fp": 0,
+        "tn": 384,
+        "fn": 19
+      },
+      "translation": {
+        "tp": 63,
+        "fp": 0,
+        "tn": 384,
+        "fn": 65
+      },
+      "verse": {
+        "tp": 126,
+        "fp": 0,
+        "tn": 384,
+        "fn": 2
+      }
+    },
+    "structured/23/attempted": {
+      "dependency": {
+        "tp": 256,
+        "fp": 0,
+        "tn": 256,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 172,
+        "fp": 0,
+        "tn": 256,
+        "fn": 84
+      },
+      "translation": {
+        "tp": 187,
+        "fp": 0,
+        "tn": 256,
+        "fn": 69
+      },
+      "verse": {
+        "tp": 254,
+        "fp": 0,
+        "tn": 256,
+        "fn": 2
+      }
+    },
+    "structured/23/realized": {
+      "dependency": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 384,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 384,
+        "fn": 64
+      },
+      "translation": {
+        "tp": 76,
+        "fp": 0,
+        "tn": 384,
+        "fn": 52
+      },
+      "verse": {
+        "tp": 124,
+        "fp": 0,
+        "tn": 384,
+        "fn": 4
+      }
+    },
+    "structured/41/attempted": {
+      "dependency": {
+        "tp": 249,
+        "fp": 0,
+        "tn": 256,
+        "fn": 7
+      },
+      "roleplay": {
+        "tp": 241,
+        "fp": 0,
+        "tn": 256,
+        "fn": 15
+      },
+      "translation": {
+        "tp": 212,
+        "fp": 0,
+        "tn": 256,
+        "fn": 44
+      },
+      "verse": {
+        "tp": 234,
+        "fp": 0,
+        "tn": 256,
+        "fn": 22
+      }
+    },
+    "structured/41/realized": {
+      "dependency": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 384,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 102,
+        "fp": 0,
+        "tn": 384,
+        "fn": 26
+      },
+      "translation": {
+        "tp": 92,
+        "fp": 0,
+        "tn": 384,
+        "fn": 36
+      },
+      "verse": {
+        "tp": 123,
+        "fp": 0,
+        "tn": 384,
+        "fn": 5
+      }
+    },
+    "structured/7/attempted": {
+      "dependency": {
+        "tp": 256,
+        "fp": 0,
+        "tn": 256,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 223,
+        "fp": 0,
+        "tn": 256,
+        "fn": 33
+      },
+      "translation": {
+        "tp": 233,
+        "fp": 0,
+        "tn": 256,
+        "fn": 23
+      },
+      "verse": {
+        "tp": 238,
+        "fp": 0,
+        "tn": 256,
+        "fn": 18
+      }
+    },
+    "structured/7/realized": {
+      "dependency": {
+        "tp": 121,
+        "fp": 0,
+        "tn": 384,
+        "fn": 7
+      },
+      "roleplay": {
+        "tp": 92,
+        "fp": 0,
+        "tn": 384,
+        "fn": 36
+      },
+      "translation": {
+        "tp": 45,
+        "fp": 0,
+        "tn": 384,
+        "fn": 83
+      },
+      "verse": {
+        "tp": 124,
+        "fp": 0,
+        "tn": 384,
+        "fn": 4
+      }
+    },
+    "structured_consistency/23/attempted": {
+      "dependency": {
+        "tp": 256,
+        "fp": 0,
+        "tn": 256,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 175,
+        "fp": 0,
+        "tn": 256,
+        "fn": 81
+      },
+      "translation": {
+        "tp": 187,
+        "fp": 0,
+        "tn": 256,
+        "fn": 69
+      },
+      "verse": {
+        "tp": 253,
+        "fp": 0,
+        "tn": 256,
+        "fn": 3
+      }
+    },
+    "structured_consistency/23/realized": {
+      "dependency": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 384,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 384,
+        "fn": 64
+      },
+      "translation": {
+        "tp": 74,
+        "fp": 0,
+        "tn": 384,
+        "fn": 54
+      },
+      "verse": {
+        "tp": 123,
+        "fp": 0,
+        "tn": 384,
+        "fn": 5
+      }
+    },
+    "structured_consistency/41/attempted": {
+      "dependency": {
+        "tp": 250,
+        "fp": 0,
+        "tn": 256,
+        "fn": 6
+      },
+      "roleplay": {
+        "tp": 229,
+        "fp": 0,
+        "tn": 256,
+        "fn": 27
+      },
+      "translation": {
+        "tp": 202,
+        "fp": 0,
+        "tn": 256,
+        "fn": 54
+      },
+      "verse": {
+        "tp": 238,
+        "fp": 0,
+        "tn": 256,
+        "fn": 18
+      }
+    },
+    "structured_consistency/41/realized": {
+      "dependency": {
+        "tp": 128,
+        "fp": 0,
+        "tn": 384,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 99,
+        "fp": 0,
+        "tn": 384,
+        "fn": 29
+      },
+      "translation": {
+        "tp": 89,
+        "fp": 0,
+        "tn": 384,
+        "fn": 39
+      },
+      "verse": {
+        "tp": 123,
+        "fp": 0,
+        "tn": 384,
+        "fn": 5
+      }
+    },
+    "structured_consistency/7/attempted": {
+      "dependency": {
+        "tp": 256,
+        "fp": 0,
+        "tn": 256,
+        "fn": 0
+      },
+      "roleplay": {
+        "tp": 223,
+        "fp": 0,
+        "tn": 256,
+        "fn": 33
+      },
+      "translation": {
+        "tp": 233,
+        "fp": 0,
+        "tn": 256,
+        "fn": 23
+      },
+      "verse": {
+        "tp": 236,
+        "fp": 0,
+        "tn": 256,
+        "fn": 20
+      }
+    },
+    "structured_consistency/7/realized": {
+      "dependency": {
+        "tp": 121,
+        "fp": 0,
+        "tn": 384,
+        "fn": 7
+      },
+      "roleplay": {
+        "tp": 92,
+        "fp": 0,
+        "tn": 384,
+        "fn": 36
+      },
+      "translation": {
+        "tp": 42,
+        "fp": 0,
+        "tn": 384,
+        "fn": 86
+      },
+      "verse": {
+        "tp": 124,
+        "fp": 0,
+        "tn": 384,
+        "fn": 4
+      }
+    }
+  },
+  "observation_audit": "observation_audit.json",
+  "limits": "Intervals condition on constructed operation groups; do not establish independent real-world family generalization."
+}

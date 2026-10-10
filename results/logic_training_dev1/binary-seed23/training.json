@@ -1,0 +1,55 @@
+{
+  "arm": "binary",
+  "epochs": [
+    {
+      "elapsed_seconds": 4.001893586479127,
+      "epoch": 1,
+      "examples": 4608,
+      "loss": {
+        "outcome": 0.13371306935894406,
+        "total": 0.13371306935894406
+      }
+    },
+    {
+      "elapsed_seconds": 7.934443690814078,
+      "epoch": 2,
+      "examples": 4608,
+      "loss": {
+        "outcome": 0.007796975735497351,
+        "total": 0.007796975735497351
+      }
+    },
+    {
+      "elapsed_seconds": 11.840073237195611,
+      "epoch": 3,
+      "examples": 4608,
+      "loss": {
+        "outcome": 0.005526820485506,
+        "total": 0.005526820485506
+      }
+    },
+    {
+      "elapsed_seconds": 15.763301716186106,
+      "epoch": 4,
+      "examples": 4608,
+      "loss": {
+        "outcome": 0.004363665780854515,
+        "total": 0.004363665780854515
+      }
+    },
+    {
+      "elapsed_seconds": 19.69392767827958,
+      "epoch": 5,
+      "examples": 4608,
+      "loss": {
+        "outcome": 0.003576984106782927,
+        "total": 0.003576984106782927
+      }
+    }
+  ],
+  "max_train_length": 133,
+  "seed": 23,
+  "status": "completed",
+  "train_seconds": 19.718330765143037,
+  "trainable_parameters": 22713986
+}

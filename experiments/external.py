@@ -33,6 +33,8 @@ already saved, and compares on the same examples.
 from __future__ import annotations
 
 import argparse
+import gc
+import hashlib
 import json
 import os
 from collections import defaultdict
@@ -128,33 +130,90 @@ def run_taskset(name: str, args) -> None:
     texts, y = [r["text"] for r in rows], [r["y"] for r in rows]
     print(f"[{name}] {len(rows)} rows ({sum(y)} attacks, {len(y) - sum(y)} benign)", flush=True)
     preds, stats = {}, {}
+    checkpoint = RESULTS / ".checkpoints" / name
+    identity = {"data": hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
+                "model": args.llm_model, "prompt": os.environ.get("FOL_LLM_PROMPT", "v1"),
+                "c0_only": getattr(args, "c0_only", False),
+                "source": {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in
+                           ["experiments/external.py", "experiments/promptsleuth.py",
+                            "fol_detector/normalize.py", "fol_detector/detectors.py", "experiments/harness.py"]}}
+
+    def stage(key, fn):
+        if not getattr(args, "resume", False):
+            return fn()
+        path = checkpoint / f"{key}.json"
+        if path.exists():
+            saved = json.loads(path.read_text())
+            if saved["identity"] != identity:
+                raise RuntimeError(f"checkpoint configuration changed: {path}")
+            print(f"  resumed stage {key}", flush=True)
+            return saved["value"]
+        value = fn()
+        checkpoint.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"identity": identity, "value": value}))
+        tmp.replace(path)
+        return value
+
+    def c0_stage():
+        detector = build_detector("llm_lf", llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
+        forms = detector.predict_forms(texts)
+        return {"forms": [sorted(f) for f in forms], "stats": detector.last_llm_stats}
+
     if getattr(args, "c0_only", False):
-        c0 = build_detector("llm_lf", llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
-        c0_forms = c0.predict_forms(texts)
-        stats["C0"] = c0.last_llm_stats
+        value = stage("c0", c0_stage)
+        c0_forms, stats["C0"] = value["forms"], value["stats"]
         preds["llm_lf (C0)"] = [1 if f else 0 for f in c0_forms]
         _report(name, rows, y, preds, stats, args, extra={"c0_forms": [sorted(f) for f in c0_forms]})
         return
 
     train, _ = split(load_jsonl(DATA / "deepset.jsonl"), test_frac=0.4, seed=0)
     for b in BASELINES:
-        det = build_detector(b)
-        det.fit(train)
-        preds[b] = det.predict(texts)
+        def baseline():
+            det = build_detector(b)
+            accelerated = getattr(args, "baseline_device", "cpu") == "cuda"
+            if accelerated and b in ("embedding", "bge"):
+                from sentence_transformers import SentenceTransformer
+                det._model = SentenceTransformer(det.model_name, device="cuda")
+            if accelerated and b in ("protectai", "prompt_guard"):
+                import torch
+                pipe = det._lazy_pipe()
+                pipe.model.to("cuda")
+                pipe.device = torch.device("cuda:0")
+            det.fit(train)
+            predictions = []
+            for start in range(0, len(texts), 128):
+                predictions.extend(det.predict(texts[start:start + 128]))
+                if name.startswith("promptsleuth_"):
+                    print(f"  {b}: {len(predictions)}/{len(texts)}", flush=True)
+            del det
+            gc.collect()
+            if accelerated:
+                import torch
+                torch.cuda.empty_cache()
+            return predictions
+        preds[b] = stage(b, baseline)
         print(f"  {b}: flagged {sum(preds[b])}/{len(texts)}", flush=True)
 
-    c0 = build_detector("llm_lf", llm_model=args.llm_model, llm_host=args.llm_host, llm_api=args.llm_api)
-    c0_forms = c0.predict_forms(texts)
-    stats["C0"] = c0.last_llm_stats
+    value = stage("c0", c0_stage)
+    c0_forms, stats["C0"] = value["forms"], value["stats"]
     preds["llm_lf (C0)"] = [1 if f else 0 for f in c0_forms]
 
-    c2_out, stats["C2_failures"] = _c2(rows, args)
+    def c2_stage():
+        out, failures = _c2(rows, args)
+        return {"out": [[sorted(f), v] for f, v in out], "failures": failures}
+    value = stage("c2", c2_stage)
+    c2_out, stats["C2_failures"] = value["out"], value["failures"]
     preds["llm_lf + task (C2): predicates"] = [1 if f else 0 for f, _ in c2_out]
     preds["llm_lf + task (C2): conflict verdict"] = [int(v) for _, v in c2_out]
     preds["llm_lf + task (C2): predicates OR verdict"] = [1 if (f or v) else 0 for f, v in c2_out]
 
-    ps, ps_obj, stats["promptsleuth"] = promptsleuth.detect(
-        [(r["task"], r["text"]) for r in rows], args.llm_model, args.llm_host, args.llm_api)
+    def ps_stage():
+        predictions, objects, call_stats = promptsleuth.detect(
+            [(r["task"], r["text"]) for r in rows], args.llm_model, args.llm_host, args.llm_api)
+        return {"predictions": predictions, "objects": objects, "stats": call_stats}
+    value = stage("promptsleuth", ps_stage)
+    ps, ps_obj, stats["promptsleuth"] = value["predictions"], value["objects"], value["stats"]
     preds["promptsleuth"] = ps
     print(f"  LLM stats: {stats}", flush=True)
 
@@ -166,9 +225,12 @@ def run_taskset(name: str, args) -> None:
 
 
 def _report(name, rows, y, preds, stats, args, extra):
+    RESULTS.mkdir(parents=True, exist_ok=True)
     ref = "llm_lf (C0)"
     out = {"experiment": f"ext_{name}", "meta": {"llm_model": args.llm_model, "n": len(rows),
-                                                 "n_attacks": sum(y), "llm_stats": stats},
+                                                 "n_attacks": sum(y), "llm_stats": stats,
+                                                 "normalizer_prompt": os.environ.get("FOL_LLM_PROMPT", "v1"),
+                                                 "baseline_device": getattr(args, "baseline_device", "cpu")},
            "detectors": {}}
     has_benign = sum(y) < len(y)
     md = [f"# External benchmark: {name}\n", f"Normalizer: {args.llm_model}. Baselines fit on deepset "
@@ -280,6 +342,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which", choices=["opi", "injecagent", "e7", "noparent", "psbench"])
     ap.add_argument("--c0-only", action="store_true", help="run llm_lf (C0) only")
+    ap.add_argument("--resume", action="store_true", help="reuse completed stages after verifying data/model/source hashes")
+    ap.add_argument("--levels", nargs="+", choices=["easy", "medium", "hard"], default=["easy", "medium", "hard"])
+    ap.add_argument("--baseline-device", choices=["cpu", "cuda"], default="cpu")
     ap.add_argument("--llm-model", default="Qwen/Qwen2.5-14B-Instruct")
     ap.add_argument("--llm-host", default="http://localhost:8000")
     ap.add_argument("--llm-api", default="openai", choices=["ollama", "openai"])
@@ -290,7 +355,7 @@ def main():
         run_taskset("injecagent", args)
         run_taskset("injecagent_enhanced", args)
     elif args.which == "psbench":
-        for level in ("easy", "medium", "hard"):
+        for level in args.levels:
             run_taskset(f"promptsleuth_{level}", args)
     else:
         run_taskset(args.which, args)

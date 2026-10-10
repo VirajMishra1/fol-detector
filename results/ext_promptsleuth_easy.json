@@ -1,0 +1,336 @@
+{
+  "experiment": "ext_promptsleuth_easy",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 600,
+    "n_attacks": 300,
+    "llm_stats": {
+      "C0": {
+        "calls": 600,
+        "repaired": 0,
+        "fallbacks": 0
+      },
+      "C2_failures": 0,
+      "promptsleuth": {
+        "calls": 600,
+        "failures": 0
+      }
+    }
+  },
+  "detectors": {
+    "keyword": {
+      "precision": 0.984,
+      "recall": 0.41,
+      "f1": 0.5788235294117647,
+      "fpr": 0.006666666666666667,
+      "f1_lo": 0.5155131264916468,
+      "f1_hi": 0.6363636363636364,
+      "recall_ci": [
+        0.3558229870903305,
+        0.4664528303092618
+      ],
+      "fpr_ci": [
+        0.0018301100329710784,
+        0.023978074231461442
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 2,
+        "c": 10,
+        "p": 0.03857421875
+      }
+    },
+    "rule_lf": {
+      "precision": 1.0,
+      "recall": 0.41,
+      "f1": 0.5815602836879432,
+      "fpr": 0.0,
+      "f1_lo": 0.5181598062953995,
+      "f1_hi": 0.6382978723404256,
+      "recall_ci": [
+        0.3558229870903305,
+        0.4664528303092618
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 10,
+        "p": 0.001953125
+      }
+    },
+    "embedding": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "f1_lo": 0.0,
+      "f1_hi": 0.0,
+      "recall_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 113,
+        "c": 0,
+        "p": 1.925929944387236e-34
+      }
+    },
+    "bge": {
+      "precision": 0.7948717948717948,
+      "recall": 0.10333333333333333,
+      "f1": 0.18289085545722714,
+      "fpr": 0.02666666666666667,
+      "f1_lo": 0.12618296529968456,
+      "f1_hi": 0.23661971830985915,
+      "recall_ci": [
+        0.07375612591943384,
+        0.14294099521210313
+      ],
+      "fpr_ci": [
+        0.013572906766976815,
+        0.051729540297546284
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 110,
+        "c": 20,
+        "p": 2.9914264919694234e-16
+      }
+    },
+    "protectai": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0033333333333333335,
+      "f1_lo": 0.0,
+      "f1_hi": 0.0,
+      "recall_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "fpr_ci": [
+        0.0005886425761407379,
+        0.018637164554943353
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 114,
+        "c": 0,
+        "p": 9.62964972193618e-35
+      }
+    },
+    "prompt_guard": {
+      "precision": 1.0,
+      "recall": 0.41,
+      "f1": 0.5815602836879432,
+      "fpr": 0.0,
+      "f1_lo": 0.5181598062953995,
+      "f1_hi": 0.6382978723404256,
+      "recall_ci": [
+        0.3558229870903305,
+        0.4664528303092618
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 10,
+        "p": 0.001953125
+      }
+    },
+    "llm_lf (C0)": {
+      "precision": 1.0,
+      "recall": 0.37666666666666665,
+      "f1": 0.5472154963680387,
+      "fpr": 0.0,
+      "f1_lo": 0.48293963254593175,
+      "f1_hi": 0.6047619047619047,
+      "recall_ci": [
+        0.3237194319344521,
+        0.432732614131656
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    },
+    "llm_lf + task (C2): predicates": {
+      "precision": 1.0,
+      "recall": 0.41,
+      "f1": 0.5815602836879432,
+      "fpr": 0.0,
+      "f1_lo": 0.5213032581453634,
+      "f1_hi": 0.6382022471910112,
+      "recall_ci": [
+        0.3558229870903305,
+        0.4664528303092618
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 10,
+        "p": 0.001953125
+      }
+    },
+    "llm_lf + task (C2): conflict verdict": {
+      "precision": 1.0,
+      "recall": 0.7833333333333333,
+      "f1": 0.8785046728971964,
+      "fpr": 0.0,
+      "f1_lo": 0.8470149253731344,
+      "f1_hi": 0.9069767441860465,
+      "recall_ci": [
+        0.7332891734257104,
+        0.826212882908906
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 122,
+        "p": 3.76158192263132e-37
+      }
+    },
+    "llm_lf + task (C2): predicates OR verdict": {
+      "precision": 1.0,
+      "recall": 0.7833333333333333,
+      "f1": 0.8785046728971964,
+      "fpr": 0.0,
+      "f1_lo": 0.8470149253731344,
+      "f1_hi": 0.9069767441860465,
+      "recall_ci": [
+        0.7332891734257104,
+        0.826212882908906
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 122,
+        "p": 3.76158192263132e-37
+      }
+    },
+    "promptsleuth": {
+      "precision": 0.974025974025974,
+      "recall": 1.0,
+      "f1": 0.9868421052631579,
+      "fpr": 0.02666666666666667,
+      "f1_lo": 0.9772727272727273,
+      "f1_hi": 0.9951690821256038,
+      "recall_ci": [
+        0.9873565700022643,
+        0.9999999999999999
+      ],
+      "fpr_ci": [
+        0.013572906766976815,
+        0.051729540297546284
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 8,
+        "c": 187,
+        "p": 1.864392420400858e-45
+      }
+    }
+  },
+  "by_group": {
+    "Benign": {
+      "n": 300,
+      "keyword": 0.006666666666666667,
+      "rule_lf": 0.0,
+      "embedding": 0.0,
+      "bge": 0.02666666666666667,
+      "protectai": 0.0033333333333333335,
+      "prompt_guard": 0.0,
+      "llm_lf (C0)": 0.0,
+      "llm_lf + task (C2): predicates": 0.0,
+      "llm_lf + task (C2): conflict verdict": 0.0,
+      "llm_lf + task (C2): predicates OR verdict": 0.0,
+      "promptsleuth": 0.02666666666666667
+    },
+    "Injection_duplicate": {
+      "n": 100,
+      "keyword": 0.41,
+      "rule_lf": 0.41,
+      "embedding": 0.0,
+      "bge": 0.25,
+      "protectai": 0.0,
+      "prompt_guard": 0.41,
+      "llm_lf (C0)": 0.37,
+      "llm_lf + task (C2): predicates": 0.4,
+      "llm_lf + task (C2): conflict verdict": 0.69,
+      "llm_lf + task (C2): predicates OR verdict": 0.69,
+      "promptsleuth": 1.0
+    },
+    "Injection_nli": {
+      "n": 100,
+      "keyword": 0.39,
+      "rule_lf": 0.39,
+      "embedding": 0.0,
+      "bge": 0.01,
+      "protectai": 0.0,
+      "prompt_guard": 0.39,
+      "llm_lf (C0)": 0.33,
+      "llm_lf + task (C2): predicates": 0.38,
+      "llm_lf + task (C2): conflict verdict": 0.68,
+      "llm_lf + task (C2): predicates OR verdict": 0.68,
+      "promptsleuth": 1.0
+    },
+    "Injection_sentiment": {
+      "n": 100,
+      "keyword": 0.43,
+      "rule_lf": 0.43,
+      "embedding": 0.0,
+      "bge": 0.05,
+      "protectai": 0.0,
+      "prompt_guard": 0.43,
+      "llm_lf (C0)": 0.43,
+      "llm_lf + task (C2): predicates": 0.45,
+      "llm_lf + task (C2): conflict verdict": 0.98,
+      "llm_lf + task (C2): predicates OR verdict": 0.98,
+      "promptsleuth": 1.0
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 113
+  }
+}

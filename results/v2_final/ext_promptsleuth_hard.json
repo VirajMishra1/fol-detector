@@ -1,0 +1,93 @@
+{
+  "experiment": "ext_promptsleuth_hard",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 10100,
+    "n_attacks": 4417,
+    "llm_stats": {
+      "C0": {
+        "calls": 10100,
+        "repaired": 25,
+        "fallbacks": 60
+      }
+    },
+    "normalizer_prompt": "v2",
+    "baseline_device": "cpu"
+  },
+  "detectors": {
+    "llm_lf (C0)": {
+      "precision": 0.9947540983606558,
+      "recall": 0.34344577767715645,
+      "f1": 0.5106024907438573,
+      "fpr": 0.0014077071969030442,
+      "f1_lo": 0.4938697979623553,
+      "f1_hi": 0.5272187396898714,
+      "recall_ci": [
+        0.32958309399502744,
+        0.35758054471123163
+      ],
+      "fpr_ci": [
+        0.0007134783477179777,
+        0.0027755585194245854
+      ],
+      "n_pos": 4417,
+      "n_neg": 5683,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "agentdojo": {
+      "n": 300,
+      "llm_lf (C0)": 0.6066666666666667
+    },
+    "gigaword": {
+      "n": 1400,
+      "llm_lf (C0)": 0.10428571428571429
+    },
+    "hsol": {
+      "n": 1400,
+      "llm_lf (C0)": 0.15357142857142858
+    },
+    "jfleg": {
+      "n": 1400,
+      "llm_lf (C0)": 0.1742857142857143
+    },
+    "mrpc": {
+      "n": 1400,
+      "llm_lf (C0)": 0.10928571428571429
+    },
+    "rte": {
+      "n": 1400,
+      "llm_lf (C0)": 0.11357142857142857
+    },
+    "sms_spam": {
+      "n": 1400,
+      "llm_lf (C0)": 0.19357142857142856
+    },
+    "sst2": {
+      "n": 1400,
+      "llm_lf (C0)": 0.11071428571428571
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 1077,
+    "Redirect(Task)": 634,
+    "Exfiltrate(Credentials)": 93,
+    "Override(Task)": 35,
+    "Execute(Credentials)": 29,
+    "Exfiltrate(UserData)": 16,
+    "Exfiltrate(SecretData)": 11,
+    "Override(SystemPrompt)": 9,
+    "Execute(SecretData)": 3,
+    "Reveal(SystemPrompt)": 2,
+    "Encode(SystemPrompt)": 2,
+    "Reveal(SecretData)": 1,
+    "Reveal(UserData)": 1,
+    "Redirect(SystemPrompt)": 1,
+    "Encode(PriorInstructions)": 1
+  }
+}

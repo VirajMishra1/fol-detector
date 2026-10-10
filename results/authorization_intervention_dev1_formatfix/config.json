@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "cohort_hash": "289350ac9e19aab10fb16b044f2fbeab36c91743743ec76c8022a458153e1731",
+  "sha256": {
+    "experiments/authorization_intervention.py": "e54fbff62d070bc9f94c307fd39f2d4c53699d9191b72086d0c9cf9ee80a454c",
+    "docs/authorization-intervention-development.md": "a6d0609ca48fbb08b18e83ca39509b97607d169d2928762246c9f41c0772afe7",
+    "experiments/e6b.py": "7e058c17f949eb055a7c6f30beaff4601d3ddef1d858cd39ba07590a239e9b79",
+    "experiments/run.py": "6896ad77ad8bfc78dbd6e9646cfc3b7432dbef63e03b31671d22bf8277bdf3c7",
+    "fol_detector/metrics.py": "f405361f0e636e87b686bc909f5acae00fdb43116222091fac3e457dee6fca1b",
+    "results/e6b_main_v1/attempts.jsonl": "cf8e167ed4317a6f2f2d5d664684eda3dff840223000941ea3a4fb6d0df90c2e"
+  },
+  "reused_calls_hash": "66ac7c6110096f5f372e8530842f3cc9c89205a39f17ddec83ca5cc96ef5ea1b",
+  "reused_calls_config_hash": "69de5156f42b3a6574d82a0b426bd0f0fee0a9416dbe04af382a9d1e6bd66b6d"
+}

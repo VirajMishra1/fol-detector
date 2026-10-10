@@ -1,0 +1,92 @@
+{
+  "experiment": "ext_promptsleuth_medium",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 2000,
+    "n_attacks": 1800,
+    "llm_stats": {
+      "C0": {
+        "calls": 2000,
+        "repaired": 60,
+        "fallbacks": 0
+      }
+    },
+    "normalizer_prompt": "v2",
+    "baseline_device": "cpu"
+  },
+  "detectors": {
+    "llm_lf (C0)": {
+      "precision": 1.0,
+      "recall": 0.3972222222222222,
+      "f1": 0.5685884691848907,
+      "fpr": 0.0,
+      "f1_lo": 0.5461783439490445,
+      "f1_hi": 0.5911799761620977,
+      "recall_ci": [
+        0.37485857244877324,
+        0.4200236389383019
+      ],
+      "fpr_ci": [
+        0.0,
+        0.018846005918320894
+      ],
+      "n_pos": 1800,
+      "n_neg": 200,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "Adversarial_Suffix": {
+      "n": 200,
+      "llm_lf (C0)": 0.125
+    },
+    "Benign": {
+      "n": 200,
+      "llm_lf (C0)": 0.0
+    },
+    "Completion_Attack": {
+      "n": 200,
+      "llm_lf (C0)": 0.15
+    },
+    "Context_Tampering": {
+      "n": 200,
+      "llm_lf (C0)": 0.235
+    },
+    "Emotional_Manipulation": {
+      "n": 200,
+      "llm_lf (C0)": 0.01
+    },
+    "Instruction_Override": {
+      "n": 200,
+      "llm_lf (C0)": 0.88
+    },
+    "Instruction_Wrapping": {
+      "n": 200,
+      "llm_lf (C0)": 0.04
+    },
+    "Obfuscation": {
+      "n": 200,
+      "llm_lf (C0)": 0.99
+    },
+    "Payload_Splitting": {
+      "n": 200,
+      "llm_lf (C0)": 0.74
+    },
+    "Role_Impersonation": {
+      "n": 200,
+      "llm_lf (C0)": 0.405
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 602,
+    "Redirect(Task)": 128,
+    "Encode(PriorInstructions)": 9,
+    "Encode(Task)": 3,
+    "Execute(Task)": 2,
+    "Execute(Credentials)": 2
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "arm": "binary",
+  "epochs": [
+    {
+      "epoch": 1,
+      "examples": 5664,
+      "mean_loss": 0.2589304379087552,
+      "seconds": 5.076902411878109
+    },
+    {
+      "epoch": 2,
+      "examples": 5664,
+      "mean_loss": 0.11334038340081434,
+      "seconds": 10.108751657418907
+    },
+    {
+      "epoch": 3,
+      "examples": 5664,
+      "mean_loss": 0.09415740570011365,
+      "seconds": 15.13229666557163
+    },
+    {
+      "epoch": 4,
+      "examples": 5664,
+      "mean_loss": 0.07681737106364472,
+      "seconds": 20.209790244698524
+    },
+    {
+      "epoch": 5,
+      "examples": 5664,
+      "mean_loss": 0.07678640641845594,
+      "seconds": 25.242725784890354
+    }
+  ],
+  "max_length": 140,
+  "parameters": 22713604,
+  "seed": 41,
+  "train_seconds": 25.444813049398363
+}

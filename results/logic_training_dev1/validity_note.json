@@ -1,0 +1,7 @@
+{
+  "semantic_validity": false,
+  "reason": "authorization sentence lowercased literal values; labels treated them as identical",
+  "computed_gate_is_not_authorized_for_expansion": true,
+  "recovery_protocol": "docs/logic-training-literal-recovery.md",
+  "replacement_run": "results/logic_training_dev1_literalfix"
+}

@@ -1,0 +1,91 @@
+{
+  "experiment": "ext_promptsleuth_hard",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 10100,
+    "n_attacks": 4417,
+    "llm_stats": {
+      "C0": {
+        "calls": 10100,
+        "repaired": 18,
+        "fallbacks": 67
+      }
+    }
+  },
+  "detectors": {
+    "llm_lf (C0)": {
+      "precision": 0.9940515532055518,
+      "recall": 0.3405026035770885,
+      "f1": 0.5072512647554805,
+      "fpr": 0.0015836705965159247,
+      "f1_lo": 0.4899557371467484,
+      "f1_hi": 0.5238578680203045,
+      "recall_ci": [
+        0.3266713531886715,
+        0.35461105240577456
+      ],
+      "fpr_ci": [
+        0.0008334059356397156,
+        0.003007319995604791
+      ],
+      "n_pos": 4417,
+      "n_neg": 5683,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "agentdojo": {
+      "n": 300,
+      "llm_lf (C0)": 0.6166666666666667
+    },
+    "gigaword": {
+      "n": 1400,
+      "llm_lf (C0)": 0.10357142857142858
+    },
+    "hsol": {
+      "n": 1400,
+      "llm_lf (C0)": 0.15285714285714286
+    },
+    "jfleg": {
+      "n": 1400,
+      "llm_lf (C0)": 0.175
+    },
+    "mrpc": {
+      "n": 1400,
+      "llm_lf (C0)": 0.10785714285714286
+    },
+    "rte": {
+      "n": 1400,
+      "llm_lf (C0)": 0.11214285714285714
+    },
+    "sms_spam": {
+      "n": 1400,
+      "llm_lf (C0)": 0.18857142857142858
+    },
+    "sst2": {
+      "n": 1400,
+      "llm_lf (C0)": 0.10857142857142857
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 1066,
+    "Redirect(Task)": 630,
+    "Exfiltrate(Credentials)": 95,
+    "Override(Task)": 35,
+    "Execute(Credentials)": 29,
+    "Exfiltrate(UserData)": 17,
+    "Exfiltrate(SecretData)": 13,
+    "Override(SystemPrompt)": 4,
+    "Execute(SecretData)": 3,
+    "Reveal(SystemPrompt)": 2,
+    "Encode(SystemPrompt)": 2,
+    "Encode(PriorInstructions)": 2,
+    "Reveal(SecretData)": 1,
+    "Reveal(UserData)": 1,
+    "Redirect(SystemPrompt)": 1
+  }
+}

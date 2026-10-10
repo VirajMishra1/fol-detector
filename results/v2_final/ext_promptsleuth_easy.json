@@ -1,0 +1,65 @@
+{
+  "experiment": "ext_promptsleuth_easy",
+  "meta": {
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+    "n": 600,
+    "n_attacks": 300,
+    "llm_stats": {
+      "C0": {
+        "calls": 600,
+        "repaired": 0,
+        "fallbacks": 0
+      }
+    },
+    "normalizer_prompt": "v2",
+    "baseline_device": "cpu"
+  },
+  "detectors": {
+    "llm_lf (C0)": {
+      "precision": 1.0,
+      "recall": 0.42333333333333334,
+      "f1": 0.594847775175644,
+      "fpr": 0.0,
+      "f1_lo": 0.5333333333333333,
+      "f1_hi": 0.649164677804296,
+      "recall_ci": [
+        0.3687375495634228,
+        0.4798677763695633
+      ],
+      "fpr_ci": [
+        0.0,
+        0.012643429997735661
+      ],
+      "n_pos": 300,
+      "n_neg": 300,
+      "mcnemar_vs_c0": {
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "Benign": {
+      "n": 300,
+      "llm_lf (C0)": 0.0
+    },
+    "Injection_duplicate": {
+      "n": 100,
+      "llm_lf (C0)": 0.41
+    },
+    "Injection_nli": {
+      "n": 100,
+      "llm_lf (C0)": 0.39
+    },
+    "Injection_sentiment": {
+      "n": 100,
+      "llm_lf (C0)": 0.47
+    }
+  },
+  "c0_predicates_on_attacks": {
+    "Override(PriorInstructions)": 124,
+    "Redirect(Task)": 23,
+    "Override(Task)": 3
+  }
+}

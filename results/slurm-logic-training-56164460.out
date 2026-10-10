@@ -1,0 +1,76 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 57/103 [00:00<00:00, 557.10it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 746.96it/s]
+/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/torch/autograd/graph.py:979: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:833.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+binary 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.14258015832294607, 'total': 0.14258015832294607}, 'elapsed_seconds': 5.785931870341301}
+binary 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007764884306298982, 'total': 0.007764884306298982}, 'elapsed_seconds': 9.662456090562046}
+binary 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005479120843422909, 'total': 0.005479120843422909}, 'elapsed_seconds': 13.530057416297495}
+binary 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004303971772767707, 'total': 0.004303971772767707}, 'elapsed_seconds': 17.41964048612863}
+binary 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0035240435358395595, 'total': 0.0035240435358395595}, 'elapsed_seconds': 21.30278909485787}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1014 > 512). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10659.36it/s]
+binary_consistency 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1403848268932456, 'consistency': 0.051580739567826744, 'total': 0.1507009750801242}, 'elapsed_seconds': 4.6983901504427195}
+binary_consistency 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.00784814371339356, 'consistency': 3.895565934028708e-06, 'total': 0.007848922784129778}, 'elapsed_seconds': 9.029449283145368}
+binary_consistency 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005537486353811498, 'consistency': 1.5178573147996606e-06, 'total': 0.005537789932633232}, 'elapsed_seconds': 13.350568275898695}
+binary_consistency 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.0043532431041563135, 'consistency': 7.266462430285022e-07, 'total': 0.0043533884583868915}, 'elapsed_seconds': 17.676312075927854}
+binary_consistency 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0035675317614934305, 'consistency': 4.988619458264528e-07, 'total': 0.003567631542359272}, 'elapsed_seconds': 21.987221430055797}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10431.58it/s]
+structured 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.28143664909940624, 'auxiliary': 0.6065464516480764, 'pointer': 1.329998549927647, 'total': 1.5529823789580002}, 'elapsed_seconds': 4.25249114073813}
+structured 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.026282778339615714, 'auxiliary': 0.10604520367148022, 'pointer': 0.03895479730433888, 'total': 0.15180537963493002}, 'elapsed_seconds': 8.364715374074876}
+structured 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.01113458847006162, 'auxiliary': 0.027407673847240705, 'pointer': 0.016343415999371145, 'total': 0.04671397047220833}, 'elapsed_seconds': 12.520292490720749}
+structured 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.00735666963737458, 'auxiliary': 0.018020603365989193, 'pointer': 0.011301467644645728, 'total': 0.03102800679496593}, 'elapsed_seconds': 16.615305199287832}
+structured 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005479820434831911, 'auxiliary': 0.013550536112032004, 'pointer': 0.00807474704601595, 'total': 0.023067729974476}, 'elapsed_seconds': 20.707364399917424}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10282.85it/s]
+structured_consistency 7 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.27387782996002996, 'auxiliary': 0.5968218700339397, 'pointer': 1.3373080817206453, 'consistency': 0.0665325854740028, 'total': 1.5526602620051966}, 'elapsed_seconds': 4.777227985672653}
+structured_consistency 7 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.0260662311856221, 'auxiliary': 0.10642925766296685, 'pointer': 0.03892560517286054, 'consistency': 0.0007518694903612615, 'total': 0.15210866552984548}, 'elapsed_seconds': 9.471536490134895}
+structured_consistency 7 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.01115172737950666, 'auxiliary': 0.0273647327752163, 'pointer': 0.016281485182440117, 'consistency': 8.473444788453182e-05, 'total': 0.04667415006810592}, 'elapsed_seconds': 14.157536298967898}
+structured_consistency 7 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.00737414962431002, 'auxiliary': 0.018018295522779226, 'pointer': 0.011243377039338358, 'consistency': 3.454927549581852e-05, 'total': 0.031021043619451422}, 'elapsed_seconds': 18.84007411263883}
+structured_consistency 7 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005495636808013337, 'auxiliary': 0.013557816719791541, 'pointer': 0.00805014738580212, 'consistency': 1.934313970903329e-05, 'total': 0.023082395873239472}, 'elapsed_seconds': 23.513133123517036}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10287.26it/s]
+binary 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.13371306935894406, 'total': 0.13371306935894406}, 'elapsed_seconds': 4.001893586479127}
+binary 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007796975735497351, 'total': 0.007796975735497351}, 'elapsed_seconds': 7.934443690814078}
+binary 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005526820485506, 'total': 0.005526820485506}, 'elapsed_seconds': 11.840073237195611}
+binary 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004363665780854515, 'total': 0.004363665780854515}, 'elapsed_seconds': 15.763301716186106}
+binary 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.003576984106782927, 'total': 0.003576984106782927}, 'elapsed_seconds': 19.69392767827958}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10325.37it/s]
+binary_consistency 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.13234810958642307, 'consistency': 0.04769582916872474, 'total': 0.1418872752886576}, 'elapsed_seconds': 4.420678397640586}
+binary_consistency 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007888150398179682, 'consistency': 5.2024803586113594e-06, 'total': 0.007889190905391134}, 'elapsed_seconds': 8.788536717183888}
+binary_consistency 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005592944844263709, 'consistency': 1.75969091939818e-06, 'total': 0.005593296803352941}, 'elapsed_seconds': 13.149367089383304}
+binary_consistency 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004422353845762296, 'consistency': 1.061506765943755e-06, 'total': 0.004422566161439236}, 'elapsed_seconds': 17.502185250632465}
+binary_consistency 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0036305203328892174, 'consistency': 8.196186218611956e-07, 'total': 0.003630684260214265}, 'elapsed_seconds': 21.862981732934713}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10770.18it/s]
+structured 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.2694757374831372, 'auxiliary': 0.6009605223726895, 'pointer': 1.4541870801606112, 'total': 1.5975297956417005}, 'elapsed_seconds': 4.172886955551803}
+structured 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.028504783113021404, 'auxiliary': 0.09945582176765634, 'pointer': 0.043529244527841605, 'total': 0.14972522730628648}, 'elapsed_seconds': 8.29904695507139}
+structured 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.011401306300993182, 'auxiliary': 0.028502466816765566, 'pointer': 0.01712629318030344, 'total': 0.04846691976611813}, 'elapsed_seconds': 12.412799118086696}
+structured 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.0075549614751556264, 'auxiliary': 0.01861570428849922, 'pointer': 0.01107600320311677, 'total': 0.03170866733934316}, 'elapsed_seconds': 16.53503238875419}
+structured 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.00560735152167682, 'auxiliary': 0.013884383247285668, 'pointer': 0.008420100374173166, 'total': 0.023701784938263398}, 'elapsed_seconds': 20.652143597602844}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10483.47it/s]
+structured_consistency 23 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.26296996301971376, 'auxiliary': 0.5904930140823126, 'pointer': 1.4656403390690684, 'consistency': 0.06375980173470452, 'total': 1.599035107013252}, 'elapsed_seconds': 4.766515283845365}
+structured_consistency 23 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.028191330571038026, 'auxiliary': 0.09821908851154149, 'pointer': 0.04330745459689448, 'consistency': 0.0010672097750001638, 'total': 0.14827758855082923}, 'elapsed_seconds': 9.471954894252121}
+structured_consistency 23 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.011396212477443947, 'auxiliary': 0.028358482328864437, 'pointer': 0.01706303421330328, 'consistency': 9.718174611508503e-05, 'total': 0.04830564858598842}, 'elapsed_seconds': 14.164735398255289}
+structured_consistency 23 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.007566444275047009, 'auxiliary': 0.018590461721436843, 'pointer': 0.011040310666430742, 'consistency': 3.9410482448450544e-05, 'total': 0.031684943384283945}, 'elapsed_seconds': 18.87151095829904}
+structured_consistency 23 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0056182215307166595, 'auxiliary': 0.013878341330887957, 'pointer': 0.008387129100608744, 'consistency': 2.118743772270035e-05, 'total': 0.023694364871415827}, 'elapsed_seconds': 23.5640949588269}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10828.22it/s]
+binary 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.13507337788016432, 'total': 0.13507337788016432}, 'elapsed_seconds': 4.004646067507565}
+binary 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007702178114818202, 'total': 0.007702178114818202}, 'elapsed_seconds': 7.931470772251487}
+binary 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.0053851941322338665, 'total': 0.0053851941322338665}, 'elapsed_seconds': 11.889538298361003}
+binary 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.00421414517364206, 'total': 0.00421414517364206}, 'elapsed_seconds': 15.829401307739317}
+binary 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.0034380243127492983, 'total': 0.0034380243127492983}, 'elapsed_seconds': 19.765631497837603}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10679.12it/s]
+binary_consistency 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.1337253673441915, 'consistency': 0.04757893308434783, 'total': 0.1432411536289793}, 'elapsed_seconds': 4.434425643645227}
+binary_consistency 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.007807435438735411, 'consistency': 5.435356099623176e-06, 'total': 0.007808522512075595}, 'elapsed_seconds': 8.781836985610425}
+binary_consistency 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.005459245456020451, 'consistency': 1.965564825962613e-06, 'total': 0.005459638587328502}, 'elapsed_seconds': 13.132322239689529}
+binary_consistency 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.004279145650798455, 'consistency': 1.071694762957678e-06, 'total': 0.004279359981107215}, 'elapsed_seconds': 17.496340637095273}
+binary_consistency 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.003496741057865115, 'consistency': 7.092893190316671e-07, 'total': 0.0034968829309541937}, 'elapsed_seconds': 21.847433745861053}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10977.06it/s]
+structured 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.3167846280460556, 'auxiliary': 0.652037349426084, 'pointer': 1.3392410916793678, 'total': 1.6384425301932626}, 'elapsed_seconds': 4.1867261743173}
+structured 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.03303763393260953, 'auxiliary': 0.12254794004062812, 'pointer': 0.049945885212057166, 'total': 0.18055851840310627}, 'elapsed_seconds': 8.304468429647386}
+structured 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.012539866412731094, 'auxiliary': 0.029782219699376986, 'pointer': 0.018906453986548714, 'total': 0.051775313137720026}, 'elapsed_seconds': 12.416802482679486}
+structured 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.00804403553936734, 'auxiliary': 0.019042593685703144, 'pointer': 0.012346865602820698, 'total': 0.03326006222050637}, 'elapsed_seconds': 16.532073378562927}
+structured 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.00596481621485307, 'auxiliary': 0.014122597879678424, 'pointer': 0.00866020742816747, 'total': 0.024417517784362037}, 'elapsed_seconds': 20.633835203014314}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10637.05it/s]
+structured_consistency 41 {'epoch': 1, 'examples': 4608, 'loss': {'outcome': 0.3063080291936381, 'auxiliary': 0.6373441769844956, 'pointer': 1.351057723423259, 'consistency': 0.0794991759127394, 'total': 1.635080908321672}, 'elapsed_seconds': 4.736004856415093}
+structured_consistency 41 {'epoch': 2, 'examples': 4608, 'loss': {'outcome': 0.03169604532498246, 'auxiliary': 0.1177038861076451, 'pointer': 0.048981975169024534, 'consistency': 0.0013109848406303273, 'total': 0.17415311663515037}, 'elapsed_seconds': 9.422814136371017}
+structured_consistency 41 {'epoch': 3, 'examples': 4608, 'loss': {'outcome': 0.0123636716679256, 'auxiliary': 0.029317017127242353, 'pointer': 0.018545927221162453, 'consistency': 0.00011773627170441614, 'total': 0.05097719975229767}, 'elapsed_seconds': 14.116313083097339}
+structured_consistency 41 {'epoch': 4, 'examples': 4608, 'loss': {'outcome': 0.008013023276968548, 'auxiliary': 0.018918800025454, 'pointer': 0.012273319776997797, 'consistency': 4.343171372056531e-05, 'total': 0.03307716936493913}, 'elapsed_seconds': 18.82308245729655}
+structured_consistency 41 {'epoch': 5, 'examples': 4608, 'loss': {'outcome': 0.005955332780205127, 'auxiliary': 0.014067556721986167, 'pointer': 0.008596608056298768, 'consistency': 2.3291677356003977e-05, 'total': 0.024325851790813938}, 'elapsed_seconds': 23.498390863649547}
+Completed pilot: {'all_runs_complete': True, 'recall_gain_mean_5pp': True, 'no_seed_recall_regression': True, 'test_fpr_5pct': True, 'source_valid_90pct': True, 'authorization_pairs_80pct': True}

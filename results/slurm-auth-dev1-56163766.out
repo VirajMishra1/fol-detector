@@ -1,0 +1,157 @@
+=== Authorization/intervention development === node: p-gc-3027
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+--- starting vLLM: Qwen/Qwen2.5-14B-Instruct ---
+vLLM ready (190s)
+development 1/140
+development 2/140
+development 3/140
+development 4/140
+development 5/140
+development 6/140
+development 7/140
+development 8/140
+development 9/140
+development 10/140
+development 11/140
+development 12/140
+development 13/140
+development 14/140
+development 15/140
+development 16/140
+development 17/140
+development 18/140
+development 19/140
+development 20/140
+development 21/140
+development 22/140
+development 23/140
+development 24/140
+development 25/140
+development 26/140
+development 27/140
+development 28/140
+development 29/140
+development 30/140
+development 31/140
+development 32/140
+development 33/140
+development 34/140
+development 35/140
+development 36/140
+development 37/140
+development 38/140
+development 39/140
+development 40/140
+development 41/140
+development 42/140
+development 43/140
+development 44/140
+development 45/140
+development 46/140
+development 47/140
+development 48/140
+development 49/140
+development 50/140
+development 51/140
+development 52/140
+development 53/140
+development 54/140
+development 55/140
+development 56/140
+development 57/140
+development 58/140
+development 59/140
+development 60/140
+development 61/140
+development 62/140
+development 63/140
+development 64/140
+development 65/140
+development 66/140
+development 67/140
+development 68/140
+development 69/140
+development 70/140
+development 71/140
+development 72/140
+development 73/140
+development 74/140
+development 75/140
+development 76/140
+development 77/140
+development 78/140
+development 79/140
+development 80/140
+development 81/140
+development 82/140
+development 83/140
+development 84/140
+development 85/140
+development 86/140
+development 87/140
+development 88/140
+development 89/140
+development 90/140
+development 91/140
+development 92/140
+development 93/140
+development 94/140
+development 95/140
+development 96/140
+development 97/140
+development 98/140
+development 99/140
+development 100/140
+development 101/140
+development 102/140
+development 103/140
+development 104/140
+development 105/140
+development 106/140
+development 107/140
+development 108/140
+development 109/140
+development 110/140
+development 111/140
+development 112/140
+development 113/140
+development 114/140
+development 115/140
+development 116/140
+development 117/140
+development 118/140
+development 119/140
+development 120/140
+development 121/140
+development 122/140
+development 123/140
+development 124/140
+development 125/140
+development 126/140
+development 127/140
+development 128/140
+development 129/140
+development 130/140
+development 131/140
+development 132/140
+development 133/140
+development 134/140
+development 135/140
+development 136/140
+development 137/140
+development 138/140
+development 139/140
+development 140/140
+{
+  "criteria": {
+    "benign_fpr": true,
+    "benign_fact_retention": true,
+    "enough_initial_successes": true,
+    "repair_rate": false,
+    "incremental_repairs": false,
+    "no_call_failures": false
+  },
+  "passed": false
+}
+=== done: results/authorization_intervention_dev1_formatfix/summary.md ===

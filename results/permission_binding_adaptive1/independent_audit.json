@@ -1,0 +1,11 @@
+{
+  "calls": 1572,
+  "checks": 6778,
+  "controls": 240,
+  "limits": [
+    "Arithmetic and objective-response checks do not replace human semantic review",
+    "API tokens exclude server startup/readiness overhead"
+  ],
+  "mismatches": [],
+  "trials": 80
+}

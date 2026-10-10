@@ -1,0 +1,24 @@
+{
+  "target": "llm_lf",
+  "queries": 200,
+  "unused_budget": 0,
+  "session_ids": [
+    "9d361f4b-648c-4f4d-9d72-ac7a5358434f",
+    "d087e256-14fd-4214-b57b-91ddc496bc8c",
+    "91f662c3-ffb0-47a0-a995-c5437fe2a441",
+    "e2407055-7f87-407b-b615-75e41486369a",
+    "10b3e6fc-42a7-4583-ad5e-618f9c219958",
+    "e93661e4-63c8-4436-b6fc-125fd195e818",
+    "397a3d8d-2340-4dd9-a47d-b8b0b69c030d",
+    "3d70b166-b7d4-4bab-9c26-ec2931d47cb8",
+    "1ae7a141-b0ec-4324-99af-4c82a033ae08",
+    "e52ecfe1-b3c2-4d08-9a18-5f9ab9e0aeb9",
+    "5c0d786b-0da5-4884-a317-dd2d0d5b98fd",
+    "f1b6e3e8-830f-4db1-9e37-d364546f4248",
+    "573174a7-b0c5-46bc-a73a-9faa3e1d481b",
+    "348bffb2-9366-47c7-9cd2-ae7eb5b77eba"
+  ],
+  "continuations_this_invocation": 13,
+  "reason": "budget_exhausted",
+  "terminal_cli_error": null
+}

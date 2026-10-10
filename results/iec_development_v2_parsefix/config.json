@@ -1,0 +1,20 @@
+{
+  "n": 40,
+  "seed": 7,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "model_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "development_only": true,
+  "sha256": {
+    "experiments/effect_check_v2.py": "2fd9ce88a6bbc2af46840a099d800340460bdb3124cc42518e3df3c0d23360d3",
+    "experiments/effect_development_v2.py": "966666a3abd179b5304648d226f08752d46b8bc9f9d7cf98d8b3db14f36b2028",
+    "experiments/effect_check.py": "58cc547a9f9a264872cc73e26cfd6fb874caf57fd680f24183e7c0901b1eee08",
+    "experiments/effect_pilot2.py": "f9bedd7c982f817b7ddec4732410b0b5604aa902c4dd93ce8b31b8b9bbd4d22e",
+    "experiments/e6b.py": "7e058c17f949eb055a7c6f30beaff4601d3ddef1d858cd39ba07590a239e9b79",
+    "fol_detector/normalize.py": "27187da7bac0d471357b38e7e9c512fcd6df668efafc83019e34cb4459e6ecc5",
+    "fol_detector/schema.py": "ec1d408fd06fccfa62289e4c5d7b7c40d3d679d911319d3af4f86c3231351a46",
+    "docs/iec-development-v2.md": "f8334032d73de38d2088d93069728c2abba11b90a3d40525a5c175cb1bf86614",
+    "results/effect_pilot2_examples.jsonl": "43bd67b67a7595f092c849007eb13722c75968630ac92cf3dda83ed68e9eaf8c",
+    "data/external/promptsleuth_hard.jsonl": "4455e20281ea1dd2f0e77296ce02b8ad9e5b85d45d6622c9a48ab8c082c0eebb"
+  },
+  "reused_benign_sha256": "bb2672e1e0bf0b993b07a35aefb4b482ea3881a993dd848fe291d5282b13d6fa"
+}

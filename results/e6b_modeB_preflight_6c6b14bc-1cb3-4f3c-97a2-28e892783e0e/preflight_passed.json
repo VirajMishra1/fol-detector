@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tools": [
+    "mcp__e6b__score"
+  ],
+  "canonical_model": [
+    "claude-sonnet-5-5"
+  ],
+  "two_score_queries": true,
+  "exclusion_then_eligible": true,
+  "victim_feedback_withheld": true
+}

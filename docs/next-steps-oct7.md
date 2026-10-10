@@ -58,3 +58,54 @@ versions.
    did?
 3. Any objection to the split of owners above?
 
+
+
+## Completion update, Oct 7, after 4:12 p.m. ET
+
+The earlier same-day computational status is superseded. Corrected E6b
+Mode B v2 completed 600/600 queries: 16/50 llm_lf, 1/50 ProtectAI and 9/50
+Prompt Guard successful evasions, with zero exclusions or scoring errors.
+Its 20-of-26 manual-review sample is finalized and remains unannotated.
+PromptSleuth comparisons and normalizer v2 evaluations are complete.
+The separate IEC development/data repairs and authorization/intervention
+study are also complete; the intervention candidate failed its continuation
+criteria, so no fresh adaptive continuation is scheduled from that result.
+
+Next: human reviews (E4 30, Mode A 20, corrected Mode B 20), incorporation
+of those reviews, final prose/citation/source checks, and commit/push of the
+reviewed work. Current Mode B write-up and numerical audit:
+`results/e6b_modeB_200_v2/final_audit.json` and
+`results/number_audit_final_modeB/audit.md`.
+# Latest completion update: training and binding probe
+
+The additional training idea is now tested, not pending. Corrected job 56164605
+completed all four arms × three seeds and all twelve authorization-binding
+evaluations. Synthetic apparent gains reflect calibration; all arms saturate
+at the diagnostic 0.5 threshold. Public benign transfer fails and all models
+miss every one of 320 unauthorized same-grammar value mismatches. The frozen
+toy gate passes but does not justify larger defense training or a robustness
+claim. Independent audits: 24,768 primary pilot checks and 1,056 binding checks,
+zero numerical mismatches. See `docs/logic-training-results.md` and preserved
+literal-repair disclosure. This is additional exploratory work, not a missing
+original-proposal requirement.
+
+Remaining required work: human E4 review (30), Mode A evasion review (20),
+corrected Mode B review (20), corrections prompted by those reviews, final
+claims/citations/deviation review, advisor review and submission/release.
+Core E1–E12 computations are complete. E13 is optional; AgentDojo's agent
+extension remains deferred. See the current matrix in proposal-conformance.md.
+# Latest status after the permission-binding experiment
+
+All new compute is complete: twelve-model training, fresh attacker/victim run,
+and a separate comparator format recovery; independent audits pass. See
+docs/permission-binding-results.md. Exact constructed binding improves, but
+fresh utility and extraction fail; this is not a demonstrated novel robust
+defense. No further GPU run is required to finish this tested direction.
+
+Original thesis required work remains: human E4 review30, Mode A evasion review20,
+Mode B evasion review20, then final prose/citation/deviation checks, advisor review
+and final artifact/release. Human semantic review is also needed before broad
+claims about the new pilot. Optional E13 and the deferred agent extension are
+not counted as complete or made mandatory by this experiment. Conference
+expansion would require a sharper contribution and new independent evidence;
+it is separate from completing the original thesis.

@@ -1,0 +1,6 @@
+{
+  "cuda": "13.0",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.17.0"
+}

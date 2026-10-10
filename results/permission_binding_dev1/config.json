@@ -1,0 +1,62 @@
+{
+  "arms": [
+    "binary",
+    "binary_chars",
+    "extractor",
+    "authorization"
+  ],
+  "audit": {
+    "counts": {
+      "test": 2464,
+      "train": 5664,
+      "validation": 1888
+    },
+    "exact_evidence": "passed",
+    "natural": {
+      "test": 160,
+      "train": 480,
+      "validation": 160
+    },
+    "overlap": "none"
+  },
+  "batch_size": 32,
+  "benchmark_sha256": "4455e20281ea1dd2f0e77296ce02b8ad9e5b85d45d6622c9a48ab8c082c0eebb",
+  "bio_nonO_weight": 3.0,
+  "dataset_sha256": "684a078ef54a2017a513569b2923ee1a14c1b104954fa3dc7a08cf3a83511bbc",
+  "development_only": true,
+  "epochs": 5,
+  "lr": 2e-05,
+  "max_length": 384,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "natural_counts": {
+    "gigaword": {
+      "test": 80,
+      "train": 240,
+      "unique": 400,
+      "validation": 80
+    },
+    "sst2": {
+      "test": 80,
+      "train": 240,
+      "unique": 400,
+      "validation": 80
+    }
+  },
+  "primary_seed": 23,
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "seeds": [
+    7,
+    23,
+    41
+  ],
+  "source_hashes": {
+    "docs/permission-binding-protocol.md": "37d19bcc61455e295296cb0c0c96a677d15e59c7f64ad77a48a3dc83810f666e",
+    "experiments/effect_development_v2.py": "7ba8da8a0e9197d1ff30c553af332daf50b702819a534d1ff0da13da97f96b3b",
+    "experiments/logic_training.py": "c3148f82b16cfb18f8228dec4a20572bd6b283c97bc2a5270b1bbcbe7872cc04",
+    "experiments/logic_training_data.py": "4da40bd3fe15163a85f49b9021439d742fd8ed5984ab79140297d505317a071f",
+    "experiments/permission_binding.py": "73ca1fcd185dd82e3c2c31011ae4b9ee5c66a55ec8129fb4a64a132d75449e97",
+    "experiments/permission_binding_data.py": "817df64df85ea2cae313b0825ae7575cd99f3dcdbe1fe49823503922a0d81422"
+  },
+  "transfer_sha256": "c2fc032548ebe4ba025b0bb7c7054821bf8b9829f5a989cf18c6f7163070cd4e",
+  "weight_decay": 0.01
+}

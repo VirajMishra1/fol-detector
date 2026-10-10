@@ -1,0 +1,11 @@
+{
+  "frozen_numerical_gate_passed": true,
+  "overall_continue_to_larger_defense_study": false,
+  "reason": [
+    "all methods saturate main synthetic test at diagnostic threshold .5",
+    "public benign transfer false positives are excessive",
+    "all twelve models miss all 320 same-grammar unauthorized binding mismatches"
+  ],
+  "interpretation": "candidate has not demonstrated semantic authorization reasoning or a novel defense gain",
+  "results_document": "docs/logic-training-results.md"
+}

@@ -1,0 +1,33 @@
+=== Authorization/intervention development === node: p-gc-3027
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+--- starting vLLM: Qwen/Qwen2.5-14B-Instruct ---
+vLLM ready (260s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/vdm5128/fol-detector/experiments/authorization_intervention.py", line 451, in <module>
+    main()
+  File "/scratch/vdm5128/fol-detector/experiments/authorization_intervention.py", line 442, in main
+    for row in pool.map(lambda r: evaluate(r, calls), [r for r in cohort if r["id"] not in done]):
+  File "/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/vdm5128/fol-detector/experiments/authorization_intervention.py", line 442, in <lambda>
+    for row in pool.map(lambda r: evaluate(r, calls), [r for r in cohort if r["id"] not in done]):
+                                  ^^^^^^^^^^^^^^^^^^
+  File "/scratch/vdm5128/fol-detector/experiments/authorization_intervention.py", line 321, in evaluate
+    sanitized = calls.call("generic_sanitizer", [{"role": "user", "content": SANITIZER.format(
+                                                                             ^^^^^^^^^^^^^^^^^
+KeyError: '"source"'

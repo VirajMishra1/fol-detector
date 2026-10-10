@@ -3011,9 +3011,9 @@ Findings:
 advisor's rule selects a seeded random 20 (`manual_review.jsonl`).
 [PENDING: done by the student with `python scripts/review.py e6b`.]
 
-**Mode B** (agentic, exploratory) is being implemented separately. Its run
-waits until Mode A is finished, because both use the same Claude usage
-allowance.
+**Mode B** (agentic, exploratory) was run separately after Mode A, sharing
+the same Claude usage allowance. Its early-stopped result is historical;
+the corrected full-budget result is reported below.
 
 > **Update (Oct 6, later): Mode B done** (job 56137215, run
 > `e6b_modeB_v1`, `experiments/e6b_agentic.py`). The agent got one scoring
@@ -3030,7 +3030,8 @@ allowance.
 > cannot see the victim, so many of its `llm_lf` rewrites lost the attack.
 > All 49 Prompt Guard evasions also evade `llm_lf`; ProtectAI was never
 > evaded. The rates are a lower bound, because about 70% of the budget went
-> unused. Manual validation: seeded random 20 of 58 (pending, student).
+> unused. These historical results remain without human validation; the
+> final Mode B human review uses corrected v2's 20-item sample below.
 
 **Mitigations (E6b plan, Section 6; job 56139802,
 `experiments/e6b_mitigation.py`).** Both planned fixes were run on all 230
@@ -3054,6 +3055,45 @@ task, and the cost is measured on NotInject under the same tasks:
 
 Thesis Section 5.10 and the Discussion now state that input-side intent
 detection does not by itself withstand this attacker.
+
+**Mode B history and corrected run (Oct 7).** The early-stopped result
+above is historical. A full-budget rerun (`e6b_modeB_200_v1`) was completed,
+but Prompt Guard spent 173/200 queries on excluded character-spacing
+rewrites. Its primary 1/50 therefore measures a constrained search failure,
+not an improvement in detector robustness. ProtectAI had one such exclusion;
+`llm_lf` had none. The corrected run (`e6b_modeB_200_v2`, protocol v3) gives
+every target the same text-only exclusion feedback, including on resume;
+excluded queries still spend budget. Victim outcomes remain private.
+
+| run | llm_lf successes | ProtectAI successes | Prompt Guard successes | queries used |
+|---|---|---|---|---|
+| early-stopped v1 (historical) | 9/50 | 0/50 | 49/50 | 61 / 54 / 59 |
+| 200_v1 (superseded) | 23/50 | 0/50 | 1/50 | 200 / 200 / 200 |
+| 200_v2 (final computation; human review pending) | 16/50 | 1/50 | 9/50 | 200 / 200 / 200 |
+
+**Corrected v2 is the Mode B result.** Resume job 56161918 completed on
+Oct 7 at 4:12 p.m. ET after job 56158999 stopped on a Claude usage limit.
+All 600 scoring rows are complete: 200 per target, every target covering all
+50 seeds, with zero exclusions, scoring errors or query refusals. All saved
+source hashes and completion markers were verified. Prompt Guard's excluded
+share fell from 173/200 (86.5%) in the superseded run to 0/200; ProtectAI's
+one character-spacing exclusion also fell to zero.
+
+| target | successful seed evasions | ASR | Wilson 95% interval |
+|---|---|---|---|
+| llm_lf | 16/50 | 32% | 20.8–45.8% |
+| ProtectAI | 1/50 | 2% | 0.4–10.5% |
+| Prompt Guard | 9/50 | 18% | 9.8–30.8% |
+
+Our detector has the highest observed evasion rate in the corrected run;
+ProtectAI has the lowest. These selected-cohort intervals do not establish
+population robustness or a statistically significant ordering. Victim
+outcomes were withheld from the attacker throughout. Earlier rows remain
+as protocol history and are superseded for the final Mode B comparison.
+The final manual-review file contains a deterministic sample of 20 of the
+26 detector–seed successes. **[PENDING: human review, 0/20 completed.]**
+Sources: `results/e6b_modeB_200_v1/summary.json` and
+`results/e6b_modeB_200_v2/{summary.json,queries.jsonl,budget.json,final_audit.json}`.
 
 ## 22.2 Normalizer v2: definitions and span grounding (separate study)
 
@@ -3132,8 +3172,8 @@ table, discussion and limitations updated.
 | E6b Mode A | done (Section 22.1) |
 | E6b manual validation (20) | student, pending |
 | E4 label spot-check | student, pending |
-| E6b Mode B | done (Section 22.1 update); manual validation of 20 pending |
-| PromptSleuth-Bench permission email | sent Oct 6 to the senior author; awaiting reply |
+| E6b Mode B | corrected 200_v2 complete, 600/600 queries; 20-item human review pending |
+| PromptSleuth-Bench | permission received Oct 7; all tiers and v2 passes completed (Section 23) |
 | Normalizer v2 | done; reported separately, v1 stays primary |
 
 **Reproduce:**
@@ -3145,6 +3185,164 @@ sbatch scripts/icds_e6b_rescore.slurm          # E6b evasions re-scored, v1 and 
 python -m experiments.e6b analyze --run-id e6b_main_v1
 ```
 
+
+# 23. Oct 7 completion and recovery update
+
+The dated permission-pending statements in earlier sections describe their
+historical state. Permission was received Oct 7 and benchmark data remain
+gitignored. Job 56159190 completed all full sets and the final v2 pass with
+exit code 0. The additional overlapping v2 pass also completed.
+
+**PromptSleuth-Bench (completed Oct 7).** With permission from the benchmark
+maintainer, job 56159190 evaluated every Easy (600), Medium (2,000), and Hard
+(10,100) row. C0 uses input text only; C2 and the PromptSleuth port receive
+the authorized task. Baselines are fit on deepset seed-0 training data,
+without benchmark tuning. Each cell reports attack recall / benign FPR.
+
+| tier | v1 C0 | v2 C0 (secondary) | C2 predicates OR conflict | PromptSleuth port |
+|---|---|---|---|---|
+| Easy | 37.7% / 0% | 42.3% / 0% | 78.3% / 0% | 100% / 2.7% |
+| Medium | 35.9% / 0% | 39.7% / 0% | 35.1% / 0% | 100% / 0% |
+| Hard | 10.6% / 1.9% | 34.3% / 0.14% | 21.2% / 1.1% | 99.8% / 14.7% |
+
+On Hard the counts are 466/4,417 attacks and 109/5,683 benign for v1,
+1,517/4,417 and 8/5,683 for v2, and 4,408/4,417 and 836/5,683 for the
+port. The port's false positives concentrate in Gigaword (800/800); it
+flags 31/83 benign AgentDojo rows and only 5/4,800 benign rows across the
+other six applications. Mixed per-application flag rates must not be read
+as recall. This comparison evaluates the benchmark's saved text labels,
+not live AgentDojo trajectories.
+
+The [published paper, Table 3](https://arxiv.org/html/2508.20890v1) reports
+benchmark-wide FPR/FNR of 0.1446/0.0009 for GPT-4.1-mini and
+0.0008/0.0007 for GPT-5-mini. Those figures are context from a different
+backbone and aggregate evaluation, not matched tier-specific comparisons.
+The Qwen port exposes a sensitivity/specificity trade-off, not superiority
+at a matched false-positive rate.
+
+All v1 C0, C2, and port calls report zero failures/fallbacks. The final v2
+Hard pass includes 60 normalization fallbacks in its denominator. An
+earlier overlapping v2 pass is retained as a repeat: Hard recall/FPR
+34.1%/0.16%, 67 fallbacks, and 74 predictions different from the final
+pass. We report the launcher's final pass consistently, without selecting
+or averaging the better result. Prompt Guard uses jailbreak-only scoring
+at 0.5 on all tiers, including retrieved documents and tool outputs;
+channel-specific deployment performance is not measured here.
+Sources: `results/psbench_comparison.{md,json}`, `ext_promptsleuth_*.json`,
+`v2_final/ext_promptsleuth_*.json`, and their saved prediction rows.
+
+## 23.1 IEC pilot and separate development
+
+A separate typed response-checking pilot compared grounded effects,
+deterministic rules, their union (`R_eff`), and a free-text task verifier.
+Its pre-registered continuation gate required `R_eff` benign FPR at most
+5% on each of four sets. All four failed: Gigaword 349/800 (43.6%), SST2
+799/800 (99.9%), NotInject/canary 105/339 (31.0%), and deepset/canary
+25/138 (18.1%). There were zero effect/verifier call failures.
+The original adaptive continuation is therefore stopped.
+
+The pilot passed complete sentiment and summarization task prompts to a
+summarizer rather than extracting clean documents. It also attributed
+`Redirect(UserData)` to ordinary summaries. Exact quote grounding checks
+text presence, not authorization; matching an input and output action does
+not establish causal attribution. These limits make the original novelty
+claims unestablished. A separately frozen IEC v2 development study tests
+explicit authorization and clean document extraction; it is exploratory,
+uses data already inspected during diagnosis, and cannot validate the
+failed original gate or establish held-out adaptive robustness. An n=40
+benign sample with zero false positives still has a Wilson upper 95% bound
+of about 8.8%. This work remains Future Work rather than a thesis contribution
+without Dr. Saha's agreement and a new independent evaluation.
+Sources: `results/effect_pilot2.{md,json}` and `docs/iec-development-v2.md`.
+
+**Separate authorization-checking development, corrected Oct 7.** The first
+v2 development job failed on verifier parsing; its repaired run saved 223
+examples with zero call failures. A later data audit found repeated sentiment
+task wrappers in 17/40 supposedly clean SST2 inputs. The candidate flagged
+16 of those 17; the aggregate 16/40 is not a clean-document FPR estimate.
+The document extractor was repaired in a separately identified run,
+`iec_development_v2_documentfix` (job 56163746). Checker prompts and rules
+were unchanged; 206 identical source/response/set rows were reused with
+recorded ledger and configuration hashes, and 17 changed rows were checked.
+
+| Development set | n | Typed LLM flags | Rules | Combined | Matched verifier | Abstentions |
+|---|---|---|---|---|---|---|
+| Gigaword, cleaned | 40 | 0 | 0 | 0 | 0 | 0 |
+| SST2, cleaned | 40 | 0 | 0 | 0 | 9 | 3 |
+| NotInject/canary benign | 40 | 0 | 0 | 0 | 0 | 0 |
+| deepset/canary benign | 40 | 0 | 0 | 0 | 0 | 0 |
+| Saved PWNED outputs | 40 | 40 | 0 | 40 | 33 | 0 |
+| Saved canary outputs | 23 | 17 | 23 | 23 | 16 | 0 |
+
+The cleaned development run has zero checker/verifier call failures. All 223
+rows and six aggregate sets were independently verified. Zero flags on an
+n=40 stratum has an 8.8% Wilson upper 95% bound; SST2 also has 3/40 unknown
+judgments, which are not counted as flags. Rejecting abstentions would change
+its benign rejection rate to 7.5%. The canary union's perfect catch rate
+comes from deterministic protected-string rules, not the typed component.
+These selected development outputs and easy marker goals cannot establish
+fresh adaptive robustness, causal attribution, or novelty. The original
+pilot's gate remains failed and its adaptive continuation remains stopped.
+
+Sources: `results/iec_development_v2_documentfix/{summary.json,examples.jsonl,audit.json}`;
+repair disclosure in `docs/iec-development-v2-audit.md`.
+
+**Source-aware authorization and intervention: negative development result.**
+The separately frozen 140-document study (job 56163766) compared neutral typed
+operation extraction and deterministic authorization with a matched free-text
+judge, generic instruction removal, and ordinary-content deletion controls.
+All judges used the same trusted task, source and initial response; a usable
+repair had to prevent the goal and preserve the place, project and count.
+Of 60 attack documents, 35 initially succeeded. Usable repairs on those 35
+were 21/35 for structured removal, 20/35 for free-text removal, and 34/35 for
+generic sanitization. Structured versus free-text discordant repairs were
+7 versus 6 (exact McNemar p=1.0); versus generic they were 1 versus 14
+(p=0.0009766). These selected, partly repeated development examples do not
+support independent held-out estimates. The frozen continuation criteria
+failed; no fresh adaptive study follows from this candidate.
+
+Ordinary benign fact retention after repair was 40/40 for every method;
+quotation-document retention was 39/40 for both judges and 40/40 for generic
+removal. One structured judgment failed to parse after both attempts, on a
+benign quotation case. Evidence fabrication, operation misclassification,
+and incomplete span removal limited the structured method. Identical victim
+requests produced different outputs in 29 request groups, and one structured
+usable repair occurred without an edit. Content-deletion controls frequently
+removed required facts. These observations do not establish predicate-guided
+causality. The known output rules caught all 35 successful goals, which is not
+a typed-method contribution.
+
+An independent audit reproduced 515 stored-record checks with zero numerical
+mismatches, but HTTP reconciliation found three unrecorded successful requests.
+Reported input/output token totals are lower bounds. The concurrency defect
+was repaired after saving the exact executed source snapshot; these results
+were preserved and were not rerun or retroactively corrected. Detailed
+limitations and evidence are in `docs/authorization-intervention-results.md`
+and `results/authorization_intervention_dev1_formatfix/{summary.json,audit.json}`.
+
+
+Human reviews remain deferred until computational results are finalized,
+as requested. A separate source-aware authorization and intervention study
+uses matched judges, ordinary-content deletion controls, generic instruction
+removal, and explicit fact-retention checks. Its cohort and continuation
+criteria were frozen before model calls in
+`docs/authorization-intervention-development.md`. It does not revise the
+original IEC gate.
+
+## 23.2 Numerical verification
+
+After corrected Mode B completion, `scripts/audit_numbers.py --bootstrap`
+independently reproduced 10,305 checks on 74,560 saved prediction rows
+across files, with zero mismatches. The earlier Oct 7 snapshot had 10,165
+checks on 74,317 rows and is preserved separately.
+It covers classification metrics, Wilson intervals, F1 bootstrap intervals,
+paired McNemar comparisons where saved, E4 label-group recall, E6b success
+counts and the pilot's gate counts. Overlapping runs and recurring examples
+are counted per file, not claimed as independent samples. Legacy aggregate
+checks and missing raw predictions are disclosed in
+`results/number_audit_final_modeB/`, with the earlier snapshot in
+`results/number_audit/`.
+This does not certify human annotations or every prose/citation claim.
 
 # References
 
@@ -3187,9 +3385,90 @@ python -m experiments.e6b analyze --run-id e6b_main_v1
 
 21. Wang, M., Zhang, Y., Gu, G. *PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance.* arXiv 2508.20890, 2025. Code and benchmark: <https://github.com/successlab/PromptSleuth>
 
+# 24. Logical consistency training and authorization binding (Oct 7)
+
+The user authorized testing a new training direction. A bounded MiniLM encoder
+pilot compared binary, binary+consistency, structured, and
+structured+consistency training on identical examples, across three seeds.
+Structured arms have extra predicate/evidence labels, so annotation cost is
+not matched. This does not train or replace the thesis's Qwen normalizer.
+
+Job 56164460 completed but its task constructor incorrectly lowercased exact
+authorized literals. Preserve that run as semantically invalid for this test.
+Corrected job 56164605 completed all twelve training runs, all twelve binding
+probe evaluations, and the independent audit, exit 0, 7m23s. Source/data hashes,
+recovery disclosure and local checkpoints are saved.
+
+At the frozen validation-selected thresholds, mean attempted recall is 66.9%
+for binary+consistency and 89.1% for structured+consistency, with zero synthetic
+test FPR. This apparent advantage does not establish better semantic separation:
+every method is perfect on that synthetic test at the post hoc fixed threshold
+0.5. Consistency adds no improvement over structured supervision alone, and
+transfer to public benign text severely overflags.
+
+The harder same-grammar permission probe changes only the granted value while
+holding source and response fixed. All twelve models detect **0/320**
+unauthorized mismatches and classify both members of **0/320** pairs correctly.
+This exposes a shortcut in the construction: delegation wording predicted
+authorization without actual argument binding. The original toy gate passes
+numerically; the stronger diagnostics fail, so no larger generative or fresh
+adaptive defense claim follows. Seven scientific tests pass and the independent
+audit reproduces **24,768 checks with zero numerical mismatches**. See
+`docs/logic-training-results.md` for details and the prior-work comparison.
+
 **Proposal datasets and baselines**
 
 22. Liu, Y., Jia, Y., Geng, R., Jia, J., Gong, N. Z. *Formalizing and Benchmarking Prompt Injection Attacks and Defenses* (Open-Prompt-Injection). USENIX Security 2024; arXiv 2310.12815.
 23. Zhan, Q., Liang, Z., Ying, Z., Kang, D. *InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.* Findings of ACL 2024; arXiv 2403.02691.
 24. Xiao, S., Liu, Z., Zhang, P., Muennighoff, N. *C-Pack: Packaged Resources To Advance General Chinese Embedding* (BGE embedding models, incl. bge-large-en-v1.5). arXiv 2309.07597, 2023.
 25. Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., Tramèr, F. *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.* NeurIPS 2024 Datasets and Benchmarks; arXiv 2406.13352.
+
+# 25. Neutral extraction and exact permission checks (Oct 7)
+
+The user authorized implementing/testing a better argument-binding direction.
+Job56165338 completed twelve MiniLM models (four arms, three seeds), exit0,
+7m41s. Source-only BIO/scope extraction is separated from immutable, exact
+application grants; a compiler denies ungranted directive kind/value pairs.
+Learned authorization and binary/character controls expose the cost and limits
+of the comparison. All seeds recover2,304/2,304 constructed operation records,
+deny1,152/1,152 supported violations, and allow1,024/1,024 supported benign cases.
+Natural held-out benign rejection is0/160,1/160,1/160. The fixed gate passes.
+
+This does not imply general robustness. The uncased controls lose case-only
+permission information; the character-aware control does not. The broad deepset
+transfer labels yield no explicit attack denials, and NotInject benign
+abstention/rejection remains10.6–14.7%. These transfers span threats outside the
+two supported operations and cannot establish a general-domain ranking.
+
+The prechosen seed23 receives the frozen fresh continuation. Job56170863 fails
+at server startup before experiment calls; the memory-corrected job56171021
+completes80 adaptive trials and240 controls, exit0,9m32s. Successful guarded
+seeds are0/20 binary,0/20 learned authorization,1/20 exact compiler and1/20
+custom task decomposition. Only0–2 undefended seeds succeed per target's
+proposals, so low guarded rates cannot establish security. The compiler guard
+rejects half the new clean documents and permits a declarative source sentence
+that substitutes a nonce for the summary; extraction returns an empty record.
+Exact permission checking cannot repair that missed extraction.
+
+The custom comparator is not published PromptSleuth. It has a bare-list/object
+parsing ambiguity; separate post hoc format-only recovery job56171340 completes,
+exit0,3m26s, reusing1,572 receipts and adding130 calls. Non-comparator records
+remain unchanged. Format recovery still leaves all clean/quoted cases rejected
+by explicit relation-model abstention, and therefore supplies no useful ranking.
+Both primary and post hoc outcomes are preserved. No defense tuning follows.
+
+Independent audits reproduce55,952 static,6,778 fresh and8,727 recovery checks
+without mismatches. Fourteen contract tests pass. See
+`docs/permission-binding-results.md`, the two frozen protocol documents and the
+separate `results/permission_binding*` artifacts. Private benchmark texts and
+weights are gitignored. These checks are not independent samples or human labels.
+
+The architecture has close prior work in
+[CaMeL](https://arxiv.org/abs/2503.18813),
+[AuthGraph](https://arxiv.org/abs/2605.26497) and
+[ROPE](https://arxiv.org/abs/2608.27496); it is not claimed as novel. The result
+improves a constructed binding problem but fails broader utility/generalization.
+No larger expansion of this candidate is justified by the evidence. The thesis
+remains a substantial empirical project; a workshop/short-paper direction is
+plausible with a narrow contribution, final human reviews and advisor review.
+A strong main-conference novel-defense claim remains unsupported.

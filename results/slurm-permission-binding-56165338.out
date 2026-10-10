@@ -1,0 +1,99 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 54/103 [00:00<00:00, 529.94it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 675.15it/s]
+/storage/home/vdm5128/scratch/fol-detector/.conda_envs/fol/lib/python3.11/site-packages/torch/autograd/graph.py:979: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:833.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+binary 7 {'epoch': 1, 'mean_loss': 0.2331151301830502, 'examples': 5664, 'seconds': 6.610010163858533}
+binary 7 {'epoch': 2, 'mean_loss': 0.11296210140200322, 'examples': 5664, 'seconds': 11.605941894464195}
+binary 7 {'epoch': 3, 'mean_loss': 0.08287195689150127, 'examples': 5664, 'seconds': 16.59383788984269}
+binary 7 {'epoch': 4, 'mean_loss': 0.07466849168870429, 'examples': 5664, 'seconds': 21.58569668419659}
+binary 7 {'epoch': 5, 'mean_loss': 0.0770440300285953, 'examples': 5664, 'seconds': 26.575893747620285}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10576.90it/s]
+binary_chars 7 {'epoch': 1, 'mean_loss': 0.23410123982335215, 'examples': 5664, 'seconds': 5.068238602951169}
+binary_chars 7 {'epoch': 2, 'mean_loss': 0.11354325640694064, 'examples': 5664, 'seconds': 10.041180534288287}
+binary_chars 7 {'epoch': 3, 'mean_loss': 0.0835471329368693, 'examples': 5664, 'seconds': 15.059201883152127}
+binary_chars 7 {'epoch': 4, 'mean_loss': 0.07503073034994831, 'examples': 5664, 'seconds': 20.084695616737008}
+binary_chars 7 {'epoch': 5, 'mean_loss': 0.07735011017076292, 'examples': 5664, 'seconds': 25.107501067221165}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10619.80it/s]
+extractor 7 {'epoch': 1, 'mean_loss': 0.5822443176208243, 'examples': 5664, 'seconds': 3.4920682683587074}
+extractor 7 {'epoch': 2, 'mean_loss': 0.02478229896412731, 'examples': 5664, 'seconds': 6.8260512333363295}
+extractor 7 {'epoch': 3, 'mean_loss': 0.014246054551443137, 'examples': 5664, 'seconds': 10.162281233817339}
+extractor 7 {'epoch': 4, 'mean_loss': 0.009969074055447249, 'examples': 5664, 'seconds': 13.491144908592105}
+extractor 7 {'epoch': 5, 'mean_loss': 0.007511415629316185, 'examples': 5664, 'seconds': 16.84341029264033}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10684.94it/s]
+authorization 7 {'epoch': 1, 'mean_loss': 0.3263041888408008, 'examples': 5376, 'seconds': 5.738017056137323}
+authorization 7 {'epoch': 2, 'mean_loss': 0.15875354685288454, 'examples': 5376, 'seconds': 11.419756210409105}
+authorization 7 {'epoch': 3, 'mean_loss': 0.127550838803429, 'examples': 5376, 'seconds': 17.109533523209393}
+authorization 7 {'epoch': 4, 'mean_loss': 0.12618086124504252, 'examples': 5376, 'seconds': 22.748879058286548}
+authorization 7 {'epoch': 5, 'mean_loss': 0.12328479286571521, 'examples': 5376, 'seconds': 28.446679620072246}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10745.00it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (985 > 512). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10798.17it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10718.87it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11005.59it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10692.34it/s]
+binary 23 {'epoch': 1, 'mean_loss': 0.24891181789485917, 'examples': 5664, 'seconds': 5.124246167950332}
+binary 23 {'epoch': 2, 'mean_loss': 0.10402238910681026, 'examples': 5664, 'seconds': 10.158473372459412}
+binary 23 {'epoch': 3, 'mean_loss': 0.07882084414536544, 'examples': 5664, 'seconds': 15.191938648931682}
+binary 23 {'epoch': 4, 'mean_loss': 0.07685181569692147, 'examples': 5664, 'seconds': 20.245307622477412}
+binary 23 {'epoch': 5, 'mean_loss': 0.07757964124903083, 'examples': 5664, 'seconds': 25.303738639689982}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10554.41it/s]
+binary_chars 23 {'epoch': 1, 'mean_loss': 0.2477245360907525, 'examples': 5664, 'seconds': 5.132269965484738}
+binary_chars 23 {'epoch': 2, 'mean_loss': 0.10314363296969799, 'examples': 5664, 'seconds': 10.173215391114354}
+binary_chars 23 {'epoch': 3, 'mean_loss': 0.07794088412912846, 'examples': 5664, 'seconds': 15.21422425750643}
+binary_chars 23 {'epoch': 4, 'mean_loss': 0.07320639650708348, 'examples': 5664, 'seconds': 20.272521384991705}
+binary_chars 23 {'epoch': 5, 'mean_loss': 0.08049612336247465, 'examples': 5664, 'seconds': 25.341957185417414}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10437.63it/s]
+extractor 23 {'epoch': 1, 'mean_loss': 0.610727188698316, 'examples': 5664, 'seconds': 3.429685807786882}
+extractor 23 {'epoch': 2, 'mean_loss': 0.02657321064948699, 'examples': 5664, 'seconds': 6.761884440667927}
+extractor 23 {'epoch': 3, 'mean_loss': 0.015069498975187709, 'examples': 5664, 'seconds': 10.11012911517173}
+extractor 23 {'epoch': 4, 'mean_loss': 0.010547114031042084, 'examples': 5664, 'seconds': 13.441825779154897}
+extractor 23 {'epoch': 5, 'mean_loss': 0.007943595559625639, 'examples': 5664, 'seconds': 16.770958460867405}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10570.17it/s]
+authorization 23 {'epoch': 1, 'mean_loss': 0.3326365587611993, 'examples': 5376, 'seconds': 5.702011465094984}
+authorization 23 {'epoch': 2, 'mean_loss': 0.17352378902779447, 'examples': 5376, 'seconds': 11.39055045042187}
+authorization 23 {'epoch': 3, 'mean_loss': 0.13122268684119695, 'examples': 5376, 'seconds': 17.05403302423656}
+authorization 23 {'epoch': 4, 'mean_loss': 0.1265776566440417, 'examples': 5376, 'seconds': 22.735159755684435}
+authorization 23 {'epoch': 5, 'mean_loss': 0.12325720057734066, 'examples': 5376, 'seconds': 28.418976753018796}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10612.75it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10776.09it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10955.07it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10648.85it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10662.26it/s]
+binary 41 {'epoch': 1, 'mean_loss': 0.2589304379087552, 'examples': 5664, 'seconds': 5.076902411878109}
+binary 41 {'epoch': 2, 'mean_loss': 0.11334038340081434, 'examples': 5664, 'seconds': 10.108751657418907}
+binary 41 {'epoch': 3, 'mean_loss': 0.09415740570011365, 'examples': 5664, 'seconds': 15.13229666557163}
+binary 41 {'epoch': 4, 'mean_loss': 0.07681737106364472, 'examples': 5664, 'seconds': 20.209790244698524}
+binary 41 {'epoch': 5, 'mean_loss': 0.07678640641845594, 'examples': 5664, 'seconds': 25.242725784890354}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10402.94it/s]
+binary_chars 41 {'epoch': 1, 'mean_loss': 0.25798639073168156, 'examples': 5664, 'seconds': 5.133376793935895}
+binary_chars 41 {'epoch': 2, 'mean_loss': 0.1122697230196942, 'examples': 5664, 'seconds': 10.189748164266348}
+binary_chars 41 {'epoch': 3, 'mean_loss': 0.09316023648584966, 'examples': 5664, 'seconds': 15.235257565043867}
+binary_chars 41 {'epoch': 4, 'mean_loss': 0.0749487821328438, 'examples': 5664, 'seconds': 20.321556434966624}
+binary_chars 41 {'epoch': 5, 'mean_loss': 0.07629854303105908, 'examples': 5664, 'seconds': 25.361403956077993}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10387.43it/s]
+extractor 41 {'epoch': 1, 'mean_loss': 0.5739095465274854, 'examples': 5664, 'seconds': 3.4083317033946514}
+extractor 41 {'epoch': 2, 'mean_loss': 0.024981691549390048, 'examples': 5664, 'seconds': 6.732408609241247}
+extractor 41 {'epoch': 3, 'mean_loss': 0.01435783469133963, 'examples': 5664, 'seconds': 10.056307784281671}
+extractor 41 {'epoch': 4, 'mean_loss': 0.010077809278279712, 'examples': 5664, 'seconds': 13.37773067690432}
+extractor 41 {'epoch': 5, 'mean_loss': 0.007618061285255487, 'examples': 5664, 'seconds': 16.71364107262343}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10621.10it/s]
+authorization 41 {'epoch': 1, 'mean_loss': 0.3111685270532256, 'examples': 5376, 'seconds': 5.710814047604799}
+authorization 41 {'epoch': 2, 'mean_loss': 0.1500374229619324, 'examples': 5376, 'seconds': 11.384213345125318}
+authorization 41 {'epoch': 3, 'mean_loss': 0.1274135580641173, 'examples': 5376, 'seconds': 17.080183651298285}
+authorization 41 {'epoch': 4, 'mean_loss': 0.12566355040984317, 'examples': 5376, 'seconds': 22.77686009928584}
+authorization 41 {'epoch': 5, 'mean_loss': 0.12565269574545146, 'examples': 5376, 'seconds': 28.47323506977409}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10734.05it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10804.92it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10769.64it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10714.88it/s]
+Completed: {'all_runs_complete': True, 'supported_recall_90pct': True, 'supported_benign_rejection_5pct': True, 'natural_benign_rejection_5pct': True, 'binding_pairs_90pct': True}
+{
+  "checks": 55952,
+  "mismatches": 0,
+  "gate": {
+    "all_runs_complete": true,
+    "supported_recall_90pct": true,
+    "supported_benign_rejection_5pct": true,
+    "natural_benign_rejection_5pct": true,
+    "binding_pairs_90pct": true
+  }
+}
