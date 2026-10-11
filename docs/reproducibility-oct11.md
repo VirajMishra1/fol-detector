@@ -20,16 +20,21 @@ adjudication/correction, not automatic suppression of the evidence.
 ## New isolated environment
 
 The original `.conda_envs/fol` has missing standard-library/package files and is
-preserved. A fresh `.venv-oct11` uses Python 3.12.14. Recreate in a new location:
+preserved. A fresh `.venv-oct11` uses managed Python 3.12.14 with development
+headers. The system Python lacks `Python.h`, which broke Triton's JIT despite
+working CUDA tensor operations. Its replacement preserved all 216 installed
+package versions, and compiled/loaded a C extension with Triton's own builder.
+The local interpreter is under `.cache/python-managed/`. Recreate in a new location:
 
 ```bash
-uv venv --python 3.12.14 --seed .venv-oct11
+uv python install 3.12.14 --no-bin
+uv venv --managed-python --python 3.12.14 --seed .venv-oct11
 uv pip install --python .venv-oct11/bin/python -r scripts/retention-environment-oct11.txt
 .venv-oct11/bin/python -m unittest discover -s tests -q
 ```
 
 The pinned environment uses vLLM 0.29.0, PyTorch 2.13.0 and CUDA 13.0 wheels.
-An allocated GPU must pass a real CUDA operation and ordinary plus constrained
+An allocated GPU must pass a real CUDA operation, Triton CUDA-helper compilation, and ordinary plus constrained
 inference before any experimental row. Each job records actual packages,
 CUDA version, GPU/driver, node and job ID. The runtime check is authoritative;
 successful imports on a login node alone do not establish GPU compatibility.
@@ -59,8 +64,8 @@ requests, responses, retries, offsets and API usage remain under `private/`.
 ```bash
 sbatch scripts/icds_retention_v2.slurm
 # Use the returned primary job ID in this dependent submission:
-sbatch --dependency=afterok:PRIMARY_JOB \
-  --export=ALL,RUN_ID=retention_v2_qwen14_ready_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_ready \
+sbatch --dependency=afterok:PRIMARY_JOB --time=08:00:00 \
+  --export=ALL,RUN_ID=retention_v2_qwen14_runtime1_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_runtime1 \
   scripts/icds_retention_v2.slurm
 ```
 
@@ -72,8 +77,8 @@ new model calls. An interrupted attempt remains spent and recorded.
 ## Analyses and final package
 
 ```bash
-.venv-oct11/bin/python -m experiments.retention_v2 analyze --run-id retention_v2_qwen14_ready
-.venv-oct11/bin/python scripts/audit_retention.py --run-id retention_v2_qwen14_ready
+.venv-oct11/bin/python -m experiments.retention_v2 analyze --run-id retention_v2_qwen14_runtime1
+.venv-oct11/bin/python scripts/audit_retention.py --run-id retention_v2_qwen14_runtime1
 .venv-oct11/bin/python scripts/collision_context.py
 .venv-oct11/bin/python scripts/build_advisor_package.py --require-final
 bash -l scripts/build_advisor_pdf.sh

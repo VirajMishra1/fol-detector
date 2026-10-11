@@ -37,6 +37,25 @@ failed run and use fresh designated IDs `retention_v2_qwen14_ready` and
 `retention_v2_qwen14_ready_llama_judge`. Scientific inputs, decoding, views,
 cohorts and decision rules are unchanged by this launch-path correction.
 
+A fourth startup-only correction follows job 56266964: pinned model weights
+loaded successfully, then Triton's compiler failed because the system Python
+installation has no `Python.h`. There were no completion preflight responses
+or cohort receipts. Rebase the private environment on managed CPython 3.12.14
+with matching headers, retaining all 216 installed package versions. Validate
+C-extension compilation/loading on the login node; require Triton's CUDA-helper
+initialization within the allocated GPU job as well as the existing model
+completion probes. Record interpreter and header hashes with runtime metadata.
+Cap simultaneous server sequences at 32, matching the existing 32 client workers;
+this avoids capturing unused large batch sizes. Give the Qwen allocation 12
+hours and the Llama allocation eight hours as conservative headroom; unused
+allocation time is released on completion. Designated run IDs are now
+`retention_v2_qwen14_runtime1` and `retention_v2_qwen14_runtime1_llama_judge`.
+Preserve all failed startup artifacts. Model revisions, cohorts, prompts,
+statistical gates, decoding and retry budgets remain fixed. These limits are
+headroom, not measured finish-time predictions. Durable identical-configuration
+resume retains completed observations; any interrupted attempt stays accounted
+for. Do not restart completed rows merely because a Slurm allocation ends.
+
 ## Frozen question and primary comparison
 
 The primary question remains whether showing instruction quotes adds useful
