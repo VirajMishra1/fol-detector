@@ -8,6 +8,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-oct11/
 venv/
 .pytest_cache/
 *.egg-info/
@@ -54,3 +55,4 @@ dist/
 
 # Retention experiment: raw extractor responses and quotes contain benchmark text.
 /results/retention_v1/private/
+/results/retention_v2*/private/
