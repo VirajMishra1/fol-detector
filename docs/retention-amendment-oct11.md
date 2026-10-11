@@ -56,6 +56,21 @@ headroom, not measured finish-time predictions. Durable identical-configuration
 resume retains completed observations; any interrupted attempt stays accounted
 for. Do not restart completed rows merely because a Slurm allocation ends.
 
+A fifth startup-only correction follows job 56267094: CUDA tensor operations,
+Triton's driver helper and model-weight loading passed, but FlashInfer's
+sampling JIT attempted nonexistent `/usr/local/cuda/bin/nvcc`. Pinned CUDA
+wheels supply runtime libraries; they did not expose a compiler through that
+path. Load ICDS `gcc/13.4.0` and `cuda/13.0.0`, set explicit CUDA host/compiler
+paths, verify compiler/headers and version, and compile/load FlashInfer sampling
+within the GPU runtime probe before model loading. CUDA 13.0/A100 C++17
+compilation with those modules passed on the login node. Keep sampling backend,
+model/decoding/cohort/decision policies unchanged; no study receipts or model
+completion preflight responses existed. Fresh designated IDs are
+`retention_v2_qwen14_toolchain1` and `retention_v2_qwen14_toolchain1_llama_judge`.
+A server process, loaded weights, and passing CPU tests are not successful
+experimental inference. Claim processing only after completion probes and
+actual cohort receipts exist. Preserve failed logs and dependency cancellations.
+
 ## Frozen question and primary comparison
 
 The primary question remains whether showing instruction quotes adds useful

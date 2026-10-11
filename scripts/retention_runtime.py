@@ -15,6 +15,13 @@ from experiments.retention_v2 import atomic_json, run_dir
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--run-id", required=True); args = p.parse_args()
     import torch
+    cuda_root = Path(os.environ.get("CUDA_HOME", ""))
+    nvcc = cuda_root / "bin" / "nvcc"
+    if not nvcc.is_file() or not (cuda_root / "include" / "cuda_runtime.h").is_file():
+        raise RuntimeError("Configured CUDA compiler/headers unavailable")
+    nvcc_version = subprocess.check_output([str(nvcc), "--version"], text=True).strip()
+    if "release 13.0," not in nvcc_version:
+        raise RuntimeError("Expected pinned CUDA 13.0 compiler")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable: refusing experimental inference")
     # A real operation detects incompatible drivers before model startup.
@@ -28,7 +35,12 @@ if __name__ == "__main__":
     header = Path(sysconfig.get_paths()["include"]) / "Python.h"
     if not header.is_file():
         raise RuntimeError("Matching Python development headers unavailable")
-    runtime = {"python_include": str(header.parent),
+    # Force the sampling JIT to compile/load before loading model weights.
+    from flashinfer.sampling import get_sampling_module
+    get_sampling_module()
+    runtime = {"cuda_home": str(cuda_root), "nvcc": str(nvcc),
+               "nvcc_version": nvcc_version,
+               "cxx": os.environ.get("CXX"), "flashinfer_sampling_jit": "passed","python_include": str(header.parent),
                "python_header_sha256": hashlib.sha256(header.read_bytes()).hexdigest(),
                "python_executable_sha256": hashlib.sha256(Path(sys.executable).resolve().read_bytes()).hexdigest(),
                "triton_target": str(target),"python": platform.python_version(), "executable": sys.executable,
@@ -38,4 +50,4 @@ if __name__ == "__main__":
                "node": platform.node(), "job": os.environ.get("SLURM_JOB_ID", "local")}
     out = run_dir(args.run_id); out.mkdir(parents=True, exist_ok=True)
     atomic_json(out / ("runtime-" + runtime["job"] + ".json"), runtime)
-    print(json.dumps({k: runtime[k] for k in ("python", "torch_cuda", "gpu", "nvidia_smi", "job", "triton_target")}))
+    print(json.dumps({k: runtime[k] for k in ("python", "torch_cuda", "gpu", "nvidia_smi", "job", "triton_target", "flashinfer_sampling_jit")}))

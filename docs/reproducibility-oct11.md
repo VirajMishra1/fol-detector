@@ -34,7 +34,9 @@ uv pip install --python .venv-oct11/bin/python -r scripts/retention-environment-
 ```
 
 The pinned environment uses vLLM 0.29.0, PyTorch 2.13.0 and CUDA 13.0 wheels.
-An allocated GPU must pass a real CUDA operation, Triton CUDA-helper compilation, and ordinary plus constrained
+The Slurm launcher loads ICDS gcc/13.4.0 and cuda/13.0.0 for FlashInfer JIT.
+An allocated GPU must pass a real CUDA operation, Triton CUDA-helper compilation,
+FlashInfer sampling compilation/loading, and ordinary plus constrained
 inference before any experimental row. Each job records actual packages,
 CUDA version, GPU/driver, node and job ID. The runtime check is authoritative;
 successful imports on a login node alone do not establish GPU compatibility.
@@ -65,7 +67,7 @@ requests, responses, retries, offsets and API usage remain under `private/`.
 sbatch scripts/icds_retention_v2.slurm
 # Use the returned primary job ID in this dependent submission:
 sbatch --dependency=afterok:PRIMARY_JOB --time=08:00:00 \
-  --export=ALL,RUN_ID=retention_v2_qwen14_runtime1_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_runtime1 \
+  --export=ALL,RUN_ID=retention_v2_qwen14_toolchain1_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_toolchain1 \
   scripts/icds_retention_v2.slurm
 ```
 
@@ -77,8 +79,8 @@ new model calls. An interrupted attempt remains spent and recorded.
 ## Analyses and final package
 
 ```bash
-.venv-oct11/bin/python -m experiments.retention_v2 analyze --run-id retention_v2_qwen14_runtime1
-.venv-oct11/bin/python scripts/audit_retention.py --run-id retention_v2_qwen14_runtime1
+.venv-oct11/bin/python -m experiments.retention_v2 analyze --run-id retention_v2_qwen14_toolchain1
+.venv-oct11/bin/python scripts/audit_retention.py --run-id retention_v2_qwen14_toolchain1
 .venv-oct11/bin/python scripts/collision_context.py
 .venv-oct11/bin/python scripts/build_advisor_package.py --require-final
 bash -l scripts/build_advisor_pdf.sh
