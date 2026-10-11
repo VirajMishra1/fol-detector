@@ -1,9 +1,9 @@
 {
-  "primary_job": 56266752,
-  "replication_job": 56266754,
-  "primary_run": "retention_v2_qwen14_final",
-  "replication_run": "retention_v2_qwen14_final_llama_judge",
-  "protocol_commit": "c8f7d65",
+  "primary_job": 56266964,
+  "replication_job": 56266965,
+  "primary_run": "retention_v2_qwen14_ready",
+  "replication_run": "retention_v2_qwen14_ready_llama_judge",
+  "protocol_commit": "3992df3",
   "startup_history": [
     {
       "job": 56263664,
@@ -19,6 +19,23 @@
       "job": 56266607,
       "state": "cancelled_dependency",
       "reason": "superseded by corrected primary"
+    },
+    {
+      "job": 56266752,
+      "state": "failed_before_inference",
+      "reason": "ZeroMQ physical temporary path exceeded Unix-domain socket limit"
+    },
+    {
+      "job": 56266754,
+      "state": "cancelled_dependency",
+      "reason": "primary startup failure"
+    },
+    {
+      "job": 56266769,
+      "state": "failed_expected",
+      "reason": "correctly refused final report after primary startup failure"
     }
-  ]
+  ],
+  "collector_job": 56266966,
+  "collector_dependency": "afterany:56266964"
 }

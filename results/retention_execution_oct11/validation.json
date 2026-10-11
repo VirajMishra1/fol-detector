@@ -6,5 +6,27 @@
   "qwen_max_input_tokens": 1125,
   "llama_max_input_tokens": 821,
   "context_tokens": 8192,
-  "gpu_preflight": "Required at execution; not yet run"
+  "gpu_preflight": "CUDA operation passed; model completion preflight still required in new allocation",
+  "designated_protocol_commit": "3992df3",
+  "launcher_argument_parse": "passed; actual vLLM parser with CPU platform forced only for argument validation",
+  "cuda_startup_probe": {
+    "job": 56266605,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "driver": "580.178.04",
+    "torch_cuda": "13.0",
+    "real_operation": "passed",
+    "inference": "not attempted; launcher corrected"
+  },
+  "latest_targeted_tests": {
+    "count": 16,
+    "status": "passed"
+  },
+  "full_suite_before_latest_postprocessor": {
+    "count": 81,
+    "status": "passed"
+  },
+  "short_socket_path_test": {
+    "status": "passed",
+    "physical_bytes": 67
+  }
 }

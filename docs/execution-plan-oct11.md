@@ -73,3 +73,28 @@ cd /scratch/vdm5128/fol-detector
 The scorer's existing E4 rule still applies: below 0.80 technique or scope
 agreement requires correction and rerunning affected E4 analysis. Rejected
 evasions must be disclosed; do not delete them or silently count them as validated.
+
+## Saved execution status, October 11 at 15:31 EDT
+
+Protocol and launch-path fix are frozen at commit `3992df3`, before inference.
+Primary job **56266964** runs the 6,366-row Qwen study; dependent job
+**56266965** changes only the judge to Llama using identical extraction receipts.
+CPU collector **56266966** waits for both audited runs and all 70 valid human
+reviews, then builds the consolidated report/PDF. No report is automatically sent.
+The new allocation was pending with reason `Reservation`; Slurm supplied no
+estimated start time. Requested compute limits are four hours plus three hours,
+beyond queue time. Completion tonight remains possible but is not guaranteed.
+
+The prior allocation 56266752 passed a real CUDA operation but failed on a long
+ZeroMQ socket path before model initialization or any experimental request.
+The short physical `/tmp` socket path was independently bound with ZeroMQ on
+the login node (67 bytes), and all 16 affected retention/package tests passed.
+Earlier full-suite validation passed 81 tests. Preserve the failure history in
+`results/retention_execution_oct11/jobs.json`; do not relabel startup as successful
+model inference. Required model completions are checked inside each new job.
+
+The consolidated candidate currently remains **UNFINISHED**, pending these new
+results and human reviews. Original thesis files are unchanged; 41 audited
+corrections are applied only to the consolidated candidate. A negative retention
+finding can be reported honestly; it does not become a missing result merely
+because the decision gate fails.
