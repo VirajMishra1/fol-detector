@@ -8,6 +8,14 @@ change to a completed result. AgentDojo remains future work. Overnight jobs
 are acceptable; the advisor report will be frozen after completed evidence
 and the student's planned 70 human reviews are integrated.
 
+Startup-only launcher correction, before any experimental inference: the
+vLLM 0.29.0 launcher enables request logging only with `--enable-log-requests`
+(default false); the older `--disable-log-requests` flag is unsupported. The
+first replacement allocation passed CUDA but was cancelled during server
+import before a completion or any cohort receipt. Preserve its manifests and
+logs; use new `retention_v2_qwen14_fix1` run IDs with that obsolete flag removed.
+This changes launch compatibility, not prompts, views, cohorts or decision rules.
+
 ## Frozen question and primary comparison
 
 The primary question remains whether showing instruction quotes adds useful
