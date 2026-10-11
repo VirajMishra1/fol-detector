@@ -1,9 +1,9 @@
 {
-  "primary_job": 56266964,
-  "replication_job": 56266965,
-  "primary_run": "retention_v2_qwen14_ready",
-  "replication_run": "retention_v2_qwen14_ready_llama_judge",
-  "protocol_commit": "3992df3",
+  "primary_job": 56267094,
+  "replication_job": 56267095,
+  "primary_run": "retention_v2_qwen14_runtime1",
+  "replication_run": "retention_v2_qwen14_runtime1_llama_judge",
+  "protocol_commit": "d1e9763",
   "startup_history": [
     {
       "job": 56263664,
@@ -34,8 +34,26 @@
       "job": 56266769,
       "state": "failed_expected",
       "reason": "correctly refused final report after primary startup failure"
+    },
+    {
+      "job": 56266964,
+      "state": "failed_before_experimental_inference",
+      "reason": "model loaded; Triton compilation lacked system Python.h"
+    },
+    {
+      "job": 56266965,
+      "state": "cancelled_dependency",
+      "reason": "primary compiler startup failure"
+    },
+    {
+      "job": 56266966,
+      "state": "failed_expected",
+      "reason": "refused final status after primary startup failure"
     }
   ],
-  "collector_job": 56266966,
-  "collector_dependency": "afterany:56266964"
+  "collector_job": 56267096,
+  "collector_dependency": "afterany:56267094",
+  "primary_hours": 12,
+  "replication_hours": 8,
+  "collector_wait_hours": 12
 }

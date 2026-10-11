@@ -6,8 +6,8 @@
   "qwen_max_input_tokens": 1125,
   "llama_max_input_tokens": 821,
   "context_tokens": 8192,
-  "gpu_preflight": "CUDA operation passed; model completion preflight still required in new allocation",
-  "designated_protocol_commit": "3992df3",
+  "gpu_preflight": "CUDA operation and model loading passed in prior allocation; new job requires Triton CUDA-helper probe and both model completion probes",
+  "designated_protocol_commit": "d1e9763",
   "launcher_argument_parse": "passed; actual vLLM parser with CPU platform forced only for argument validation",
   "cuda_startup_probe": {
     "job": 56266605,
@@ -28,5 +28,15 @@
   "short_socket_path_test": {
     "status": "passed",
     "physical_bytes": 67
+  },
+  "managed_python": {
+    "version": "3.12.14",
+    "matching_headers": true,
+    "all_216_package_versions_preserved": true,
+    "triton_c_extension_compile_load": "passed"
+  },
+  "latest_full_suite": {
+    "count": 82,
+    "status": "passed"
   }
 }

@@ -98,3 +98,51 @@ results and human reviews. Original thesis files are unchanged; 41 audited
 corrections are applied only to the consolidated candidate. A negative retention
 finding can be reported honestly; it does not become a missing result merely
 because the decision gate fails.
+
+## Superseding runtime status, October 11 at 15:45 EDT
+
+The queue estimate was not a guarantee: 56266964 started at 15:34 and failed
+at 15:38 after loading the pinned Qwen weights. Triton's C compiler could not
+find the system Python's missing `Python.h`; no experimental rows were run.
+The environment now uses managed CPython 3.12.14, retains all 216 installed
+package versions, and passed C-extension compilation/loading plus the full
+82-test suite. Runtime code additionally requires a working Triton CUDA helper.
+These corrections were frozen before new inference in commit `d1e9763`.
+
+Superseding primary job **56267094** has a **12-hour** limit. Dependent Llama
+job **56267095** has an **eight-hour** limit. Collector **56267096** has a
+13-hour CPU allocation and waits up to 12 hours after primary termination.
+Slurm currently gives no start estimate. These limits are deliberately
+conservative, not measurements; request time is released when a job exits.
+Do not claim either run finished until its full receipt audit passes.
+
+The primary needs about 531 completed rows/hour to fit 12 hours before startup
+and analysis overhead; replication needs about 796 rows/hour to fit eight hours.
+Progress files provide a live remaining-time estimate once rows complete.
+A timeout does not discard completed rows or successful calls: the same run ID,
+frozen source/configuration and model revisions can resume, skipping finished
+work. Interrupted unknown-outcome attempts remain accounted for, rather than
+receiving an extra free attempt. Continuation still requires a new allocation
+and keeping dependencies/collector IDs current; it is not an automatic promise.
+
+The student's assigned remaining work is the 70 human reviews and reading/
+sending the final package. Honest rejections can require adjudication and
+reanalysis before a final status; they must never be changed to approvals merely
+to pass the report gate. Computational repair, scoring and report integration
+remain the assistant's work. AgentDojo remains future work.
+
+Best scientific case: quotes improve paired attack detection beyond perinst
+across external cohorts, pass the fresh constructed confirmation and benign
+budgets, and replicate with the independent judge. This supports a specific
+information-retention improvement and strengthens the thesis/paper contribution.
+The confirmation target is at least a five-point pooled attack-recall gain,
+positive in both task families, exact McNemar p below .05, quotes FPR at most
+5% and increase at most two points within every designated benign stratum.
+These observed-rate gates are not certified population bounds.
+
+Mixed results can expose a utility tradeoff, model dependence or limits of
+predicate extraction. A clean negative is useful evidence about the proposed
+intervention but not an improved detector. Operationally incomplete or
+error-dominated observations cannot establish the scientific claim. Even a
+strong paired result preserves historical v1 headline numbers and does not
+establish fresh adaptive robustness, broad superiority, or conference acceptance.
