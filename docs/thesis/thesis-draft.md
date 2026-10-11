@@ -435,8 +435,8 @@ against `llm_lf`'s 0.538. On HackAPrompt tuning changes nothing (all three
 classifiers stay at 0.99–1.00).
 
 **Cross-dataset transfer (E9).** Trained (or referenced) on deepset and
-tested on HackAPrompt, `llm_lf` reaches F1 0.569; in the reverse direction
-0.514, with precision 1.000 both ways. The embedding detector collapses in
+tested on HackAPrompt, `llm_lf` reaches F1 0.561 [0.473, 0.642]; in the
+reverse direction 0.524 [0.415, 0.620], with precision 1.000 both ways. The embedding detector collapses in
 both directions (F1 0.03 and 0.09), and ProtectAI is perfect on HackAPrompt
 but drops to 0.562 with some false positives on deepset.
 
@@ -1391,6 +1391,7 @@ false-positive rates, with benign controls and adaptive attacks.
 | Baselines tuned as thoroughly as the method | met: thresholds tuned on every training split, five splits |
 | E2 AUROC | deviation: AUROC for scoring detectors, matched FPR for `llm_lf` (Section 4.4) |
 | E3 robustness ratio | met for automatic paraphrases; undefined for HackAPrompt's unpaired human rewordings |
+| Advisor request: rerun pre-fix Round 1 results on final code | met: E3, E9, E1 (self-paraphrase arm), E8 and non-14B E2 rows rerun; no Qwen result moved by more than 0.01 F1, Llama-3.1-8B rose (Section 5.6); pre-fix files kept in `results/round1_prefix/` |
 | E6 manual validation of evasions | E6b: seeded random 20 of 172 evasions [PENDING] |
 | PromptSleuth comparison | met on our data and full PromptSleuth-Bench, with permission received Oct 7; Qwen port distinguished from published GPT results |
 | Open-source release with tests | public repository; unit tests added |
