@@ -71,6 +71,23 @@ A server process, loaded weights, and passing CPU tests are not successful
 experimental inference. Claim processing only after completion probes and
 actual cohort receipts exist. Preserve failed logs and dependency cancellations.
 
+Before submitting the compiler-corrected run, the exact FlashInfer sampling
+build on the login node was killed by signal 9; a small CUDA compilation had
+passed. Do not report that full build as passing or repeat this heavy login
+compilation. Inspection of the installed vLLM V2 sampler shows that any greedy
+request already bypasses FlashInfer (its `use_flashinfer` condition explicitly
+excludes `sampling_states.any_greedy`). Every frozen experimental request has
+temperature zero. Set `VLLM_USE_FLASHINFER_SAMPLER=0` to remove only the unused
+stochastic sampling warmup and its compilation requirement. Preserve the
+native greedy decoding path; retain CUDA/compiler/Triton checks and require
+ordinary plus schema-constrained model responses before any study row.
+Record the disabled sampler policy in runtime metadata instead of falsely
+requiring unused FlashInfer compilation. No compiler-corrected GPU job was
+submitted and no experimental observations existed. Final designated IDs are
+`retention_v2_qwen14_greedy1` and `retention_v2_qwen14_greedy1_llama_judge`.
+This supersedes the unused FlashInfer sampling probe proposed above; all
+scientific inputs, temperature-zero decoding, retry budgets and gates stay fixed.
+
 ## Frozen question and primary comparison
 
 The primary question remains whether showing instruction quotes adds useful

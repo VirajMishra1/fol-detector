@@ -22,7 +22,7 @@ from scripts.e4_spotcheck import INTENTS, TECHNIQUES, LANGS, OUT_OF_SCOPE, _spli
 from scripts.audit_retention import audit
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = ("retention_v2_qwen14_toolchain1", "retention_v2_qwen14_toolchain1_llama_judge")
+RUNS = ("retention_v2_qwen14_greedy1", "retention_v2_qwen14_greedy1_llama_judge")
 REVIEW_PATHS = ("data/e4_spotcheck.csv", "results/e6b_main_v1/manual_review.jsonl",
                 "results/e6b_modeB_200_v2/manual_review.jsonl")
 
