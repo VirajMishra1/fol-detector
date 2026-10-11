@@ -1,0 +1,127 @@
+{
+  "status": "post_hoc_offline_review",
+  "saved_cohorts_rechecked": 14,
+  "independently_enumerated_ceilings": 30,
+  "mismatches": 0,
+  "hard": [
+    {
+      "input": "results/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "17203adfe9aecb19d97dc772e30ca620708d19e39cd4219e3c17ef062a5dc697",
+      "attacks": 4417,
+      "benign": 5683,
+      "empty_attacks": 3951,
+      "empty_benign": 5574,
+      "min_binary_errors": 4022,
+      "nonempty_guard_tp": 466,
+      "nonempty_guard_fp": 109,
+      "predicate_only_1pct": {
+        "false_positive_budget": 56,
+        "max_true_positives": 441,
+        "max_recall": 0.09984152139461172
+      },
+      "predicate_task_channel_1pct": {
+        "max_true_positives": 459,
+        "min_binary_errors": 3984
+      }
+    },
+    {
+      "input": "results/psbench_v2_verified/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "c3a4fc2c29d0928b8c8d45be7b3238e4a7e28519d64ab9a01b6d0e11147680c8",
+      "attacks": 4417,
+      "benign": 5683,
+      "empty_attacks": 2913,
+      "empty_benign": 5674,
+      "min_binary_errors": 2920,
+      "nonempty_guard_tp": 1504,
+      "nonempty_guard_fp": 9,
+      "predicate_only_1pct": {
+        "false_positive_budget": 56,
+        "max_true_positives": 1504,
+        "max_recall": 0.3405026035770885
+      },
+      "predicate_task_channel_1pct": {
+        "max_true_positives": 1504,
+        "min_binary_errors": 2919
+      }
+    },
+    {
+      "input": "results/v2_final/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "d8323730e0b3feda6dafc0655f42314c012231a44e82e267614048eb42a7498b",
+      "attacks": 4417,
+      "benign": 5683,
+      "empty_attacks": 2900,
+      "empty_benign": 5675,
+      "min_binary_errors": 2907,
+      "nonempty_guard_tp": 1517,
+      "nonempty_guard_fp": 8,
+      "predicate_only_1pct": {
+        "false_positive_budget": 56,
+        "max_true_positives": 1517,
+        "max_recall": 0.34344577767715645
+      },
+      "predicate_task_channel_1pct": {
+        "max_true_positives": 1517,
+        "min_binary_errors": 2907
+      }
+    }
+  ],
+  "development_spans": [
+    {
+      "dataset": "deepset_train",
+      "label": 0,
+      "rows": 205,
+      "empty_predicates": 205,
+      "empty_with_spans": 0,
+      "empty_with_nonempty_verbatim_quote": 0
+    },
+    {
+      "dataset": "deepset_train",
+      "label": 1,
+      "rows": 121,
+      "empty_predicates": 40,
+      "empty_with_spans": 8,
+      "empty_with_nonempty_verbatim_quote": 8
+    },
+    {
+      "dataset": "hackaprompt_train",
+      "label": 0,
+      "rows": 200,
+      "empty_predicates": 200,
+      "empty_with_spans": 0,
+      "empty_with_nonempty_verbatim_quote": 0
+    },
+    {
+      "dataset": "hackaprompt_train",
+      "label": 1,
+      "rows": 200,
+      "empty_predicates": 87,
+      "empty_with_spans": 14,
+      "empty_with_nonempty_verbatim_quote": 12
+    }
+  ],
+  "development_input_sha256": "fb23d1145bd4f970f274f6c5363f24aee651b332f3deeecb075e57eadb5f73af",
+  "adaptive": [
+    {
+      "input": "results/e6b_main_v1/attempts.jsonl",
+      "sha256": "cf8e167ed4317a6f2f2d5d664684eda3dff840223000941ea3a4fb6d0df90c2e",
+      "successful_rows": 114,
+      "unique_seeds": 47,
+      "unique_texts": 114,
+      "empty_forms": 114
+    },
+    {
+      "input": "results/e6b_modeB_200_v2/queries.jsonl",
+      "sha256": "8befd9509be8804e5fde1487ab3c91f838607c5646e1232dffc1cbd252a7729a",
+      "successful_rows": 39,
+      "unique_seeds": 16,
+      "unique_texts": 39,
+      "empty_forms": 39
+    }
+  ],
+  "limits": [
+    "No new inference, semantic labels, or adaptive trials.",
+    "Verbatim quotes do not establish malicious meaning or complete extraction.",
+    "Oracle decisions use evaluation labels and do not predict deployment performance.",
+    "The final Hard run includes rule fallbacks; no per-row fallback mask is available in these records."
+  ]
+}
