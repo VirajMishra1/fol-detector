@@ -146,3 +146,34 @@ intervention but not an improved detector. Operationally incomplete or
 error-dominated observations cannot establish the scientific claim. Even a
 strong paired result preserves historical v1 headline numbers and does not
 establish fresh adaptive robustness, broad superiority, or conference acceptance.
+
+## Queue and chat-review update, October 11 at 15:54 EDT
+
+Primary 56267094 started at 15:52:10 EDT despite its 12-hour limit. A longer
+request can reduce backfill opportunities in general; it did not leave this
+allocation queued. Keep its running allocation intact. The new allocated
+runtime passed the real CUDA operation and Triton CUDA-helper initialization;
+server completion preflight and study throughput are still pending. Assess the
+dependent judge's requested duration from measured throughput before changing it.
+
+The student may perform the existing 70 reviews in chat. Show full sampled text
+and the existing labels/codebook; save only the student's explicit per-axis
+judgments/corrections. Do not prefill approvals, silently replace their answers
+with assistant judgments, or score partially answered records as complete.
+Start at E4 record 218 from HackAPrompt, preserving the existing sample order.
+The pending chat record identity is saved privately in `.cache/chat-review-state.json`;
+review files remain unchanged until the student supplies actual judgments.
+
+No additional GPU study follows automatically from a positive retention result
+for the advisor-ready thesis. A broader conference claim about an improved
+defense still needs fresh adaptive attacks against the frozen retained-view
+pipeline and independent naturalistic utility/attack evaluation with cost and
+comparable baselines. AgentDojo is not required for that next step.
+
+Before any retention result, the assistant's qualitative expectation is mixed
+results first, clean failure of the benefit/utility gates next, and consistent
+success on both judges least confidently expected. This is an uncalibrated
+judgment, not an empirical probability or a scientific prior declared for analysis.
+Quotes can restore context yet expose the judge to attack content; the observed
+utility gates require broad consistency. Do not report numerical outcome
+probabilities or update/tune the frozen experiment to favor an expected result.

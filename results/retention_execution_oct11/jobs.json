@@ -55,5 +55,9 @@
   "collector_dependency": "afterany:56267094",
   "primary_hours": 12,
   "replication_hours": 8,
-  "collector_wait_hours": 12
+  "collector_wait_hours": 12,
+  "primary_started_local": "2026-10-11T15:52:10-04:00",
+  "primary_last_checked_local": "2026-10-11T15:55:22.963289-04:00",
+  "primary_last_state": "RUNNING",
+  "startup_probes": "CUDA tensor operation and Triton CUDA target initialization passed; server completions pending"
 }
