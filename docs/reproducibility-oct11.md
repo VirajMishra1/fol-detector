@@ -60,7 +60,7 @@ requests, responses, retries, offsets and API usage remain under `private/`.
 sbatch scripts/icds_retention_v2.slurm
 # Use the returned primary job ID in this dependent submission:
 sbatch --dependency=afterok:PRIMARY_JOB \
-  --export=ALL,RUN_ID=retention_v2_qwen14_final_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_final \
+  --export=ALL,RUN_ID=retention_v2_qwen14_ready_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_ready \
   scripts/icds_retention_v2.slurm
 ```
 
@@ -72,8 +72,8 @@ new model calls. An interrupted attempt remains spent and recorded.
 ## Analyses and final package
 
 ```bash
-.venv-oct11/bin/python -m experiments.retention_v2 analyze --run-id retention_v2_qwen14_final
-.venv-oct11/bin/python scripts/audit_retention.py --run-id retention_v2_qwen14_final
+.venv-oct11/bin/python -m experiments.retention_v2 analyze --run-id retention_v2_qwen14_ready
+.venv-oct11/bin/python scripts/audit_retention.py --run-id retention_v2_qwen14_ready
 .venv-oct11/bin/python scripts/collision_context.py
 .venv-oct11/bin/python scripts/build_advisor_package.py --require-final
 bash -l scripts/build_advisor_pdf.sh

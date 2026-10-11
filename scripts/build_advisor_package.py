@@ -22,7 +22,7 @@ from scripts.e4_spotcheck import INTENTS, TECHNIQUES, LANGS, OUT_OF_SCOPE, _spli
 from scripts.audit_retention import audit
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = ("retention_v2_qwen14_final", "retention_v2_qwen14_final_llama_judge")
+RUNS = ("retention_v2_qwen14_ready", "retention_v2_qwen14_ready_llama_judge")
 REVIEW_PATHS = ("data/e4_spotcheck.csv", "results/e6b_main_v1/manual_review.jsonl",
                 "results/e6b_modeB_200_v2/manual_review.jsonl")
 
@@ -130,6 +130,21 @@ def retention_sections(summaries):
                 lines.append(f"| {gate}/{name} | {u['n']} | {u['quotes_blocks']} | {u['perinst_blocks']} | "
                              f"{u['quotes_fpr']:.1%} | {u['increase']:+.1%} | {'yes' if u['pass'] else 'no'} |")
         lines += ["", "Budgets: quotes FPR <=5%, increase over perinst <=2 percentage points.", ""]
+        from scripts.retention_sensitivity import summarize as failure_sensitivity
+        sensitivity = failure_sensitivity(ROOT / "results" / run)
+        lines += ["### Failures and verdict sensitivity {.unnumbered}", "",
+                  "| Cohort / label | Extraction failures | Judge failures union / perinst / quotes / raw | Both paired judges parsed | Paired delta on that subset |",
+                  "|---|---:|---|---:|---:|"]
+        for name, v in sensitivity["cohorts"].items():
+            d = v["both_primary_judges_parsed"]
+            delta = f"{d['delta']:+.1%}" if d["delta"] is not None else "undefined"
+            failures = " / ".join(str(v["judge_failures"][view]) for view in ("union", "perinst", "quotes", "raw"))
+            lines.append(f"| {name} | {v['extraction_failures']} | {failures} | {d['n']}/{v['n']} | {delta} |")
+        lines += ["", "All rows remain in the primary fail-closed comparison. The parsed-verdict subset",
+                  "is a post-intervention sensitivity, not a replacement estimate or an independent",
+                  "confirmation. Gains caused by parse failures do not establish semantic recovery.",
+                  "`sensitivity.json` also stratifies the paired effects by extraction state, including",
+                  "grounded quotes whose predicate union is empty; these records are not assumed correct.", ""]
         lines += ["### Actual API token cost {.unnumbered}", "",
                   "| Stage | Attempts | Successful | Input tokens | Output tokens | Usage missing |",
                   "|---|---:|---:|---:|---:|---:|"]
@@ -190,7 +205,8 @@ def collision_section():
 
 def build(require_final=False):
     inputs = [ROOT / "docs/thesis/thesis-draft.md", ROOT / "scripts/advisor_corrections.py",
-              ROOT / "scripts/build_advisor_package.py"] + [ROOT / p for p in REVIEW_PATHS]
+              ROOT / "scripts/build_advisor_package.py", ROOT / "scripts/retention_sensitivity.py",
+              ROOT / "scripts/plot_retention.py"] + [ROOT / p for p in REVIEW_PATHS]
     inputs += [ROOT / "results" / r / f for r in RUNS for f in ("manifest.json", "summary.json", "summary.md")
                if (ROOT / "results" / r / f).exists()]
     inputs += [ROOT / "results/representation_collisions_oct11/context.json"] if (ROOT / "results/representation_collisions_oct11/context.json").exists() else []
@@ -280,7 +296,8 @@ def build(require_final=False):
     manifest = {"status": "final" if ready else "unfinished", "generated_utc": stamp,
                 "git": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "inputs_sha256": hashes, "human_validation": status, "audited_runs": list(summaries),
-                "audit_errors": errors, "corrections": len(ledger), "markdown_sha256": digest(out)}
+                "audit_errors": errors, "corrections": len(ledger), "markdown_sha256": digest(out),
+                "generated_sensitivity_sha256": {run: digest(ROOT / "results" / run / "sensitivity.json") for run in summaries}}
     (ROOT / "docs/advisor-package-oct11.manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     patch = "".join(difflib.unified_diff(original.splitlines(True), apply(original)[0].splitlines(True),
                                        fromfile="a/docs/thesis/thesis-draft.md", tofile="b/docs/thesis/thesis-draft.md"))

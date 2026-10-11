@@ -8,7 +8,7 @@
 #SBATCH --time=04:00:00
 #SBATCH --output=results/slurm-retention-v2-%j.out
 # Primary: sbatch scripts/icds_retention_v2.slurm
-# Replication: sbatch --dependency=afterok:PRIMARY_JOB --export=ALL,RUN_ID=retention_v2_qwen14_final_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_final scripts/icds_retention_v2.slurm
+# Replication: sbatch --dependency=afterok:PRIMARY_JOB --export=ALL,RUN_ID=retention_v2_qwen14_ready_llama_judge,JUDGE_MODEL=meta-llama/Llama-3.1-8B-Instruct,EXTRACTIONS_FROM=retention_v2_qwen14_ready scripts/icds_retention_v2.slurm
 set -euo pipefail
 PROJECT_DIR="$(pwd)"
 PY="${PROJECT_DIR}/.venv-oct11/bin/python"
@@ -18,9 +18,11 @@ export HF_HUB_CACHE="${HF_HOME}/hub"
 export FLASHINFER_WORKSPACE_BASE="${PROJECT_DIR}/.cache/flashinfer-retention-${SLURM_JOB_ID:-local}"
 export VLLM_CACHE_ROOT="${PROJECT_DIR}/.cache/vllm-retention-${SLURM_JOB_ID:-local}"
 export XDG_CACHE_HOME="${PROJECT_DIR}/.cache/xdg-retention-${SLURM_JOB_ID:-local}"
-export TMPDIR="${PROJECT_DIR}/.cache/tmp-retention-${SLURM_JOB_ID:-local}"
+# ZeroMQ uses Unix-domain sockets: keep the physical path below 107 bytes.
+umask 077
+export TMPDIR="$(mktemp -d /tmp/fol-ret-${SLURM_JOB_ID:-local}.XXXXXX)"
 mkdir -p results "${FLASHINFER_WORKSPACE_BASE}" "${VLLM_CACHE_ROOT}" "${XDG_CACHE_HOME}" "${TMPDIR}"
-RUN_ID="${RUN_ID:-retention_v2_qwen14_final}"
+RUN_ID="${RUN_ID:-retention_v2_qwen14_ready}"
 JUDGE_MODEL="${JUDGE_MODEL:-Qwen/Qwen2.5-14B-Instruct}"
 PORT="${RETENTION_PORT:-8000}"
 HOST="http://127.0.0.1:${PORT}"

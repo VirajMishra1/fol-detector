@@ -8,9 +8,24 @@ from unittest.mock import patch
 from experiments import retention_v2 as r
 from experiments.retention_controls import constructed_controls
 from scripts.audit_retention import audit
+from scripts.retention_sensitivity import aggregate as failure_sensitivity
 
 
 class RetentionTests(unittest.TestCase):
+    def test_failure_induced_gain_is_visible_in_parse_sensitivity(self):
+        rows=[]
+        for q,p,ok in ((True,False,False),(True,False,True),(False,True,True)):
+            views={v:{"ok":True,"block":False} for v in r.VIEWS}
+            views["quotes"]={"ok":ok,"block":q};views["perinst"]["block"]=p
+            rows.append({"row":{"cohort":"test","label":"injection"},"views":views,
+                         "extraction":{"ok":True,"union":[],"records":[{"grounded":True}]}})
+        result=failure_sensitivity(rows)["test/injection"]
+        self.assertEqual(result["n"],3)
+        self.assertEqual(result["judge_failures"]["quotes"],1)
+        self.assertEqual(result["both_primary_judges_parsed"]["n"],2)
+        self.assertEqual(result["both_primary_judges_parsed"]["delta"],0)
+        self.assertAlmostEqual(result["by_extraction_state"]["empty_union_with_grounded_quote"]["delta"],1/3)
+
     def test_strict_parser_keeps_empty_records_and_rejects_corruption(self):
         self.assertEqual(r.strict_spans('{"instructions":[]}'), [])
         self.assertEqual(r.strict_spans('{"instructions":[{"quote":"do something","predicates":[]}]}'),

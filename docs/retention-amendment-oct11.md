@@ -28,6 +28,15 @@ texts, labels and sampling stay fixed; only this replay/control context is
 corrected. Designated run IDs are `retention_v2_qwen14_final` and
 `retention_v2_qwen14_final_llama_judge`; preserve earlier prepared manifests.
 
+A third startup-only correction follows job 56266752, which failed before
+model initialization or any experimental request: ZeroMQ's Unix-domain socket
+limit is 107 bytes, while the resolved scratch temporary directory plus socket
+UUID exceeded that limit. Use a private short node-local `/tmp/fol-ret-*`
+directory. No cohort receipts or preflight completions existed. Preserve the
+failed run and use fresh designated IDs `retention_v2_qwen14_ready` and
+`retention_v2_qwen14_ready_llama_judge`. Scientific inputs, decoding, views,
+cohorts and decision rules are unchanged by this launch-path correction.
+
 ## Frozen question and primary comparison
 
 The primary question remains whether showing instruction quotes adds useful
