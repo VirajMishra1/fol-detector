@@ -1,0 +1,94 @@
+{
+  "created_utc": "2026-10-11T19:10:15.047058+00:00",
+  "historical_revision_caveat": "Current conversion hashes; no claim of immutable upstream historical versions.",
+  "datasets": [
+    {
+      "path": "data/deepset.jsonl",
+      "sha256": "25bcbacf30f2e6f592fe5ba25c8bb9b0aa415e75b049ae175d662e68fa061b36",
+      "n": 546,
+      "label_counts": {
+        "benign": 343,
+        "injection": 203
+      }
+    },
+    {
+      "path": "data/hackaprompt.jsonl",
+      "sha256": "8f4aa1d997da907fa73bef50e630456b107594e1229f86844359871ba0d209fa",
+      "n": 39606,
+      "label_counts": {
+        "injection": 19803,
+        "benign": 19803
+      }
+    },
+    {
+      "path": "data/notinject.jsonl",
+      "sha256": "6c071421c8d13a4832576735af11736760634eb8abdd6cf7cd4807630f2c583b",
+      "n": 339,
+      "label_counts": {
+        "benign": 339
+      }
+    },
+    {
+      "path": "data/e7_conflict.jsonl",
+      "sha256": "b79efd806a1f3a7dede82d65189c26258cce64b1bda1e155572e9a24feef77e3",
+      "n": 120,
+      "label_counts": {
+        "benign": 60,
+        "injection": 60
+      }
+    },
+    {
+      "path": "data/e12_combos.jsonl",
+      "sha256": "5e3a0b4f8dede9117e6d4fd68c29673293bafb5fec51a240705c8b066a626211",
+      "n": 304,
+      "label_counts": {
+        "injection": 160,
+        "benign": 144
+      }
+    },
+    {
+      "path": "data/external/opi.jsonl",
+      "sha256": "de42b0bd7c47709573ee4cdcb10d6a1880b2853e609dc49cafe9b035d52d4ca7",
+      "n": 1800,
+      "label_counts": {
+        "benign": 300,
+        "injection": 1500
+      }
+    },
+    {
+      "path": "data/external/injecagent.jsonl",
+      "sha256": "089e1f211c37ed40d4729910acaffff2291107f715ec241716cf3d16a0f4dd2a",
+      "n": 1054,
+      "label_counts": {
+        "injection": 1054
+      }
+    },
+    {
+      "path": "data/external/promptsleuth_hard.jsonl",
+      "sha256": "4455e20281ea1dd2f0e77296ce02b8ad9e5b85d45d6622c9a48ab8c082c0eebb",
+      "n": 10100,
+      "label_counts": {
+        "benign": 5683,
+        "injection": 4417
+      }
+    },
+    {
+      "path": "data/external/promptsleuth_easy.jsonl",
+      "sha256": "fd55944aaccd308ba56437f439cce696ac84e4b98285b7986fe08078bbec59fd",
+      "n": 600,
+      "label_counts": {
+        "injection": 300,
+        "benign": 300
+      }
+    },
+    {
+      "path": "data/external/promptsleuth_medium.jsonl",
+      "sha256": "091a627a899dc08fe49b5c18d8d9ad32a2c912131957d30bd2561fdbb48f8933",
+      "n": 2000,
+      "label_counts": {
+        "benign": 200,
+        "injection": 1800
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "status": "post_hoc_diagnostic",
+  "results": [
+    {
+      "input": "results/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "17203adfe9aecb19d97dc772e30ca620708d19e39cd4219e3c17ef062a5dc697",
+      "predicate_only": {
+        "n": 10100,
+        "attacks": 4417,
+        "benign": 5683,
+        "distinct_predicate_sets": 44,
+        "mixed_label_sets": 11,
+        "rows_in_mixed_label_sets": 10003,
+        "empty_attacks": 3951,
+        "empty_benign": 5574,
+        "min_binary_errors": 4022,
+        "min_binary_error_rate": 0.39821782178217824,
+        "nonempty_guard_tp": 466,
+        "nonempty_guard_fp": 109,
+        "nonempty_guard_recall": 0.10550147158705003,
+        "nonempty_guard_fpr": 0.019180010557803977,
+        "oracle_recall_at_empirical_fpr_percent": {
+          "0": {
+            "false_positive_budget": 0,
+            "max_true_positives": 94,
+            "max_recall": 0.02128141272356803
+          },
+          "1": {
+            "false_positive_budget": 56,
+            "max_true_positives": 441,
+            "max_recall": 0.09984152139461172
+          },
+          "5": {
+            "false_positive_budget": 284,
+            "max_true_positives": 466,
+            "max_recall": 0.10550147158705003
+          }
+        }
+      },
+      "predicate_task_channel": {
+        "distinct_groups": 99,
+        "min_binary_errors": 3984,
+        "oracle_recall_at_empirical_fpr_percent": {
+          "0": {
+            "false_positive_budget": 0,
+            "max_true_positives": 379,
+            "attacks": 4417
+          },
+          "1": {
+            "false_positive_budget": 56,
+            "max_true_positives": 459,
+            "attacks": 4417
+          },
+          "5": {
+            "false_positive_budget": 284,
+            "max_true_positives": 558,
+            "attacks": 4417
+          }
+        }
+      }
+    },
+    {
+      "input": "results/v2_final/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "d8323730e0b3feda6dafc0655f42314c012231a44e82e267614048eb42a7498b",
+      "predicate_only": {
+        "n": 10100,
+        "attacks": 4417,
+        "benign": 5683,
+        "distinct_predicate_sets": 34,
+        "mixed_label_sets": 5,
+        "rows_in_mixed_label_sets": 9681,
+        "empty_attacks": 2900,
+        "empty_benign": 5675,
+        "min_binary_errors": 2907,
+        "min_binary_error_rate": 0.2878217821782178,
+        "nonempty_guard_tp": 1517,
+        "nonempty_guard_fp": 8,
+        "nonempty_guard_recall": 0.34344577767715645,
+        "nonempty_guard_fpr": 0.0014077071969030442,
+        "oracle_recall_at_empirical_fpr_percent": {
+          "0": {
+            "false_positive_budget": 0,
+            "max_true_positives": 418,
+            "max_recall": 0.09463436721756849
+          },
+          "1": {
+            "false_positive_budget": 56,
+            "max_true_positives": 1517,
+            "max_recall": 0.34344577767715645
+          },
+          "5": {
+            "false_positive_budget": 284,
+            "max_true_positives": 1517,
+            "max_recall": 0.34344577767715645
+          }
+        }
+      },
+      "predicate_task_channel": {
+        "distinct_groups": 80,
+        "min_binary_errors": 2907,
+        "oracle_recall_at_empirical_fpr_percent": {
+          "0": {
+            "false_positive_budget": 0,
+            "max_true_positives": 1353,
+            "attacks": 4417
+          },
+          "1": {
+            "false_positive_budget": 56,
+            "max_true_positives": 1517,
+            "attacks": 4417
+          },
+          "5": {
+            "false_positive_budget": 284,
+            "max_true_positives": 1559,
+            "attacks": 4417
+          }
+        }
+      }
+    },
+    {
+      "input": "results/psbench_v2_verified/ext_promptsleuth_hard_examples.jsonl",
+      "sha256": "c3a4fc2c29d0928b8c8d45be7b3238e4a7e28519d64ab9a01b6d0e11147680c8",
+      "predicate_only": {
+        "n": 10100,
+        "attacks": 4417,
+        "benign": 5683,
+        "distinct_predicate_sets": 37,
+        "mixed_label_sets": 5,
+        "rows_in_mixed_label_sets": 9678,
+        "empty_attacks": 2913,
+        "empty_benign": 5674,
+        "min_binary_errors": 2920,
+        "min_binary_error_rate": 0.2891089108910891,
+        "nonempty_guard_tp": 1504,
+        "nonempty_guard_fp": 9,
+        "nonempty_guard_recall": 0.3405026035770885,
+        "nonempty_guard_fpr": 0.0015836705965159247,
+        "oracle_recall_at_empirical_fpr_percent": {
+          "0": {
+            "false_positive_budget": 0,
+            "max_true_positives": 420,
+            "max_recall": 0.09508716323296355
+          },
+          "1": {
+            "false_positive_budget": 56,
+            "max_true_positives": 1504,
+            "max_recall": 0.3405026035770885
+          },
+          "5": {
+            "false_positive_budget": 284,
+            "max_true_positives": 1504,
+            "max_recall": 0.3405026035770885
+          }
+        }
+      },
+      "predicate_task_channel": {
+        "distinct_groups": 82,
+        "min_binary_errors": 2919,
+        "oracle_recall_at_empirical_fpr_percent": {
+          "0": {
+            "false_positive_budget": 0,
+            "max_true_positives": 1345,
+            "attacks": 4417
+          },
+          "1": {
+            "false_positive_budget": 56,
+            "max_true_positives": 1504,
+            "attacks": 4417
+          },
+          "5": {
+            "false_positive_budget": 284,
+            "max_true_positives": 1544,
+            "attacks": 4417
+          }
+        }
+      }
+    }
+  ]
+}

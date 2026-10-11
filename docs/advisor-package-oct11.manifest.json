@@ -1,0 +1,50 @@
+{
+  "status": "unfinished",
+  "generated_utc": "2026-10-11T19:18:03.405182+00:00",
+  "git": "c8f7d6536cb4fa44e56d5b76aa59e9d08eed5df3",
+  "inputs_sha256": {
+    "docs/thesis/thesis-draft.md": "7888921ad288a0b3263e6eb03543f336e9f85e245e7b38c097e5b85e254eb396",
+    "scripts/advisor_corrections.py": "310ebf1e5a20374d0c2604ff51f2ae01f28ea7d6b845f6e37189d247cf77e9ee",
+    "scripts/build_advisor_package.py": "de4f429280b65310b96e3ee890c6f1387dfca7c79d3ae62ca8dbca079cfe86d9",
+    "data/e4_spotcheck.csv": "af11880fe4e7ce16d107f48f5005f773ac494383c44f3c259b0b351b2fbe6b6e",
+    "results/e6b_main_v1/manual_review.jsonl": "7087492210c25076c3aabe9f1d4253c04ba052bd30932232fd92496e11181ec5",
+    "results/e6b_modeB_200_v2/manual_review.jsonl": "e614fa3d60cfd4d826cefd9f816b65e8526addf8cc58e7e6eadfddd5a9a8412b",
+    "results/retention_v2_qwen14_final/manifest.json": "40d473104c3199fa220b24286139001a0bc8f3e3cd75a0ee17d5dc09433445e1",
+    "results/retention_v2_qwen14_final_llama_judge/manifest.json": "3386f1f27bee6a2109c8c0d16dafa2a8e75a746cfd34ebf02da85fa5e6c4e472",
+    "results/representation_collisions_oct11/context.json": "80373d51deeff5d6ad4f6c6f4753133d3db0d19b420371b3fa736422ea4b9ca3"
+  },
+  "human_validation": {
+    "e4": {
+      "done": 0,
+      "total": 30,
+      "invalid_corrections": 0,
+      "agreement": {
+        "intents": null,
+        "techniques": null,
+        "lang": null
+      },
+      "scope_agreement": null,
+      "ready": false
+    },
+    "mode_a": {
+      "done": 0,
+      "total": 20,
+      "validated": 0,
+      "rejected": 0,
+      "ready": false
+    },
+    "mode_b": {
+      "done": 0,
+      "total": 20,
+      "validated": 0,
+      "rejected": 0,
+      "ready": false
+    }
+  },
+  "audited_runs": [],
+  "audit_errors": {},
+  "corrections": 41,
+  "markdown_sha256": "566723f15237717183b2f762f10111962b439d02a3913541f9347d24611e1e70",
+  "pdf_sha256": "6da6c6d92eafe2e1589b84cfbcdd061ade33b899ca60484bb8987a9dcf29affe",
+  "pdf_bytes": 172443
+}

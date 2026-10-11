@@ -1,0 +1,10 @@
+{
+  "retention_commit": "ee220af",
+  "environment_imports": "passed",
+  "tests_before_submission": 76,
+  "test_status": "passed",
+  "qwen_max_input_tokens": 1125,
+  "llama_max_input_tokens": 821,
+  "context_tokens": 8192,
+  "gpu_preflight": "Required at execution; not yet run"
+}

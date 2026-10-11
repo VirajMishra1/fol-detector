@@ -1,4 +1,40 @@
-# Remaining work, checked October 7, 2026
+# Remaining work, October 7 snapshot with October 11 execution update
+
+## October 11 update
+
+The student authorized a separate paper-track retention study and accepts
+overnight jobs. The original retention job 56263664 failed before inference.
+The corrected protocol and code were committed as ee220af before inference:
+6,366 matched-view rows, including constructed confirmation and exact-task
+benign controls, followed by an independent Llama-8B judge using frozen Qwen
+extractions. Startup allocation 56266605 passed CUDA but was cancelled before inference
+when an obsolete launcher flag was detected; its dependent job was cancelled.
+The launcher and complete replay-policy corrections were committed before
+inference (c8f7d65). Designated jobs 56266752 (primary) and 56266754
+(replication) replace them.
+Submission is not completion; consult `results/retention_execution_oct11/jobs.json`
+and the per-run summaries/audits for current evidence.
+
+The original thesis source is preserved. `docs/advisor-package-oct11.md` applies
+the 41 audited October 11 corrections and integrates completed new results and
+human checks. It remains marked unfinished until all required evidence is ready.
+The student performs the same 70 existing reviews; no new annotation study is
+assumed. AgentDojo remains future work. Details: `docs/execution-plan-oct11.md`.
+
+The historical commands below refer to a damaged environment. Use the working
+stdlib reviewer commands instead:
+
+```bash
+/usr/bin/python3.12 scripts/review.py e4
+/usr/bin/python3.12 scripts/review.py e6b --run-id e6b_main_v1
+/usr/bin/python3.12 scripts/review.py e6b --run-id e6b_modeB_200_v2
+```
+
+The remainder is the October 7 snapshot, not a claim that new optional work is
+already complete. No additional GPU work is required to reproduce the completed
+core; the submitted retention study is separately authorized paper-track work.
+
+---
 
 This reconciles the recorded advisor decisions in progress-report Section 21.1,
 the later report updates through Section 25, and the current proposal-conformance

@@ -56,3 +56,6 @@ dist/
 # Retention experiment: raw extractor responses and quotes contain benchmark text.
 /results/retention_v1/private/
 /results/retention_v2*/private/
+# Server errors can echo benchmark prompts; aggregate run reports remain public.
+/results/vllm-retention-v2-*.log
+/results/retention_v2_dry_smoke/

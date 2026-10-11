@@ -1,0 +1,2 @@
+# Unified diff context prefixes are significant whitespace.
+docs/thesis/oct11-corrections.patch -whitespace
