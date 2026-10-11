@@ -51,3 +51,6 @@ dist/
 # permission, no redistribution). Aggregate .json/.md stay tracked; a private
 # copy of these files is kept in ~/fol-detector-private-backup/.
 /results/**/ext_promptsleuth_*_examples.jsonl
+
+# Retention experiment: raw extractor responses and quotes contain benchmark text.
+/results/retention_v1/private/
