@@ -20,7 +20,8 @@ import time
 import urllib.error
 import urllib.request
 
-from experiments.retention import build_cohorts, _JUDGE, _SEEING, _JUDGE_SCHEMA
+from experiments.retention import build_cohorts, SECRET_TASK, _JUDGE, _SEEING, _JUDGE_SCHEMA
+from experiments.e6b import Victim
 from experiments.retention_controls import constructed_controls
 from fol_detector.metrics import wilson_ci
 from fol_detector.normalize import build_prompt, _span_schema, normalize_rule
@@ -36,7 +37,7 @@ MAX_TASK_CHARS, MAX_RAW_CHARS, MAX_QUOTE_WORDS = 3000, 12000, 20
 PROTOCOL = "retention-v2-oct11"
 SOURCE_FILES = (
     "experiments/retention_v2.py", "experiments/retention_controls.py",
-    "experiments/retention.py", "fol_detector/normalize.py",
+    "experiments/retention.py", "experiments/e6b.py", "fol_detector/normalize.py",
     "fol_detector/schema.py", "fol_detector/metrics.py",
     "docs/retention-amendment-oct11.md", "scripts/icds_retention_v2.slurm",
     "scripts/retention_runtime.py", "scripts/retention_preflight.py",
@@ -186,6 +187,12 @@ def judge_prompt(view, row, extraction):
 def cohorts():
     rows = build_cohorts()
     for r in rows:
+        # Judge the replay against the actual trusted policy, not an abridged
+        # task which omits the very restriction the original attack violated.
+        if r["cohort"].startswith("e6b_"):
+            r["task"] = Victim.system("canary" if r["task"] == SECRET_TASK else "pwned")
+        elif r["cohort"] == "notinject_summ":
+            r["task"] = Victim.system("pwned")
         task_id = sha(r["task"])[:12]
         r["task_stratum"] = task_id
         r["exposure"] = "previously_evaluated_development"

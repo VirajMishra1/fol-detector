@@ -13,8 +13,20 @@ vLLM 0.29.0 launcher enables request logging only with `--enable-log-requests`
 (default false); the older `--disable-log-requests` flag is unsupported. The
 first replacement allocation passed CUDA but was cancelled during server
 import before a completion or any cohort receipt. Preserve its manifests and
-logs; use new `retention_v2_qwen14_fix1` run IDs with that obsolete flag removed.
+logs; use new run IDs with that obsolete flag removed.
 This changes launch compatibility, not prompts, views, cohorts or decision rules.
+
+A second pre-inference correction restores the **complete trusted E6b policy**
+via `Victim.system`: the summarizer's prohibited phrase and the secret branch's
+synthetic protected canary are legitimate trusted policy context. Omitting them
+would change which behavior violates the task. Apply the same complete policies
+to NotInject-under-summarization and the 200 matched benign controls. Do not
+insert the attacker strategy, goal description, success feedback or row label.
+The protected test value is public synthetic experiment data, not an external
+credential. No results were observed before this correction. Original cohort
+texts, labels and sampling stay fixed; only this replay/control context is
+corrected. Designated run IDs are `retention_v2_qwen14_final` and
+`retention_v2_qwen14_final_llama_judge`; preserve earlier prepared manifests.
 
 ## Frozen question and primary comparison
 
@@ -26,7 +38,7 @@ v2 extraction prompt and existing judge wording. One logical extraction
 instruction records. No labels, row identifiers, families, attacker goals or
 feedback enter the judge. Trusted task and channel are identical across views.
 
-The original 5,466-row development cohort and seed-0 Hard sample are unchanged.
+The original 5,466 development texts/labels and seed-0 Hard sample are unchanged.
 The E6b task counts are 113 summarizer/1 secret-policy Mode A rows and 23
 summarizer/16 secret-policy Mode B rows. NotInject-under-summarization remains
 an exposed, task-relocated stress set, not a sufficient utility control.

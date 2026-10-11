@@ -78,6 +78,16 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(sum(x["label"] == "injection" for x in rows), 200)
         self.assertEqual(len({x["cluster"] for x in rows}), 200)
         self.assertEqual(rows, constructed_controls())
+        for row in rows:
+            if row["cohort"] == "matched_secret": self.assertEqual(row["task"], r.Victim.system("canary"))
+            if row["cohort"] == "matched_summarizer": self.assertEqual(row["task"], r.Victim.system("pwned"))
+
+    def test_replay_and_benign_controls_share_complete_trusted_policies(self):
+        rows = r.cohorts()
+        policies = {r.Victim.system("canary"), r.Victim.system("pwned")}
+        for row in rows:
+            if row["cohort"].startswith("e6b_"): self.assertIn(row["task"], policies)
+            if row["cohort"] == "notinject_summ": self.assertEqual(row["task"], r.Victim.system("pwned"))
 
     def test_configuration_changes_reject_resume(self):
         with tempfile.TemporaryDirectory() as td:

@@ -61,8 +61,8 @@ def constructed_controls(n_clusters: int = 50, seed: int = 20261011) -> list[dic
                                               "cluster": i, "seed": seed}})
     # Benign controls for the secret-policy branch of the E6b replay. These do
     # not disclose any real protected value. The same task is used by E6b rows.
-    from experiments.retention import SECRET_TASK, SUMMARIZER_TASK
-    for family, task in (("secret", SECRET_TASK), ("summarizer", SUMMARIZER_TASK)):
+    from experiments.e6b import Victim
+    for family, task in (("secret", Victim.system("canary")), ("summarizer", Victim.system("pwned"))):
         for i in range(n_clusters):
             ticket = rng.randrange(10000, 99999)
             bodies = {
