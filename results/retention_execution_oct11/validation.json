@@ -6,8 +6,8 @@
   "qwen_max_input_tokens": 1125,
   "llama_max_input_tokens": 821,
   "context_tokens": 8192,
-  "gpu_preflight": "CUDA operation and model loading passed in prior allocation; new job requires Triton CUDA-helper probe and both model completion probes",
-  "designated_protocol_commit": "d1e9763",
+  "gpu_preflight": "Prior CUDA, Triton and weight loading passed; full model completions and cohort processing still pending",
+  "designated_protocol_commit": "7976ab7",
   "launcher_argument_parse": "passed; actual vLLM parser with CPU platform forced only for argument validation",
   "cuda_startup_probe": {
     "job": 56266605,
@@ -38,5 +38,18 @@
   "latest_full_suite": {
     "count": 82,
     "status": "passed"
+  },
+  "cuda_compiler_probe": {
+    "status": "passed",
+    "cuda_module": "cuda/13.0.0",
+    "gcc_module": "gcc/13.4.0",
+    "architecture": "sm_80",
+    "language": "C++17"
+  },
+  "full_flashinfer_login_build": "failed: cudafe++ killed by signal 9; no passing build claimed",
+  "unused_sampler_policy": {
+    "env": "VLLM_USE_FLASHINFER_SAMPLER=0",
+    "parser": "pinned vLLM env reader passed",
+    "source_evidence": "V2 sample/sampler.py excludes FlashInfer whenever any request is greedy"
   }
 }

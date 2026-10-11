@@ -177,3 +177,28 @@ judgment, not an empirical probability or a scientific prior declared for analys
 Quotes can restore context yet expose the judge to attack content; the observed
 utility gates require broad consistency. Do not report numerical outcome
 probabilities or update/tune the frozen experiment to favor an expected result.
+
+## Startup correction and reviewer training, October 11 at 16:13 EDT
+
+Prior primary 56267094 failed at 15:56:32 during unused stochastic FlashInfer
+sampling warmup: its nvcc path did not exist. No model completion preflight
+responses or cohort receipts existed. Its dependencies correctly stopped.
+CUDA 13.0/A100 C++17 compilation passed with ICDS gcc/13.4.0 and cuda/13.0.0.
+The complete FlashInfer sampling compile on the login node was killed by
+signal 9; do not claim it passed or repeat the heavy login compilation.
+The installed vLLM V2 sampler excludes FlashInfer for greedy requests; all
+experimental requests already have temperature zero. Disable only unused
+stochastic warmup, retain native greedy processing and its completion checks.
+Freeze this correction at 7976ab7 before submitting new inference.
+
+Superseding primary, replication and collector IDs are in jobs.json. New
+run families are retention_v2_qwen14_greedy1 and its _llama_judge replica.
+All previous unsuccessful run IDs and evidence are preserved; headline
+experiments are not replaced by CPU unit tests or startup probes.
+
+The student asked for clearer review instructions. Add an invented training
+example to docs/e4-spotcheck.md; it does not count toward the sample. Actual
+E4 record 218 remains entirely unreviewed. Ask one plain-language question
+at a time, map the student's reasoning to the codebook for confirmation,
+and record uncertainty as pending. Do not supply judgments on the sampled
+record or equate assistant explanations with human validation.

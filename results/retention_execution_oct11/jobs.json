@@ -1,9 +1,9 @@
 {
-  "primary_job": 56267094,
-  "replication_job": 56267095,
-  "primary_run": "retention_v2_qwen14_runtime1",
-  "replication_run": "retention_v2_qwen14_runtime1_llama_judge",
-  "protocol_commit": "d1e9763",
+  "primary_job": 56267275,
+  "replication_job": 56267276,
+  "primary_run": "retention_v2_qwen14_greedy1",
+  "replication_run": "retention_v2_qwen14_greedy1_llama_judge",
+  "protocol_commit": "7976ab7",
   "startup_history": [
     {
       "job": 56263664,
@@ -49,15 +49,26 @@
       "job": 56266966,
       "state": "failed_expected",
       "reason": "refused final status after primary startup failure"
+    },
+    {
+      "job": 56267094,
+      "state": "failed_before_experimental_inference",
+      "reason": "unused stochastic sampling warmup called nonexistent /usr/local/cuda/bin/nvcc"
+    },
+    {
+      "job": 56267095,
+      "state": "cancelled_dependency",
+      "reason": "primary server startup failure"
+    },
+    {
+      "job": 56267096,
+      "state": "failed_expected",
+      "reason": "refused final status after primary startup failure"
     }
   ],
-  "collector_job": 56267096,
-  "collector_dependency": "afterany:56267094",
+  "collector_job": 56267277,
+  "collector_dependency": "afterany:56267275",
   "primary_hours": 12,
   "replication_hours": 8,
-  "collector_wait_hours": 12,
-  "primary_started_local": "2026-10-11T15:52:10-04:00",
-  "primary_last_checked_local": "2026-10-11T15:55:22.963289-04:00",
-  "primary_last_state": "RUNNING",
-  "startup_probes": "CUDA tensor operation and Triton CUDA target initialization passed; server completions pending"
+  "collector_wait_hours": 12
 }

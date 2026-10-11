@@ -1504,11 +1504,11 @@ a judge failure after two attempts counts as a block. Every attempt and
 token-usage receipt is retained privately. Models, prompts, source and
 cohort hashes are frozen, and interrupted attempts remain accounted for.
 
-## retention_v2_qwen14_runtime1 {.unnumbered}
+## retention_v2_qwen14_greedy1 {.unnumbered}
 
 **PENDING: no complete, independently audited result.**
 
-## retention_v2_qwen14_runtime1_llama_judge {.unnumbered}
+## retention_v2_qwen14_greedy1_llama_judge {.unnumbered}
 
 **PENDING: no complete, independently audited result.**
 

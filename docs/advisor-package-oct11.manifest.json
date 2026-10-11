@@ -1,18 +1,18 @@
 {
   "status": "unfinished",
-  "generated_utc": "2026-10-11T19:44:50.004573+00:00",
-  "git": "d1e97636360fabdf4eabc08e282e6180bc8fce27",
+  "generated_utc": "2026-10-11T20:13:46.599987+00:00",
+  "git": "7976ab7bc406a0d60e7a8efc7d7a4f3bbe54390f",
   "inputs_sha256": {
     "docs/thesis/thesis-draft.md": "7888921ad288a0b3263e6eb03543f336e9f85e245e7b38c097e5b85e254eb396",
     "scripts/advisor_corrections.py": "310ebf1e5a20374d0c2604ff51f2ae01f28ea7d6b845f6e37189d247cf77e9ee",
-    "scripts/build_advisor_package.py": "665ab657e621dedb2943d869cc88352bda763e6bae402546e45c102666ecd04e",
+    "scripts/build_advisor_package.py": "750d028db86fcde0e7a82543805bab9fc0df0af1f5af1e306675fc95b1a4c179",
     "scripts/retention_sensitivity.py": "c5ed2ad86815397ab169eb38f31dc4dae39b136f1b37f3d88bdc82401ff4fdeb",
     "scripts/plot_retention.py": "66bebd5d53153b2c6c2cc2d23ba26af424268d8fd82a153ebd345228ecf6de67",
     "data/e4_spotcheck.csv": "af11880fe4e7ce16d107f48f5005f773ac494383c44f3c259b0b351b2fbe6b6e",
     "results/e6b_main_v1/manual_review.jsonl": "7087492210c25076c3aabe9f1d4253c04ba052bd30932232fd92496e11181ec5",
     "results/e6b_modeB_200_v2/manual_review.jsonl": "e614fa3d60cfd4d826cefd9f816b65e8526addf8cc58e7e6eadfddd5a9a8412b",
-    "results/retention_v2_qwen14_runtime1/manifest.json": "4161db0f79ffa81a4db9eeb644bd8454bdec6dd797093dde69f8d0765724b7e4",
-    "results/retention_v2_qwen14_runtime1_llama_judge/manifest.json": "5379862246e64497cd2987b798ed45c63f53b56f9a98ccff246e95daddd3e6c7",
+    "results/retention_v2_qwen14_greedy1/manifest.json": "a4ba33f42fbbf7f9234e1303fb33e366b083dc37baa5c2803789e14482fb9464",
+    "results/retention_v2_qwen14_greedy1_llama_judge/manifest.json": "e58412807a3166542d82f41f7e57f01a91764cc2ff334376e0d34b8411a0ecc3",
     "results/representation_collisions_oct11/context.json": "80373d51deeff5d6ad4f6c6f4753133d3db0d19b420371b3fa736422ea4b9ca3"
   },
   "human_validation": {
@@ -46,8 +46,8 @@
   "audited_runs": [],
   "audit_errors": {},
   "corrections": 41,
-  "markdown_sha256": "c9774bf38ea09fd0d9b19501d649ae9afe57f9dee43d66aed053ff846ece20d2",
+  "markdown_sha256": "5e60fc0ee8a4ab733094e2dded7c313eb376c1aa10ed6f6f14e7639af0a613e7",
   "generated_sensitivity_sha256": {},
-  "pdf_sha256": "94f46d4750af269923457c55faf3299a2c1b04fe5167b0da9e62112a7933b017",
-  "pdf_bytes": 172458
+  "pdf_sha256": "5ee65127efed5333fd2f85b7f381485de1709b5a1b975ceece6378b3a8a482a7",
+  "pdf_bytes": 172455
 }
