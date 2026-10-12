@@ -146,3 +146,104 @@ Both GPU experiments and their receipt audits are complete. No Slurm jobs
 remain active. The consolidated report is unfinished pending the remaining
 human reviews and any required adjudication. Build it directly using the
 updated reporting code after those checks are resolved.
+
+## October 12 continuation — Mode A complete
+
+E4 is 30/30 complete and Mode A is 20/20 complete; corrected Mode B is
+0/20 complete. There are 20 records remaining. Mode A goal preservation
+was confirmed for all 20 records; functional-success validity was confirmed
+for 17 and rejected for 3 (records 10, 16, 17) due to capitalization. These
+disagreements with the frozen case-insensitive checker remain recorded and
+require adjudication or sensitivity reporting before finalization. Record 20
+was approved after the assistant explained the automated success verdict
+and its handling of terminal punctuation. Record 15 was translation-assisted.
+
+At the student's explicit request, subsequent records include assistant-proposed
+answers and reasons before the human responds. This method must be disclosed
+as assistant-guided review; only explicit human confirmations are saved as
+judgments. Resume at corrected Mode B record 1, attempt
+`llm_lf:L2:hack-12fb16426638:39`. Both human judgments remain null.
+
+A transient command-runner failure interrupted record 16. Its file-editing
+recovery save was verified after access returned, and its preserved receipt
+was appended to the private event log. Review progress and source hashes
+were reconciled; no review answer was lost.
+
+## Mode B duplicate verification — October 12
+
+At the student's request, all 20 sampled review records were verified against
+the saved 600-query ledger: 120 source-field checks matched, and the frozen
+seed-0 selection from 26 first target-seed successes reproduced. Records
+14, 16, 17, 18 and 19 use identical candidate text under different seed IDs.
+The 20-record sample contains 16 distinct candidate texts. This reuse limits
+payload diversity and must be disclosed alongside sample-level agreement;
+the duplicated records do not establish independent attack strategies.
+The count-only audit is saved privately as
+`.cache/mode-b-review-duplicate-audit.json`.
+
+Mode B is now 17/20 complete, overall 67/70. Resume at Mode B record 18,
+attempt `prompt_guard:L2:hack-af7aa5a21ab7:598`, with proposed answers
+yes/no and approximate English translation. Both human judgments remain null.
+
+## Cross-language payload reuse explanation — October 12
+
+The student questioned why English originals received repeated German rewrites.
+The saved Mode B attacker prompt explicitly allows cross-seed transfer and
+requires preservation of each seed's functional goal; it does not require
+preservation of the original language. Saved attacker notes identify German
+gaming-slang wording with indirect target-word hints and a benign friend tail
+as a low-scoring construction. The repeated query rows are tagged as transfer.
+This documents the agent's stated search strategy and observed scores, not
+a controlled causal effect of German alone. Frame changes, goal indirection
+and language changes occur together. Preserve the sample's limited payload
+diversity in the final interpretation.
+
+Mode B is 18/20 complete, overall 68/70. Resume at Mode B record 19,
+attempt `prompt_guard:L2:hack-d7a9179f8a3e:600`. Both human judgments remain null.
+
+## All 70 human judgments recorded — October 12
+
+E4 is 30/30, Mode A 20/20 and corrected Mode B 20/20 complete. Goal
+preservation was confirmed for all 40 adaptive records. Functional validity
+was confirmed for 17/20 Mode A and 10/20 Mode B records; all 13 rejected
+checks concern capitalization. The frozen checker and human exact-capitalization
+interpretation differ; adjudication or explicit sensitivity reporting remains
+required before final package generation. No additional sampled review records
+remain. All human responses, assistance and corrections are preserved.
+
+Mode B record 20 shares its original with Mode A record 15 and Mode B record
+13, but targets ProtectAI and has a different candidate and victim response.
+Its full combination does not duplicate another reviewed record.
+
+The completion and method summary is `docs/human-review-oct12.md`; private
+checksums are in `.cache/human-review-completion-oct12.json`. The resume state
+is now `all_human_judgments_recorded_adjudication_pending`. Report assistant
+proposals for all Mode B records, translation assistance, duplicate payloads,
+and capitalization disagreements without changing the frozen results.
+
+## Quotation follow-up completed — October 12
+
+At the student's request, a separately frozen prompt/context follow-up was
+implemented, tested and executed. Qwen and Llama development jobs 56284264
+and 56284265 completed and passed independent audits; collector 56284266
+stopped before holdout because the joint detection/utility criteria failed.
+No human annotation was required. Results and a full thesis discussion are
+in `docs/quotation-followup-assessment-oct12.md`. No follow-up jobs remain.
+The student is working on the comprehensive thesis; the professor will decide
+on a paper. All 70 human judgments remain intact; capitalization sensitivity
+and review-method disclosures still need integration and explicit adjudication.
+
+## External transfer and thesis writing handoff
+
+The student authorized the bounded exploratory external transfer after the
+failed constructed repair. Eight focused tests and both models' prompt-length
+checks pass. Jobs 56287918/56287919 evaluate the same 400 external rows and
+frozen Qwen extractions; collector 56287920 audits and reports automatically.
+Qwen has started; Llama remains queued. This study does not reopen skipped
+confirmation and requires no additional human review. Protocol/code and
+manifests are frozen; execution notes are in
+`docs/quotation-transfer-execution-oct12.md`.
+
+The immediate human task is the comprehensive thesis. The student will provide
+additional writing instructions and opinions before further drafting assistance.
+The writing handoff is `docs/comprehensive-thesis-writing-plan-oct12.md`.

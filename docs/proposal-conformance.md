@@ -216,3 +216,29 @@ a novel stronger detector: synthetic calibration gains disappear at fixed 0.5,
 benign transfer fails, and all twelve models miss all 320 unauthorized binding
 mismatches. See `docs/logic-training-results.md` for the corrected run, preserved
 invalid initial construction, limits and evidence.
+
+## October 12 completion update
+
+All 70 required human judgments are recorded: E4 30/30, Mode A 20/20,
+corrected Mode B 20/20. Capitalization disagreements and assistant-guided
+review limitations remain for reporting and adjudication; review completion
+is not blanket validation of automated successes. Both separately authorized
+retention studies completed 6,366 rows and passed receipt audits, while failing
+the development and confirmation utility gates. E13 remains optional and
+unperformed; AgentDojo remains deferred. The current remaining-work and
+publication assessment is `docs/remaining-work-oct12.md`, with saved-output
+capitalization sensitivity in `results/human_review_oct12/`. No new GPU
+study was submitted for this assessment.
+
+## Subsequent October 12 authorized supplements
+
+The separate quotation/prompt/context follow-up completed with both judges and
+passing receipt audits, but failed the joint development criteria; confirmation
+was skipped. The student then authorized a bounded exploratory external transfer
+of the same frozen arms to 400 existing labeled examples, with no new annotation,
+training, attacker or live tool-agent execution. Code and protocol are frozen;
+jobs 56287918/56287919 and collector 56287920 are submitted. At the latest check,
+Qwen is running and Llama is queued; no completed two-judge transfer result is
+claimed. These supplements are not replacements for the original RQs or optional
+E13. The student can focus on the comprehensive thesis while the automatic
+collection proceeds. See `docs/quotation-transfer-execution-oct12.md`.
