@@ -282,9 +282,18 @@ code were committed before it ran (`docs/library-retrieval-plan-oct12.md`).
 
 *Design.* One Qwen2.5-14B v1 pass normalizes every distinct text used (18,027).
 For each split, the library is the training attacks with their predicate sets.
-The saved form cache stores text hashes and predicates; text, family labels
-and source metadata remain in the associated data files. E14 does not export
-one combined catalog with all four fields.
+Forms are cached by the SHA-256 hash of the text, so every rule and every
+split reads the same normalization. The library is also exported as one
+catalog, `results/library_retrieval/attack_library.jsonl`, with one record for
+each of the 9,914 distinct known attacks. Each record holds the text, its typed
+form, every family label its source set provides, and its source (data set,
+origin and channel). The catalog covers 203 deepset, 6,997 HackAPrompt, 1,500
+OPI, 1,054 InjecAgent and 160 E12 attacks. Family labels come from the
+human-checked E4 technique and intent labels, OPI's attack strategies,
+InjecAgent's harm types and E12's construction, and cover 2,936 entries. The
+deepset and HackAPrompt training attacks that serve as detection libraries
+carry no published family label, so the family question is studied on the
+four labeled sets.
 
 | Rule | Flags a test input when |
 |---|---|
@@ -442,17 +451,66 @@ The primary comparison (revised prompt plus context versus original quotes)
 and a Holm correction over eight tests were fixed in advance. There was no
 acceptance gate: it is a diagnostic check.
 
-## Implementation and reproducibility
+## System, scale and verification {#sec:system}
 
-All code is in the public repository: the package `fol_detector/`
-(vocabulary, normalizer, detectors, metrics), the experiments in
-`experiments/`, cluster job scripts in `scripts/`, and every result in
-`results/` with the same file names used in Appendix C. Two bugs found during
-the study were fixed and all affected experiments rerun on the final code, as
-the advisor requested: Prompt Guard's scoring class, and a retry format that
-the inference server rejected, which had silently sent 0.7–3.1% of calls to the
-rule fallback. Files from before the fix are kept in `results/round1_prefix/`;
-no Qwen result moved by more than 0.01 F1 after the rerun. This stability
-statement concerns Qwen normalization, not the corrected Prompt Guard scores. Batched inference is
+**Architecture.** The method and its baselines live in one Python package,
+`fol_detector/`: the vocabulary (`schema.py`), the normalizer and its retry and
+fallback logic (`normalize.py`), the detectors (`detectors.py`), the metrics
+and statistical tests (`metrics.py`), the text transformations of E5
+(`obfuscate.py`) and the data loaders. Every study is a module in
+`experiments/` with its own command-line entry point, and `scripts/` holds the
+cluster jobs, data converters, figure generators and audits. In all, the code
+base has about 22,000 lines of Python and shell: 1,300 in the package, 10,700
+in the experiments, 8,300 in the scripts and 1,900 in 130 unit tests.
+
+**Inference.** Each GPU job starts a vLLM server with an OpenAI-compatible
+interface on one A100 and sends concurrent requests from the experiment module.
+Every normalizer answer is parsed and validated against the vocabulary: only
+allowed action–target pairs are kept, a malformed answer is retried once with
+the output constrained to JSON, and any remaining failure goes to the rule
+fallback. The number of retries and fallbacks is saved with every result file,
+which is how the fallback counts quoted in Chapter \ref{ch:results} are known.
+E14 caches each form by the hash of its text, so all of its rules and splits
+share one normalization pass.
+
+**Adaptive-attack harness.** E6b runs as a resumable job. Seeds are screened
+and frozen first. Each attacker call, rewrite, detector decision and victim
+response is logged with the model identities, and a run is marked complete
+only when every seed, target and knowledge level has finished. Success is
+decided by deterministic string checks on the victim's output, never by a
+judge model, and the saved attempts can be rescored under a different rule
+without rerunning the attacker (Section \ref{sec:review-method}).
+
+| Study | What was processed |
+|---|---|
+| E2, E8 | 5 splits × 2 data sets × 4 normalizer models, plus every baseline |
+| PromptSleuth-Bench | 12,700 rows (Easy 600, Medium 2,000, Hard 10,100) per condition |
+| E14 library | 18,027 distinct texts normalized in one pass; 9,914 known attacks catalogued |
+| E6b adaptive attack | 50 seeds screened from 1,494; 3,485 logged Mode A rewrites; 600 Mode B queries |
+| Retention | 6,366 rows × 4 views × 2 judges |
+| Quotation studies | 200 development and 400 external inputs × 4 arms × 2 judges |
+| Trained-model studies | 12 consistency-trained models; 12 permission-binding extractors on 2,304 test rows |
+
+Table: Scale of the main computations. \label{tab:scale}
+
+**Verification.** Three kinds of check stand behind the reported numbers.
+First, `scripts/audit_numbers.py` recomputes the metrics of every audited result
+file from its saved per-example predictions, re-derives F1 from precision and
+recall wherever both are stored, and recomputes the bootstrap intervals. Its
+latest run made 10,305 checks over 74,560 saved prediction rows with zero
+mismatches (`results/number_audit/audit.md`). Second, the retention and
+quotation runs each write a receipt that is audited separately; the six
+audits passed 500,651 checks over 13,932 cohort rows. Third, the 130 unit
+tests cover the vocabulary, parsing, retry and fallback paths, the metrics and
+the study-specific scoring rules. Every follow-up plan was committed to the
+repository before its run, so the history fixes the order of plan and result.
+
+**Corrections and determinism.** Two bugs found during the study were fixed
+and all affected experiments rerun on the final code, as the advisor requested:
+Prompt Guard's scoring class, and a retry format that the inference server
+rejected, which had silently sent 0.7–3.1% of calls to the rule fallback.
+Files from before the fix are kept in `results/round1_prefix/`; no Qwen result
+moved by more than 0.01 F1 after the rerun. This stability statement concerns
+Qwen normalization, not the corrected Prompt Guard scores. Batched inference is
 not bit-identical even at temperature 0: repeated scoring differs on about one
 input in 82.

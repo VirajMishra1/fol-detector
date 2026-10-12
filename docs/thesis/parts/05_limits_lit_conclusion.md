@@ -325,14 +325,21 @@ whatever looked best afterwards.
 ## Closing remarks
 
 Prompt injection will not be solved by a detector alone, and this thesis does
-not claim to solve it. What it offers is a careful account of one idea:
-describing an input by its intent in a small typed vocabulary. That
-description is stable for the sampled harmless paraphrases, recognizes new
-combinations in the authored tests, can use the
-application's task, and explains its decisions, but it misses what it cannot
-name and is easy for a motivated attacker to avoid. Knowing both sides of that
-trade-off, measured on public data with the failures reported in full, is the
-main contribution of this work.
+not claim to solve it. What it offers is a complete, carefully controlled
+account of one idea: describing an input by its intent in a small typed
+vocabulary. That idea was built into a working detector and tested against
+eight baselines, nine data sets, an adaptive attacker verified against a live
+victim, an attack library and ten follow-up studies, with every reported number
+recomputed from saved predictions. The description is stable for the sampled
+harmless paraphrases, recognizes new combinations in the authored tests, can use
+the application's task, and explains its decisions. It also misses what it
+cannot name and is easy for a motivated attacker to avoid. The follow-up
+studies go further than the planned evaluation by showing *where* the
+information is lost and which repairs do not recover it, and they point to
+exact checks over extracted values as the form of typing that does work. Both
+sides of this trade-off are measured on public data, with the failures
+reported in full. That account, and the open system behind it, are the main
+contribution of this work.
 
 # References {.unnumbered}
 

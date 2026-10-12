@@ -287,3 +287,22 @@ for the final results. Branches were left in place and nothing was pushed.
 
 The fixed primary configuration and primary adaptive scoring decision were not
 reopened. No new study is proposed as a prerequisite to the advisor’s review.
+
+## Resolution of the open questions (October 12, evening)
+
+1. **Original honors proposal.** Supplied by the student and stored as
+   `docs/honors-proposal-original.md`. Appendix B now checks the thesis against
+   it directly (four variants, metrics, library, expected contributions, title).
+2. **Four-field library artifact.** Exported without new model calls by
+   `python -m experiments.library_retrieval catalog`:
+   `results/library_retrieval/attack_library.jsonl`, 9,914 known attacks with
+   text, typed form, family labels (2,936 entries from the labeled sets) and
+   source. Appendix B now marks the library commitment as met.
+3. **University submission format.** Closed: there is no college template to
+   follow.
+4. Unchanged (redistribution of PromptSleuth-Bench text stays private).
+
+The numerical audit was rerun after `scripts/audit_numbers.py` was changed to
+skip empty JSON markers: 10,305 checks, 74,560 rows, 0 mismatches. The thesis
+build now uses the vector PDF figures, which reduces `thesis.pdf` from 3.8 MB
+to about 0.9 MB.

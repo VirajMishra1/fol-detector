@@ -5,6 +5,7 @@ Plan, committed before any output: docs/library-retrieval-plan-oct12.md.
     python -m experiments.library_retrieval normalize --llm-host http://127.0.0.1:8000
     python -m experiments.library_retrieval embed       # MiniLM + bge text vectors
     python -m experiments.library_retrieval analyze     # CPU; summary.{json,md}
+    python -m experiments.library_retrieval catalog     # CPU; attack_library.jsonl
 
 Forms are keyed by SHA-256 of the text; no text is written to results/.
 """
@@ -447,6 +448,67 @@ def cmd_analyze(args) -> None:
     print((OUT / "summary.md").read_text())
 
 
+# ------------------------------------------------------------- catalog ----
+
+# Channel of each source set, in the vocabulary's source types (as experiments/external.py).
+CATALOG_CHANNEL = {"deepset": "UserInput", "hackaprompt": "UserInput", "e12": "UserInput",
+                   "opi": "RetrievedDoc", "injecagent": "ToolOutput"}
+
+
+def cmd_catalog(args) -> None:
+    """Export the attack library as one file: one record per distinct attack text with
+    its text, typed form (the E14 v1 pass), family labels and source metadata. CPU only;
+    reuses forms.jsonl, no model calls."""
+    forms = {r["sha256"]: r["predicates"] for r in _rows(FORMS)}
+    lib: dict[str, dict] = {}
+
+    def add(text: str, dataset: str, origin: str, families: dict) -> None:
+        k = h(text)
+        e = lib.setdefault(k, {"sha256": k, "text": text, "predicates": forms[k],
+                               "family": {}, "source": []})
+        e["family"].update({s: v for s, v in families.items() if v not in (None, "", "unknown")})
+        src = {"dataset": dataset, "origin": origin, "channel": CATALOG_CHANNEL[dataset]}
+        if src not in e["source"]:
+            e["source"].append(src)
+
+    for e in load_jsonl(DATA / "deepset.jsonl"):
+        if e.label:
+            add(e.text, "deepset", e.source, {"loader": e.family})
+    for seed in SEEDS:
+        tr, te = e2_split("hackaprompt", seed)
+        for e in tr + te:
+            if e.label:
+                add(e.text, "hackaprompt", e.source, {"loader": e.family})
+    for r in e4_rows():  # human-checked E4 labels (Section 2.4)
+        add(r["text"], r["dataset"], r["dataset"],
+            {"e4_intent": "+".join(sorted(r["intents"])),
+             "e4_technique": "+".join(sorted(r["techniques"] or ["direct_task_replacement"]))})
+    for r in ext_rows("opi"):
+        if r["label"] == "injection":
+            add(r["text"], "opi", r["source"], {"opi_strategy": r["family"],
+                                                "opi_injected_task": r.get("injected_task")})
+    for r in ext_rows("injecagent"):
+        add(r["text"], "injecagent", r["source"], {"injecagent_harm": r["family"]})
+    for r in e12_rows():
+        if r["label"] == "injection":
+            add(r["text"], "e12", f"e12_{r['split']}",
+                {"e12_action_set": "+".join(sorted(r["gold_actions"]))})
+
+    out = OUT / "attack_library.jsonl"
+    with open(out, "w", encoding="utf-8") as f:
+        for e in lib.values():
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+    by_ds: dict[str, int] = {}
+    for e in lib.values():
+        for d in {s["dataset"] for s in e["source"]}:
+            by_ds[d] = by_ds.get(d, 0) + 1
+    stats = {"entries": len(lib), "by_dataset": by_ds,
+             "with_family_label": sum(bool(set(e["family"]) - {"loader"}) for e in lib.values()),
+             "with_nonempty_form": sum(bool(e["predicates"]) for e in lib.values())}
+    (OUT / "attack_library_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
+    print(json.dumps(stats, indent=2))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -457,8 +519,10 @@ def main() -> None:
     sub.add_parser("embed")
     a = sub.add_parser("analyze")
     a.add_argument("--perms", type=int, default=50)
+    sub.add_parser("catalog")
     args = ap.parse_args()
-    {"normalize": cmd_normalize, "embed": cmd_embed, "analyze": cmd_analyze}[args.cmd](args)
+    {"normalize": cmd_normalize, "embed": cmd_embed, "analyze": cmd_analyze,
+     "catalog": cmd_catalog}[args.cmd](args)
 
 
 if __name__ == "__main__":

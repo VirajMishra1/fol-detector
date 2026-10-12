@@ -1,7 +1,7 @@
 # Numerical audit
 
-10165 checks; 0 mismatches.
-Raw prediction rows examined across files: 74317.
+10305 checks; 0 mismatches.
+Raw prediction rows examined across files: 74560.
 
 | Result file | Rows |
 |---|---|
@@ -93,8 +93,9 @@ Raw prediction rows examined across files: 74317.
 | results/e6b_main_v1/summary.json | 3485 |
 | results/e6b_modeB_v1/summary.json | 174 |
 | results/e6b_modeB_200_v1/summary.json | 600 |
-| results/e6b_modeB_200_v2/summary.json | 580 |
+| results/e6b_modeB_200_v2/summary.json | 600 |
 | results/effect_pilot2.json | 2840 |
+| results/iec_development_v2_parsefix/summary.json | 223 |
 
 ## Mismatches
 

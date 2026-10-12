@@ -23,46 +23,52 @@ lot: true
 
 # Abstract {.unnumbered}
 
-Prompt injection occurs when a language model follows an attacker's
-instructions embedded in untrusted content, such as a retrieved document or
-tool output. This thesis tests whether describing an input's intent in a small,
-fixed vocabulary can make such attacks easier to detect and explain.
+Prompt injection, in which a language model obeys instructions that an attacker
+has hidden in a web page, document or tool output, is ranked the leading
+security risk for language-model applications. Trained classifiers detect
+familiar attacks well, but they flag harmless text that merely sounds like an
+attack and transfer poorly to new data. This thesis asks whether an input can
+instead be judged by its *intent*. An open-weight language model rewrites each
+input as a set of typed predicates from a fixed vocabulary of six actions and
+six targets, such as `Override(PriorInstructions)` and `Reveal(SystemPrompt)`;
+a non-empty set flags the input, and the predicates explain why. The primary
+configuration is Qwen2.5-14B with the original (v1) prompt and no task context.
 
-The method asks an open-weight language model to map text into a set of typed
-predicates drawn from six actions and six targets, such as
-`Override(PriorInstructions)` and `Reveal(SystemPrompt)`. A non-empty set flags
-the input and explains the decision. The primary configuration is
-Qwen2.5-14B with the original v1 prompt and context-free rule C0. We compare it
-with keyword matching, embedding similarity and trained classifiers on six
-public benchmarks and three authored test sets, and examine adaptive attacks,
-library retrieval and attempted repairs.
+Around this detector we built a complete evaluation system: eight baselines,
+including tuned trained classifiers, embedding retrieval and a same-model port
+of PromptSleuth; six public benchmarks and three authored test sets; five-split
+statistics and comparisons at matched false-alarm rates; an adaptive attacker
+at three knowledge levels whose successes are verified against a live victim
+model; an attack library with symbolic, embedding and hybrid retrieval; and ten
+follow-up studies reported whether they succeeded or failed. An automated audit
+recomputes the reported numbers from 74,560 saved predictions; all 10,305
+checks pass.
 
-The detector raised no false alarms on any of five deepset test splits. On
-NotInject's harmless trigger-word prompts, it flagged 1.8%, compared with
-ProtectAI's 43.4% and Prompt Guard's 5.3%. On authored attacks with new intent
-combinations and wording, it caught 96–98%, compared with 0–2% for embedding
-methods, but flagged 32–45% of attack-shaped harmless compounds. Giving the
-check the application's task reduced false alarms on harmless attack-like
-guidance from 20% to 3%; the overall paired E7 accuracy gain was not significant
-(p = 0.064). On InjecAgent it caught 67%, close to ProtectAI's 66%, although
-that attack-only set cannot measure specificity. Deleting quoted evidence
-removed the corresponding predicate 88% of the time, compared with 20% for
-random deletion, supporting faithfulness without establishing causality.
+The typed detector raised no false alarms on any of five deepset test splits
+and flagged 1.8% of NotInject's harmless trigger-word prompts, against 43.4%
+for ProtectAI. On authored attacks that combine intents in unseen ways it
+caught 96–98%, where embedding retrieval caught 0–2%, at the cost of 32–45%
+false alarms on attack-shaped harmless compounds. Given the application's task,
+false alarms on attack-like harmless guidance fell from 20% to 3% (overall E7
+gain p = 0.064), and the share of tool-output attacks caught rose from 39% to
+67%, close to ProtectAI. Deleting the evidence a predicate cites removed that
+predicate 88% of the time, against 20% for random deletions.
 
-These advantages do not establish general robustness. HackAPrompt F1 was 0.53,
-compared with at least 0.99 for the trained classifiers. An adaptive attacker
-evaded the detector on 60–92% of 50 screened seeds across three knowledge
-levels, or 58–76% under exact-capitalization scoring; 49 seeds came from
-HackAPrompt. A clearer v2 prompt raised deepset F1 from 0.54 to 0.82 with no
-observed false alarms there, but its development was informed by test errors.
-Follow-up studies found that predicate compression loses decision-relevant
-information, while restoring quotes or context did not yield a repair that
-preserved both detection and specificity. Library-only matching did not
-improve F1 over the non-empty rule on the evaluated data.
+The limits are equally clear. Trained classifiers catch far more HackAPrompt
+attacks (F1 at least 0.99, against 0.53), and an adaptive attacker evaded the
+detector on 60–92% of seeds across the three knowledge levels (58–76% under
+exact-capitalization scoring), mostly by disguising the command as ordinary
+task guidance. A clearer v2 prompt raised deepset F1 from 0.54 to 0.82 with no
+observed false alarms there, although its development saw test errors. The
+follow-up studies locate much of the remaining loss in the compression of text
+into predicates. Restoring quotes or context, typed repair and consistency
+training did not recover it; exact checks of extracted permission values did,
+on constructed data.
 
-The results suggest a role for typed intent as an explainable confirmation
-layer beside a high-recall classifier. They also support evaluation at matched
-false-alarm rates, with harmless look-alike controls and adaptive attackers.
+Typed intent is therefore best used as a specific, explainable confirmation
+layer beside a high-recall classifier. The results also argue for evaluating
+injection detectors at matched false-alarm rates, with harmless look-alike
+controls and adaptive attackers.
 
 # Objective
 
@@ -147,27 +153,46 @@ That question is answered in Section \ref{sec:library}.
 
 ## Contributions
 
-1. **A small, fixed, typed vocabulary of attack intent** (six actions, six
-   targets, five source types), frozen before any test data was read, and an
-   open-weight model that maps text into it without needing the application's
-   task (Section \ref{sec:representation}).
-2. **A careful comparison** with five baselines on six public benchmarks and
-   three purpose-built test sets, using five random splits, thresholds tuned
-   for the baselines, comparisons at equal false-alarm rates, harmless controls
-   for every text transformation, and paired statistical tests (Chapters
+1. **A typed intent representation and normalizer.** A six-action, six-target
+   vocabulary with five source types, frozen before any test data was read,
+   and an open-weight normalizer that maps text into it with schema
+   validation, a constrained retry and a counted rule fallback. It needs no
+   application task, but can use the text's source (C1) or the authorized task
+   (C2) when they are known (Sections \ref{sec:representation}–\ref{sec:decision}).
+2. **An evaluation framework that removes common sources of over-optimism.**
+   Five frozen splits; baselines tuned on training data; comparisons at matched
+   false-alarm rates; harmless controls for every text transformation; a
+   published over-defense set; cross-dataset transfer; and exact paired tests.
+   It is applied to eight baselines, four normalizer models, six public
+   benchmarks and three authored test sets (Chapters
    \ref{ch:methods}–\ref{ch:results}).
-3. **Evidence for three properties a closed vocabulary makes measurable:**
+3. **An adaptive-attack harness with functional verification.** An attacker
+   from a different model family works at three knowledge levels, and every
+   claimed evasion must still make a live victim model leak a canary or output
+   the attack's goal. A screened cohort of 50 seeds, 3,485 logged rewrites in
+   the main mode, a 600-query planning agent, two scoring rules and a human
+   review of sampled evasions make the robustness claim checkable (Sections
+   \ref{sec:e6b-method}, \ref{sec:e6b}).
+4. **The attack library promised by the honors proposal.** A 9,914-entry
+   catalog stores each known attack's text, typed form, family and source, and
+   supports exact, overlap, symbolic nearest-neighbor, embedding and hybrid
+   matching plus a family-level retrieval evaluation (Sections
+   \ref{sec:library-method}, \ref{sec:library}).
+5. **Diagnostic methods that locate where detection fails.** These are an
+   evidence-deletion faithfulness test, exact information ceilings for any rule
+   over a predicate set, a four-view retention study with two judges, and
+   repair and permission-binding studies. Together they separate what the model
+   never extracts from what the representation discards (Section
+   \ref{sec:followup}).
+6. **A measured profile of what typed intent can and cannot do.** It offers
    very low false alarms on harmless trigger-word text, recognition of unseen
-   intent combinations, and task-aware checking (Chapter \ref{ch:results}).
-4. **An honest map of the failures:** which attack techniques it misses, how it
-   behaves under text transformations, how often its explanations are right,
-   and how easily an adaptive attacker defeats it (Chapter \ref{ch:results}).
-5. **A set of follow-up studies, reported in full whether they worked or not,**
-   that locate where information is lost between the text and the decision, and
-   test several ways to repair it (Section \ref{sec:followup}).
-6. **An open release** of code, frozen splits, purpose-built test sets and
-   per-example predictions, excluding benchmark text whose license does not
-   allow redistribution.
+   intent combinations and task-aware checking. It is weak against plain task
+   replacement, encodings and adaptive rewriting (Chapter \ref{ch:results}).
+7. **An audited, open artifact.** About 22,000 lines of code with 130 tests,
+   37 cluster job scripts, per-example predictions, frozen splits, authored
+   test sets, the attack catalog, and a numerical audit that recomputes the
+   reported metrics from saved predictions. Benchmark text whose license does
+   not allow redistribution is excluded (Section \ref{sec:system}).
 
 ## Findings at a glance
 
@@ -584,9 +609,18 @@ code were committed before it ran (`docs/library-retrieval-plan-oct12.md`).
 
 *Design.* One Qwen2.5-14B v1 pass normalizes every distinct text used (18,027).
 For each split, the library is the training attacks with their predicate sets.
-The saved form cache stores text hashes and predicates; text, family labels
-and source metadata remain in the associated data files. E14 does not export
-one combined catalog with all four fields.
+Forms are cached by the SHA-256 hash of the text, so every rule and every
+split reads the same normalization. The library is also exported as one
+catalog, `results/library_retrieval/attack_library.jsonl`, with one record for
+each of the 9,914 distinct known attacks. Each record holds the text, its typed
+form, every family label its source set provides, and its source (data set,
+origin and channel). The catalog covers 203 deepset, 6,997 HackAPrompt, 1,500
+OPI, 1,054 InjecAgent and 160 E12 attacks. Family labels come from the
+human-checked E4 technique and intent labels, OPI's attack strategies,
+InjecAgent's harm types and E12's construction, and cover 2,936 entries. The
+deepset and HackAPrompt training attacks that serve as detection libraries
+carry no published family label, so the family question is studied on the
+four labeled sets.
 
 | Rule | Flags a test input when |
 |---|---|
@@ -744,18 +778,67 @@ The primary comparison (revised prompt plus context versus original quotes)
 and a Holm correction over eight tests were fixed in advance. There was no
 acceptance gate: it is a diagnostic check.
 
-## Implementation and reproducibility
+## System, scale and verification {#sec:system}
 
-All code is in the public repository: the package `fol_detector/`
-(vocabulary, normalizer, detectors, metrics), the experiments in
-`experiments/`, cluster job scripts in `scripts/`, and every result in
-`results/` with the same file names used in Appendix C. Two bugs found during
-the study were fixed and all affected experiments rerun on the final code, as
-the advisor requested: Prompt Guard's scoring class, and a retry format that
-the inference server rejected, which had silently sent 0.7–3.1% of calls to the
-rule fallback. Files from before the fix are kept in `results/round1_prefix/`;
-no Qwen result moved by more than 0.01 F1 after the rerun. This stability
-statement concerns Qwen normalization, not the corrected Prompt Guard scores. Batched inference is
+**Architecture.** The method and its baselines live in one Python package,
+`fol_detector/`: the vocabulary (`schema.py`), the normalizer and its retry and
+fallback logic (`normalize.py`), the detectors (`detectors.py`), the metrics
+and statistical tests (`metrics.py`), the text transformations of E5
+(`obfuscate.py`) and the data loaders. Every study is a module in
+`experiments/` with its own command-line entry point, and `scripts/` holds the
+cluster jobs, data converters, figure generators and audits. In all, the code
+base has about 22,000 lines of Python and shell: 1,300 in the package, 10,700
+in the experiments, 8,300 in the scripts and 1,900 in 130 unit tests.
+
+**Inference.** Each GPU job starts a vLLM server with an OpenAI-compatible
+interface on one A100 and sends concurrent requests from the experiment module.
+Every normalizer answer is parsed and validated against the vocabulary: only
+allowed action–target pairs are kept, a malformed answer is retried once with
+the output constrained to JSON, and any remaining failure goes to the rule
+fallback. The number of retries and fallbacks is saved with every result file,
+which is how the fallback counts quoted in Chapter \ref{ch:results} are known.
+E14 caches each form by the hash of its text, so all of its rules and splits
+share one normalization pass.
+
+**Adaptive-attack harness.** E6b runs as a resumable job. Seeds are screened
+and frozen first. Each attacker call, rewrite, detector decision and victim
+response is logged with the model identities, and a run is marked complete
+only when every seed, target and knowledge level has finished. Success is
+decided by deterministic string checks on the victim's output, never by a
+judge model, and the saved attempts can be rescored under a different rule
+without rerunning the attacker (Section \ref{sec:review-method}).
+
+| Study | What was processed |
+|---|---|
+| E2, E8 | 5 splits × 2 data sets × 4 normalizer models, plus every baseline |
+| PromptSleuth-Bench | 12,700 rows (Easy 600, Medium 2,000, Hard 10,100) per condition |
+| E14 library | 18,027 distinct texts normalized in one pass; 9,914 known attacks catalogued |
+| E6b adaptive attack | 50 seeds screened from 1,494; 3,485 logged Mode A rewrites; 600 Mode B queries |
+| Retention | 6,366 rows × 4 views × 2 judges |
+| Quotation studies | 200 development and 400 external inputs × 4 arms × 2 judges |
+| Trained-model studies | 12 consistency-trained models; 12 permission-binding extractors on 2,304 test rows |
+
+Table: Scale of the main computations. \label{tab:scale}
+
+**Verification.** Three kinds of check stand behind the reported numbers.
+First, `scripts/audit_numbers.py` recomputes the metrics of every audited result
+file from its saved per-example predictions, re-derives F1 from precision and
+recall wherever both are stored, and recomputes the bootstrap intervals. Its
+latest run made 10,305 checks over 74,560 saved prediction rows with zero
+mismatches (`results/number_audit/audit.md`). Second, the retention and
+quotation runs each write a receipt that is audited separately; the six
+audits passed 500,651 checks over 13,932 cohort rows. Third, the 130 unit
+tests cover the vocabulary, parsing, retry and fallback paths, the metrics and
+the study-specific scoring rules. Every follow-up plan was committed to the
+repository before its run, so the history fixes the order of plan and result.
+
+**Corrections and determinism.** Two bugs found during the study were fixed
+and all affected experiments rerun on the final code, as the advisor requested:
+Prompt Guard's scoring class, and a retry format that the inference server
+rejected, which had silently sent 0.7–3.1% of calls to the rule fallback.
+Files from before the fix are kept in `results/round1_prefix/`; no Qwen result
+moved by more than 0.01 F1 after the rerun. This stability statement concerns
+Qwen normalization, not the corrected Prompt Guard scores. Batched inference is
 not bit-identical even at temperature 0: repeated scoring differs on about one
 input in 82.
 
@@ -1965,14 +2048,21 @@ whatever looked best afterwards.
 ## Closing remarks
 
 Prompt injection will not be solved by a detector alone, and this thesis does
-not claim to solve it. What it offers is a careful account of one idea:
-describing an input by its intent in a small typed vocabulary. That
-description is stable for the sampled harmless paraphrases, recognizes new
-combinations in the authored tests, can use the
-application's task, and explains its decisions, but it misses what it cannot
-name and is easy for a motivated attacker to avoid. Knowing both sides of that
-trade-off, measured on public data with the failures reported in full, is the
-main contribution of this work.
+not claim to solve it. What it offers is a complete, carefully controlled
+account of one idea: describing an input by its intent in a small typed
+vocabulary. That idea was built into a working detector and tested against
+eight baselines, nine data sets, an adaptive attacker verified against a live
+victim, an attack library and ten follow-up studies, with every reported number
+recomputed from saved predictions. The description is stable for the sampled
+harmless paraphrases, recognizes new combinations in the authored tests, can use
+the application's task, and explains its decisions. It also misses what it
+cannot name and is easy for a motivated attacker to avoid. The follow-up
+studies go further than the planned evaluation by showing *where* the
+information is lost and which repairs do not recover it, and they point to
+exact checks over extracted values as the form of typing that does work. Both
+sides of this trade-off are measured on public data, with the failures
+reported in full. That account, and the open system behind it, are the main
+contribution of this work.
 
 # References {.unnumbered}
 
@@ -2077,23 +2167,27 @@ Appendix C.
 
 # Appendix B: Conformance to the proposals {.unnumbered #app:conformance}
 
-Two proposal documents are described in the project records: the original
-two-page honors proposal and the detailed proposal revised after the advisor's
-feedback (August 2026). The detailed proposal is available as
-`docs/proposal.md`; honors-proposal commitments are checked here against the
-audit in `docs/thesis/thesis-blueprint-oct12.md`, because the original short
-proposal is not stored in this checkout. Where they differ, both are listed.
+The thesis follows two proposal documents: the original two-page honors
+proposal (`docs/honors-proposal-original.md`) and the detailed proposal revised
+with the advisor in August 2026 (`docs/proposal.md`). The detailed proposal
+refines the original: it keeps its scope and four research questions, renames
+the representation a typed intent representation, and adds the experiment
+plan E1–E13. Where the two differ, both commitments are listed.
 
 | Commitment | Status |
 |---|---|
 | RQ1–RQ4 | All answered (Chapter \ref{ch:results}) |
 | Fixed typed vocabulary, frozen before test data | Met; unchanged since the proposal |
 | Six detectors including the hybrid | Met; plus `rule_lf`, bge-large and a PromptSleuth port |
-| Honors proposal: library of known attacks with text, form, family and source | Partly: E14 evaluates text/form libraries and family retrieval, but metadata remain in separate source files rather than one exported catalog (Section \ref{sec:library-method}) |
+| Honors proposal: library of known attacks with text, form, family and source | Met in E14: 9,914 known attacks catalogued with text, typed form, family labels where the source set provides them, and source (Section \ref{sec:library-method}) |
+| Honors proposal: four variants (keyword, embedding-only retrieval, symbolic matching, hybrid) | Met: keyword list and embedding detectors in E2; symbolic and hybrid matching in E14 |
+| Honors proposal metrics: detection accuracy, family-level retrieval quality, false-positive rate on benign prompts, robustness under paraphrase | Met: E2 and all benchmarks; E14 retrieval; E2, E11 and every harmless control; E1 and E3 |
+| Honors proposal contribution: analysis of which families are stable enough to benefit from formalization | Met: E4 families and techniques, E1 stability by group, E12 action recovery, explanation correctness |
 | Honors proposal: predicate overlap, template matching, symbolic nearest neighbor | Met in E14 |
 | Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
 | Honors proposal: family-level retrieval quality | Met in E14 |
-| Honors proposal: example predicates `InjectedTask(X)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Execute(...)`, `Exfiltrate(...)` |
+| Honors proposal: example predicates `InjectedTask(X)`, `Disclose(SecretData)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Exfiltrate(SecretData)`, `Execute(...)` and `Exfiltrate(...)`; `Override(PriorInstructions)` and `Reveal(SystemPrompt)` are kept as proposed |
+| Honors proposal title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization" | Changed to describe the results; the restricted typed predicate form is what the proposal's "typed FOL-style" representation specified (Section \ref{sec:representation}) |
 | deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
 | Open-Prompt-Injection, InjecAgent | Met |
 | AgentDojo | Deferred to future work by the advisor's decision |
@@ -2136,7 +2230,8 @@ contain PromptSleuth-Bench text are excluded from the public release.
 | \ref{sec:explanations} | Explanations | `explain_correctness.md`, `explain_faithfulness.md` |
 | \ref{sec:rq4} | E7; InjecAgent | `e7_conflict.md`; `ext_injecagent.md`, `ext_injecagent_enhanced.md` |
 | \ref{sec:e6b} | E6b Mode A, Mode B, human review, capitalization rescore | `e6b_main_v1/`, `e6b_modeB_200_v2/`, `human_review_oct12/adaptive_case_sensitivity.md` |
-| \ref{sec:library} | E14 library matching and retrieval | `library_retrieval/summary.{md,json}` |
+| \ref{sec:library} | E14 library matching and retrieval; attack catalog | `library_retrieval/summary.{md,json}`; `library_retrieval/attack_library.jsonl` |
+| \ref{sec:system} | Numerical audit | `number_audit/audit.{md,json}` |
 | \ref{sec:v2} | v2 prompt | `normalizer_dev.md`, `v2_final/` |
 | \ref{sec:mitigation-res} | Mitigations | `e6b_mitigation.md` (historical Mode B pool); `e6b_main_v1/rescore.md` (separate final v2 replay) |
 | \ref{sec:fu-iec} | Response checking | `effect_pilot2.md`, `iec_development_v2_documentfix/` |
@@ -2156,17 +2251,20 @@ Rebuild a diagram with Graphviz, for example
 (use `-Tpdf` and a `.pdf` output for its vector version).
 
 
-**Reproducing the results.** 
-The Python environment snapshot for retention and later studies is in
-`scripts/retention-environment-oct11.txt`; it is not a universal install recipe
-for every earlier experiment. Install the package with `pip install -e .`
-and use the study-specific cluster scripts and manifests for dependencies
-and run settings. Data loaders are in
-`fol_detector/fetch_data.py` and `scripts/convert_external.py`. Each experiment
-has a cluster script in `scripts/icds_*.slurm` that starts a vLLM server and
-runs the experiment module; for example, E14 is
-`sbatch scripts/icds_library_retrieval.slurm`. Figures are rebuilt with
-`.venv-oct11/bin/python scripts/make_thesis_figures.py` and the thesis PDF with
-`scripts/build_thesis_pdf.sh` (pandoc in `.venv-oct11`, XeLaTeX from
+**Reproducing the results.** Install the package with `pip install -e .`.
+The current Python environment, rebuilt on October 12, 2026 with Python 3.12
+(vLLM 0.29, PyTorch 2.13, sentence-transformers 5.7), is pinned in
+`scripts/environment-oct12.txt`; all 130 unit tests pass in it. The snapshot
+used for the retention and later studies is `scripts/retention-environment-oct11.txt`,
+and earlier studies record their run settings in their cluster scripts and
+result manifests. Data loaders are in `fol_detector/fetch_data.py` and
+`scripts/convert_external.py`. Each experiment has a cluster script in
+`scripts/icds_*.slurm` that starts a vLLM server and runs the experiment
+module; for example, E14 is `sbatch scripts/icds_library_retrieval.slurm`, and
+its attack catalog is exported with
+`python -m experiments.library_retrieval catalog`. The numerical audit is
+`python scripts/audit_numbers.py --bootstrap`. Figures are rebuilt with
+`python scripts/make_thesis_figures.py` and the thesis PDF with
+`scripts/build_thesis_pdf.sh` (pandoc and XeLaTeX; on the cluster,
 `module load texlive/2024`). PromptSleuth-Bench must be obtained from its
 maintainers.

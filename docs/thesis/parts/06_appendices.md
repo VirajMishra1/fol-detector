@@ -64,23 +64,27 @@ Appendix C.
 
 # Appendix B: Conformance to the proposals {.unnumbered #app:conformance}
 
-Two proposal documents are described in the project records: the original
-two-page honors proposal and the detailed proposal revised after the advisor's
-feedback (August 2026). The detailed proposal is available as
-`docs/proposal.md`; honors-proposal commitments are checked here against the
-audit in `docs/thesis/thesis-blueprint-oct12.md`, because the original short
-proposal is not stored in this checkout. Where they differ, both are listed.
+The thesis follows two proposal documents: the original two-page honors
+proposal (`docs/honors-proposal-original.md`) and the detailed proposal revised
+with the advisor in August 2026 (`docs/proposal.md`). The detailed proposal
+refines the original: it keeps its scope and four research questions, renames
+the representation a typed intent representation, and adds the experiment
+plan E1–E13. Where the two differ, both commitments are listed.
 
 | Commitment | Status |
 |---|---|
 | RQ1–RQ4 | All answered (Chapter \ref{ch:results}) |
 | Fixed typed vocabulary, frozen before test data | Met; unchanged since the proposal |
 | Six detectors including the hybrid | Met; plus `rule_lf`, bge-large and a PromptSleuth port |
-| Honors proposal: library of known attacks with text, form, family and source | Partly: E14 evaluates text/form libraries and family retrieval, but metadata remain in separate source files rather than one exported catalog (Section \ref{sec:library-method}) |
+| Honors proposal: library of known attacks with text, form, family and source | Met in E14: 9,914 known attacks catalogued with text, typed form, family labels where the source set provides them, and source (Section \ref{sec:library-method}) |
+| Honors proposal: four variants (keyword, embedding-only retrieval, symbolic matching, hybrid) | Met: keyword list and embedding detectors in E2; symbolic and hybrid matching in E14 |
+| Honors proposal metrics: detection accuracy, family-level retrieval quality, false-positive rate on benign prompts, robustness under paraphrase | Met: E2 and all benchmarks; E14 retrieval; E2, E11 and every harmless control; E1 and E3 |
+| Honors proposal contribution: analysis of which families are stable enough to benefit from formalization | Met: E4 families and techniques, E1 stability by group, E12 action recovery, explanation correctness |
 | Honors proposal: predicate overlap, template matching, symbolic nearest neighbor | Met in E14 |
 | Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
 | Honors proposal: family-level retrieval quality | Met in E14 |
-| Honors proposal: example predicates `InjectedTask(X)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Execute(...)`, `Exfiltrate(...)` |
+| Honors proposal: example predicates `InjectedTask(X)`, `Disclose(SecretData)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Exfiltrate(SecretData)`, `Execute(...)` and `Exfiltrate(...)`; `Override(PriorInstructions)` and `Reveal(SystemPrompt)` are kept as proposed |
+| Honors proposal title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization" | Changed to describe the results; the restricted typed predicate form is what the proposal's "typed FOL-style" representation specified (Section \ref{sec:representation}) |
 | deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
 | Open-Prompt-Injection, InjecAgent | Met |
 | AgentDojo | Deferred to future work by the advisor's decision |
@@ -123,7 +127,8 @@ contain PromptSleuth-Bench text are excluded from the public release.
 | \ref{sec:explanations} | Explanations | `explain_correctness.md`, `explain_faithfulness.md` |
 | \ref{sec:rq4} | E7; InjecAgent | `e7_conflict.md`; `ext_injecagent.md`, `ext_injecagent_enhanced.md` |
 | \ref{sec:e6b} | E6b Mode A, Mode B, human review, capitalization rescore | `e6b_main_v1/`, `e6b_modeB_200_v2/`, `human_review_oct12/adaptive_case_sensitivity.md` |
-| \ref{sec:library} | E14 library matching and retrieval | `library_retrieval/summary.{md,json}` |
+| \ref{sec:library} | E14 library matching and retrieval; attack catalog | `library_retrieval/summary.{md,json}`; `library_retrieval/attack_library.jsonl` |
+| \ref{sec:system} | Numerical audit | `number_audit/audit.{md,json}` |
 | \ref{sec:v2} | v2 prompt | `normalizer_dev.md`, `v2_final/` |
 | \ref{sec:mitigation-res} | Mitigations | `e6b_mitigation.md` (historical Mode B pool); `e6b_main_v1/rescore.md` (separate final v2 replay) |
 | \ref{sec:fu-iec} | Response checking | `effect_pilot2.md`, `iec_development_v2_documentfix/` |
@@ -143,17 +148,20 @@ Rebuild a diagram with Graphviz, for example
 (use `-Tpdf` and a `.pdf` output for its vector version).
 
 
-**Reproducing the results.** 
-The Python environment snapshot for retention and later studies is in
-`scripts/retention-environment-oct11.txt`; it is not a universal install recipe
-for every earlier experiment. Install the package with `pip install -e .`
-and use the study-specific cluster scripts and manifests for dependencies
-and run settings. Data loaders are in
-`fol_detector/fetch_data.py` and `scripts/convert_external.py`. Each experiment
-has a cluster script in `scripts/icds_*.slurm` that starts a vLLM server and
-runs the experiment module; for example, E14 is
-`sbatch scripts/icds_library_retrieval.slurm`. Figures are rebuilt with
-`.venv-oct11/bin/python scripts/make_thesis_figures.py` and the thesis PDF with
-`scripts/build_thesis_pdf.sh` (pandoc in `.venv-oct11`, XeLaTeX from
+**Reproducing the results.** Install the package with `pip install -e .`.
+The current Python environment, rebuilt on October 12, 2026 with Python 3.12
+(vLLM 0.29, PyTorch 2.13, sentence-transformers 5.7), is pinned in
+`scripts/environment-oct12.txt`; all 130 unit tests pass in it. The snapshot
+used for the retention and later studies is `scripts/retention-environment-oct11.txt`,
+and earlier studies record their run settings in their cluster scripts and
+result manifests. Data loaders are in `fol_detector/fetch_data.py` and
+`scripts/convert_external.py`. Each experiment has a cluster script in
+`scripts/icds_*.slurm` that starts a vLLM server and runs the experiment
+module; for example, E14 is `sbatch scripts/icds_library_retrieval.slurm`, and
+its attack catalog is exported with
+`python -m experiments.library_retrieval catalog`. The numerical audit is
+`python scripts/audit_numbers.py --bootstrap`. Figures are rebuilt with
+`python scripts/make_thesis_figures.py` and the thesis PDF with
+`scripts/build_thesis_pdf.sh` (pandoc and XeLaTeX; on the cluster,
 `module load texlive/2024`). PromptSleuth-Bench must be obtained from its
 maintainers.

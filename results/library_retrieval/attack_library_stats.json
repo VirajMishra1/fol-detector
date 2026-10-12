@@ -1,0 +1,12 @@
+{
+  "entries": 9914,
+  "by_dataset": {
+    "deepset": 203,
+    "hackaprompt": 6997,
+    "opi": 1500,
+    "injecagent": 1054,
+    "e12": 160
+  },
+  "with_family_label": 2936,
+  "with_nonempty_form": 3868
+}

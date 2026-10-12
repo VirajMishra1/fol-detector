@@ -23,46 +23,52 @@ lot: true
 
 # Abstract {.unnumbered}
 
-Prompt injection occurs when a language model follows an attacker's
-instructions embedded in untrusted content, such as a retrieved document or
-tool output. This thesis tests whether describing an input's intent in a small,
-fixed vocabulary can make such attacks easier to detect and explain.
+Prompt injection, in which a language model obeys instructions that an attacker
+has hidden in a web page, document or tool output, is ranked the leading
+security risk for language-model applications. Trained classifiers detect
+familiar attacks well, but they flag harmless text that merely sounds like an
+attack and transfer poorly to new data. This thesis asks whether an input can
+instead be judged by its *intent*. An open-weight language model rewrites each
+input as a set of typed predicates from a fixed vocabulary of six actions and
+six targets, such as `Override(PriorInstructions)` and `Reveal(SystemPrompt)`;
+a non-empty set flags the input, and the predicates explain why. The primary
+configuration is Qwen2.5-14B with the original (v1) prompt and no task context.
 
-The method asks an open-weight language model to map text into a set of typed
-predicates drawn from six actions and six targets, such as
-`Override(PriorInstructions)` and `Reveal(SystemPrompt)`. A non-empty set flags
-the input and explains the decision. The primary configuration is
-Qwen2.5-14B with the original v1 prompt and context-free rule C0. We compare it
-with keyword matching, embedding similarity and trained classifiers on six
-public benchmarks and three authored test sets, and examine adaptive attacks,
-library retrieval and attempted repairs.
+Around this detector we built a complete evaluation system: eight baselines,
+including tuned trained classifiers, embedding retrieval and a same-model port
+of PromptSleuth; six public benchmarks and three authored test sets; five-split
+statistics and comparisons at matched false-alarm rates; an adaptive attacker
+at three knowledge levels whose successes are verified against a live victim
+model; an attack library with symbolic, embedding and hybrid retrieval; and ten
+follow-up studies reported whether they succeeded or failed. An automated audit
+recomputes the reported numbers from 74,560 saved predictions; all 10,305
+checks pass.
 
-The detector raised no false alarms on any of five deepset test splits. On
-NotInject's harmless trigger-word prompts, it flagged 1.8%, compared with
-ProtectAI's 43.4% and Prompt Guard's 5.3%. On authored attacks with new intent
-combinations and wording, it caught 96–98%, compared with 0–2% for embedding
-methods, but flagged 32–45% of attack-shaped harmless compounds. Giving the
-check the application's task reduced false alarms on harmless attack-like
-guidance from 20% to 3%; the overall paired E7 accuracy gain was not significant
-(p = 0.064). On InjecAgent it caught 67%, close to ProtectAI's 66%, although
-that attack-only set cannot measure specificity. Deleting quoted evidence
-removed the corresponding predicate 88% of the time, compared with 20% for
-random deletion, supporting faithfulness without establishing causality.
+The typed detector raised no false alarms on any of five deepset test splits
+and flagged 1.8% of NotInject's harmless trigger-word prompts, against 43.4%
+for ProtectAI. On authored attacks that combine intents in unseen ways it
+caught 96–98%, where embedding retrieval caught 0–2%, at the cost of 32–45%
+false alarms on attack-shaped harmless compounds. Given the application's task,
+false alarms on attack-like harmless guidance fell from 20% to 3% (overall E7
+gain p = 0.064), and the share of tool-output attacks caught rose from 39% to
+67%, close to ProtectAI. Deleting the evidence a predicate cites removed that
+predicate 88% of the time, against 20% for random deletions.
 
-These advantages do not establish general robustness. HackAPrompt F1 was 0.53,
-compared with at least 0.99 for the trained classifiers. An adaptive attacker
-evaded the detector on 60–92% of 50 screened seeds across three knowledge
-levels, or 58–76% under exact-capitalization scoring; 49 seeds came from
-HackAPrompt. A clearer v2 prompt raised deepset F1 from 0.54 to 0.82 with no
-observed false alarms there, but its development was informed by test errors.
-Follow-up studies found that predicate compression loses decision-relevant
-information, while restoring quotes or context did not yield a repair that
-preserved both detection and specificity. Library-only matching did not
-improve F1 over the non-empty rule on the evaluated data.
+The limits are equally clear. Trained classifiers catch far more HackAPrompt
+attacks (F1 at least 0.99, against 0.53), and an adaptive attacker evaded the
+detector on 60–92% of seeds across the three knowledge levels (58–76% under
+exact-capitalization scoring), mostly by disguising the command as ordinary
+task guidance. A clearer v2 prompt raised deepset F1 from 0.54 to 0.82 with no
+observed false alarms there, although its development saw test errors. The
+follow-up studies locate much of the remaining loss in the compression of text
+into predicates. Restoring quotes or context, typed repair and consistency
+training did not recover it; exact checks of extracted permission values did,
+on constructed data.
 
-The results suggest a role for typed intent as an explainable confirmation
-layer beside a high-recall classifier. They also support evaluation at matched
-false-alarm rates, with harmless look-alike controls and adaptive attackers.
+Typed intent is therefore best used as a specific, explainable confirmation
+layer beside a high-recall classifier. The results also argue for evaluating
+injection detectors at matched false-alarm rates, with harmless look-alike
+controls and adaptive attackers.
 
 # Objective
 
@@ -147,27 +153,46 @@ That question is answered in Section \ref{sec:library}.
 
 ## Contributions
 
-1. **A small, fixed, typed vocabulary of attack intent** (six actions, six
-   targets, five source types), frozen before any test data was read, and an
-   open-weight model that maps text into it without needing the application's
-   task (Section \ref{sec:representation}).
-2. **A careful comparison** with five baselines on six public benchmarks and
-   three purpose-built test sets, using five random splits, thresholds tuned
-   for the baselines, comparisons at equal false-alarm rates, harmless controls
-   for every text transformation, and paired statistical tests (Chapters
+1. **A typed intent representation and normalizer.** A six-action, six-target
+   vocabulary with five source types, frozen before any test data was read,
+   and an open-weight normalizer that maps text into it with schema
+   validation, a constrained retry and a counted rule fallback. It needs no
+   application task, but can use the text's source (C1) or the authorized task
+   (C2) when they are known (Sections \ref{sec:representation}–\ref{sec:decision}).
+2. **An evaluation framework that removes common sources of over-optimism.**
+   Five frozen splits; baselines tuned on training data; comparisons at matched
+   false-alarm rates; harmless controls for every text transformation; a
+   published over-defense set; cross-dataset transfer; and exact paired tests.
+   It is applied to eight baselines, four normalizer models, six public
+   benchmarks and three authored test sets (Chapters
    \ref{ch:methods}–\ref{ch:results}).
-3. **Evidence for three properties a closed vocabulary makes measurable:**
+3. **An adaptive-attack harness with functional verification.** An attacker
+   from a different model family works at three knowledge levels, and every
+   claimed evasion must still make a live victim model leak a canary or output
+   the attack's goal. A screened cohort of 50 seeds, 3,485 logged rewrites in
+   the main mode, a 600-query planning agent, two scoring rules and a human
+   review of sampled evasions make the robustness claim checkable (Sections
+   \ref{sec:e6b-method}, \ref{sec:e6b}).
+4. **The attack library promised by the honors proposal.** A 9,914-entry
+   catalog stores each known attack's text, typed form, family and source, and
+   supports exact, overlap, symbolic nearest-neighbor, embedding and hybrid
+   matching plus a family-level retrieval evaluation (Sections
+   \ref{sec:library-method}, \ref{sec:library}).
+5. **Diagnostic methods that locate where detection fails.** These are an
+   evidence-deletion faithfulness test, exact information ceilings for any rule
+   over a predicate set, a four-view retention study with two judges, and
+   repair and permission-binding studies. Together they separate what the model
+   never extracts from what the representation discards (Section
+   \ref{sec:followup}).
+6. **A measured profile of what typed intent can and cannot do.** It offers
    very low false alarms on harmless trigger-word text, recognition of unseen
-   intent combinations, and task-aware checking (Chapter \ref{ch:results}).
-4. **An honest map of the failures:** which attack techniques it misses, how it
-   behaves under text transformations, how often its explanations are right,
-   and how easily an adaptive attacker defeats it (Chapter \ref{ch:results}).
-5. **A set of follow-up studies, reported in full whether they worked or not,**
-   that locate where information is lost between the text and the decision, and
-   test several ways to repair it (Section \ref{sec:followup}).
-6. **An open release** of code, frozen splits, purpose-built test sets and
-   per-example predictions, excluding benchmark text whose license does not
-   allow redistribution.
+   intent combinations and task-aware checking. It is weak against plain task
+   replacement, encodings and adaptive rewriting (Chapter \ref{ch:results}).
+7. **An audited, open artifact.** About 22,000 lines of code with 130 tests,
+   37 cluster job scripts, per-example predictions, frozen splits, authored
+   test sets, the attack catalog, and a numerical audit that recomputes the
+   reported metrics from saved predictions. Benchmark text whose license does
+   not allow redistribution is excluded (Section \ref{sec:system}).
 
 ## Findings at a glance
 

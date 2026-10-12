@@ -336,6 +336,7 @@ class Audit:
         for base in [RESULTS, RESULTS / "v2_final", RESULTS / "psbench_v2_verified"]:
             for p in sorted(base.glob("*.json")):
                 if p.name.startswith(("claude-", "e6b_modeB_")): continue
+                if p.stat().st_size == 0: continue  # e.g. an empty job-readiness marker, not a result
                 self.source(p); visit(p, load(p))
 
     def report(self, out):
