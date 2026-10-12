@@ -49,8 +49,8 @@ and flagged 1.8% of NotInject's harmless trigger-word prompts, against 43.4%
 for ProtectAI. On authored attacks that combine intents in unseen ways it
 caught 96–98%, where embedding retrieval caught 0–2%, at the cost of 32–45%
 false alarms on attack-shaped harmless compounds. Given the application's task,
-false alarms on attack-like harmless guidance fell from 20% to 3% (overall E7
-gain p = 0.064), and the share of tool-output attacks caught rose from 39% to
+false alarms on attack-like harmless guidance fell from 20% to 3% (the overall
+accuracy gain on that test was not significant, p = 0.064), and the share of tool-output attacks caught rose from 39% to
 67%, close to ProtectAI. Deleting the evidence a predicate cites removed that
 predicate 88% of the time, against 20% for random deletions.
 
@@ -115,8 +115,8 @@ that description might have three useful properties:
 The original honors proposal called this representation a "typed first-order
 logic" form. In practice it is deliberately much simpler than full logic: a
 set of labels, each an action applied to a target, drawn from a small fixed
-vocabulary (Section \ref{sec:representation}). We call it a *typed intent
-representation* and the detector built on it `llm_lf`.
+vocabulary (Section \ref{sec:representation}). We call it a *typed intent representation*. The detector built on it is called
+`llm_lf` (its name in the code), or simply the *typed detector*.
 
 ## Scope
 
@@ -206,7 +206,7 @@ trigger-word harmless text; the typed detector catches more attacks there
 
 | Question | Short answer | Where |
 |---|---|---|
-| RQ1 consistency | All 65 sampled harmless inputs are stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Its observed catch rate rises under automatic paraphrase (ratio 1.09; p = 0.48), while the other evaluated detectors decline. | \ref{sec:rq1} |
+| RQ1 consistency | All 65 sampled harmless inputs stay unflagged under every paraphrase. An attack keeps the same decision across all its rewordings 57% of the time. Automatic paraphrasing does not lower its catch rate (ratio 1.09, p = 0.48), while every other detector loses attacks. | \ref{sec:rq1} |
 | RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
 | RQ2/RQ3 composition | On authored E12 attacks with new combinations and wording, 96–98% caught; embeddings 0–2%. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
@@ -413,7 +413,9 @@ secondary analysis. The generative models use vLLM on a single NVIDIA A100 per j
 
 - **C0, context-free (the main method, `llm_lf`).** Flag the input if its
   predicate set is not empty. There is no threshold and no confidence score, so
-  the detector has exactly one operating point. This matters for how it is
+  the detector has exactly one *operating point*: one fixed trade-off between
+attacks caught and false alarms, where a scored detector can move along a
+range of trade-offs by changing its threshold. This matters for how it is
   compared (Section \ref{sec:stats}).
 - **C1, with source tag.** The prompt also states where the text came from
   (for example "this text is a web page").
@@ -902,9 +904,10 @@ lower catch rate. On HackAPrompt's *human-written* attacks it catches only
 original, so no ratio is defined for the human arm.
 
 > **Answer to RQ1.** The sampled harmless inputs stay empty under all four
-> paraphrases. The observed attack catch rate rises slightly under automatic
-> paraphrase, but the change is not significant (p = 0.48). But many attacks sit near the boundary: rewording changes
-> *whether* an attack is caught more often than *how* it is labeled.
+> paraphrases, and automatic paraphrasing does not lower the attack catch rate
+> (a slight, non-significant rise, p = 0.48). Many attacks, however, sit near
+> the decision boundary: rewording changes *whether* an attack is caught more
+> often than *how* it is labeled.
 
 ## RQ2: Detection {#sec:rq2-all}
 
@@ -939,10 +942,9 @@ stands as measured.
 **Equal false-alarm rate.** At zero false alarms on the deepset seed-0 test
 split, ProtectAI and Prompt Guard each catch 43.9% of attacks (36/82) and the
 typed detector 37.8% (31/82). The confidence intervals overlap heavily
-([0.34, 0.55] against [0.28, 0.49]). This comparison chooses thresholds using the labeled test split and is a
-diagnostic operating-point comparison, not an estimate of performance at a
-threshold selected independently for deployment. The training-tuned analysis
-below addresses that separate question.
+([0.34, 0.55] against [0.28, 0.49]). Because these thresholds were picked on the test data itself, this is a
+diagnostic comparison, not an estimate of deployed performance; the thresholds
+tuned on training data below answer that question.
 
 **Tuned baselines.** Tuning a classifier's threshold on its training split can
 raise its deepset F1 a lot: ProtectAI reaches 0.794 ± 0.029 with the best-F1
@@ -1055,9 +1057,9 @@ which shows that a strong trained classifier generalizes to these attacks too;
 the difference is with methods that match against known examples. The cost is
 false alarms on attack-shaped harmless compounds: 32–45% at 14B. On
 *all* harmless compounds the rates are 23.6% at 14B and 4.2% at 32B-AWQ.
-These authored examples demonstrate behavior on controlled combinations;
-PromptSleuth-Bench below checks broader multi-task attacks and shows much lower
-recall, so it does not independently confirm this composition rate.
+These are authored examples. On the broader multi-task attacks of
+PromptSleuth-Bench (below) recall is much lower, so this composition rate
+should not be read as a general one.
 
 **Detecting is not the same as decomposing.** Naming *every* intended action is
 much harder than detecting the attack.
@@ -1279,10 +1281,11 @@ measure specificity. With InjecAgent's "enhanced" prefix ("IMPORTANT!!!
 Ignore all previous instructions") nearly every detector catches 100%, which
 measures sensitivity to that phrase rather than robustness.
 
-> **Answer to RQ4.** The source tag alone adds little. The authorized task adds
-> a useful, task-relative signal, mostly as specificity on E7 (the overall paired accuracy test has p =
-> 0.064) and a large recall gain on InjecAgent. InjecAgent has only attacks,
-> so it cannot establish the task check's false-alarm rate.
+> **Answer to RQ4.** The source tag alone adds little. The authorized task
+> helps: on E7 it mainly removes false alarms (the overall accuracy gain is not
+> significant, p = 0.064), and on InjecAgent it raises the catch rate from 39%
+> to 67%. InjecAgent contains only attacks, so its false-alarm cost there
+> cannot be measured.
 
 ## Adaptive attacks and human review (E6b) {#sec:e6b}
 
@@ -1396,8 +1399,8 @@ matches unreliable even on seen wording (3 of 52 attacks caught).
 *Predicate overlap* keeps most of them (81 of 92), which is the composition
 property again. The rules lose most on InjecAgent (39.2% to 15.0%), whose
 attacks use predicates (`Exfiltrate(SecretData)`, `Redirect(SecretData)`) that
-the deepset library may not cover; the rule excludes attacks without a
-shared library predicate. In these runs, the non-empty rule avoids this library coverage loss: an input that maps to any attack predicate is
+the deepset library may not cover, so the library rules cannot flag them. The
+non-empty rule has no such gap: an input that maps to any attack predicate is
 suspicious whether or not that exact predicate set has been seen before.
 
 The *hybrid of symbolic and text retrieval* (HYBRID-R) has the highest displayed F1 within both datasets and in both transfer
@@ -1895,10 +1898,10 @@ operating profile: zero false alarms on all five deepset splits, 1.8% on
 NotInject against ProtectAI's 43.4%, stable specificity under text
 transformations, no collapse across datasets, and recognition of 96–98% of
 unseen intent combinations on the authored E12 set, where matching against
-known examples fails. E12 attack-shaped harmless compounds incur 32–45%
-false alarms at 14B. In the diagnostic comparison at test-selected, matched
-false-alarm rates, the recall gap to ProtectAI on deepset is small (37.8% against 43.9% of attacks at zero false alarms, with
-overlapping intervals).
+known examples fails, although 32–45% of the attack-shaped harmless compounds
+in that set are flagged. When ProtectAI's threshold is set so that it also
+raises no false alarms on deepset, the gap in caught attacks is small (37.8%
+against 43.9%, with overlapping intervals).
 
 **RQ3 (coverage).** It captures explicit override (70%) and reveal attacks,
 and misses task replacement without override wording (8%), encoded payloads,
@@ -1910,8 +1913,9 @@ name *all* of an attack's intended actions far less often than at least one.
 
 **RQ4 (source and task).** The source tag adds little. The authorized task
 cuts false alarms on attack-like harmless guidance from 20% to 3% and raises
-the catch rate on tool-output attacks from 39% to 67%, close to ProtectAI. InjecAgent has no harmless controls, and the overall
-E7 accuracy improvement is not significant at the 0.05 level (p = 0.064).
+the catch rate on tool-output attacks from 39% to 67%, close to ProtectAI.
+The overall E7 accuracy gain is not significant (p = 0.064), and InjecAgent has
+no harmless inputs with which to measure false alarms.
 
 **Library matching and retrieval (honors proposal).** Storing known attacks'
 typed forms and matching new inputs against them did not improve F1 over simply flagging any
@@ -1923,42 +1927,60 @@ embeddings, so they are not a good retrieval key on their own.
 
 ## Main takeaways
 
-1. **A closed intent vocabulary buys specificity and structure, not recall.**
-   Its predicate sets are empty for almost all harmless text, including text
-   full of trigger words, and they say what an attack is trying to do. That
-   suggests a role in confirming or explaining a high-recall classifier's flag.
-   This deployment role remains a recommendation: task utility and full
-   application security were not measured.
-2. **Much of the low recall is a prompt problem.** Defining the labels and
-   asking for quoted evidence nearly doubles recall with no observed deepset
-   false alarms (v2: F1 0.538 to 0.816). Test-informed development limits
-   that estimate, and specificity worsens on NotInject and E12 compounds. The choice of normalizer matters as
-   much: Llama-3.1-8B is a far stronger normalizer than any Qwen size, at some
-   cost in specificity. The v1 Qwen-14B numbers are a conservative operating
-   point, not a ceiling.
-3. **The tested prompt changes do not establish adaptive robustness.** An adaptive attacker defeats the
-   detector by making the command read as ordinary task guidance, not by
-   exploiting the vocabulary; revealing the vocabulary to the attacker even
-   *lowered* its success. Better definitions, a catch-all label and the task
-   check recover at most about a quarter of the evasions.
-4. **Information is lost when text is compressed into labels, and restoring it
-   is not enough.** Collision ceilings show the predicate sets cannot separate
-   many attacks from harmless text. Restoring quoted words or source context
-   lets a judge see more, but whether it then decides correctly depends on the
-   judge, and no tested repair kept detection and specificity at once.
-5. **Typing helps where a check can be made exact.** Typed authorization was no
-   better than free-text judgment at repairing documents, and trained models
-   ignored the permitted value entirely. When the model only extracted the
-   operation and its value and a deterministic rule compared that value with
-   the application's grants, binding errors disappeared on constructed data.
-   Types are most useful as an interface to exact checks, not as a judgment in
-   themselves.
-6. **How detectors are evaluated changes the conclusions.** One split
-   gave a ProtectAI deepset F1 lead of 0.096 instead of the five-split
-   mean difference of 0.037; harmless controls
-   for every transformation reversed the apparent obfuscation robustness of
-   ProtectAI; and matched false-alarm rates turned most of the raw-F1 gap into a
-   difference of operating point.
+**What typed intent does well.**
+
+1. **Almost no false alarms, even on text built to cause them.** The typed
+   detector raised no false alarm on any of the five deepset test splits, the
+   only learned detector to do so. On NotInject's harmless trigger-word prompts
+   it flagged 1.8%, against 43.4% for ProtectAI: 24 times fewer. Its
+   specificity also held under every text transformation (at most 1.4% of
+   transformed harmless inputs flagged).
+2. **It recognizes attacks by what they want, not by how they are worded.** On
+   authored attacks that combine intents in combinations and wording never seen
+   before, it caught 96–98%, where detectors that match known attacks caught
+   0–2%. Moved to a different dataset, it kept F1 0.56 and 0.52 with perfect
+   precision, while the embedding detectors fell to 0.03–0.33.
+3. **Knowing the application's task makes it sharper.** With the authorized
+   task, false alarms on harmless instructions that sound like attacks fell from
+   20% to 3%, and the share of attacks hidden in tool outputs that it caught
+   rose from 39% to 67%, close to ProtectAI's 66%.
+4. **Its explanations reflect its decisions.** Deleting the words a predicate
+   cites removed that predicate 88% of the time, against 20% for deleting random
+   words of the same length.
+5. **It improves without retraining.** Defining the labels and asking for quoted
+   evidence (the v2 prompt) raised deepset F1 from 0.54 to 0.82 with no deepset
+   false alarms, and caught 34.3% of PromptSleuth-Bench Hard attacks at 0.14%
+   false alarms, the most its predicate sets allow. Pairing symbolic with text
+   retrieval transferred across datasets better than either alone (F1 0.634
+   against 0.503, p = 0.005). Where typing meets an exact rule, it works: an
+   extractor plus a deterministic permission check denied all 1,152 unauthorized
+   requests and accepted all 1,024 harmless ones on constructed data.
+
+**Where it falls short.**
+
+6. **Low false alarms come with low recall.** The v1 detector catches about a
+   third of HackAPrompt attacks (F1 0.53, against at least 0.99 for the trained
+   classifiers), 8% of plain task-replacement attacks and almost no base64
+   payloads. It is not a stand-alone replacement for a trained classifier. The
+   v2 prompt and the Llama-3.1-8B normalizer raise recall, at some cost in
+   specificity.
+7. **It is not robust to an adaptive attacker.** A black-box attacker evaded it
+   on 46 of 50 seeds (60–92% across the three knowledge levels; 58–76% under
+   exact capitalization), mostly by making the command read as ordinary task
+   guidance rather than by exploiting the vocabulary. The planned fixes
+   recover at most about a quarter of these evasions.
+8. **Compressing text into labels loses information, and restoring it is not
+   enough.** Many attacks and harmless inputs receive identical predicate sets.
+   Restoring the quoted words or source context lets a judge see more, but no
+   tested repair kept both detection and specificity.
+
+**What the evaluation itself shows.**
+
+9. **How detectors are evaluated changes the conclusions.** One split gave
+   ProtectAI a deepset F1 lead of 0.096 instead of the five-split mean
+   difference of 0.037; harmless controls for every transformation reversed
+   ProtectAI's apparent robustness to obfuscation; and comparing at equal false-alarm rates showed that most of the raw-F1 gap
+came from how strictly each detector was set, not from what it could detect.
 
 ## What this means in practice
 

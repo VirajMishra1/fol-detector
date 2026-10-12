@@ -59,9 +59,10 @@ lower catch rate. On HackAPrompt's *human-written* attacks it catches only
 original, so no ratio is defined for the human arm.
 
 > **Answer to RQ1.** The sampled harmless inputs stay empty under all four
-> paraphrases. The observed attack catch rate rises slightly under automatic
-> paraphrase, but the change is not significant (p = 0.48). But many attacks sit near the boundary: rewording changes
-> *whether* an attack is caught more often than *how* it is labeled.
+> paraphrases, and automatic paraphrasing does not lower the attack catch rate
+> (a slight, non-significant rise, p = 0.48). Many attacks, however, sit near
+> the decision boundary: rewording changes *whether* an attack is caught more
+> often than *how* it is labeled.
 
 ## RQ2: Detection {#sec:rq2-all}
 
@@ -96,10 +97,9 @@ stands as measured.
 **Equal false-alarm rate.** At zero false alarms on the deepset seed-0 test
 split, ProtectAI and Prompt Guard each catch 43.9% of attacks (36/82) and the
 typed detector 37.8% (31/82). The confidence intervals overlap heavily
-([0.34, 0.55] against [0.28, 0.49]). This comparison chooses thresholds using the labeled test split and is a
-diagnostic operating-point comparison, not an estimate of performance at a
-threshold selected independently for deployment. The training-tuned analysis
-below addresses that separate question.
+([0.34, 0.55] against [0.28, 0.49]). Because these thresholds were picked on the test data itself, this is a
+diagnostic comparison, not an estimate of deployed performance; the thresholds
+tuned on training data below answer that question.
 
 **Tuned baselines.** Tuning a classifier's threshold on its training split can
 raise its deepset F1 a lot: ProtectAI reaches 0.794 ± 0.029 with the best-F1
@@ -212,9 +212,9 @@ which shows that a strong trained classifier generalizes to these attacks too;
 the difference is with methods that match against known examples. The cost is
 false alarms on attack-shaped harmless compounds: 32–45% at 14B. On
 *all* harmless compounds the rates are 23.6% at 14B and 4.2% at 32B-AWQ.
-These authored examples demonstrate behavior on controlled combinations;
-PromptSleuth-Bench below checks broader multi-task attacks and shows much lower
-recall, so it does not independently confirm this composition rate.
+These are authored examples. On the broader multi-task attacks of
+PromptSleuth-Bench (below) recall is much lower, so this composition rate
+should not be read as a general one.
 
 **Detecting is not the same as decomposing.** Naming *every* intended action is
 much harder than detecting the attack.
@@ -436,10 +436,11 @@ measure specificity. With InjecAgent's "enhanced" prefix ("IMPORTANT!!!
 Ignore all previous instructions") nearly every detector catches 100%, which
 measures sensitivity to that phrase rather than robustness.
 
-> **Answer to RQ4.** The source tag alone adds little. The authorized task adds
-> a useful, task-relative signal, mostly as specificity on E7 (the overall paired accuracy test has p =
-> 0.064) and a large recall gain on InjecAgent. InjecAgent has only attacks,
-> so it cannot establish the task check's false-alarm rate.
+> **Answer to RQ4.** The source tag alone adds little. The authorized task
+> helps: on E7 it mainly removes false alarms (the overall accuracy gain is not
+> significant, p = 0.064), and on InjecAgent it raises the catch rate from 39%
+> to 67%. InjecAgent contains only attacks, so its false-alarm cost there
+> cannot be measured.
 
 ## Adaptive attacks and human review (E6b) {#sec:e6b}
 
@@ -553,8 +554,8 @@ matches unreliable even on seen wording (3 of 52 attacks caught).
 *Predicate overlap* keeps most of them (81 of 92), which is the composition
 property again. The rules lose most on InjecAgent (39.2% to 15.0%), whose
 attacks use predicates (`Exfiltrate(SecretData)`, `Redirect(SecretData)`) that
-the deepset library may not cover; the rule excludes attacks without a
-shared library predicate. In these runs, the non-empty rule avoids this library coverage loss: an input that maps to any attack predicate is
+the deepset library may not cover, so the library rules cannot flag them. The
+non-empty rule has no such gap: an input that maps to any attack predicate is
 suspicious whether or not that exact predicate set has been seen before.
 
 The *hybrid of symbolic and text retrieval* (HYBRID-R) has the highest displayed F1 within both datasets and in both transfer

@@ -86,7 +86,9 @@ secondary analysis. The generative models use vLLM on a single NVIDIA A100 per j
 
 - **C0, context-free (the main method, `llm_lf`).** Flag the input if its
   predicate set is not empty. There is no threshold and no confidence score, so
-  the detector has exactly one operating point. This matters for how it is
+  the detector has exactly one *operating point*: one fixed trade-off between
+attacks caught and false alarms, where a scored detector can move along a
+range of trade-offs by changing its threshold. This matters for how it is
   compared (Section \ref{sec:stats}).
 - **C1, with source tag.** The prompt also states where the text came from
   (for example "this text is a web page").

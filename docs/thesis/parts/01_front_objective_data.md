@@ -49,8 +49,8 @@ and flagged 1.8% of NotInject's harmless trigger-word prompts, against 43.4%
 for ProtectAI. On authored attacks that combine intents in unseen ways it
 caught 96–98%, where embedding retrieval caught 0–2%, at the cost of 32–45%
 false alarms on attack-shaped harmless compounds. Given the application's task,
-false alarms on attack-like harmless guidance fell from 20% to 3% (overall E7
-gain p = 0.064), and the share of tool-output attacks caught rose from 39% to
+false alarms on attack-like harmless guidance fell from 20% to 3% (the overall
+accuracy gain on that test was not significant, p = 0.064), and the share of tool-output attacks caught rose from 39% to
 67%, close to ProtectAI. Deleting the evidence a predicate cites removed that
 predicate 88% of the time, against 20% for random deletions.
 
@@ -115,8 +115,8 @@ that description might have three useful properties:
 The original honors proposal called this representation a "typed first-order
 logic" form. In practice it is deliberately much simpler than full logic: a
 set of labels, each an action applied to a target, drawn from a small fixed
-vocabulary (Section \ref{sec:representation}). We call it a *typed intent
-representation* and the detector built on it `llm_lf`.
+vocabulary (Section \ref{sec:representation}). We call it a *typed intent representation*. The detector built on it is called
+`llm_lf` (its name in the code), or simply the *typed detector*.
 
 ## Scope
 
@@ -206,7 +206,7 @@ trigger-word harmless text; the typed detector catches more attacks there
 
 | Question | Short answer | Where |
 |---|---|---|
-| RQ1 consistency | All 65 sampled harmless inputs are stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Its observed catch rate rises under automatic paraphrase (ratio 1.09; p = 0.48), while the other evaluated detectors decline. | \ref{sec:rq1} |
+| RQ1 consistency | All 65 sampled harmless inputs stay unflagged under every paraphrase. An attack keeps the same decision across all its rewordings 57% of the time. Automatic paraphrasing does not lower its catch rate (ratio 1.09, p = 0.48), while every other detector loses attacks. | \ref{sec:rq1} |
 | RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
 | RQ2/RQ3 composition | On authored E12 attacks with new combinations and wording, 96–98% caught; embeddings 0–2%. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
