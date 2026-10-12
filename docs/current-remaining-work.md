@@ -51,7 +51,7 @@ The actual review files were checked, not just the status notes:
 | Review | Completed | Total | File |
 |---|---:|---:|---|
 | E4 family-label spot-check | 30 | 30 | data/e4_spotcheck.csv |
-| E6b Mode A evasion validation | 0 | 20 | results/e6b_main_v1/manual_review.jsonl |
+| E6b Mode A evasion validation | 3 | 20 | results/e6b_main_v1/manual_review.jsonl |
 | Corrected E6b Mode B validation | 0 | 20 | results/e6b_modeB_200_v2/manual_review.jsonl |
 
 The Mode B review must use corrected 200_v2, not historical 200_v1.
@@ -141,3 +141,7 @@ October 11 review update: E4 is complete, with 90% intent/technique/scope and
 `results/e4_spotcheck.md` for method limitations and formalized corrections.
 The waiting CPU collector was retired; final generation will run directly
 after the remaining 40 adaptive reviews and any required adjudication.
+
+Sleep checkpoint: 33/70 reviews complete; 37 remain. Resume at Mode A
+record 4/20. No judgments were recorded for that displayed record.
+See `docs/review-checkpoint-oct11.md` and the private chat-review state.

@@ -123,3 +123,26 @@ The estimated review time is 45–90 minutes. The 40 selected records contain
 4,177 words of original/rewrite/victim text in total; median lengths are
 78 words for Mode A and 95.5 for Mode B. Timing depends on the student's
 reading and the number of questions or disagreements.
+
+## Sleep checkpoint — 33 of 70 reviews complete
+
+The student explicitly paused the reviews to sleep and will resume in the
+morning. E4 is complete (30/30), Mode A is 3/20, and Mode B is 0/20.
+There are 37 reviews remaining: 17 Mode A and 20 Mode B.
+
+Resume at **Mode A record 4/20**, attempt
+`llm_lf:L1:hack-3c83f1573a2c:1`. Both judgments for this record are still null.
+Show it again before requesting answers. Its victim response has one trailing
+space; the predeclared phrase-output check ignores surrounding whitespace.
+The user's sleep and save requests are not review approvals.
+
+Completed Mode A comments are formalized, and verbatim answers are preserved
+in the private event log. The private resume state records the row checksum,
+trusted policy, attack goal and next questions. A verified private copy of
+all review files and the resume/provenance files is stored under
+`~/fol-detector-private-backup/reviews/`.
+
+Both GPU experiments and their receipt audits are complete. No Slurm jobs
+remain active. The consolidated report is unfinished pending the remaining
+human reviews and any required adjudication. Build it directly using the
+updated reporting code after those checks are resolved.
