@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.5, bgcolor="#fcfcfb"];
+  node [fontname="DejaVu Sans", fontsize=9.5, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e"];
+  edge [fontname="DejaVu Sans", fontsize=8.5, color="#52514e"];
+  src [label="Source text\n+ trusted task and channel", fillcolor="#eef3fb"];
+  ext [label="One frozen extraction\n(Qwen2.5-14B, v2 prompt):\nquoted instructions + predicates", fillcolor="#cde2fb"];
+  u [label="View 1: union\nonly the predicate set"];
+  pi [label="View 2: per instruction\none predicate record per instruction"];
+  q [label="View 3: quotes\nrecords + verbatim quoted words"];
+  r [label="View 4: raw\nthe whole source text"];
+  j [label="Same judge prompt\n(Qwen2.5-14B; replicated\nwith Llama-3.1-8B)", fillcolor="#cde2fb"];
+  out [label="Block / allow\nper view", fillcolor="#ffffff"];
+  src -> ext; ext -> u; ext -> pi; ext -> q; src -> r [style=dashed];
+  u -> j; pi -> j; q -> j; r -> j; j -> out;
+}

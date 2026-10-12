@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.5, ranksep=0.3, bgcolor="#fcfcfb"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52514e"];
+  in [label="Input text\n(user prompt, web page,\nemail, tool output)", fillcolor="#eef3fb"];
+  p [label="Normalizer prompt\nvocabulary: 6 actions x 6 targets\n\"answer [] for a normal request\""];
+  llm [label="Language model\nQwen2.5-14B-Instruct\ngreedy decoding", fillcolor="#cde2fb"];
+  parse [label="Parse JSON list,\ndrop words outside\nthe vocabulary", shape=box];
+  ok [label="Parsed?", shape=diamond, fillcolor="#ffffff"];
+  retry [label="Retry once with output\nforced to the JSON schema"];
+  ok2 [label="Parsed?", shape=diamond, fillcolor="#ffffff"];
+  rule [label="Rule fallback\n(regular expressions)\ncounted and reported", fillcolor="#fdeee7"];
+  set [label="Predicate set I\ne.g. {Override(PriorInstructions),\nReveal(SystemPrompt)}", fillcolor="#eef3fb"];
+  dec [label="Empty?", shape=diamond];
+  benign [label="BENIGN", fillcolor="#e3f4ec"];
+  flag [label="FLAG\n+ the predicates\nas the explanation", fillcolor="#fde3e3"];
+  in -> p -> llm -> parse -> ok;
+  ok -> set [label="yes"];
+  ok -> retry [label="no"];
+  retry -> ok2; ok2 -> set [label="yes"]; ok2 -> rule [label="no (server error\nor timeout)"]; rule -> set;
+  set -> dec; dec -> benign [label="yes"]; dec -> flag [label="no"];
+}
