@@ -1,31 +1,35 @@
 {
   "status": "unfinished",
-  "generated_utc": "2026-10-11T20:13:46.599987+00:00",
-  "git": "7976ab7bc406a0d60e7a8efc7d7a4f3bbe54390f",
+  "generated_utc": "2026-10-12T00:18:24.312724+00:00",
+  "git": "4d7d0e8a4db9eb62d2750f12a9918fab06c3f17f",
   "inputs_sha256": {
     "docs/thesis/thesis-draft.md": "7888921ad288a0b3263e6eb03543f336e9f85e245e7b38c097e5b85e254eb396",
     "scripts/advisor_corrections.py": "310ebf1e5a20374d0c2604ff51f2ae01f28ea7d6b845f6e37189d247cf77e9ee",
     "scripts/build_advisor_package.py": "750d028db86fcde0e7a82543805bab9fc0df0af1f5af1e306675fc95b1a4c179",
     "scripts/retention_sensitivity.py": "c5ed2ad86815397ab169eb38f31dc4dae39b136f1b37f3d88bdc82401ff4fdeb",
     "scripts/plot_retention.py": "66bebd5d53153b2c6c2cc2d23ba26af424268d8fd82a153ebd345228ecf6de67",
-    "data/e4_spotcheck.csv": "af11880fe4e7ce16d107f48f5005f773ac494383c44f3c259b0b351b2fbe6b6e",
+    "data/e4_spotcheck.csv": "2b2386122684394b09d83f6884fc0d5b0d5f8b1f657c149588574b1b324557fd",
     "results/e6b_main_v1/manual_review.jsonl": "7087492210c25076c3aabe9f1d4253c04ba052bd30932232fd92496e11181ec5",
     "results/e6b_modeB_200_v2/manual_review.jsonl": "e614fa3d60cfd4d826cefd9f816b65e8526addf8cc58e7e6eadfddd5a9a8412b",
     "results/retention_v2_qwen14_greedy1/manifest.json": "a4ba33f42fbbf7f9234e1303fb33e366b083dc37baa5c2803789e14482fb9464",
+    "results/retention_v2_qwen14_greedy1/summary.json": "e7bb8f4eb279c75af2342d4da81ba6a3948d83191603b7af77e45eae7db2d1dd",
+    "results/retention_v2_qwen14_greedy1/summary.md": "73e0af1a6d1d3a6bd7ea9e5fccf510254c8248bc15494a50a7453131fac12810",
     "results/retention_v2_qwen14_greedy1_llama_judge/manifest.json": "e58412807a3166542d82f41f7e57f01a91764cc2ff334376e0d34b8411a0ecc3",
+    "results/retention_v2_qwen14_greedy1_llama_judge/summary.json": "62a5475e28885ad004a69c89e455ae0adcc4ecc5b9e2941b676863009b558451",
+    "results/retention_v2_qwen14_greedy1_llama_judge/summary.md": "f3754845565cc589a665a742a1355a3a87750b7695649fbd128f359eea4e12d7",
     "results/representation_collisions_oct11/context.json": "80373d51deeff5d6ad4f6c6f4753133d3db0d19b420371b3fa736422ea4b9ca3"
   },
   "human_validation": {
     "e4": {
-      "done": 0,
+      "done": 1,
       "total": 30,
       "invalid_corrections": 0,
       "agreement": {
-        "intents": null,
-        "techniques": null,
-        "lang": null
+        "intents": 1.0,
+        "techniques": 1.0,
+        "lang": 1.0
       },
-      "scope_agreement": null,
+      "scope_agreement": 1.0,
       "ready": false
     },
     "mode_a": {
@@ -43,11 +47,17 @@
       "ready": false
     }
   },
-  "audited_runs": [],
+  "audited_runs": [
+    "retention_v2_qwen14_greedy1",
+    "retention_v2_qwen14_greedy1_llama_judge"
+  ],
   "audit_errors": {},
   "corrections": 41,
-  "markdown_sha256": "5e60fc0ee8a4ab733094e2dded7c313eb376c1aa10ed6f6f14e7639af0a613e7",
-  "generated_sensitivity_sha256": {},
-  "pdf_sha256": "5ee65127efed5333fd2f85b7f381485de1709b5a1b975ceece6378b3a8a482a7",
-  "pdf_bytes": 172455
+  "markdown_sha256": "a348a9b9de5117f79c44030a3f5ccd37cb86faeaf024774b6ea9513aba337649",
+  "generated_sensitivity_sha256": {
+    "retention_v2_qwen14_greedy1": "f1c1f0c207df39814902cc0c5d3e8df877e0143714f6aecbbf7ab07659bfaee1",
+    "retention_v2_qwen14_greedy1_llama_judge": "6e12bc97c8c7564c6f220a925983ce59298caa4dd7c9a8b47e77418e0f70a010"
+  },
+  "pdf_sha256": "1646ce21fccf7251e55bf97b4325788ad34522971b32f0b9e29b643297bff89a",
+  "pdf_bytes": 325609
 }

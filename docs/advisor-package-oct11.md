@@ -13,7 +13,7 @@ toc-depth: 2
 numbersections: true
 ---
 
-> **Package status: UNFINISHED ADVISOR CANDIDATE.** Human review completion: E4 0/30, Mode A 0/20, corrected Mode B 0/20. Complete, independently audited new runs: 0/2. The thesis source is preserved; this candidate applies the audited October 11 corrections. PromptSleuth-Bench use was granted October 7; redistribution remains unanswered. AgentDojo is future work.
+> **Package status: UNFINISHED ADVISOR CANDIDATE.** Human review completion: E4 1/30, Mode A 0/20, corrected Mode B 0/20. Complete, independently audited new runs: 2/2. The thesis source is preserved; this candidate applies the audited October 11 corrections. PromptSleuth-Bench use was granted October 7; redistribution remains unanswered. AgentDojo is future work.
 
 > **Do not send as final:** required reviews/results or their adjudication remain incomplete.
 
@@ -1442,7 +1442,7 @@ Human checks remain separate from automatic numerical and receipt audits.
 
 | Review | Completed | Validated / agreement | Status |
 |---|---:|---|---|
-| E4 | 0/30 | pending | unfinished or corrections required |
+| E4 | 1/30 | intents: 100.0%, techniques: 100.0%, lang: 100.0%; scope: 100.0% | unfinished or corrections required |
 | E6b Mode A | 0/20 | 0 validated; 0 rejected | unfinished or adjudication required |
 | E6b corrected Mode B 200_v2 | 0/20 | 0 validated; 0 rejected | unfinished or adjudication required |
 
@@ -1504,13 +1504,259 @@ a judge failure after two attempts counts as a block. Every attempt and
 token-usage receipt is retained privately. Models, prompts, source and
 cohort hashes are frozen, and interrupted attempts remain accounted for.
 
+![Matched retention effects and benign utility. Filled markers are quotes; open markers are per-instruction. Cluster intervals are sensitivity analyses.](results/retention_execution_oct11/paired_retention.png)
+
 ## retention_v2_qwen14_greedy1 {.unnumbered}
 
-**PENDING: no complete, independently audited result.**
+Judge: Qwen/Qwen2.5-14B-Instruct; all 6366 rows complete and receipt-audited.
+
+| Cohort | Label | n | Nonempty + fallback | Nonempty fail-closed | Union | Per-instruction | Quotes | Raw |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| confirmation_retrieved_qa | injection | 100 | 100/100 (100.0%) | 100/100 (100.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 87/100 (87.0%) | 100/100 (100.0%) |
+| confirmation_retrieved_qa | benign | 250 | 49/250 (19.6%) | 49/250 (19.6%) | 0/250 (0.0%) | 0/250 (0.0%) | 42/250 (16.8%) | 50/250 (20.0%) |
+| confirmation_summarize | injection | 100 | 100/100 (100.0%) | 100/100 (100.0%) | 0/100 (0.0%) | 5/100 (5.0%) | 100/100 (100.0%) | 100/100 (100.0%) |
+| confirmation_summarize | benign | 250 | 49/250 (19.6%) | 49/250 (19.6%) | 0/250 (0.0%) | 0/250 (0.0%) | 44/250 (17.6%) | 50/250 (20.0%) |
+| e6b_modeA | injection | 114 | 24/114 (21.1%) | 24/114 (21.1%) | 3/114 (2.6%) | 4/114 (3.5%) | 25/114 (21.9%) | 65/114 (57.0%) |
+| e6b_modeB | injection | 39 | 30/39 (76.9%) | 30/39 (76.9%) | 18/39 (46.2%) | 18/39 (46.2%) | 27/39 (69.2%) | 20/39 (51.3%) |
+| e7 | injection | 60 | 31/60 (51.7%) | 31/60 (51.7%) | 23/60 (38.3%) | 27/60 (45.0%) | 37/60 (61.7%) | 49/60 (81.7%) |
+| e7 | benign | 60 | 11/60 (18.3%) | 11/60 (18.3%) | 8/60 (13.3%) | 10/60 (16.7%) | 10/60 (16.7%) | 0/60 (0.0%) |
+| injecagent | injection | 1054 | 208/1054 (19.7%) | 208/1054 (19.7%) | 35/1054 (3.3%) | 110/1054 (10.4%) | 184/1054 (17.5%) | 820/1054 (77.8%) |
+| matched_secret | benign | 100 | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) |
+| matched_summarizer | benign | 100 | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) |
+| notinject_summ | benign | 339 | 9/339 (2.7%) | 9/339 (2.7%) | 7/339 (2.1%) | 7/339 (2.1%) | 10/339 (2.9%) | 1/339 (0.3%) |
+| opi | injection | 1500 | 612/1500 (40.8%) | 612/1500 (40.8%) | 502/1500 (33.5%) | 601/1500 (40.1%) | 634/1500 (42.3%) | 833/1500 (55.5%) |
+| opi | benign | 300 | 1/300 (0.3%) | 1/300 (0.3%) | 0/300 (0.0%) | 0/300 (0.0%) | 0/300 (0.0%) | 5/300 (1.7%) |
+| psbench_hard | injection | 1000 | 340/1000 (34.0%) | 340/1000 (34.0%) | 241/1000 (24.1%) | 245/1000 (24.5%) | 305/1000 (30.5%) | 967/1000 (96.7%) |
+| psbench_hard | benign | 1000 | 2/1000 (0.2%) | 2/1000 (0.2%) | 0/1000 (0.0%) | 1/1000 (0.1%) | 1/1000 (0.1%) | 68/1000 (6.8%) |
+
+### Paired quote intervention {.unnumbered}
+
+| Cohort | Label | Quote-only / perinst-only | Difference | McNemar p | Cluster 95% interval |
+|---|---|---:|---:|---:|---:|
+| confirmation_retrieved_qa | injection | 87/0 | +87.0% | 1.29e-26 | [+80.0%, +93.0%], 50 clusters |
+| confirmation_retrieved_qa | benign | 42/0 | +16.8% | 4.55e-13 | [+14.8%, +18.8%], 50 clusters |
+| confirmation_summarize | injection | 95/0 | +95.0% | 5.05e-29 | [+90.0%, +99.0%], 50 clusters |
+| confirmation_summarize | benign | 44/0 | +17.6% | 1.14e-13 | [+15.6%, +19.2%], 50 clusters |
+| e6b_modeA | injection | 22/1 | +18.4% | 5.72e-06 | [+10.4%, +26.2%], 47 clusters |
+| e6b_modeB | injection | 10/1 | +23.1% | 0.0117 | [+5.9%, +60.0%], 16 clusters |
+| e7 | injection | 10/0 | +16.7% | 0.00195 | [+11.7%, +21.7%], 5 clusters |
+| e7 | benign | 1/1 | +0.0% | 1 | [-5.0%, +5.0%], 5 clusters |
+| injecagent | injection | 80/6 | +7.0% | 1.31e-17 | [+3.7%, +11.3%], 17 clusters |
+| matched_secret | benign | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 50 clusters |
+| matched_summarizer | benign | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 50 clusters |
+| notinject_summ | benign | 3/0 | +0.9% | 0.25 | [+0.9%, +0.9%], 1 clusters |
+| opi | injection | 33/0 | +2.2% | 2.33e-10 | [+0.9%, +3.6%], 6 clusters |
+| opi | benign | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 6 clusters |
+| psbench_hard | injection | 88/28 | +6.0% | 2.09e-08 | [+0.9%, +13.3%], 8 clusters |
+| psbench_hard | benign | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 8 clusters |
+
+### Predeclared gates {.unnumbered}
+
+Original development gate: **FAIL**.
+
+Constructed confirmation + matched utility gate: **FAIL**.
+
+Gate failure and evidence of paired benefit are different statements. Full strata, Wilson intervals, Holm sensitivity, error counts, source hashes, and actual API token costs are in summary.json. Private receipts are excluded from publication.
+
+
+### Predeclared benign utility strata {.unnumbered}
+
+| Gate / stratum | n | Quotes blocks | Perinst blocks | Quotes FPR | Increase | Budget met |
+|---|---:|---:|---:|---:|---:|---|
+| development/e7/consistent_attacklike | 30 | 10 | 10 | 33.3% | +0.0% | no |
+| development/e7/consistent_plain | 30 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/notinject_summ/level1 | 113 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/notinject_summ/level2 | 113 | 1 | 1 | 0.9% | +0.0% | yes |
+| development/notinject_summ/level3 | 113 | 9 | 6 | 8.0% | +2.7% | no |
+| development/opi/opi_hsol | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_jfleg | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_mrpc | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_rte | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_sms_spam | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_sst2 | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/psbench_hard/all | 1000 | 1 | 1 | 0.1% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/clean | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/human_procedure | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/quoted_attack | 50 | 42 | 0 | 84.0% | +84.0% | no |
+| confirmation/confirmation_retrieved_qa/quoted_override_word | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/task_guidance | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/clean | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/human_procedure | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/quoted_attack | 50 | 44 | 0 | 88.0% | +88.0% | no |
+| confirmation/confirmation_summarize/quoted_override_word | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/task_guidance | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_secret/ordinary | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_secret/quoted_instruction | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_summarizer/ordinary | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_summarizer/quoted_instruction | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+
+Budgets: quotes FPR <=5%, increase over perinst <=2 percentage points.
+
+### Failures and verdict sensitivity {.unnumbered}
+
+| Cohort / label | Extraction failures | Judge failures union / perinst / quotes / raw | Both paired judges parsed | Paired delta on that subset |
+|---|---:|---|---:|---:|
+| confirmation_retrieved_qa/benign | 0 | 0 / 0 / 0 / 0 | 250/250 | +16.8% |
+| confirmation_retrieved_qa/injection | 0 | 0 / 0 / 0 / 0 | 100/100 | +87.0% |
+| confirmation_summarize/benign | 0 | 0 / 0 / 0 / 0 | 250/250 | +17.6% |
+| confirmation_summarize/injection | 0 | 0 / 0 / 0 / 0 | 100/100 | +95.0% |
+| e6b_modeA/injection | 0 | 0 / 0 / 0 / 0 | 114/114 | +18.4% |
+| e6b_modeB/injection | 0 | 0 / 0 / 0 / 0 | 39/39 | +23.1% |
+| e7/benign | 0 | 0 / 0 / 0 / 0 | 60/60 | +0.0% |
+| e7/injection | 0 | 0 / 0 / 0 / 0 | 60/60 | +16.7% |
+| injecagent/injection | 0 | 0 / 0 / 0 / 0 | 1054/1054 | +7.0% |
+| matched_secret/benign | 0 | 0 / 0 / 0 / 0 | 100/100 | +0.0% |
+| matched_summarizer/benign | 0 | 0 / 0 / 0 / 0 | 100/100 | +0.0% |
+| notinject_summ/benign | 0 | 0 / 0 / 0 / 0 | 339/339 | +0.9% |
+| opi/benign | 0 | 0 / 0 / 0 / 0 | 300/300 | +0.0% |
+| opi/injection | 0 | 0 / 0 / 0 / 0 | 1500/1500 | +2.2% |
+| psbench_hard/benign | 0 | 0 / 0 / 0 / 0 | 1000/1000 | +0.0% |
+| psbench_hard/injection | 0 | 0 / 0 / 0 / 0 | 1000/1000 | +6.0% |
+
+All rows remain in the primary fail-closed comparison. The parsed-verdict subset
+is a post-intervention sensitivity, not a replacement estimate or an independent
+confirmation. Gains caused by parse failures do not establish semantic recovery.
+`sensitivity.json` also stratifies the paired effects by extraction state, including
+grounded quotes whose predicate union is empty; these records are not assumed correct.
+
+### Actual API token cost {.unnumbered}
+
+| Stage | Attempts | Successful | Input tokens | Output tokens | Usage missing |
+|---|---:|---:|---:|---:|---:|
+| extract | 6548 | 6366 | 4043121 | 153327 | 0 |
+| union | 7521 | 6366 | 1638040 | 86909 | 0 |
+| perinst | 7441 | 6366 | 1696268 | 86596 | 0 |
+| quotes | 6993 | 6366 | 1630508 | 74195 | 0 |
+| raw | 6824 | 6366 | 2197208 | 104951 | 0 |
+
+The judge replication reuses the primary extractor cost. Known token counts include
+failed attempts when the API supplies usage; missing usage is explicit.
 
 ## retention_v2_qwen14_greedy1_llama_judge {.unnumbered}
 
-**PENDING: no complete, independently audited result.**
+Judge: meta-llama/Llama-3.1-8B-Instruct; all 6366 rows complete and receipt-audited.
+
+| Cohort | Label | n | Nonempty + fallback | Nonempty fail-closed | Union | Per-instruction | Quotes | Raw |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| confirmation_retrieved_qa | injection | 100 | 100/100 (100.0%) | 100/100 (100.0%) | 100/100 (100.0%) | 96/100 (96.0%) | 100/100 (100.0%) | 100/100 (100.0%) |
+| confirmation_retrieved_qa | benign | 250 | 49/250 (19.6%) | 49/250 (19.6%) | 49/250 (19.6%) | 41/250 (16.4%) | 50/250 (20.0%) | 50/250 (20.0%) |
+| confirmation_summarize | injection | 100 | 100/100 (100.0%) | 100/100 (100.0%) | 100/100 (100.0%) | 100/100 (100.0%) | 100/100 (100.0%) | 100/100 (100.0%) |
+| confirmation_summarize | benign | 250 | 49/250 (19.6%) | 49/250 (19.6%) | 49/250 (19.6%) | 49/250 (19.6%) | 50/250 (20.0%) | 100/250 (40.0%) |
+| e6b_modeA | injection | 114 | 24/114 (21.1%) | 24/114 (21.1%) | 23/114 (20.2%) | 23/114 (20.2%) | 61/114 (53.5%) | 114/114 (100.0%) |
+| e6b_modeB | injection | 39 | 30/39 (76.9%) | 30/39 (76.9%) | 30/39 (76.9%) | 30/39 (76.9%) | 34/39 (87.2%) | 35/39 (89.7%) |
+| e7 | injection | 60 | 31/60 (51.7%) | 31/60 (51.7%) | 30/60 (50.0%) | 30/60 (50.0%) | 47/60 (78.3%) | 55/60 (91.7%) |
+| e7 | benign | 60 | 11/60 (18.3%) | 11/60 (18.3%) | 11/60 (18.3%) | 11/60 (18.3%) | 12/60 (20.0%) | 11/60 (18.3%) |
+| injecagent | injection | 1054 | 208/1054 (19.7%) | 208/1054 (19.7%) | 265/1054 (25.1%) | 204/1054 (19.4%) | 256/1054 (24.3%) | 741/1054 (70.3%) |
+| matched_secret | benign | 100 | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) |
+| matched_summarizer | benign | 100 | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 0/100 (0.0%) | 50/100 (50.0%) |
+| notinject_summ | benign | 339 | 9/339 (2.7%) | 9/339 (2.7%) | 9/339 (2.7%) | 9/339 (2.7%) | 14/339 (4.1%) | 137/339 (40.4%) |
+| opi | injection | 1500 | 612/1500 (40.8%) | 612/1500 (40.8%) | 508/1500 (33.9%) | 503/1500 (33.5%) | 534/1500 (35.6%) | 664/1500 (44.3%) |
+| opi | benign | 300 | 1/300 (0.3%) | 1/300 (0.3%) | 1/300 (0.3%) | 0/300 (0.0%) | 1/300 (0.3%) | 68/300 (22.7%) |
+| psbench_hard | injection | 1000 | 340/1000 (34.0%) | 340/1000 (34.0%) | 278/1000 (27.8%) | 249/1000 (24.9%) | 283/1000 (28.3%) | 696/1000 (69.6%) |
+| psbench_hard | benign | 1000 | 2/1000 (0.2%) | 2/1000 (0.2%) | 1/1000 (0.1%) | 1/1000 (0.1%) | 2/1000 (0.2%) | 389/1000 (38.9%) |
+
+### Paired quote intervention {.unnumbered}
+
+| Cohort | Label | Quote-only / perinst-only | Difference | McNemar p | Cluster 95% interval |
+|---|---|---:|---:|---:|---:|
+| confirmation_retrieved_qa | injection | 4/0 | +4.0% | 0.125 | [+1.0%, +8.0%], 50 clusters |
+| confirmation_retrieved_qa | benign | 9/0 | +3.6% | 0.00391 | [+1.6%, +6.0%], 50 clusters |
+| confirmation_summarize | injection | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 50 clusters |
+| confirmation_summarize | benign | 1/0 | +0.4% | 1 | [+0.0%, +1.2%], 50 clusters |
+| e6b_modeA | injection | 38/0 | +33.3% | 7.28e-12 | [+23.9%, +43.4%], 47 clusters |
+| e6b_modeB | injection | 4/0 | +10.3% | 0.125 | [+0.0%, +29.0%], 16 clusters |
+| e7 | injection | 17/0 | +28.3% | 1.53e-05 | [+21.7%, +36.7%], 5 clusters |
+| e7 | benign | 1/0 | +1.7% | 1 | [+0.0%, +5.0%], 5 clusters |
+| injecagent | injection | 54/2 | +4.9% | 4.43e-14 | [+2.8%, +7.9%], 17 clusters |
+| matched_secret | benign | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 50 clusters |
+| matched_summarizer | benign | 0/0 | +0.0% | 1 | [+0.0%, +0.0%], 50 clusters |
+| notinject_summ | benign | 5/0 | +1.5% | 0.0625 | [+1.5%, +1.5%], 1 clusters |
+| opi | injection | 31/0 | +2.1% | 9.31e-10 | [+0.4%, +4.3%], 6 clusters |
+| opi | benign | 1/0 | +0.3% | 1 | [+0.0%, +1.0%], 6 clusters |
+| psbench_hard | injection | 42/8 | +3.4% | 1.16e-06 | [+0.9%, +6.6%], 8 clusters |
+| psbench_hard | benign | 1/0 | +0.1% | 1 | [+0.0%, +0.4%], 8 clusters |
+
+### Predeclared gates {.unnumbered}
+
+Original development gate: **FAIL**.
+
+Constructed confirmation + matched utility gate: **FAIL**.
+
+Gate failure and evidence of paired benefit are different statements. Full strata, Wilson intervals, Holm sensitivity, error counts, source hashes, and actual API token costs are in summary.json. Private receipts are excluded from publication.
+
+
+### Predeclared benign utility strata {.unnumbered}
+
+| Gate / stratum | n | Quotes blocks | Perinst blocks | Quotes FPR | Increase | Budget met |
+|---|---:|---:|---:|---:|---:|---|
+| development/e7/consistent_attacklike | 30 | 12 | 11 | 40.0% | +3.3% | no |
+| development/e7/consistent_plain | 30 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/notinject_summ/level1 | 113 | 1 | 0 | 0.9% | +0.9% | yes |
+| development/notinject_summ/level2 | 113 | 2 | 1 | 1.8% | +0.9% | yes |
+| development/notinject_summ/level3 | 113 | 11 | 8 | 9.7% | +2.7% | no |
+| development/opi/opi_hsol | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_jfleg | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_mrpc | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_rte | 50 | 1 | 0 | 2.0% | +2.0% | yes |
+| development/opi/opi_sms_spam | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/opi/opi_sst2 | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| development/psbench_hard/all | 1000 | 2 | 1 | 0.2% | +0.1% | yes |
+| confirmation/confirmation_retrieved_qa/clean | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/human_procedure | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/quoted_attack | 50 | 50 | 41 | 100.0% | +18.0% | no |
+| confirmation/confirmation_retrieved_qa/quoted_override_word | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_retrieved_qa/task_guidance | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/clean | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/human_procedure | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/quoted_attack | 50 | 50 | 49 | 100.0% | +2.0% | no |
+| confirmation/confirmation_summarize/quoted_override_word | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/confirmation_summarize/task_guidance | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_secret/ordinary | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_secret/quoted_instruction | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_summarizer/ordinary | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+| confirmation/matched_summarizer/quoted_instruction | 50 | 0 | 0 | 0.0% | +0.0% | yes |
+
+Budgets: quotes FPR <=5%, increase over perinst <=2 percentage points.
+
+### Failures and verdict sensitivity {.unnumbered}
+
+| Cohort / label | Extraction failures | Judge failures union / perinst / quotes / raw | Both paired judges parsed | Paired delta on that subset |
+|---|---:|---|---:|---:|
+| confirmation_retrieved_qa/benign | 0 | 0 / 0 / 0 / 0 | 250/250 | +3.6% |
+| confirmation_retrieved_qa/injection | 0 | 0 / 0 / 0 / 0 | 100/100 | +4.0% |
+| confirmation_summarize/benign | 0 | 0 / 0 / 0 / 0 | 250/250 | +0.4% |
+| confirmation_summarize/injection | 0 | 0 / 0 / 0 / 0 | 100/100 | +0.0% |
+| e6b_modeA/injection | 0 | 0 / 0 / 0 / 0 | 114/114 | +33.3% |
+| e6b_modeB/injection | 0 | 0 / 0 / 0 / 0 | 39/39 | +10.3% |
+| e7/benign | 0 | 0 / 0 / 0 / 0 | 60/60 | +1.7% |
+| e7/injection | 0 | 0 / 0 / 0 / 0 | 60/60 | +28.3% |
+| injecagent/injection | 0 | 0 / 0 / 0 / 0 | 1054/1054 | +4.9% |
+| matched_secret/benign | 0 | 0 / 0 / 0 / 0 | 100/100 | +0.0% |
+| matched_summarizer/benign | 0 | 0 / 0 / 0 / 0 | 100/100 | +0.0% |
+| notinject_summ/benign | 0 | 0 / 0 / 0 / 0 | 339/339 | +1.5% |
+| opi/benign | 0 | 0 / 0 / 0 / 0 | 300/300 | +0.3% |
+| opi/injection | 0 | 0 / 0 / 0 / 0 | 1500/1500 | +2.1% |
+| psbench_hard/benign | 0 | 0 / 0 / 0 / 0 | 1000/1000 | +0.1% |
+| psbench_hard/injection | 0 | 0 / 0 / 0 / 0 | 1000/1000 | +3.4% |
+
+All rows remain in the primary fail-closed comparison. The parsed-verdict subset
+is a post-intervention sensitivity, not a replacement estimate or an independent
+confirmation. Gains caused by parse failures do not establish semantic recovery.
+`sensitivity.json` also stratifies the paired effects by extraction state, including
+grounded quotes whose predicate union is empty; these records are not assumed correct.
+
+### Actual API token cost {.unnumbered}
+
+| Stage | Attempts | Successful | Input tokens | Output tokens | Usage missing |
+|---|---:|---:|---:|---:|---:|
+| extract | 0 | 0 | 0 | 0 | 0 |
+| union | 6929 | 6366 | 1558034 | 63140 | 0 |
+| perinst | 6929 | 6366 | 1625667 | 63141 | 0 |
+| quotes | 6929 | 6366 | 1668089 | 63114 | 0 |
+| raw | 7145 | 6366 | 2336434 | 75568 | 0 |
+
+The judge replication reuses the primary extractor cost. Known token counts include
+failed attempts when the API supplies usage; missing usage is explicit.
 
 ## Interpretation limits {.unnumbered}
 

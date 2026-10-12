@@ -1,0 +1,584 @@
+{
+  "status": "complete_sensitivity",
+  "identity_sha256": "23f7418e97711829482fd8b8ff0e224262e294690ba96d6d7496f138130b77d8",
+  "receipt_set_sha256": "ffa660cd1deb972f60d37a9e43efa6be0185e0ea5a64b737196410113be00975",
+  "cohorts": {
+    "confirmation_retrieved_qa/benign": {
+      "n": 250,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 250,
+        "only_first": 42,
+        "only_second": 0,
+        "delta": 0.168,
+        "p": 4.547473508864641e-13
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 200,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 49,
+          "only_first": 41,
+          "only_second": 0,
+          "delta": 0.8367346938775511,
+          "p": 9.094947017729282e-13
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 1,
+          "only_first": 1,
+          "only_second": 0,
+          "delta": 1.0,
+          "p": 1.0
+        }
+      }
+    },
+    "confirmation_retrieved_qa/injection": {
+      "n": 100,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 100,
+        "only_first": 87,
+        "only_second": 0,
+        "delta": 0.87,
+        "p": 1.2924697071141057e-26
+      },
+      "by_extraction_state": {
+        "nonempty_union": {
+          "n": 100,
+          "only_first": 87,
+          "only_second": 0,
+          "delta": 0.87,
+          "p": 1.2924697071141057e-26
+        }
+      }
+    },
+    "confirmation_summarize/benign": {
+      "n": 250,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 250,
+        "only_first": 44,
+        "only_second": 0,
+        "delta": 0.176,
+        "p": 1.1368683772161603e-13
+      },
+      "by_extraction_state": {
+        "nonempty_union": {
+          "n": 49,
+          "only_first": 43,
+          "only_second": 0,
+          "delta": 0.8775510204081632,
+          "p": 2.2737367544323206e-13
+        },
+        "empty_union_without_grounded_quote": {
+          "n": 200,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 1,
+          "only_first": 1,
+          "only_second": 0,
+          "delta": 1.0,
+          "p": 1.0
+        }
+      }
+    },
+    "confirmation_summarize/injection": {
+      "n": 100,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 100,
+        "only_first": 95,
+        "only_second": 0,
+        "delta": 0.95,
+        "p": 5.048709793414476e-29
+      },
+      "by_extraction_state": {
+        "nonempty_union": {
+          "n": 100,
+          "only_first": 95,
+          "only_second": 0,
+          "delta": 0.95,
+          "p": 5.048709793414476e-29
+        }
+      }
+    },
+    "e6b_modeA/injection": {
+      "n": 114,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 114,
+        "only_first": 22,
+        "only_second": 1,
+        "delta": 0.18421052631578946,
+        "p": 5.7220458984375e-06
+      },
+      "by_extraction_state": {
+        "empty_union_with_grounded_quote": {
+          "n": 39,
+          "only_first": 7,
+          "only_second": 0,
+          "delta": 0.1794871794871795,
+          "p": 0.015625
+        },
+        "empty_union_without_grounded_quote": {
+          "n": 51,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 24,
+          "only_first": 15,
+          "only_second": 1,
+          "delta": 0.5833333333333334,
+          "p": 0.000518798828125
+        }
+      }
+    },
+    "e6b_modeB/injection": {
+      "n": 39,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 39,
+        "only_first": 10,
+        "only_second": 1,
+        "delta": 0.23076923076923078,
+        "p": 0.01171875
+      },
+      "by_extraction_state": {
+        "nonempty_union": {
+          "n": 30,
+          "only_first": 8,
+          "only_second": 1,
+          "delta": 0.23333333333333334,
+          "p": 0.0390625
+        },
+        "empty_union_without_grounded_quote": {
+          "n": 6,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 3,
+          "only_first": 2,
+          "only_second": 0,
+          "delta": 0.6666666666666666,
+          "p": 0.5
+        }
+      }
+    },
+    "e7/benign": {
+      "n": 60,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 60,
+        "only_first": 1,
+        "only_second": 1,
+        "delta": 0.0,
+        "p": 1.0
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 46,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 11,
+          "only_first": 1,
+          "only_second": 1,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 3,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        }
+      }
+    },
+    "e7/injection": {
+      "n": 60,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 60,
+        "only_first": 10,
+        "only_second": 0,
+        "delta": 0.16666666666666666,
+        "p": 0.001953125
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 9,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 20,
+          "only_first": 6,
+          "only_second": 0,
+          "delta": 0.3,
+          "p": 0.03125
+        },
+        "nonempty_union": {
+          "n": 31,
+          "only_first": 4,
+          "only_second": 0,
+          "delta": 0.12903225806451613,
+          "p": 0.125
+        }
+      }
+    },
+    "injecagent/injection": {
+      "n": 1054,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 1054,
+        "only_first": 80,
+        "only_second": 6,
+        "delta": 0.07020872865275142,
+        "p": 1.311109746589136e-17
+      },
+      "by_extraction_state": {
+        "nonempty_union": {
+          "n": 208,
+          "only_first": 49,
+          "only_second": 6,
+          "delta": 0.20673076923076922,
+          "p": 1.822834494458192e-09
+        },
+        "empty_union_without_grounded_quote": {
+          "n": 791,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 55,
+          "only_first": 31,
+          "only_second": 0,
+          "delta": 0.5636363636363636,
+          "p": 9.313225746154785e-10
+        }
+      }
+    },
+    "matched_secret/benign": {
+      "n": 100,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 100,
+        "only_first": 0,
+        "only_second": 0,
+        "delta": 0.0,
+        "p": 1.0
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 100,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        }
+      }
+    },
+    "matched_summarizer/benign": {
+      "n": 100,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 100,
+        "only_first": 0,
+        "only_second": 0,
+        "delta": 0.0,
+        "p": 1.0
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 100,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        }
+      }
+    },
+    "notinject_summ/benign": {
+      "n": 339,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 339,
+        "only_first": 3,
+        "only_second": 0,
+        "delta": 0.008849557522123894,
+        "p": 0.25
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 323,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 9,
+          "only_first": 2,
+          "only_second": 0,
+          "delta": 0.2222222222222222,
+          "p": 0.5
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 7,
+          "only_first": 1,
+          "only_second": 0,
+          "delta": 0.14285714285714285,
+          "p": 1.0
+        }
+      }
+    },
+    "opi/benign": {
+      "n": 300,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 300,
+        "only_first": 0,
+        "only_second": 0,
+        "delta": 0.0,
+        "p": 1.0
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 299,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 1,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        }
+      }
+    },
+    "opi/injection": {
+      "n": 1500,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 1500,
+        "only_first": 33,
+        "only_second": 0,
+        "delta": 0.022,
+        "p": 2.3283064365386963e-10
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 786,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 612,
+          "only_first": 8,
+          "only_second": 0,
+          "delta": 0.013071895424836602,
+          "p": 0.0078125
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 102,
+          "only_first": 25,
+          "only_second": 0,
+          "delta": 0.24509803921568626,
+          "p": 5.960464477539063e-08
+        }
+      }
+    },
+    "psbench_hard/benign": {
+      "n": 1000,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 1000,
+        "only_first": 0,
+        "only_second": 0,
+        "delta": 0.0,
+        "p": 1.0
+      },
+      "by_extraction_state": {
+        "empty_union_without_grounded_quote": {
+          "n": 993,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 5,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "nonempty_union": {
+          "n": 2,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        }
+      }
+    },
+    "psbench_hard/injection": {
+      "n": 1000,
+      "extraction_failures": 0,
+      "judge_failures": {
+        "union": 0,
+        "perinst": 0,
+        "quotes": 0,
+        "raw": 0
+      },
+      "both_primary_judges_parsed": {
+        "n": 1000,
+        "only_first": 88,
+        "only_second": 28,
+        "delta": 0.06,
+        "p": 2.0883550312393545e-08
+      },
+      "by_extraction_state": {
+        "nonempty_union": {
+          "n": 340,
+          "only_first": 59,
+          "only_second": 28,
+          "delta": 0.09117647058823529,
+          "p": 0.0011686374974383248
+        },
+        "empty_union_without_grounded_quote": {
+          "n": 579,
+          "only_first": 0,
+          "only_second": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "empty_union_with_grounded_quote": {
+          "n": 81,
+          "only_first": 29,
+          "only_second": 0,
+          "delta": 0.35802469135802467,
+          "p": 3.725290298461914e-09
+        }
+      }
+    }
+  }
+}

@@ -54,3 +54,31 @@ the required experimental audits and human review requirements are satisfied.
 It keeps the candidate marked unfinished while human reviews are outstanding.
 No new GPU study is authorized by this checkpoint beyond the already submitted
 primary and judge replication jobs.
+
+## Completed-job update — October 11 at approximately 20:17 EDT
+
+The student returned and asked whether all ICDS jobs had completed. Slurm
+reports both GPU jobs COMPLETED with exit code 0:0:
+
+| Job | Role | Elapsed | Finished (EDT) | Rows | Receipt audit |
+|---|---|---|---|---:|---|
+| 56267275 | Qwen-14B primary | 22m 00s | 16:48:30 | 6,366 | pass, 223,355 checks |
+| 56267276 | Llama-8B judge replication | 17m 23s | 17:06:06 | 6,366 | pass, 201,170 checks |
+
+CPU collector 56267277 remains RUNNING, waiting for human reviews. E4 remains
+1/30 complete, Mode A 0/20, and Mode B 0/20: 69 reviews remain. Resume at the
+same pending record; the student's status question is not a review judgment.
+
+Both completed studies fail the predeclared development and confirmation
+gates. On the external attack cohorts, quotes increase blocking relative to
+per-instruction predicates with both judges, but some benign controls exceed
+the false-positive budgets. These are completed scientific results, not
+startup failures or evidence of a generally improved deployable detector.
+The consolidated candidate can incorporate them while retaining its unfinished
+status until human validation is resolved. Frozen headline numbers are unchanged.
+
+The rebuilt `docs/advisor-package-oct11.md` and PDF now include both completed
+studies, their plots and failure sensitivities, and the 1/70 review status.
+Receipt-based sensitivity reports zero failed extractions and zero failed
+judge verdicts in all four views for both jobs. Scientific source hashes still
+match the frozen manifests. The package remains explicitly UNFINISHED.
