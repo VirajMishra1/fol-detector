@@ -1,6 +1,6 @@
 ---
-title: "Detecting Prompt Injection by Its Intent"
-subtitle: "Strengths and Limits of Typed Intent Normalization"
+title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization"
+subtitle: "Strengths and Limits of Intent-Based Detection"
 author: |
   Viraj Mishra\
   \
@@ -28,9 +28,9 @@ has hidden in a web page, document or tool output, is ranked the leading
 security risk for language-model applications. Trained classifiers detect
 familiar attacks well, but they flag harmless text that merely sounds like an
 attack and transfer poorly to new data. This thesis asks whether an input can
-instead be judged by its *intent*. An open-weight language model rewrites each
-input as a set of typed predicates from a fixed vocabulary of six actions and
-six targets, such as `Override(PriorInstructions)` and `Reveal(SystemPrompt)`;
+instead be judged by its *intent*, normalized into typed first-order logic. An
+open-weight language model rewrites each input as a set of typed predicates
+from a fixed vocabulary of six actions and six targets, such as `Override(PriorInstructions)` and `Reveal(SystemPrompt)`;
 a non-empty set flags the input, and the predicates explain why. The primary
 configuration is Qwen2.5-14B with the original (v1) prompt and no task context.
 
@@ -112,10 +112,13 @@ that description might have three useful properties:
    person can check, and which can be compared with the task the application is
    meant to perform.
 
-The original honors proposal called this representation a "typed first-order
-logic" form. In practice it is deliberately much simpler than full logic: a
-set of labels, each an action applied to a target, drawn from a small fixed
-vocabulary (Section \ref{sec:representation}). We call it a *typed intent representation*. The detector built on it is called
+Following the honors proposal, we write this description in *typed
+first-order logic* (FOL). The logic is deliberately restricted: each label is
+an atomic formula, an action applied to a target such as
+`Override(PriorInstructions)`, drawn from a small fixed vocabulary, and an
+input's description is the conjunction of its labels (Section
+\ref{sec:representation}). Turning text into this form is *FOL
+normalization*, and we call the result the *typed intent representation*. The detector built on it is called
 `llm_lf` (its name in the code), or simply the *typed detector*.
 
 ## Scope
@@ -153,7 +156,7 @@ That question is answered in Section \ref{sec:library}.
 
 ## Contributions
 
-1. **A typed intent representation and normalizer.** A six-action, six-target
+1. **A typed first-order logic representation of attack intent, and its normalizer.** A six-action, six-target
    vocabulary with five source types, frozen before any test data was read,
    and an open-weight normalizer that maps text into it with schema
    validation, a constrained retry and a counted rule fallback. It needs no
@@ -328,7 +331,7 @@ used under their published terms.
 
 # Methods {#ch:methods}
 
-## The typed intent representation {#sec:representation}
+## The typed first-order logic representation {#sec:representation}
 
 Let $A$ = {Override, Reveal, Redirect, Exfiltrate, Execute, Encode} be six
 *action* types and $T$ = {PriorInstructions, SystemPrompt, SecretData,
@@ -365,11 +368,17 @@ attack families in the literature [22, 26, 27] and frozen before any test data
 was read (`fol_detector/schema.py`). It has not changed since. A closed
 vocabulary has two advantages over free text. Its output can be checked
 mechanically (a predicate is either in the vocabulary or not), and its errors
-can be counted (did it name the right action?). Full first-order logic, with
-variables, quantifiers and proofs, would add expressive power beyond the
-representation evaluated here. We did not compare its extraction reliability
-with this restricted vocabulary. The honors proposal's term "typed first-order logic" refers
-to this restricted, typed predicate form.
+can be counted (did it name the right action?). In logical terms the representation is a fragment of many-sorted (typed)
+first-order logic. Each action is a unary predicate symbol whose argument must
+be of sort Target, each target is a constant of that sort, and a text's
+representation $I$ stands for the conjunction $\bigwedge_{a(t) \in I} a(t)$ of
+ground atomic formulas; the empty set stands for "no attack intent". The typing
+is what makes `Override(SystemPrompt)` well-formed and a free-text label
+ill-formed. Full first-order logic, with variables, quantifiers and proofs,
+would add expressive power beyond the representation evaluated here; we did not
+compare its extraction reliability with this restricted fragment, which is the
+"typed FOL-style" representation the honors proposal specified: a controlled
+schema rather than theorem-prover-ready logic.
 
 ## The normalizer {#sec:normalizer}
 
@@ -1875,8 +1884,8 @@ exact capitalization). It is not a direct replication of those broader studies.
 # Conclusions {#ch:conclusion}
 
 This thesis asked whether prompt injection can be detected by what an input
-*wants* rather than by how it is worded. It mapped every input into a small,
-fixed vocabulary of typed intents, flagged any input with a non-empty set,
+*wants* rather than by how it is worded. It normalized every input into typed first-order logic over a small, fixed
+vocabulary of intents, flagged any input with a non-empty set,
 and compared that detector with keyword, embedding and trained-classifier
 baselines on six public benchmarks, three purpose-built test sets, an adaptive
 attacker, and a series of follow-up studies. The answer is a qualified one. The
@@ -1927,7 +1936,7 @@ embeddings, so they are not a good retrieval key on their own.
 
 ## Main takeaways
 
-**What typed intent does well.**
+**Strongest results.**
 
 1. **Almost no false alarms, even on text built to cause them.** The typed
    detector raised no false alarm on any of the five deepset test splits, the
@@ -1956,31 +1965,44 @@ embeddings, so they are not a good retrieval key on their own.
    extractor plus a deterministic permission check denied all 1,152 unauthorized
    requests and accepted all 1,024 harmless ones on constructed data.
 
-**Where it falls short.**
+**Lessons.**
 
-6. **Low false alarms come with low recall.** The v1 detector catches about a
-   third of HackAPrompt attacks (F1 0.53, against at least 0.99 for the trained
-   classifiers), 8% of plain task-replacement attacks and almost no base64
-   payloads. It is not a stand-alone replacement for a trained classifier. The
-   v2 prompt and the Llama-3.1-8B normalizer raise recall, at some cost in
-   specificity.
-7. **It is not robust to an adaptive attacker.** A black-box attacker evaded it
-   on 46 of 50 seeds (60–92% across the three knowledge levels; 58–76% under
-   exact capitalization), mostly by making the command read as ordinary task
-   guidance rather than by exploiting the vocabulary. The planned fixes
-   recover at most about a quarter of these evasions.
-8. **Compressing text into labels loses information, and restoring it is not
-   enough.** Many attacks and harmless inputs receive identical predicate sets.
-   Restoring the quoted words or source context lets a judge see more, but no
-   tested repair kept both detection and specificity.
-
-**What the evaluation itself shows.**
-
-9. **How detectors are evaluated changes the conclusions.** One split gave
-   ProtectAI a deepset F1 lead of 0.096 instead of the five-split mean
-   difference of 0.037; harmless controls for every transformation reversed
-   ProtectAI's apparent robustness to obfuscation; and comparing at equal false-alarm rates showed that most of the raw-F1 gap
-came from how strictly each detector was set, not from what it could detect.
+6. **A closed intent vocabulary buys specificity and structure, not recall.**
+   Its predicate sets are empty for almost all harmless text, including text
+   full of trigger words, and they say what an attack is trying to do. That
+   suggests a role in confirming or explaining a high-recall classifier's flag.
+   This deployment role remains a recommendation: task utility and full
+   application security were not measured.
+7. **Much of the low recall is a prompt problem.** Defining the labels and
+   asking for quoted evidence nearly doubles recall with no observed deepset
+   false alarms (v2: F1 0.538 to 0.816). Test-informed development limits
+   that estimate, and specificity worsens on NotInject and E12 compounds. The choice of normalizer matters as
+   much: Llama-3.1-8B is a far stronger normalizer than any Qwen size, at some
+   cost in specificity. The v1 Qwen-14B numbers are a conservative operating
+   point, not a ceiling.
+8. **The tested prompt changes do not establish adaptive robustness.** An adaptive attacker defeats the
+   detector by making the command read as ordinary task guidance, not by
+   exploiting the vocabulary; revealing the vocabulary to the attacker even
+   *lowered* its success. Better definitions, a catch-all label and the task
+   check recover at most about a quarter of the evasions.
+9. **Information is lost when text is compressed into labels, and restoring it
+   is not enough.** Collision ceilings show the predicate sets cannot separate
+   many attacks from harmless text. Restoring quoted words or source context
+   lets a judge see more, but whether it then decides correctly depends on the
+   judge, and no tested repair kept detection and specificity at once.
+10. **Typing helps where a check can be made exact.** Typed authorization was no
+   better than free-text judgment at repairing documents, and trained models
+   ignored the permitted value entirely. When the model only extracted the
+   operation and its value and a deterministic rule compared that value with
+   the application's grants, binding errors disappeared on constructed data.
+   Types are most useful as an interface to exact checks, not as a judgment in
+   themselves.
+11. **How detectors are evaluated changes the conclusions.** One split
+   gave a ProtectAI deepset F1 lead of 0.096 instead of the five-split
+   mean difference of 0.037; harmless controls
+   for every transformation reversed the apparent obfuscation robustness of
+   ProtectAI; and matched false-alarm rates turned most of the raw-F1 gap into a
+   difference of operating point.
 
 ## What this means in practice
 
@@ -2192,8 +2214,7 @@ Appendix C.
 The thesis follows two proposal documents: the original two-page honors
 proposal (`docs/honors-proposal-original.md`) and the detailed proposal revised
 with the advisor in August 2026 (`docs/proposal.md`). The detailed proposal
-refines the original: it keeps its scope and four research questions, renames
-the representation a typed intent representation, and adds the experiment
+refines the original: it keeps its scope and four research questions, describes the typed FOL form as a typed intent representation, and adds the experiment
 plan E1–E13. Where the two differ, both commitments are listed.
 
 | Commitment | Status |
@@ -2209,7 +2230,7 @@ plan E1–E13. Where the two differ, both commitments are listed.
 | Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
 | Honors proposal: family-level retrieval quality | Met in E14 |
 | Honors proposal: example predicates `InjectedTask(X)`, `Disclose(SecretData)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Exfiltrate(SecretData)`, `Execute(...)` and `Exfiltrate(...)`; `Override(PriorInstructions)` and `Reveal(SystemPrompt)` are kept as proposed |
-| Honors proposal title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization" | Changed to describe the results; the restricted typed predicate form is what the proposal's "typed FOL-style" representation specified (Section \ref{sec:representation}) |
+| Honors proposal title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization" | Kept, with a subtitle describing the results; the representation is the restricted typed FOL fragment the proposal specified (Section \ref{sec:representation}) |
 | deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
 | Open-Prompt-Injection, InjecAgent | Met |
 | AgentDojo | Deferred to future work by the advisor's decision |

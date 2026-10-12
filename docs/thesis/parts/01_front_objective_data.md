@@ -1,6 +1,6 @@
 ---
-title: "Detecting Prompt Injection by Its Intent"
-subtitle: "Strengths and Limits of Typed Intent Normalization"
+title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization"
+subtitle: "Strengths and Limits of Intent-Based Detection"
 author: |
   Viraj Mishra\
   \
@@ -28,9 +28,9 @@ has hidden in a web page, document or tool output, is ranked the leading
 security risk for language-model applications. Trained classifiers detect
 familiar attacks well, but they flag harmless text that merely sounds like an
 attack and transfer poorly to new data. This thesis asks whether an input can
-instead be judged by its *intent*. An open-weight language model rewrites each
-input as a set of typed predicates from a fixed vocabulary of six actions and
-six targets, such as `Override(PriorInstructions)` and `Reveal(SystemPrompt)`;
+instead be judged by its *intent*, normalized into typed first-order logic. An
+open-weight language model rewrites each input as a set of typed predicates
+from a fixed vocabulary of six actions and six targets, such as `Override(PriorInstructions)` and `Reveal(SystemPrompt)`;
 a non-empty set flags the input, and the predicates explain why. The primary
 configuration is Qwen2.5-14B with the original (v1) prompt and no task context.
 
@@ -112,10 +112,13 @@ that description might have three useful properties:
    person can check, and which can be compared with the task the application is
    meant to perform.
 
-The original honors proposal called this representation a "typed first-order
-logic" form. In practice it is deliberately much simpler than full logic: a
-set of labels, each an action applied to a target, drawn from a small fixed
-vocabulary (Section \ref{sec:representation}). We call it a *typed intent representation*. The detector built on it is called
+Following the honors proposal, we write this description in *typed
+first-order logic* (FOL). The logic is deliberately restricted: each label is
+an atomic formula, an action applied to a target such as
+`Override(PriorInstructions)`, drawn from a small fixed vocabulary, and an
+input's description is the conjunction of its labels (Section
+\ref{sec:representation}). Turning text into this form is *FOL
+normalization*, and we call the result the *typed intent representation*. The detector built on it is called
 `llm_lf` (its name in the code), or simply the *typed detector*.
 
 ## Scope
@@ -153,7 +156,7 @@ That question is answered in Section \ref{sec:library}.
 
 ## Contributions
 
-1. **A typed intent representation and normalizer.** A six-action, six-target
+1. **A typed first-order logic representation of attack intent, and its normalizer.** A six-action, six-target
    vocabulary with five source types, frozen before any test data was read,
    and an open-weight normalizer that maps text into it with schema
    validation, a constrained retry and a counted rule fallback. It needs no

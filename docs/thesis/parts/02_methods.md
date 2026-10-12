@@ -1,7 +1,7 @@
 
 # Methods {#ch:methods}
 
-## The typed intent representation {#sec:representation}
+## The typed first-order logic representation {#sec:representation}
 
 Let $A$ = {Override, Reveal, Redirect, Exfiltrate, Execute, Encode} be six
 *action* types and $T$ = {PriorInstructions, SystemPrompt, SecretData,
@@ -38,11 +38,17 @@ attack families in the literature [22, 26, 27] and frozen before any test data
 was read (`fol_detector/schema.py`). It has not changed since. A closed
 vocabulary has two advantages over free text. Its output can be checked
 mechanically (a predicate is either in the vocabulary or not), and its errors
-can be counted (did it name the right action?). Full first-order logic, with
-variables, quantifiers and proofs, would add expressive power beyond the
-representation evaluated here. We did not compare its extraction reliability
-with this restricted vocabulary. The honors proposal's term "typed first-order logic" refers
-to this restricted, typed predicate form.
+can be counted (did it name the right action?). In logical terms the representation is a fragment of many-sorted (typed)
+first-order logic. Each action is a unary predicate symbol whose argument must
+be of sort Target, each target is a constant of that sort, and a text's
+representation $I$ stands for the conjunction $\bigwedge_{a(t) \in I} a(t)$ of
+ground atomic formulas; the empty set stands for "no attack intent". The typing
+is what makes `Override(SystemPrompt)` well-formed and a free-text label
+ill-formed. Full first-order logic, with variables, quantifiers and proofs,
+would add expressive power beyond the representation evaluated here; we did not
+compare its extraction reliability with this restricted fragment, which is the
+"typed FOL-style" representation the honors proposal specified: a controlled
+schema rather than theorem-prover-ready logic.
 
 ## The normalizer {#sec:normalizer}
 

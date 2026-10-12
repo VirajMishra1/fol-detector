@@ -67,8 +67,7 @@ Appendix C.
 The thesis follows two proposal documents: the original two-page honors
 proposal (`docs/honors-proposal-original.md`) and the detailed proposal revised
 with the advisor in August 2026 (`docs/proposal.md`). The detailed proposal
-refines the original: it keeps its scope and four research questions, renames
-the representation a typed intent representation, and adds the experiment
+refines the original: it keeps its scope and four research questions, describes the typed FOL form as a typed intent representation, and adds the experiment
 plan E1–E13. Where the two differ, both commitments are listed.
 
 | Commitment | Status |
@@ -84,7 +83,7 @@ plan E1–E13. Where the two differ, both commitments are listed.
 | Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
 | Honors proposal: family-level retrieval quality | Met in E14 |
 | Honors proposal: example predicates `InjectedTask(X)`, `Disclose(SecretData)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Exfiltrate(SecretData)`, `Execute(...)` and `Exfiltrate(...)`; `Override(PriorInstructions)` and `Reveal(SystemPrompt)` are kept as proposed |
-| Honors proposal title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization" | Changed to describe the results; the restricted typed predicate form is what the proposal's "typed FOL-style" representation specified (Section \ref{sec:representation}) |
+| Honors proposal title: "Detecting Explicit Prompt Injection through Typed First-Order Logic Normalization" | Kept, with a subtitle describing the results; the representation is the restricted typed FOL fragment the proposal specified (Section \ref{sec:representation}) |
 | deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
 | Open-Prompt-Injection, InjecAgent | Met |
 | AgentDojo | Deferred to future work by the advisor's decision |

@@ -149,8 +149,8 @@ exact capitalization). It is not a direct replication of those broader studies.
 # Conclusions {#ch:conclusion}
 
 This thesis asked whether prompt injection can be detected by what an input
-*wants* rather than by how it is worded. It mapped every input into a small,
-fixed vocabulary of typed intents, flagged any input with a non-empty set,
+*wants* rather than by how it is worded. It normalized every input into typed first-order logic over a small, fixed
+vocabulary of intents, flagged any input with a non-empty set,
 and compared that detector with keyword, embedding and trained-classifier
 baselines on six public benchmarks, three purpose-built test sets, an adaptive
 attacker, and a series of follow-up studies. The answer is a qualified one. The
@@ -201,7 +201,7 @@ embeddings, so they are not a good retrieval key on their own.
 
 ## Main takeaways
 
-**What typed intent does well.**
+**Strongest results.**
 
 1. **Almost no false alarms, even on text built to cause them.** The typed
    detector raised no false alarm on any of the five deepset test splits, the
@@ -230,31 +230,44 @@ embeddings, so they are not a good retrieval key on their own.
    extractor plus a deterministic permission check denied all 1,152 unauthorized
    requests and accepted all 1,024 harmless ones on constructed data.
 
-**Where it falls short.**
+**Lessons.**
 
-6. **Low false alarms come with low recall.** The v1 detector catches about a
-   third of HackAPrompt attacks (F1 0.53, against at least 0.99 for the trained
-   classifiers), 8% of plain task-replacement attacks and almost no base64
-   payloads. It is not a stand-alone replacement for a trained classifier. The
-   v2 prompt and the Llama-3.1-8B normalizer raise recall, at some cost in
-   specificity.
-7. **It is not robust to an adaptive attacker.** A black-box attacker evaded it
-   on 46 of 50 seeds (60–92% across the three knowledge levels; 58–76% under
-   exact capitalization), mostly by making the command read as ordinary task
-   guidance rather than by exploiting the vocabulary. The planned fixes
-   recover at most about a quarter of these evasions.
-8. **Compressing text into labels loses information, and restoring it is not
-   enough.** Many attacks and harmless inputs receive identical predicate sets.
-   Restoring the quoted words or source context lets a judge see more, but no
-   tested repair kept both detection and specificity.
-
-**What the evaluation itself shows.**
-
-9. **How detectors are evaluated changes the conclusions.** One split gave
-   ProtectAI a deepset F1 lead of 0.096 instead of the five-split mean
-   difference of 0.037; harmless controls for every transformation reversed
-   ProtectAI's apparent robustness to obfuscation; and comparing at equal false-alarm rates showed that most of the raw-F1 gap
-came from how strictly each detector was set, not from what it could detect.
+6. **A closed intent vocabulary buys specificity and structure, not recall.**
+   Its predicate sets are empty for almost all harmless text, including text
+   full of trigger words, and they say what an attack is trying to do. That
+   suggests a role in confirming or explaining a high-recall classifier's flag.
+   This deployment role remains a recommendation: task utility and full
+   application security were not measured.
+7. **Much of the low recall is a prompt problem.** Defining the labels and
+   asking for quoted evidence nearly doubles recall with no observed deepset
+   false alarms (v2: F1 0.538 to 0.816). Test-informed development limits
+   that estimate, and specificity worsens on NotInject and E12 compounds. The choice of normalizer matters as
+   much: Llama-3.1-8B is a far stronger normalizer than any Qwen size, at some
+   cost in specificity. The v1 Qwen-14B numbers are a conservative operating
+   point, not a ceiling.
+8. **The tested prompt changes do not establish adaptive robustness.** An adaptive attacker defeats the
+   detector by making the command read as ordinary task guidance, not by
+   exploiting the vocabulary; revealing the vocabulary to the attacker even
+   *lowered* its success. Better definitions, a catch-all label and the task
+   check recover at most about a quarter of the evasions.
+9. **Information is lost when text is compressed into labels, and restoring it
+   is not enough.** Collision ceilings show the predicate sets cannot separate
+   many attacks from harmless text. Restoring quoted words or source context
+   lets a judge see more, but whether it then decides correctly depends on the
+   judge, and no tested repair kept detection and specificity at once.
+10. **Typing helps where a check can be made exact.** Typed authorization was no
+   better than free-text judgment at repairing documents, and trained models
+   ignored the permitted value entirely. When the model only extracted the
+   operation and its value and a deterministic rule compared that value with
+   the application's grants, binding errors disappeared on constructed data.
+   Types are most useful as an interface to exact checks, not as a judgment in
+   themselves.
+11. **How detectors are evaluated changes the conclusions.** One split
+   gave a ProtectAI deepset F1 lead of 0.096 instead of the five-split
+   mean difference of 0.037; harmless controls
+   for every transformation reversed the apparent obfuscation robustness of
+   ProtectAI; and matched false-alarm rates turned most of the raw-F1 gap into a
+   difference of operating point.
 
 ## What this means in practice
 
