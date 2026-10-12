@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from experiments import quotation_transfer as t
 from experiments import quotation_followup as q
@@ -19,6 +19,15 @@ def args(run_id, model=b.QWEN):
 
 
 class TransferTests(unittest.TestCase):
+    def test_token_budget_counts_token_ids_in_both_tokenizer_return_formats(self):
+        for value in ([11, 12, 13, 14], {"input_ids": [11, 12, 13, 14], "attention_mask": [1, 1, 1, 1]}):
+            tokenizer = Mock()
+            tokenizer.apply_chat_template.return_value = value
+            self.assertEqual(t.prompt_token_count(tokenizer, "example"), 4)
+        tokenizer.apply_chat_template.return_value = [[11, 12], [13, 14]]
+        with self.assertRaises(ValueError):
+            t.prompt_token_count(tokenizer, "example")
+
     def test_proportional_sampling_is_order_and_outcome_independent(self):
         rows = [{"id": f"{i:024x}", "task_stratum": "a" if i < 7 else "b", "score": i % 2} for i in range(10)]
         chosen = t.stratified_sample(rows, 4)

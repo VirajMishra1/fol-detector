@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import json
@@ -204,6 +205,16 @@ def analyze(out):
     return result
 
 
+def prompt_token_count(tokenizer, content):
+    tokens = tokenizer.apply_chat_template([{"role": "user", "content": content}],
+                                          tokenize=True, add_generation_prompt=True)
+    if isinstance(tokens, Mapping):
+        tokens = tokens["input_ids"]
+    if not isinstance(tokens, list) or not tokens or any(type(x) is not int for x in tokens):
+        raise ValueError("tokenizer must return one nonempty token-ID sequence")
+    return len(tokens)
+
+
 def check_tokens(args):
     from transformers import AutoTokenizer
     out, rows, manifest = prepare(args)
@@ -215,9 +226,10 @@ def check_tokens(args):
             raise ValueError("source receipt changed before token check")
         original = json.loads(raw)
         for arm in q.ARMS:
-            tokens = tokenizer.apply_chat_template([{"role": "user", "content": q.prompt(arm, row, original["extraction"])}],
-                                                   tokenize=True, add_generation_prompt=True)
-            maxima[arm] = max(maxima[arm], len(tokens))
+            count = prompt_token_count(tokenizer, q.prompt(arm, row, original["extraction"]))
+            maxima[arm] = max(maxima[arm], count)
+    if min(maxima.values()) < 100:
+        raise ValueError("implausibly short token counts for the frozen judge templates")
     if max(maxima.values()) + 32 > 8192:
         raise ValueError("frozen evidence exceeds context budget; no silent clipping")
     result = {"identity_sha256": manifest["identity_sha256"], "max_prompt_tokens": maxima, "model_context": 8192}

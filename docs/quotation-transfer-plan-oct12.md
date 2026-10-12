@@ -84,8 +84,10 @@ reported separately. No uncontrolled resubmission beyond the two-job cap.
 
 Run local cached tokenizers to check every frozen prompt against 8,192 context
 tokens including the 32-token response allowance. Reject oversized evidence
-without silently clipping or selecting different examples. Freeze source,
-prompt, model, cohort and configuration hashes and the code commit before
+without silently clipping or selecting different examples. Count actual token
+IDs whether the tokenizer returns a sequence or a mapping;
+reject unexpected output shapes and implausibly short template counts.
+Freeze source, prompt, model, cohort and configuration hashes and the code commit before
 model calls. Immutable resumes reuse completed receipts; changed identities
 or borrowed source receipts are rejected.
 
