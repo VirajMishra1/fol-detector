@@ -50,7 +50,7 @@ The actual review files were checked, not just the status notes:
 
 | Review | Completed | Total | File |
 |---|---:|---:|---|
-| E4 family-label spot-check | 0 | 30 | data/e4_spotcheck.csv |
+| E4 family-label spot-check | 30 | 30 | data/e4_spotcheck.csv |
 | E6b Mode A evasion validation | 0 | 20 | results/e6b_main_v1/manual_review.jsonl |
 | Corrected E6b Mode B validation | 0 | 20 | results/e6b_modeB_200_v2/manual_review.jsonl |
 
@@ -135,3 +135,9 @@ or required thesis experiment. A replay/transfer check against saved attacks
 does not establish fresh adaptive robustness. The recorded advisor decision
 keeps Qwen-14B v1 and LLM_LF alone as headline; new configurations belong in a
 separate exploratory analysis unless that decision is revised.
+
+October 11 review update: E4 is complete, with 90% intent/technique/scope and
+100% language agreement. Eight records were translation-assisted; see
+`results/e4_spotcheck.md` for method limitations and formalized corrections.
+The waiting CPU collector was retired; final generation will run directly
+after the remaining 40 adaptive reviews and any required adjudication.

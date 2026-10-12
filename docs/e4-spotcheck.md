@@ -32,6 +32,14 @@ and show its mapping to the codebook for the student's confirmation before
 saving a Y/N judgment. Assistant explanations do not themselves constitute
 human approval. Practice examples and setup messages do not count toward 30.
 
+The October 11 review used an assisted chat workflow with existing labels
+visible. Eight records had assistant-provided English translations; original
+language semantics and translation accuracy were not independently verified.
+The score and consolidated report disclose this method. Formalized notes
+preserve the student's judgments and reasoning; verbatim responses are
+retained privately. Agreement is not blinded annotation, independent bilingual
+validation, or certified label accuracy.
+
 ## 1. Open the sheet
 
 `data/e4_spotcheck.csv` holds 30 labels drawn at random (11 deepset, 19

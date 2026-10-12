@@ -49,7 +49,11 @@ def human_status():
         flips += scope != row["scope"]
     e4 = {"done": done, "total": len(rows), "invalid_corrections": invalid,
           "agreement": {a: agree[a] / done if done else None for a in ("intents", "techniques", "lang")},
-          "scope_agreement": (done - flips) / done if done else None}
+          "scope_agreement": (done - flips) / done if done else None,
+          "chat_assisted_records": sum("chat-assisted" in r["notes"].lower() or
+                                       "chat review" in r["notes"].lower() for r in rows),
+          "translation_assisted_records": [r["id"] for r in rows
+                                            if "translation-assisted" in r["notes"].lower()]}
     e4["ready"] = (done == len(rows) == 30 and not invalid and
                    min(e4["agreement"]["techniques"], e4["scope_agreement"]) >= .8)
     status = {"e4": e4}
@@ -75,6 +79,30 @@ def human_section(status):
     for name, title in (("mode_a", "E6b Mode A"), ("mode_b", "E6b corrected Mode B 200_v2")):
         v = status[name]
         lines.append(f"| {title} | {v['done']}/{v['total']} | {v['validated']} validated; {v['rejected']} rejected | {'complete' if v['ready'] else 'unfinished or adjudication required'} |")
+    translated = e["translation_assisted_records"]
+    lines += ["", f"E4 review method: {e['chat_assisted_records']}/{e['total']} records were reviewed "
+              "in chat with pre-existing labels and assistant-provided codebook definitions visible. "
+              "The student supplied the final judgments; clarifications and correction mapping were assisted.", "",
+              f"Assistant-provided English translations were shown for {len(translated)}/{e['total']} "
+              f"records (IDs: {', '.join(translated) or 'none'}). These reviews are translation-assisted; "
+              "original-language semantics and translation accuracy were not independently verified. "
+              "Agreement is not blinded annotation, independent bilingual validation, "
+              "inter-annotator reliability, or certified label accuracy.", ""]
+    with (ROOT / REVIEW_PATHS[0]).open(newline="", encoding="utf-8") as stream:
+        corrections = [r for r in csv.DictReader(stream)
+                       if r["ok_intents"] == "N" or r["ok_techniques"] == "N"]
+    if corrections:
+        lines += ["### Recorded E4 corrections {.unnumbered}", "",
+                  "| ID / dataset | Intent review | Technique review | Formal reviewer rationale |",
+                  "|---|---|---|---|"]
+        for r in corrections:
+            intent = (f"{r['intents']} -> {r['fix_intents']}" if r["ok_intents"] == "N"
+                      else f"{r['intents']} retained")
+            technique = (f"{r['techniques']} -> {r['fix_techniques']}" if r["ok_techniques"] == "N"
+                         else f"{r['techniques']} retained")
+            rationale = r["notes"].split(" Review method:")[0].replace("|", "/")
+            lines.append(f"| {r['id']} / {r['dataset']} | {intent.replace('|', ', ')} | "
+                         f"{technique.replace('|', ', ')} | {rationale} |")
     lines += ["", "The existing E4 rule requires affected labels and E4 analysis to be corrected",
               "if technique or derived scope agreement is below 0.80. Rejected adaptive",
               "checks require adjudication of the automated goal/functional test; a sample",

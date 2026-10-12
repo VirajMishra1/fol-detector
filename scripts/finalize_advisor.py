@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.build_advisor_package import ROOT, RUNS, build, human_status
+from scripts.build_advisor_package import ROOT, RUNS, human_status
 
 
 def gpu_finished():
@@ -29,6 +29,14 @@ def figures():
     subprocess.run([sys.executable, "scripts/plot_retention.py"], cwd=ROOT, check=True)
 
 
+def build_current(require_final=False):
+    # Read the current reporting code after a long wait for annotation.
+    command = [sys.executable, "scripts/build_advisor_package.py"]
+    if require_final:
+        command.append("--require-final")
+    subprocess.run(command, cwd=ROOT, check=True)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--hours", type=float, default=6)
     p.add_argument("--once", action="store_true"); args = p.parse_args()
@@ -42,15 +50,15 @@ if __name__ == "__main__":
                 print(json.dumps({"time": dt.datetime.now(dt.timezone.utc).isoformat(), **state}), flush=True)
                 last = state
             if finished and all(v["ready"] for v in humans.values()):
-                figures(); build(require_final=True); render_pdf()
+                figures(); build_current(require_final=True); render_pdf()
                 print("FINAL advisor package generated; no email sent", flush=True)
                 break
             reviewed = all(v["done"] == v["total"] for v in humans.values())
             if finished and reviewed:
-                figures(); build(); render_pdf()
+                figures(); build_current(); render_pdf()
                 raise SystemExit("Human corrections/adjudication required; candidate remains UNFINISHED")
             if args.once or time.monotonic() >= deadline:
-                build(); render_pdf()
+                build_current(); render_pdf()
                 raise SystemExit("Candidate rebuilt; required evidence still incomplete")
             jobs_path = ROOT / "results/retention_execution_oct11/jobs.json"
             if jobs_path.exists():
@@ -60,7 +68,7 @@ if __name__ == "__main__":
                         "--format=State", "-P", "-n"], text=True).strip()
                     failed = ("FAILED", "CANCELLED", "TIMEOUT", "NODE_FAIL", "OUT_OF_MEMORY", "BOOT_FAIL")
                     if any(state_text.startswith(s) for s in failed):
-                        build(); render_pdf()
+                        build_current(); render_pdf()
                         raise SystemExit(f"{key} {jobs[key]} {state_text}: candidate remains unfinished; runtime repair required")
         except (ValueError, OSError) as e:
             print(f"Input not ready: {type(e).__name__}: {e}", flush=True)

@@ -136,6 +136,20 @@ def score() -> None:
     md.append(f"| scope (derived from techniques) | {ks}/{done} | {ks / done:.2f} | [{lo:.2f}, {hi:.2f}] |")
     all_ok = sum(1 for r in rows if all(r[f"ok_{a}"].strip().upper()[:1] == "Y" for a in axes))
     md.append(f"\nAll three axes correct: {all_ok}/{done}.\n")
+    chat_assisted = sum("chat-assisted" in r["notes"].lower() or
+                        "chat review" in r["notes"].lower() for r in rows)
+    translated = [r["id"] for r in rows if "translation-assisted" in r["notes"].lower()]
+    md += ["## Review method and limitations\n",
+           f"{chat_assisted}/{done} records were reviewed in chat with the existing labels "
+           "and assistant-provided codebook definitions visible. The reviewer supplied "
+           "the final judgments; clarification and correction mapping were assisted.\n",
+           f"Assistant-provided English translations were shown for {len(translated)}/{done} "
+           f"records (IDs: {', '.join(translated) or 'none'}). These judgments are "
+           "translation-assisted; original-language semantics and translation accuracy "
+           "were not independently verified.\n",
+           "The rates measure agreement with existing labels, not blinded annotation, "
+           "independent bilingual validation, inter-annotator reliability, or certified "
+           "label accuracy. Missing trusted-task context was recorded in the review notes.\n"]
     if disagreements:
         md += ["## Disagreements\n", "| id | dataset | axis | LLM label | human label | notes |",
                "|---|---|---|---|---|---|"]
@@ -143,7 +157,7 @@ def score() -> None:
             for a in wrong:
                 md.append(f"| {r['id']} | {r['dataset']} | {a} | {r[a].replace('|', ', ')} | "
                           f"{(r['fix_' + a] or 'none').replace('|', ', ')} | "
-                          f"{r['notes'].replace('|', '/')} |")
+                          f"{r['notes'].split(' Review method:')[0].replace('|', '/')} |")
     rule = min(agree["techniques"], ks) / done
     md.append("\n**Decision rule (report Section 17.1):** relabel and rerun E4 if technique or scope "
               f"agreement is below 0.80 — here {rule:.2f}: "

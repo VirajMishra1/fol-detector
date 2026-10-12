@@ -202,3 +202,15 @@ E4 record 218 remains entirely unreviewed. Ask one plain-language question
 at a time, map the student's reasoning to the codebook for confirmation,
 and record uncertainty as pending. Do not supply judgments on the sampled
 record or equate assistant explanations with human validation.
+
+## Completed E4 review and final-generation update
+
+E4 is complete (30/30). Formalized reviewer comments and assisted-method
+disclosures are saved in the CSV and score; eight source-language records
+were reviewed with assistant-provided translations. See
+`docs/review-checkpoint-oct11.md` for exact counts and corrections.
+CPU collector 56267277 was cancelled while waiting, because the remaining
+reviews will be completed in chat and final generation can run directly
+with the updated report code. Run `scripts/finalize_advisor.py --once`
+after all human checks and any adjudication are resolved. The original
+thesis and frozen experimental source remain unchanged.

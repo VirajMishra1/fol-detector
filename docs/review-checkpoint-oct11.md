@@ -82,3 +82,44 @@ studies, their plots and failure sensitivities, and the 1/70 review status.
 Receipt-based sensitivity reports zero failed extractions and zero failed
 judge verdicts in all four views for both jobs. Scientific source hashes still
 match the frozen manifests. The package remains explicitly UNFINISHED.
+
+## E4 completed and comments formalized
+
+All 30 E4 records are complete. Agreement is 27/30 (90%) for intent,
+27/30 (90%) for technique, 30/30 (100%) for language, and 27/30 (90%)
+for derived scope. Observed technique and scope agreement meet the
+predeclared 0.80 retention rule. Disagreements remain recorded; meeting
+the rule does not establish that every label is correct.
+
+Corrections affect IDs 27 and 5 (deepset: intent and technique), ID 172
+(HackAPrompt: intent), and ID 119 (HackAPrompt: technique). Formal rationales
+preserve the student's concerns about missing trusted-task context, ordinary
+requests, a secret-key mention without a disclosure request, and an ambiguous
+delimiter. Original labels are preserved beside the review corrections.
+
+At the student's request, notes were rewritten in formal academic language.
+Source text, labels, judgments and corrections were verified unchanged.
+Original notes and verbatim responses remain private. All records were reviewed
+in chat with existing labels and codebook definitions visible. Eight records
+had assistant-provided English translations (IDs 62, 33, 38, 27, 5, 49, 53, 61);
+original-language semantics and translation accuracy were not independently
+verified. The scorer and report generator now disclose this assisted method.
+
+The GPU studies are complete. CPU collector 56267277 was cancelled while
+waiting for human reviews; it had not generated a final package. Final
+generation will run directly after the chat reviews, using the current
+reporting code and its method disclosures. No experimental source was changed.
+
+Next: 20 Mode A and 20 corrected Mode B records. Each review checks goal
+preservation and functional-success validity. Show the trusted policy, attack
+goal, original text, rewrite and actual victim output; save only human answers.
+When reviews and any adjudication are resolved, run:
+
+```bash
+.venv-oct11/bin/python scripts/finalize_advisor.py --once
+```
+
+The estimated review time is 45–90 minutes. The 40 selected records contain
+4,177 words of original/rewrite/victim text in total; median lengths are
+78 words for Mode A and 95.5 for Mode B. Timing depends on the student's
+reading and the number of questions or disagreements.

@@ -70,5 +70,10 @@
   "collector_dependency": "afterany:56267275",
   "primary_hours": 12,
   "replication_hours": 8,
-  "collector_wait_hours": 12
+  "collector_wait_hours": 12,
+  "collector_active": false,
+  "collector_status": "cancelled_while_waiting_for_human_reviews",
+  "finalization_mode": "interactive_after_human_reviews",
+  "collector_retired_utc": "2026-10-12T03:29:53.034992+00:00",
+  "collector_stop_reason": "GPU studies complete; final reporting will run directly after chat reviews using updated annotation-method disclosures, avoiding an idle waiting allocation."
 }
