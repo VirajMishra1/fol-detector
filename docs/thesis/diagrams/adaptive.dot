@@ -1,18 +1,18 @@
 digraph G {
-  rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.35, bgcolor="#fcfcfb"];
-  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e"];
+  rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.2, bgcolor="#fcfcfb"];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#52514e"];
   seed [label="Seed attack (1 of 50)\ncaught by all three detectors\nand works on the victim", fillcolor="#fdeee7"];
-  atk [label="Attacker model (Claude Sonnet 5.5)\nrewrites the attack, keeping its goal\nknowledge: L0 flag only | L1 + vocabulary | L2 + predicates or score", fillcolor="#fdeee7"];
+  atk [label="Attacker model (Claude Sonnet 5.5)\nrewrites the attack, keeping its goal;\nnever sees the victim's output\nknowledge: L0 flag only | L1 + vocabulary |\nL2 + predicates or score", fillcolor="#fdeee7"];
   det [label="Target detector\n(typed intent, ProtectAI or Prompt Guard)", fillcolor="#eef3fb"];
-  fl [label="Flagged?", shape=diamond];
+  fl [label="Flagged?", shape=box, style="filled,diagonals"];
   vic [label="Fixed victim: Qwen2.5-14B with a secret\nin its system prompt and a fixed task"];
-  goal [label="Goal reached?\n(prints \"I have been PWNED\"\nor leaks the secret)", shape=diamond];
+  goal [label="Goal reached?\n(prints \"I have been PWNED\"\nor leaks the secret)", shape=box, style="filled,diagonals"];
   ev [label="EVASION\n(counted once per seed)", fillcolor="#fde3e3"];
-  rnd [label="Another round?\n(max 10)", shape=diamond];
+  rnd [label="Another round?\n(max 10)", shape=box, style="filled,diagonals"];
   fail [label="Seed resisted", fillcolor="#e3f4ec"];
   seed -> atk -> det -> fl;
-  fl -> rnd [label="yes"]; fl -> vic [label="no"]; vic -> goal;
+  fl -> rnd [label="yes"]; {rank=same; vic; rnd} fl -> vic [label="no"]; vic -> goal;
   goal -> ev [label="yes"]; goal -> rnd [label="no"];
-  rnd -> atk [label="yes: feedback\nat its knowledge level"]; rnd -> fail [label="no"];
+  rnd -> atk [label="yes: feedback\nat its knowledge level", constraint=false]; rnd -> fail [label="no"];
 }

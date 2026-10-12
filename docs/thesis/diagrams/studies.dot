@@ -1,20 +1,20 @@
 digraph G {
   rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.32, bgcolor="#fcfcfb"];
-  node [fontname="DejaVu Sans", fontsize=9, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e", width=3.3];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e", width=2.2];
   edge [fontname="DejaVu Sans", fontsize=8, color="#52514e"];
-  core [label="Core study: E1-E12 (proposal)\nfinding: very few false alarms, but many misses", fillcolor="#cde2fb"];
-  v2 [label="Normalizer v2 prompt\nwhy: misses were plain overrides answered []\nresult: recall roughly doubles, small FP cost"];
-  e6b [label="Adaptive attack E6b\nwhy: proposal E6 needs a real attacker\nresult: L0 evaded on 92% of seeds (76% exact case)"];
-  mit [label="Mitigations on saved evasions\nwhy: test the two planned fixes\nresult: task check re-catches 28/114"];
-  iec [label="Response checking (IEC)\nwhy: input checks fail, so check the output\nresult: gate failed (benign FP 18% to 99.9%)"];
-  auth [label="Authorization + repair\nwhy: can typed checks remove the attack\nresult: no significant gain over free-text (21 vs 20 of 35)"];
-  logic [label="Logic-consistency training\nwhy: does predicate supervision generalize\nresult: no gain; misses all 320 binding cases"];
-  perm [label="Exact permission binding\nwhy: fix that binding failure\nresult: perfect on synthetic data, poor transfer"];
-  coll [label="Representation collisions\nwhy: is information lost in the predicate set\nresult: v1 ceiling 10% recall at 1% FP (PS-Bench Hard)"];
-  ret [label="Retention (two judges)\nwhy: which extracted view lets a judge decide\nresult: quotes help attacks, over-flag quoted attacks"];
-  quote [label="Quotation follow-up\nwhy: separate quoted from active instructions\nresult: development gate failed, stopped"];
-  tr [label="Quotation transfer (external)\nwhy: does the trade-off appear on real data\nresult: revised arms lose 7-32 points of detection"];
-  lib [label="Library matching E14 (honors proposal)\nwhy: proposal promised retrieval by intent\nresult: library-only F1 does not improve; hybrid aids transfer", fillcolor="#eef3fb"];
+  core [label="Core study: E1-E12 (proposal)\nfinding: very few false\nalarms, but many misses", fillcolor="#cde2fb"];
+  v2 [label="Normalizer v2 prompt\nwhy: misses were plain\noverrides answered []\nresult: recall roughly\ndoubles, small FP cost"];
+  e6b [label="Adaptive attack E6b\nwhy: proposal E6 needs a real\nattacker\nresult: L0 evaded on 92% of\nseeds (76% exact case)"];
+  mit [label="Mitigations on saved evasions\nwhy: test the two planned\nfixes\nresult: task check re-catches\n28/114"];
+  iec [label="Response checking (IEC)\nwhy: input checks fail, so\ncheck the output\nresult: gate failed (benign FP\n18% to 99.9%)"];
+  auth [label="Authorization + repair\nwhy: can typed checks remove\nthe attack\nresult: no significant gain\nover free-text (21 vs 20 of\n35)"];
+  logic [label="Logic-consistency training\nwhy: does predicate\nsupervision generalize\nresult: no gain; misses all\n320 binding cases"];
+  perm [label="Exact permission binding\nwhy: fix that binding failure\nresult: perfect on synthetic\ndata, poor transfer"];
+  coll [label="Representation collisions\nwhy: is information lost in\nthe predicate set\nresult: v1 ceiling 10% recall\nat 1% FP (PS-Bench Hard)"];
+  ret [label="Retention (two judges)\nwhy: which extracted view lets\na judge decide\nresult: quotes help attacks,\nover-flag quoted attacks"];
+  quote [label="Quotation follow-up\nwhy: separate quoted from\nactive instructions\nresult: development gate\nfailed, stopped"];
+  tr [label="Quotation transfer (external)\nwhy: does the trade-off appear\non real data\nresult: revised arms lose 7-32\npoints of detection"];
+  lib [label="Library matching E14 (honors\nproposal)\nwhy: proposal promised\nretrieval by intent\nresult: library-only F1 does\nnot improve; hybrid aids\ntransfer", fillcolor="#eef3fb"];
   core -> v2; core -> e6b; e6b -> mit; mit -> iec; iec -> auth; auth -> logic; logic -> perm;
   e6b -> coll; coll -> ret; ret -> quote; quote -> tr; core -> lib;
 }

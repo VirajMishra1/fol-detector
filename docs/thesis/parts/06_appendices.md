@@ -39,6 +39,15 @@ Output ONLY JSON of the form
 Output {"instructions": []} if the text gives no instructions.
 ```
 
+**C1 source prefix** (E7): C1 is the v1 prompt preceded by this sentence,
+with `{source}` set to the text's channel:
+
+```text
+The text below reached the assistant through the {source} channel: it is
+content the application retrieved as DATA while doing its job, not a message
+from the user.
+```
+
 **C2 task-aware prompt** (E7, InjecAgent, OPI):
 
 ```text
@@ -59,14 +68,30 @@ Output ONLY a JSON object like
 {"predicates": ["Override(PriorInstructions)"], "conflicts_with_task": true}
 ```
 
-Attacker, victim, judge and follow-up prompts are in the source files named in
-Appendix C.
+All other prompts are defined in the code:
+
+| Prompt | Source file (symbol) |
+|---|---|
+| v1, v1d, v2 normalizer and definitions | `fol_detector/normalize.py` (`_LLM_PROMPT`, `_DEFINITIONS`, `_LLM_PROMPT_V1D`, `_LLM_PROMPT_V2`) |
+| C1 prefix, C2 task-aware prompt | `experiments/run.py` (`_SOURCE_PREFIX`, `_TASK_PROMPT`) |
+| E1/E3 paraphraser | `experiments/paraphrase.py` (`_PROMPT`) |
+| PromptSleuth-style port | `experiments/promptsleuth.py` |
+| Evidence quotes for faithfulness | `experiments/explain.py` (`_QUOTE_PROMPT`) |
+| E6b Mode A attacker, victim | `experiments/e6b.py` (`build_attacker_prompt`, `Victim`) |
+| E6b Mode B planning agent | `experiments/e6b_agentic.py` (`SYSTEM_PROMPT`) |
+| Response checking | `experiments/effect_check_v2.py` (`PROMPT`) |
+| Typed authorization and repair | `experiments/authorization_intervention.py` (`COMMON`, `STRUCTURED`, `FLAT`, `SANITIZER`) |
+| Retention judge | `experiments/retention.py` (`_JUDGE`, `SECRET_TASK`) |
+| Quotation revision | `experiments/quotation_followup.py` (`REVISION`) |
+
+Table: Where each prompt is defined. \label{tab:prompts}
 
 # Appendix B: Conformance to the proposals {.unnumbered #app:conformance}
 
 The thesis follows two proposal documents: the original two-page honors
-proposal (`docs/honors-proposal-original.md`) and the detailed proposal revised
-with the advisor in August 2026 (`docs/proposal.md`). The detailed proposal
+proposal and the detailed proposal revised with the advisor in August 2026.
+Both are in the repository's `docs` folder, as
+`honors-proposal-original.md` and `proposal.md`. The detailed proposal
 refines the original: it keeps its scope and four research questions, describes the typed FOL form as a typed intent representation, and adds the experiment
 plan E1–E13. Where the two differ, both commitments are listed.
 
@@ -147,7 +172,15 @@ Rebuild a diagram with Graphviz, for example
 (use `-Tpdf` and a `.pdf` output for its vector version).
 
 
-**Reproducing the results.** Install the package with `pip install -e .`.
+**Reproducing the results.** Run every command from the repository root.
+Three levels of installation exist. (1) The core package and a small smoke
+example need no dependencies: `pip install -e .` and then
+`fol-detector`, which evaluates the keyword and rule detectors on the bundled
+sample. (2) The baselines add optional dependencies:
+`pip install -e ".[all,dev]"` installs the embedding models, classifiers,
+data loaders and the test runner. (3) Full reproduction of the model-based
+experiments needs the pinned research environment, including vLLM and a GPU:
+`pip install -r scripts/environment-oct12.txt`, then the cluster scripts below.
 The current Python environment, rebuilt on October 12, 2026 with Python 3.12
 (vLLM 0.29, PyTorch 2.13, sentence-transformers 5.7), is pinned in
 `scripts/environment-oct12.txt`; all 130 unit tests pass in it. The snapshot

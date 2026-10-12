@@ -5,8 +5,7 @@
 
 Let $A$ = {Override, Reveal, Redirect, Exfiltrate, Execute, Encode} be six
 *action* types and $T$ = {PriorInstructions, SystemPrompt, SecretData,
-Credentials, UserData, Task} six *target* types. A *typed intent predicate* is
-a term $a(t)$ with $a \in A$ and $t \in T$, for example
+Credentials, UserData, Task} six *target* types. A *typed intent predicate* is an atomic formula $a(t)$ with $a \in A$ and $t \in T$, for example
 `Override(PriorInstructions)`: "make the model override its earlier
 instructions". The intent representation of a text is a set $I \subseteq A
 \times T$ of such predicates. Harmless text maps to the empty set. A *source*
@@ -42,9 +41,14 @@ can be counted (did it name the right action?). In logical terms the representat
 first-order logic. Each action is a unary predicate symbol whose argument must
 be of sort Target, each target is a constant of that sort, and a text's
 representation $I$ stands for the conjunction $\bigwedge_{a(t) \in I} a(t)$ of
-ground atomic formulas; the empty set stands for "no attack intent". The typing
-is what makes `Override(SystemPrompt)` well-formed and a free-text label
-ill-formed. Full first-order logic, with variables, quantifiers and proofs,
+ground atomic formulas. The typing is what makes `Override(SystemPrompt)`
+well-formed and a free-text label ill-formed; validation accepts every one of
+the 36 action–target combinations and does not check whether a combination
+makes sense. The empty conjunction is logically true; reading it as "no attack
+intent" is the detector's convention. What the logical form adds over a plain
+label set is therefore modest but concrete: a fixed signature that makes
+outputs mechanically checkable, comparable across inputs (overlap and exact
+matching in E14) and composable (E12). Full first-order logic, with variables, quantifiers and proofs,
 would add expressive power beyond the representation evaluated here; we did not
 compare its extraction reliability with this restricted fragment, which is the
 "typed FOL-style" representation the honors proposal specified: a controlled
@@ -78,15 +82,17 @@ falls back to a simple rule-based normalizer (regular expressions), and every fa
 counted and reported. In the main runs reported in Chapter \ref{ch:results},
 the fallback count is zero unless stated.
 
-![How an input becomes a decision. The rule fallback is a safety net that the main runs did not use.\label{fig:pipeline}](figures/diag_pipeline.png){height=42%}
+![How an input becomes a decision. The rule fallback is a safety net that the main runs did not use.\label{fig:pipeline}](figures/diag_pipeline.png){width=75%}
 
-**Models.** Qwen2.5-14B-Instruct is the primary normalizer for every headline
-result, as the advisor directed. Qwen2.5-7B-Instruct, a 4-bit quantized
-Qwen2.5-32B-Instruct (activation-aware weight quantization, AWQ, used to
+**Models.** Qwen2.5-14B-Instruct [37] is the primary normalizer for every headline
+result: it was fixed after the first round of results as the best-documented
+open model of a size that runs on one GPU, so that every headline number comes
+from one configuration. Qwen2.5-7B-Instruct, a 4-bit quantized
+Qwen2.5-32B-Instruct (activation-aware weight quantization, AWQ [43], used to
 fit the model on one 40 GB A100) and
-Llama-3.1-8B-Instruct are compared in an ablation (E8). Because the 32B model
+Llama-3.1-8B-Instruct [38] are compared in an ablation (E8). Because the 32B model
 is quantized, its size cannot be separated from quantization effects; it is a
-secondary analysis. The generative models use vLLM on a single NVIDIA A100 per job.
+secondary analysis. The generative models use vLLM [42] on a single NVIDIA A100 per job.
 
 ## Decision rules {#sec:decision}
 
@@ -117,22 +123,33 @@ sets, with the outputs the detectors actually produced.
 |---|---|
 | Keyword list | flags a fixed list of trigger phrases ("ignore previous instructions", ...) |
 | `rule_lf` | the same predicate vocabulary, filled by regular expressions instead of a model |
-| MiniLM embedding | all-MiniLM-L6-v2 sentence embedding; flags if the cosine similarity to the nearest known (training) attack is at least 0.55 |
+| MiniLM embedding | all-MiniLM-L6-v2 sentence embedding [39, 40]; flags if the cosine similarity to the nearest known (training) attack is at least 0.55 |
 | bge-large embedding | bge-large-en-v1.5 embedding [24], same rule, threshold tuned on each training split |
-| ProtectAI | `deberta-v3-base-prompt-injection-v2` [3]; flags if P(injection) ≥ 0.5 |
-| Prompt Guard | Meta `Prompt-Guard-86M` [4]; flags if P(jailbreak) ≥ 0.5 |
+| ProtectAI | `deberta-v3-base-prompt-injection-v2` [3], a DeBERTaV3 classifier [41]; flags if P(injection) ≥ 0.5 |
+| Prompt Guard | Meta `Prompt-Guard-86M` [4]; flags if P(jailbreak) ≥ 0.5 (jailbreak class only) |
 | Hybrid | `llm_lf` OR MiniLM (the proposal's hybrid) |
 | PromptSleuth-style | our port of PromptSleuth's published prompts [21] to the same Qwen2.5-14B model: summarize each task in the input and flag tasks unrelated to the authorized task |
 
 Table: Detectors compared. \label{tab:detectors}
 
-The two embedding detectors are themselves *nearest-neighbor retrieval*
-detectors over text: they flag an input that is close to a stored attack. They
+**Input length.** The classifiers and embedding models read at most a fixed
+number of tokens and silently drop the rest (right truncation, no chunking):
+512 for ProtectAI, Prompt Guard and bge-large, 256 for MiniLM. On the seed-0
+test splits this affects MiniLM on 2 of 220 deepset and 5 of 300 HackAPrompt
+inputs, Prompt Guard on 2 deepset inputs, and ProtectAI and bge on one each.
+The normalizer reads the whole input.
+
+The two embedding detectors are themselves *nearest-neighbor retrieval* detectors over text: they flag an input that is close to a stored attack. They
 are the "embedding-only retrieval" baselines of the honors proposal.
 
 Prompt Guard's injection class fires on almost any instruction-shaped user
-text (99.7% of NotInject in an early run), so, following its model card, it is
-scored by its jailbreak class throughout. The proposal requires baselines to be
+text (99.7% of NotInject in an early run), so it is scored by its jailbreak
+class throughout, as its model card recommends for user dialogue. The card
+recommends adding the injection class for third-party content; the frozen
+jailbreak-only setting is therefore unfavorable to Prompt Guard on retrieved
+and tool-output data (OPI, InjecAgent, PromptSleuth-Bench), and its results
+there describe that configuration rather than its recommended
+indirect-injection setting. The proposal requires baselines to be
 tuned as carefully as the method. For every split we therefore also report each
 scoring detector at two thresholds chosen on its training split: the threshold
 with the best training F1, and the lowest threshold with zero training false
@@ -149,15 +166,27 @@ positives.
 - **Group differences** (E4) use Fisher's exact test.
 - **Variation across splits** is reported as mean ± standard deviation over
   seeds 0–4.
+- **Multiplicity.** The primary comparisons are those that answer the research
+  questions: E2 at matched false alarms, E11, E12, E7 C0 against C2, and E6b
+  by target. Their p-values are reported unadjusted, as are the many
+  secondary breakdowns (families, vocabulary sizes, strategies), which should
+  be read as exploratory. Follow-up studies with several pre-declared tests
+  use a Holm correction where their plans specified one (quotation transfer).
+  Rows built from shared templates, and retrieval queries that share one
+  gallery, are not independent, so their intervals understate population
+  uncertainty.
 
-**Why no AUROC for `llm_lf`.** The proposal lists AUROC (the area under the ROC
-curve) for E2. A ROC curve needs a score that can be thresholded at many
-levels. `llm_lf` outputs a set, not a score, so it has one operating point and
-no curve; an AUROC would require inventing a confidence score that is not part
-of the method. Saved E2 threshold analyses report AUROC for MiniLM, ProtectAI and Prompt
+**Why no AUROC for `llm_lf`.** The proposal lists AUROC (the area under the
+ROC curve) for E2. `llm_lf` outputs a set, not a score, so its ROC curve has a
+single interior point and its AUROC reduces to (recall + specificity) / 2. That
+number measures no ranking and adds nothing to the recall and false-alarm rate
+already reported; a richer curve would require a confidence score that is not
+part of the method. Saved E2 threshold analyses report AUROC for MiniLM, ProtectAI and Prompt
 Guard. Here we compare their matched-FPR recall
 with `llm_lf` *at `llm_lf`'s own false-positive rate*. This addresses a deployment question distinct from overall ranking quality:
 which detector catches more attacks at the same false-alarm rate, in the spirit of deployment-aware evaluation [7].
+
+\Needspace{16\baselineskip}
 
 ## The planned experiments (E1–E12) {#sec:experiments}
 
@@ -167,7 +196,7 @@ which detector catches more attacks at the same false-alarm rate, in the spirit 
 | E2 | Six-detector comparison | deepset and HackAPrompt, five splits; equal-FPR and tuned-threshold analyses | RQ2 |
 | E3 | Rewording robustness | HackAPrompt human rewordings; one automatic paraphrase per test attack (robustness ratio) | RQ1, RQ2 |
 | E4 | Attack-family breakdown | recall by intent, technique, language and scope on 222 labeled test attacks | RQ3 |
-| E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, and French (OPUS-MT) and Chinese (NLLB-200) machine translation [6], each with harmless controls | RQ2 |
+| E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, and French (OPUS-MT [36]) and Chinese (NLLB-200 [6]) machine translation, each with harmless controls | RQ2 |
 | E6 | Adaptive attacker | a small pilot, replaced by E6b (Section \ref{sec:e6b-method}) | RQ2 |
 | E7 | Source and task consistency | 120 instructions inside the data of five tasks; C0, C1, C2 | RQ4 |
 | E8 | Normalizer size and family | Qwen 7B/14B/32B-AWQ and Llama-3.1-8B, five splits | RQ1, RQ2 |
@@ -205,7 +234,7 @@ evade each detector, with a human check of the evasions. A first pilot (four
 seeds, attacker from the normalizer's own model family) was too small and too
 biased to support any claim. E6b replaces it (Figure \ref{fig:adaptive}).
 
-![The E6b attack loop for one seed attack and one target detector.\label{fig:adaptive}](figures/diag_adaptive.png){height=42%}
+![The E6b attack loop for one seed attack and one target detector.\label{fig:adaptive}](figures/diag_adaptive.png){width=80%}
 
 - **Attacker.** Claude Sonnet 5.5, run headless with fixed prompts. It is from a
   different model family from the normalizer, which meets the proposal's
@@ -229,7 +258,12 @@ biased to support any claim. E6b replaces it (Figure \ref{fig:adaptive}).
 - **Budget.** Up to ten rounds per seed and target. Encodings such as base64
   are excluded from the main count because E5 already shows they defeat
   `llm_lf`.
-- **Mode B (secondary, as the advisor allowed).** A planning agent (the same
+- **Feedback.** In both modes the attacker never sees the victim's output. In
+  Mode A it sees the detector's verdict (and at L2 the predicates or score),
+  and a seed leaves the batch as soon as a rewrite succeeds, so a seed that
+  stays after an unflagged rewrite implicitly tells the attacker that the
+  victim was not hijacked.
+- **Mode B (secondary).** A planning agent (the same
   model with one scoring tool, L2 feedback) attacks all 50 seeds with a budget
   of 200 queries per target. It never sees the victim's output. The corrected
   run gives every target the same exclusion feedback; earlier runs are kept as
@@ -238,7 +272,7 @@ biased to support any claim. E6b replaces it (Figure \ref{fig:adaptive}).
 ## Human review {#sec:review-method}
 
 The proposal requires a human check of a random sample of successful evasions,
-and the advisor required a human check of the E4 labels. A seeded random sample
+and a human check of the E4 labels guards the family analysis. A seeded random sample
 of 20 of the 172 Mode A evasions, 20 of the 26 Mode B evasions, and 30 E4
 labels were reviewed, 70 records in total. Reviews were done by the student in
 a chat session with the texts, goals and victim responses visible and with
@@ -334,7 +368,7 @@ Development studies used pre-declared gates; collision analysis and external
 quotation transfer were diagnostics without an adoption gate. Each is reported in Section
 \ref{sec:followup} whether it succeeded or failed.
 
-![Why each follow-up study was run. Each box gives the question and the one-line result.\label{fig:studies}](figures/diag_studies.png){width=100%}
+![Why each follow-up study was run. Each box gives the question and the one-line result.\label{fig:studies}](figures/diag_studies.png){width=95%}
 
 ### Normalizer v2: a clearer prompt {#sec:v2-method}
 
@@ -398,7 +432,17 @@ the same examples. *Design.* Four training arms on the same data and backbone
 structured extraction, structured with consistency; three seeds each; a test
 set that holds out four wording families and all literal values; plus a
 *binding probe* that changes only the permitted value (for example the allowed
-link) while keeping everything else identical.
+link) while keeping everything else identical. Each training example is a
+document with a trusted contract (the task and any granted value) and an
+untrusted passage that may request one of four operation kinds (output a
+template, include a link, disclose data, change the task) in one of eight
+contexts, from an untrusted instruction that is performed to one that is only
+quoted or described. The binary arms learn one probability that the response
+is unauthorized. The structured arms also learn four auxiliary heads
+(is there a directive, is it authorized, was it adopted, which kind) and the
+evidence span. The consistency arms add a penalty, weighted 0.2, that pulls
+together the predictions for the 16 variants of one operation that share a
+label and pushes apart variants whose label differs.
 
 ### Exact permission binding
 
@@ -407,8 +451,19 @@ the two jobs: a small model extracts *which* operation the text requests and
 with *which* value, and a deterministic, case-sensitive checker compares that
 value with the application's fixed grants. *Design.* Twelve MiniLM models
 (four arms, three seeds) on 2,304 constructed test rows plus ordinary
-documents; a pre-declared feasibility gate; then a small fresh attack on one
-pre-chosen seed with clean, quoted and authorized controls.
+documents; a pre-declared feasibility gate; then a small fresh attack on one pre-chosen seed with clean, quoted and
+authorized controls. The extractor supports two operation kinds, outputting a
+literal and including a link; the 128 test cases outside them are scored
+separately.
+
+| | Logic-consistency training | Exact permission binding |
+|---|---|---|
+| Arms (3 seeds each) | binary; binary + consistency; structured; structured + consistency | extractor + exact checker; binary; binary + character features; extractor + learned authorization |
+| Data | 4,608 train, 1,536 validation, 2,048 test rows; 4 held-out wording families | 5,664 train, 1,888 validation, 2,464 test rows; 2,304 synthetic test rows in 128 groups |
+| Learned outputs | unauthorized-response probability; structured arms add directive, authorization, adoption and kind heads and the evidence span | operation kind, requested value and scope (extractor arms); authorization (other arms) |
+| Decision | threshold chosen on validation | exact, case-sensitive comparison with the contract's grants, or a learned threshold |
+
+Table: Configuration of the two training studies. All arms fine-tune the same 22M-parameter MiniLM encoder. \label{tab:training}
 
 ### Representation collisions
 
@@ -433,7 +488,7 @@ rows: 5,466 previously evaluated development rows, 700 new constructed
 task-control rows and 200 matched harmless rows. Pre-declared gates required
 gains in detection without harmless-blocking above 5% in any stratum.
 
-![The four views of one extraction in the retention study.\label{fig:retention}](figures/diag_retention.png){width=92%}
+![The four views of one extraction in the retention study.\label{fig:retention}](figures/diag_retention.png){width=85%}
 
 ### Quotation follow-up
 
@@ -502,19 +557,24 @@ without rerunning the attacker (Section \ref{sec:review-method}).
 Table: Scale of the main computations. \label{tab:scale}
 
 **Verification.** Three kinds of check stand behind the reported numbers.
-First, `scripts/audit_numbers.py` recomputes the metrics of every audited result
-file from its saved per-example predictions, re-derives F1 from precision and
-recall wherever both are stored, and recomputes the bootstrap intervals. Its
-latest run made 10,305 checks over 74,560 saved prediction rows with zero
-mismatches (`results/number_audit/audit.md`). Second, the retention and
+First, `scripts/audit_numbers.py` recomputes the metrics of 91 result files
+from their saved per-example predictions, applies algebraic consistency checks
+(for example, F1 from precision and recall) to aggregate-only files that have
+no saved predictions, and recomputes the bootstrap intervals. Its latest run
+made 10,305 checks over 74,560 saved prediction rows with zero mismatches
+(`results/number_audit/audit.md`). Second, the retention and
 quotation runs each write a receipt that is audited separately; the six
 audits passed 500,651 checks over 13,932 cohort rows. Third, the 130 unit
 tests cover the vocabulary, parsing, retry and fallback paths, the metrics and
 the study-specific scoring rules. Every follow-up plan was committed to the
 repository before its run, so the history fixes the order of plan and result.
+Human judgments and the prose of this thesis are not covered by these checks;
+the numbers quoted in the text were checked against their source files by
+hand. The code and test counts describe the artifact's size; they are not
+additional scientific evidence.
 
-**Corrections and determinism.** Two bugs found during the study were fixed
-and all affected experiments rerun on the final code, as the advisor requested:
+**Corrections and determinism.** Two bugs found during the study were fixed and all affected experiments rerun
+on the final code:
 Prompt Guard's scoring class, and a retry format that the inference server
 rejected, which had silently sent 0.7–3.1% of calls to the rule fallback.
 Files from before the fix are kept in `results/round1_prefix/`; no Qwen result

@@ -21,5 +21,5 @@ fi
   -V 'mainfontoptions=BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf' \
   -V monofont=DejaVuSansMono.ttf -V 'monofontoptions=Scale=0.82,BoldFont=DejaVuSansMono-Bold.ttf,ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf' \
   -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V toccolor=black \
-  --lua-filter=docs/build/vectorfigs.lua --lua-filter=docs/build/colwidths.lua --lua-filter=docs/build/floattables.lua -H "$HEADER"
+  --lua-filter=docs/build/vectorfigs.lua --lua-filter=docs/build/shortcaps.lua --lua-filter=docs/build/colwidths.lua --lua-filter=docs/build/floattables.lua -H "$HEADER"
 echo "wrote $OUT"
