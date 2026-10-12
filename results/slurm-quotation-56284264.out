@@ -1,0 +1,18 @@
+{"identity_sha256":"ee796cba34446db3fd226866c548781bf76e65b6fc82eb7dbd9ba94da86d8b12","n":200,"run_id":"retention_v2_quote_qwen_dev1"}
+{"python": "3.12.14", "torch_cuda": "13.0", "gpu": "NVIDIA A100-PCIE-40GB", "nvidia_smi": "NVIDIA A100-PCIE-40GB, 580.178.04, 40960 MiB", "job": "56284264", "triton_target": "GPUTarget(backend='cuda', arch=80, warp_size=32)", "flashinfer_sampling_policy": "disabled; temperature-zero requests already use native greedy path"}
+Ordinary and constrained inference preflight passed
+{"done":16,"elapsed_s":5.4,"remaining_s_estimate":62.1,"total":200}
+{"done":32,"elapsed_s":7.4,"remaining_s_estimate":39.1,"total":200}
+{"done":48,"elapsed_s":11.1,"remaining_s_estimate":35.2,"total":200}
+{"done":64,"elapsed_s":13.1,"remaining_s_estimate":27.7,"total":200}
+{"done":80,"elapsed_s":16.1,"remaining_s_estimate":24.1,"total":200}
+{"done":96,"elapsed_s":19.0,"remaining_s_estimate":20.6,"total":200}
+{"done":112,"elapsed_s":22.5,"remaining_s_estimate":17.6,"total":200}
+{"done":128,"elapsed_s":25.7,"remaining_s_estimate":14.4,"total":200}
+{"done":144,"elapsed_s":28.4,"remaining_s_estimate":11.0,"total":200}
+{"done":160,"elapsed_s":31.4,"remaining_s_estimate":7.8,"total":200}
+{"done":176,"elapsed_s":34.4,"remaining_s_estimate":4.7,"total":200}
+{"done":192,"elapsed_s":35.9,"remaining_s_estimate":1.5,"total":200}
+{"done":200,"elapsed_s":36.5,"remaining_s_estimate":0.0,"total":200}
+{"status": "pass", "identity_sha256": "ee796cba34446db3fd226866c548781bf76e65b6fc82eb7dbd9ba94da86d8b12", "n_rows": 200, "checks": 10372, "raw_decisions_verified": 800, "summary_sha256": "318dfafbc41afca53b189c32a87b2d10dbaf9d8b0e3a8bc1fcc4c4a34f6799c5"}
+Completed and audited retention_v2_quote_qwen_dev1

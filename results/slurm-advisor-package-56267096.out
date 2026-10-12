@@ -1,0 +1,8 @@
+{"time": "2026-10-11T19:57:17.859733+00:00", "human": {"e4": {"done": 0, "total": 30, "invalid_corrections": 0, "agreement": {"intents": null, "techniques": null, "lang": null}, "scope_agreement": null, "ready": false}, "mode_a": {"done": 0, "total": 20, "validated": 0, "rejected": 0, "ready": false}, "mode_b": {"done": 0, "total": 20, "validated": 0, "rejected": 0, "ready": false}}, "experiments_complete": false}
+{"file": "/scratch/vdm5128/fol-detector/docs/advisor-package-oct11.md", "status": "unfinished", "human": {"e4": {"done": 0, "total": 30, "invalid_corrections": 0, "agreement": {"intents": null, "techniques": null, "lang": null}, "scope_agreement": null, "ready": false}, "mode_a": {"done": 0, "total": 20, "validated": 0, "rejected": 0, "ready": false}, "mode_b": {"done": 0, "total": 20, "validated": 0, "rejected": 0, "ready": false}}, "audited_runs": [], "corrections": 41}
+Fontconfig warning: ignoring UTF-8: not a valid region tag
+Fontconfig warning: ignoring UTF-8: not a valid region tag
+Fontconfig warning: ignoring UTF-8: not a valid region tag
+Fontconfig warning: ignoring UTF-8: not a valid region tag
+Built docs/advisor-package-oct11.pdf status: unfinished
+primary_job 56267094 FAILED: candidate remains unfinished; runtime repair required

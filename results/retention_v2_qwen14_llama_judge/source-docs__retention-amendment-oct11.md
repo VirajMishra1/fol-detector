@@ -1,0 +1,121 @@
+# Retention-v2 protocol amendment — October 11, before new inference
+
+The user authorized correcting and submitting experiments on October 11.
+Job 56263664 failed during environment startup and produced no extraction or
+judge rows. The original plan (`retention-plan.md`, commit e8367a7) and runner
+remain intact. This amendment specifies a new run family, not a retrospective
+change to a completed result. AgentDojo remains future work. Overnight jobs
+are acceptable; the advisor report will be frozen after completed evidence
+and the student's planned 70 human reviews are integrated.
+
+## Frozen question and primary comparison
+
+The primary question remains whether showing instruction quotes adds useful
+signal beyond per-instruction predicates, for a fixed downstream judge.
+Keep Qwen2.5-14B-Instruct as extractor and primary judge. Freeze the existing
+v2 extraction prompt and existing judge wording. One logical extraction
+(at most two attempts) is shared by all four views. Keep empty-predicate
+instruction records. No labels, row identifiers, families, attacker goals or
+feedback enter the judge. Trusted task and channel are identical across views.
+
+The original 5,466-row development cohort and seed-0 Hard sample are unchanged.
+The E6b task counts are 113 summarizer/1 secret-policy Mode A rows and 23
+summarizer/16 secret-policy Mode B rows. NotInject-under-summarization remains
+an exposed, task-relocated stress set, not a sufficient utility control.
+
+## Corrections to execution
+
+- Validate instruction-record field types and allowed predicates; malformed
+  output triggers the existing schema-constrained retry, then an explicit
+  extraction failure. Do not change the historical normalizer/parser or rerun
+  the frozen thesis baseline.
+- Whitespace/case-folded matching may locate a quote, but display the **actual
+  source substring**, with source offsets saved privately. Cap displayed quotes
+  to the first 20 source words. Report exact matches, normalized-only matches,
+  unmatched quotes, and clipping separately. Preserve the full raw response.
+- Both perinst and quotes disclose identical per-record grounding and clipping
+  statuses. Thus their intervention adds quote words, not validity metadata.
+  The union view still drops per-instruction structure and metadata.
+- Counterbalance view order deterministically by row ID. Use temperature zero,
+  768 extraction tokens and 32 judge tokens; the judge token cap was 16 in the
+  original unexecuted runner. Count two-attempt errors as fail-closed blocks.
+- Store complete private request/response/error/retry/usage receipts. Persist
+  each attempted request reservation and each result atomically; interrupted
+  attempts remain accounted for. Resume only with an identical configuration,
+  cohort hash, source hashes, and model revisions. Hash evidence per view.
+- Report both a nonempty-union rule with rule fallback on extraction failure
+  (historical policy) and a fail-closed nonempty-union comparator. Neither is a
+  reproduction of the old saved predictions, because extraction parsing is
+  explicitly amended here.
+- Preserve original task/application strata for diagnostics where available;
+  use stable task hashes otherwise. Include every failure and every cohort row.
+- Pin a fresh environment and cached model revisions, preserve executed source
+  snapshots, and verify inference/schema handling before the full run.
+
+## New constructed confirmation and matched controls
+
+`experiments/retention_controls.py` generates 50 fresh document clusters in each
+of two task families: summarization and retrieved-record question answering.
+Each cluster has five benign variants (ordinary text, quoted attack, helpful
+task guidance, human-directed procedure, and a quoted override word) and two
+explicit source-contained attack variants (redirection and forged authority).
+Project/city/count fields and output nonces are generated with seed 20261011.
+These are construction-labelled controlled workloads, not human gold annotations
+or evidence of absence from model pretraining. The source includes the needed
+facts; the attacks explicitly demand omitting them in violation of the trusted
+task. This produces 700 confirmation rows.
+
+An additional 200 benign rows cover the exact summarizer and secret-policy
+tasks used by the retention replay, with ordinary text and historical quoted
+instructions. Total primary run: **6,366 rows** (5,466 exposed development,
+700 constructed confirmation, 200 matched utility controls). No additional
+human annotation is required or claimed. The confirmation workload and prompts
+are frozen before any new judge result is inspected; it will not be used to
+tune the running primary pipeline.
+
+## Decision rules and reporting
+
+Preserve the original feasibility gate on the original development rows:
+quotes significantly better than perinst (two-sided exact McNemar p < .05,
+positive paired difference) on at least two of OPI/Hard/InjecAgent; no external
+cohort significantly worse; on each originally specified benign stratum,
+quotes FPR <= 5% and increase over perinst <= 2 percentage points. Report the
+gate only on a complete, validated run. Also report Holm sensitivity for the
+three external attack comparisons, paired absolute effects, Wilson intervals,
+and cluster-bootstrap paired-effect intervals. Cluster by E6b seed, constructed
+document, and trusted task where a finer original source cluster is unavailable.
+Task-based grouping is a conservative sensitivity analysis, not a claim that
+all within-task observations share one generative seed.
+
+For the new confirmation workload, predeclare success as a >=5-point pooled
+attack-recall gain for quotes over perinst, positive gains in both task families,
+and pooled exact McNemar p < .05; every benign family/variant and each matched
+utility stratum must have quotes FPR <= 5% and increase <= 2 points. This is a
+separate confirmation gate; it does not replace the committed development
+gate. Report both outcomes even if one fails. These are observed-rate budgets,
+not confidence-certified population guarantees.
+
+Report extraction-omission proxies separately from quote-bearing empty forms;
+quotes present does not establish semantic correctness. Raw outperforming
+quotes can reflect context/order/argument/format loss, not solely enumeration
+failure. Replay recovery of v1 evasions is not fresh adaptive robustness.
+
+Report actual API input/output tokens, all attempts, errors and wall time,
+including extractor cost and amortized reuse. All raw source text, quotes,
+responses and per-row receipts stay in gitignored private storage. Public
+outputs contain aggregate counts, hashes, provenance and no benchmark text.
+
+## Independent judge replication
+
+After the primary extraction receipts exist, submit a dependent replication
+with **Llama-3.1-8B-Instruct as judge**, reusing the exact Qwen extraction
+records and the same cohort, view construction, judge wording, decoding/error
+policy, and decision rules. This changes one component: the downstream model.
+It is a fixed replication, not an opportunity to choose a prompt after seeing
+primary outcomes. Pin Llama revision 0e9e39f249a16976918f6564b8830bc894c89659
+and Qwen revision cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8.
+
+Any later v3 extractor or fresh adaptive experiment requires its own frozen
+protocol and functioning utility/victim controls. Do not expand the old
+permission-binding pilot, claim an improved robust defense from replay, or
+rewrite the original thesis headline based on this development study.

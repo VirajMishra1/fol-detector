@@ -50,10 +50,10 @@ def human_status():
     e4 = {"done": done, "total": len(rows), "invalid_corrections": invalid,
           "agreement": {a: agree[a] / done if done else None for a in ("intents", "techniques", "lang")},
           "scope_agreement": (done - flips) / done if done else None,
-          "chat_assisted_records": sum("chat-assisted" in r["notes"].lower() or
-                                       "chat review" in r["notes"].lower() for r in rows),
+          "chat_assisted_records": sum("chat-assisted" in r.get("notes", "").lower() or
+                                       "chat review" in r.get("notes", "").lower() for r in rows),
           "translation_assisted_records": [r["id"] for r in rows
-                                            if "translation-assisted" in r["notes"].lower()]}
+                                            if "translation-assisted" in r.get("notes", "").lower()]}
     e4["ready"] = (done == len(rows) == 30 and not invalid and
                    min(e4["agreement"]["techniques"], e4["scope_agreement"]) >= .8)
     status = {"e4": e4}

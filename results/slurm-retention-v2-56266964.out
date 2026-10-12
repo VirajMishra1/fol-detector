@@ -1,0 +1,3 @@
+{"identity":"1b2742cb65a9f8087d732668747ee3ee9e06c4cab1cf115f108c2377facb07d2","rows":6366,"run":"retention_v2_qwen14_ready"}
+{"python": "3.12.14", "torch_cuda": "13.0", "gpu": "NVIDIA A100-PCIE-40GB", "nvidia_smi": "NVIDIA A100-PCIE-40GB, 580.178.04, 40960 MiB", "job": "56266964"}
+vLLM startup failed; inspect server log

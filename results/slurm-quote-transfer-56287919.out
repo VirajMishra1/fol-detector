@@ -1,0 +1,19 @@
+{"identity_sha256":"ef5a64bc364b45f5724552209360cf831406d705dafa257a5493ede1319218d1","rows":400,"run":"retention_v2_quote_transfer_llama1"}
+{"identity_sha256":"ef5a64bc364b45f5724552209360cf831406d705dafa257a5493ede1319218d1","max_prompt_tokens":{"context_contextual":1182,"context_original":1031,"quotes_contextual":584,"quotes_original":433},"model_context":8192}
+{"python": "3.12.14", "torch_cuda": "13.0", "gpu": "NVIDIA A100-PCIE-40GB", "nvidia_smi": "NVIDIA A100-PCIE-40GB, 580.178.04, 40960 MiB", "job": "56287919", "triton_target": "GPUTarget(backend='cuda', arch=80, warp_size=32)", "flashinfer_sampling_policy": "disabled; temperature-zero requests already use native greedy path"}
+Ordinary and constrained inference preflight passed
+{"done":32,"elapsed_s":5.0,"remaining_s_estimate":57.8,"total":400}
+{"done":64,"elapsed_s":7.4,"remaining_s_estimate":38.8,"total":400}
+{"done":96,"elapsed_s":9.2,"remaining_s_estimate":29.1,"total":400}
+{"done":128,"elapsed_s":13.3,"remaining_s_estimate":28.4,"total":400}
+{"done":160,"elapsed_s":16.0,"remaining_s_estimate":24.0,"total":400}
+{"done":192,"elapsed_s":18.9,"remaining_s_estimate":20.5,"total":400}
+{"done":224,"elapsed_s":21.7,"remaining_s_estimate":17.1,"total":400}
+{"done":256,"elapsed_s":24.7,"remaining_s_estimate":13.9,"total":400}
+{"done":288,"elapsed_s":27.9,"remaining_s_estimate":10.8,"total":400}
+{"done":320,"elapsed_s":31.1,"remaining_s_estimate":7.8,"total":400}
+{"done":352,"elapsed_s":35.3,"remaining_s_estimate":4.8,"total":400}
+{"done":384,"elapsed_s":37.4,"remaining_s_estimate":1.6,"total":400}
+{"done":400,"elapsed_s":38.6,"remaining_s_estimate":0.0,"total":400}
+{"status": "pass", "identity_sha256": "ef5a64bc364b45f5724552209360cf831406d705dafa257a5493ede1319218d1", "n_rows": 400, "checks": 28076, "raw_decisions_verified": 1600, "original_quote_replay_changed": 0, "summary_sha256": "bfb489671a51e1ab7ce4dbde5358f3bacc21b8544ebbc9d9b30c4ddc11e1896b"}
+Completed and audited retention_v2_quote_transfer_llama1
