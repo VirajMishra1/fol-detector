@@ -35,7 +35,7 @@ Each item was checked against the code and saved results before editing.
 | 28 | Figure 20 denominators | Accepted | Caption states the 250-input pooling |
 | 29 | OPI strategy, not intent | Accepted | E14 answer reworded |
 | 30 | Audit coverage | Confirmed (91 files with predictions, 12 aggregate-only) | Verification paragraph, contributions and closing remarks qualified |
-| 31 | Abstract length | Accepted | Shortened (about 360 words) with corrected task attribution |
+| 31 | Abstract length | Accepted | Shortened from about 480 to 389 words with corrected task attribution |
 | 32 | Prior work earlier | Accepted | "Closest prior work" paragraph in Section 1.2 |
 | 33 | Training-study detail | Accepted | Design paragraph and configuration table |
 | 34 | Repetition in conclusions | Partly | The student asked to keep every takeaway; added the recognize-versus-authorize synthesis; numerical recaps kept |
