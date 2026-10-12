@@ -59,3 +59,4 @@ dist/
 # Server errors can echo benchmark prompts; aggregate run reports remain public.
 /results/vllm-retention-v2-*.log
 /results/retention_v2_dry_smoke/
+/results/vllm-library-*.log
