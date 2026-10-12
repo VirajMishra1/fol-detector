@@ -8,7 +8,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PANDOC="${PANDOC:-$(ls .venv-oct11/lib/python3.12/site-packages/pypandoc/files/pandoc 2>/dev/null || echo pandoc)}"
 module load texlive/2024 2>/dev/null || true
+HEADER=docs/build/header-thesis.tex
 if [[ "${1:-}" == "--draft" ]]; then
+  HEADER=docs/build/header.tex
   SRC=docs/thesis/thesis-draft.md; OUT=docs/thesis/thesis-draft.pdf; RES=.
 else
   cat docs/thesis/parts/*.md > docs/thesis/thesis.md
@@ -19,5 +21,5 @@ fi
   -V 'mainfontoptions=BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf' \
   -V monofont=DejaVuSansMono.ttf -V 'monofontoptions=Scale=0.82,BoldFont=DejaVuSansMono-Bold.ttf' \
   -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V toccolor=black \
-  --lua-filter=docs/build/colwidths.lua -H docs/build/header.tex
+  --lua-filter=docs/build/colwidths.lua -H "$HEADER"
 echo "wrote $OUT"

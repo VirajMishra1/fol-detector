@@ -82,8 +82,8 @@ to tell which parts are instructions to follow and which parts are data to
 work on [26, 22]. An attacker who can place text in the outside content can
 therefore write instructions of their own (Figure \ref{fig:threat}). This is
 *prompt injection*. It has been shown repeatedly against real applications
-[26, 27] and is ranked by practitioners as the leading risk for
-language-model applications.
+[26, 27] and is ranked first among the risks for
+language-model applications by the OWASP project [30].
 
 ![A prompt-injection attack. The attacker controls only the untrusted web page. The detector studied in this thesis sits in front of the model and inspects untrusted text before the model sees it.\label{fig:threat}](figures/diag_threat.png){width=95%}
 

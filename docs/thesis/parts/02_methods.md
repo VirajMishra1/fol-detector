@@ -143,7 +143,7 @@ no curve; an AUROC would require inventing a confidence score that is not part
 of the method. We report AUROC for every detector that has a score, and compare
 each one with `llm_lf` *at `llm_lf`'s own false-positive rate*. This answers the
 question AUROC stands for, which detector catches more attacks at the same
-false-alarm rate, and follows deployment-oriented evaluation practice [7].
+false-alarm rate, in the spirit of deployment-aware evaluation [7].
 
 ## The planned experiments (E1–E12) {#sec:experiments}
 
@@ -153,7 +153,7 @@ false-alarm rate, and follows deployment-oriented evaluation practice [7].
 | E2 | Six-detector comparison | deepset and HackAPrompt, five splits; equal-FPR and tuned-threshold analyses | RQ2 |
 | E3 | Rewording robustness | HackAPrompt human rewordings; one automatic paraphrase per test attack (robustness ratio) | RQ1, RQ2 |
 | E4 | Attack-family breakdown | recall by intent, technique, language and scope on 222 labeled test attacks | RQ3 |
-| E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, French and Chinese translation, each with harmless controls | RQ2 |
+| E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, and French (OPUS-MT) and Chinese (NLLB-200) machine translation [6], each with harmless controls | RQ2 |
 | E6 | Adaptive attacker | a small pilot, replaced by E6b (Section \ref{sec:e6b-method}) | RQ2 |
 | E7 | Source and task consistency | 120 instructions inside the data of five tasks; C0, C1, C2 | RQ4 |
 | E8 | Normalizer size and family | Qwen 7B/14B/32B-AWQ and Llama-3.1-8B, five splits | RQ1, RQ2 |

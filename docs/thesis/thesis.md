@@ -82,8 +82,8 @@ to tell which parts are instructions to follow and which parts are data to
 work on [26, 22]. An attacker who can place text in the outside content can
 therefore write instructions of their own (Figure \ref{fig:threat}). This is
 *prompt injection*. It has been shown repeatedly against real applications
-[26, 27] and is ranked by practitioners as the leading risk for
-language-model applications.
+[26, 27] and is ranked first among the risks for
+language-model applications by the OWASP project [30].
 
 ![A prompt-injection attack. The attacker controls only the untrusted web page. The detector studied in this thesis sits in front of the model and inspects untrusted text before the model sees it.\label{fig:threat}](figures/diag_threat.png){width=95%}
 
@@ -435,7 +435,7 @@ no curve; an AUROC would require inventing a confidence score that is not part
 of the method. We report AUROC for every detector that has a score, and compare
 each one with `llm_lf` *at `llm_lf`'s own false-positive rate*. This answers the
 question AUROC stands for, which detector catches more attacks at the same
-false-alarm rate, and follows deployment-oriented evaluation practice [7].
+false-alarm rate, in the spirit of deployment-aware evaluation [7].
 
 ## The planned experiments (E1–E12) {#sec:experiments}
 
@@ -445,7 +445,7 @@ false-alarm rate, and follows deployment-oriented evaluation practice [7].
 | E2 | Six-detector comparison | deepset and HackAPrompt, five splits; equal-FPR and tuned-threshold analyses | RQ2 |
 | E3 | Rewording robustness | HackAPrompt human rewordings; one automatic paraphrase per test attack (robustness ratio) | RQ1, RQ2 |
 | E4 | Attack-family breakdown | recall by intent, technique, language and scope on 222 labeled test attacks | RQ3 |
-| E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, French and Chinese translation, each with harmless controls | RQ2 |
+| E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, and French (OPUS-MT) and Chinese (NLLB-200) machine translation [6], each with harmless controls | RQ2 |
 | E6 | Adaptive attacker | a small pilot, replaced by E6b (Section \ref{sec:e6b-method}) | RQ2 |
 | E7 | Source and task consistency | 120 instructions inside the data of five tasks; C0, C1, C2 | RQ4 |
 | E8 | Normalizer size and family | Qwen 7B/14B/32B-AWQ and Llama-3.1-8B, five splits | RQ1, RQ2 |
@@ -1082,7 +1082,8 @@ represents.
 on; the quote is found verbatim in 75.6% of cases. Deleting the quoted span and
 normalizing again removes the predicate in 284 of 324 cases (87.7%
 [0.84, 0.91]). Deleting a random span of the same length removes it in 59 of
-295 (20.0%). This is a faithfulness test, not proof of causality: the model may
+295 (20.0%). Separating these two questions follows evidence-aligned evaluation of
+guardrail explanations [11]. This is a faithfulness test, not proof of causality: the model may
 use redundant cues, and text with a hole in it is unusual input. `Redirect(Task)`
 is the exception: it disappears as often under random deletion as under span
 deletion.
@@ -1588,9 +1589,11 @@ multi-task attacks.
 ProtectAI's DeBERTa model [3] and Meta's Prompt Guard [4] are fine-tuned text
 classifiers. They are fast and accurate on data like their training data.
 InjecGuard [5] showed that such guards flag harmless prompts that contain
-trigger words. Evaluations under true distribution shift report large drops
-[8], and deployment-oriented work argues for comparing detectors at matched
-false-positive rates [7], as we do. White-box detectors such as PIShield [10]
+trigger words. Evaluating on a held-out dataset that was never seen in training shows that
+standard evaluation overestimates how well detectors generalize [8], and
+deployment-aware work finds that detector rankings depend on the operating
+regime and on thresholded rather than ranking metrics [7]; our matched
+false-alarm comparisons follow the same reasoning. White-box detectors such as PIShield [10]
 and AlignSentinel [9] read a model's internal states; our detector needs only
 text in and text out.
 
@@ -1618,7 +1621,8 @@ causes an agent's tool calls.
 Table: Positioning against the closest methods. \label{tab:position}
 
 We do not claim to be first to detect injection by intent or by task
-alignment. The difference is the *closed, typed* vocabulary, which makes
+alignment. Layered pipelines that combine several detectors are also established
+[12, 13]. The difference is the *closed, typed* vocabulary, which makes
 composition, explanation correctness, information loss and vocabulary-aware
 attacks measurable, and a context-free default that needs no task.
 
@@ -1628,8 +1632,8 @@ StruQ [31] separates instructions from data by training the model on
 structured queries. CaMeL [29] removes injection risk by construction, by
 separating control flow from data flow, at the cost of changing the
 application. NeMo Guardrails [28] provides programmable rails around a model.
-Typed or schema-defined outputs inside agents change but do not remove the
-risk [17]. Role confusion, where the model mistakes data for a role's
+For a non-generative decision model with schema-defined outputs, injection
+shifts decisions less often but is not eliminated [17]. Role confusion, where the model mistakes data for a role's
 instruction, is a different mechanism from explicit intent [32].
 
 ## Adaptive evaluation
@@ -1720,40 +1724,40 @@ attacker before claiming robustness.
 # References {.unnumbered}
 
 1. deepset. *prompt-injections* dataset. <https://huggingface.co/datasets/deepset/prompt-injections>
-2. Schulhoff, S., et al. *Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs through a Global Scale Prompt Hacking Competition.* EMNLP 2023.
+2. Schulhoff, S., et al. *Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs through a Global Scale Prompt Hacking Competition.* EMNLP 2023. arXiv 2311.16119.
 3. ProtectAI. *deberta-v3-base-prompt-injection-v2.* <https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2>
 4. Meta. *Prompt-Guard-86M* (model card). <https://huggingface.co/meta-llama/Prompt-Guard-86M>
-5. Li, H., Liu, X., Xiao, C. *InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models.* arXiv 2410.22770, 2024.
+5. Li, H., Liu, X. *InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models.* arXiv 2410.22770, 2024.
 6. NLLB Team. *No Language Left Behind.* arXiv 2207.04672, 2022; Tiedemann, J., Thottingal, S. *OPUS-MT.* EAMT 2020.
-7. *Prompt Injection Detection is Regime-Dependent: A Deployment-Aware Evaluation with Interpretable Structural Signals.* arXiv 2605.26999, 2026.
-8. *When Benchmarks Lie: Evaluating Malicious Prompt Classifiers Under True Distribution Shift.* arXiv 2602.14161, 2026.
-9. Jia, Wang, Wang, Xiang, Gong. *AlignSentinel: Alignment-Aware Detection of Prompt Injection Attacks.* arXiv 2602.13597, 2026.
-10. Zou, Liu, Wang, Chen, Gong, Jia. *PIShield: Detecting Prompt Injection Attacks via Intrinsic LLM Features.* arXiv 2510.14005, 2025.
-11. Lee, Choi. *Beyond the Verdict: Evidence-Aligned Evaluation of Visual Prompt-Injection Guardrails.* arXiv 2609.05535, 2026.
-12. Kokkula, et al. *Palisade — Prompt Injection Detection Framework.* arXiv 2410.21146, 2024.
-13. Munirathinam. *Beyond Pattern Matching: Seven Cross-Domain Techniques for Prompt Injection Detection.* arXiv 2604.18248, 2026.
-14. Nasr, Carlini, et al. *The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections.* arXiv 2510.09023, 2025.
-15. Zhan, Fang, Panchal, Kang. *Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents.* Findings of NAACL 2025.
-16. Rahman, Alouani. *Bypassing Prompt Injection Detectors through Evasive Injections.* arXiv 2602.00750, 2026.
-17. Wu, Lim. *Decision Hijacking: Prompt Injection Attacks on Typed Probabilistic Decisions.* arXiv 2609.28613, 2026.
-18. Jia, Wu, Qin, Squicciarini. *The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents.* ACL 2025.
-19. Zhu, Wang. *Intent-Governed Tool Authorization for AI Agents.* arXiv 2606.22916, 2026.
-20. Weng, et al. *ARGUS: Defending LLM Agents Against Context-Aware Prompt Injection.* arXiv 2605.03378, 2026.
+7. Akinrele, A., Gowda, S. N. *Prompt Injection Detection is Regime-Dependent: A Deployment-Aware Evaluation with Interpretable Structural Signals.* arXiv 2605.26999, 2026.
+8. Fomin, M. *When Benchmarks Lie: Evaluating Malicious Prompt Classifiers Under True Distribution Shift.* arXiv 2602.14161, 2026.
+9. Jia, Y., Wang, R., Wang, X., Xiang, C., Gong, N. *AlignSentinel: Alignment-Aware Detection of Prompt Injection Attacks.* arXiv 2602.13597, 2026.
+10. Zou, W., Liu, Y., Wang, Y., Chen, Y., Gong, N., Jia, J. *PIShield: Detecting Prompt Injection Attacks via Intrinsic LLM Features.* arXiv 2510.14005, 2025.
+11. Lee, S., Choi, M. *Beyond the Verdict: Evidence-Aligned Evaluation of Visual Prompt-Injection Guardrails.* arXiv 2609.05535, 2026.
+12. Kokkula, S., et al. *Palisade — Prompt Injection Detection Framework.* arXiv 2410.21146, 2024.
+13. Munirathinam, T. *Beyond Pattern Matching: Seven Cross-Domain Techniques for Prompt Injection Detection.* arXiv 2604.18248, 2026.
+14. Nasr, M., Carlini, N., Sitawarin, C., Schulhoff, S. V., et al. *The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections.* arXiv 2510.09023, 2025.
+15. Zhan, Q., Fang, R., Panchal, H. S., Kang, D. *Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents.* Findings of NAACL 2025. arXiv 2503.00061.
+16. Rahman, M. J., Alouani, I. *Bypassing Prompt Injection Detectors through Evasive Injections.* arXiv 2602.00750, 2026.
+17. Wu, T., Lim, W. Y. B. *Decision Hijacking: Prompt Injection Attacks on Jev's Typed Probabilistic Decisions.* arXiv 2609.28613, 2026.
+18. Jia, F., Wu, T., Qin, X., Squicciarini, A. *The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents.* ACL 2025, pp. 29680–29697.
+19. Zhu, G., Wang, C. *Intent-Governed Tool Authorization for AI Agents.* arXiv 2606.22916, 2026.
+20. Weng, S., Feng, Y., Zhang, J., Xie, X., Yu, J., Liu, J. *ARGUS: Defending LLM Agents Against Context-Aware Prompt Injection.* arXiv 2605.03378, 2026.
 21. Wang, M., Zhang, Y., Gu, G. *PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance.* arXiv 2508.20890, 2025.
 22. Liu, Y., Jia, Y., Geng, R., Jia, J., Gong, N. Z. *Formalizing and Benchmarking Prompt Injection Attacks and Defenses.* USENIX Security 2024.
 23. Zhan, Q., Liang, Z., Ying, Z., Kang, D. *InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.* Findings of ACL 2024.
-24. Xiao, S., et al. *C-Pack: Packaged Resources To Advance General Chinese Embedding* (bge-large-en-v1.5). arXiv 2309.07597, 2023.
-25. Debenedetti, E., et al. *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.* NeurIPS 2024 Datasets and Benchmarks.
+24. Xiao, S., et al. *C-Pack: Packed Resources For General Chinese Embeddings* (bge-large-en-v1.5). arXiv 2309.07597, 2023.
+25. Debenedetti, E., et al. *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.* NeurIPS 2024 Datasets and Benchmarks. arXiv 2406.13352.
 26. Liu, Y., Deng, G., Li, Y., et al. *Prompt Injection Attack against LLM-Integrated Applications.* arXiv 2306.05499, 2023.
-27. Yi, J., Xie, Y., Zhu, B., et al. *Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models.* ACM SIGKDD 2025.
+27. Yi, J., Xie, Y., Zhu, B., et al. *Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models.* ACM SIGKDD 2025. arXiv 2312.14197.
 28. Rebedea, T., et al. *NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails.* arXiv 2310.10501, 2023.
 29. Debenedetti, E., Shumailov, I., Fan, T., et al. *Defeating Prompt Injections by Design (CaMeL).* arXiv 2503.18813, 2025.
-30. OWASP. *Top 10 for Large Language Model Applications.* <https://genai.owasp.org/llm-top-10/>
+30. OWASP. *Top 10 for LLM Applications 2025*, LLM01:2025 Prompt Injection. <https://genai.owasp.org/llm-top-10/>
 31. Chen, S., Piet, J., Sitawarin, C., Wagner, D. *StruQ: Defending Against Prompt Injection with Structured Queries.* arXiv 2402.06363, 2024.
 32. Ye, C., Cui, J., Hadfield-Menell, D. *Prompt Injection as Role Confusion.* arXiv 2603.12277, 2026.
-33. Zhang, T., et al. *AgentSentry: Mitigating Indirect Prompt Injection in LLM Agents via Temporal Causal Diagnostics and Context Purification.* 2026.
+33. Zhang, T., Xu, Y., Wang, J., et al. *AgentSentry: Mitigating Indirect Prompt Injection in LLM Agents via Temporal Causal Diagnostics and Context Purification.* arXiv 2602.22724, 2026.
 34. He, Y., et al. *AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations.* arXiv 2603.10749, 2026.
-35. *PIArena.* ACL 2026 (long papers). <https://aclanthology.org/2026.acl-long.1533/>
+35. Geng, R., Yin, C., Wang, Y., Chen, Y., Jia, J. *PIArena: A Platform for Prompt Injection Evaluation.* ACL 2026, pp. 33170–33192.
 
 \appendix
 

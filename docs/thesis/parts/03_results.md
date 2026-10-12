@@ -367,7 +367,8 @@ represents.
 on; the quote is found verbatim in 75.6% of cases. Deleting the quoted span and
 normalizing again removes the predicate in 284 of 324 cases (87.7%
 [0.84, 0.91]). Deleting a random span of the same length removes it in 59 of
-295 (20.0%). This is a faithfulness test, not proof of causality: the model may
+295 (20.0%). Separating these two questions follows evidence-aligned evaluation of
+guardrail explanations [11]. This is a faithfulness test, not proof of causality: the model may
 use redundant cues, and text with a hole in it is unusual input. `Redirect(Task)`
 is the exception: it disappears as often under random deletion as under span
 deletion.
