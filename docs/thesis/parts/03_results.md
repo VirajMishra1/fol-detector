@@ -13,8 +13,9 @@ stated.
 the best value in each column (or, where the methods are columns, in each row):
 the highest catch rate, F1 or precision, and the lowest false-alarm or evasion
 count. Ties are all marked. Bold marks the best number, not the typed detector,
-so it often falls on a baseline. Tables that describe a single method or a
-breakdown, rather than compare methods, have no bold.
+so it often falls on a baseline. Rows of our own method, the typed intent
+detector and its task-aware conditions, are shaded gray. Tables that describe a
+single method or a breakdown, rather than compare methods, have no bold.
 
 ## RQ1: Does the representation stay the same when an attack is reworded? {#sec:rq1}
 

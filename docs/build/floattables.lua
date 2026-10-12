@@ -4,6 +4,21 @@
 -- longtables so they can still break across pages.
 local MAX_LINES = 26
 
+-- Shade the rows of our own method (the typed intent detector and its
+-- task-aware conditions) so readers can find them; bold still marks the best
+-- value in each column.
+local OURS = { "^Typed intent", "^C0 text only", "^C1 %+ source tag", "^C2 %+ task" }
+local function shade(s)
+  local out = {}
+  for line in (s .. "\n"):gmatch("(.-)\n") do
+    for _, pat in ipairs(OURS) do
+      if line:match(pat) then line = "\\rowcolor{ours}" .. line; break end
+    end
+    out[#out + 1] = line
+  end
+  return table.concat(out, "\n")
+end
+
 local function est_lines(t)
   local n = #t.colspecs
   local function row_lines(row)
@@ -26,8 +41,8 @@ end
 
 function Table(t)
   if not FORMAT:match("latex") then return nil end
-  if est_lines(t) > MAX_LINES then return nil end
-  local s = pandoc.write(pandoc.Pandoc({t}), "latex")
+  local s = shade(pandoc.write(pandoc.Pandoc({t}), "latex"))
+  if est_lines(t) > MAX_LINES then return pandoc.RawBlock("latex", s) end
   local spec = s:match("^\\begin{longtable}%[%]{(.-)}\n\\")
   local cap = s:match("\n(\\caption.-)\\tabularnewline\n")
   local head = s:match("(\\toprule.-)\\endfirsthead") or s:match("(\\toprule.-)\\endhead")

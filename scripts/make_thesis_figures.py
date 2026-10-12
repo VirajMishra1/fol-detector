@@ -155,8 +155,8 @@ def fig_task_awareness():
     fp = [.20, .17, .03, .67]
     rec = [.57, .63, .67, .33]
     fig, axes = plt.subplots(1, 2, figsize=(8.0, 2.8), sharey=True)
-    for ax, vals, title in ((axes[0], fp, "Harmless task instructions that sound like attacks:\nshare wrongly flagged (lower is better)"),
-                            (axes[1], rec, "Subtle attacks that conflict with the task:\nshare caught (higher is better)")):
+    for ax, vals, title in ((axes[0], fp, "Harmless instructions that sound\nlike attacks: share wrongly flagged\n(lower is better)"),
+                            (axes[1], rec, "Subtle attacks that conflict\nwith the task: share caught\n(higher is better)")):
         y = np.arange(4)[::-1]
         for yi, v, c in zip(y, vals, cols):
             ax.barh(yi, v, color=c, height=0.6)
