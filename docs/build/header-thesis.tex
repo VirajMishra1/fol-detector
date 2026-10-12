@@ -4,6 +4,19 @@
 \renewcommand{\arraystretch}{1.15}
 \setlength{\tabcolsep}{4pt}
 \AtBeginEnvironment{longtable}{\small}
+% Floats: let figures and short tables move to where they fit (top, bottom or
+% here) so pages do not end in large gaps, but never past the next chapter.
 \usepackage{float}
-\floatplacement{figure}{H}
+\floatplacement{figure}{htbp}
+\usepackage[section,above]{placeins}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\usepackage{caption}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup{font=small}
 \usepackage{needspace}

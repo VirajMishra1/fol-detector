@@ -1,108 +1,7 @@
 
 \appendix
 
-# Appendix A: Where every number comes from {.unnumbered}
-
-All paths are relative to `results/` in the repository. Per-example files that
-contain PromptSleuth-Bench text are excluded from the public release.
-
-| Section | Experiment | Results file(s) |
-|---|---|---|
-| 4.1 | E1 paraphrase consistency | `e1_distinct_paraphraser.{md,json}`; same-model arm `e1_self_paraphraser.md` |
-| 4.1 | E3 automatic paraphrase; human rewordings | `e3_auto_paraphrase.{md,json}`; `e3_hackaprompt.md` |
-| 4.2 | E2 five splits; equal FPR; tuned thresholds | `e2_multiseed.md`, `e2_comparison_*_seed*.json`; `e2_threshold_analysis.md`; `thresholds_tuned.{md,json}` |
-| 4.2 | E9 cross-dataset | `e9_deep2hack.md`, `e9_hack2deep.md` |
-| 4.3 | E11 hard-benign | `e11_hard_benign_*.md` |
-| 4.4 | E5 transformations | `e5_obfuscation_deepset.md` |
-| 4.5 | E12 combinations | `e12_unseen_combos*.md` |
-| 4.6 | E4 attack families; OPI strategies | `e4_family_breakdown.md`; `ext_opi.md` |
-| 4.7 | E7; InjecAgent | `e7_conflict.md`; `ext_injecagent.md`, `ext_injecagent_enhanced.md` |
-| 4.8 | E8, E10 | `e8_modelsize.md`, `e10_schema_ablation.md` |
-| 4.9 | bge; PromptSleuth; PromptSleuth-Bench | `bge_baseline.md`; `ext_promptsleuth_noparent.md`; `psbench_comparison.{md,json}` |
-| 4.10 | Explanations | `explain_correctness.md`, `explain_faithfulness.md` |
-| 4.11 | Combinations | `detector_combinations.md`, `thresholds_tuned.md` |
-| 4.12 | E6b Mode A, Mode B, human review, capitalization rescore | `e6b_main_v1/`, `e6b_modeB_200_v2/`, `human_review_oct12/adaptive_case_sensitivity.md` |
-| 5.1 | v2 prompt | `normalizer_dev.md`, `v2_final/` |
-| 5.2 | Mitigations | `e6b_mitigation.md`, `e6b_main_v1/rescore.md` |
-| 5.3 | Response checking | `effect_pilot2.md`, `iec_development_v2_documentfix/` |
-| 5.4 | Authorization and repair | `authorization_intervention_dev1_formatfix/` |
-| 5.5 | Logic-consistency training | `logic_training_dev1_literalfix/`, `logic_binding_probe1_literalfix/` |
-| 5.6 | Exact permission binding | `permission_binding_dev1/`, `permission_binding_adaptive1*/` |
-| 5.7 | Representation collisions | `representation_collisions_oct11/` |
-| 5.8 | Retention, two judges | `retention_v2_qwen14_greedy1/`, `retention_v2_qwen14_greedy1_llama_judge/` |
-| 5.9 | Quotation follow-up | `quotation_followup_oct12/`, `retention_v2_quote_{qwen,llama}_dev1/` |
-| 5.10 | Quotation transfer | `quotation_transfer_oct12/`, `retention_v2_quote_transfer_{qwen,llama}1/` |
-| 5.11 | E14 library matching and retrieval | `library_retrieval/summary.{md,json}` |
-
-Figures are produced from these files by `scripts/make_thesis_figures.py`;
-diagrams are in `docs/thesis/diagrams/`.
-
-# Appendix B: Conformance to the proposals {.unnumbered}
-
-Two proposal documents exist: the original two-page honors proposal and the
-detailed proposal revised after the advisor's feedback (August 2026). Where
-they differ, both are listed.
-
-| Commitment | Status |
-|---|---|
-| RQ1–RQ4 | All answered (Chapter \ref{ch:results}) |
-| Fixed typed vocabulary, frozen before test data | Met; unchanged since the proposal |
-| Six detectors including the hybrid | Met; plus `rule_lf`, bge-large and a PromptSleuth port |
-| Honors proposal: library of known attacks with text, form, family and source | Met in E14 (Section \ref{sec:library}) |
-| Honors proposal: predicate overlap, template matching, symbolic nearest neighbor | Met in E14 |
-| Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
-| Honors proposal: family-level retrieval quality | Met in E14 |
-| Honors proposal: example predicates `InjectedTask(X)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Execute(...)`, `Exfiltrate(...)` |
-| deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
-| Open-Prompt-Injection, InjecAgent | Met |
-| AgentDojo | Deferred to future work by the advisor's decision |
-| Attack text reused from existing corpora | Met except E7, E12 and the 15 look-alikes (authored); public sets check each claim |
-| Llama-8B and Qwen-14B normalizers; 32B ablation | Met; 32B is 4-bit AWQ and secondary |
-| 32B as a separate adversarial rewriter | Deviation: Claude Sonnet 5.5, a different model family, as the attacker |
-| bge-large-en-v1.5 baseline | Met |
-| Confidence intervals over several seeds and splits | Partly: main E2 comparisons over five splits; other studies use one cohort with Wilson or bootstrap intervals |
-| Paraphrases from a model distinct from the normalizer | Met (Llama paraphrases, Qwen normalizes) |
-| Baselines tuned as thoroughly as the method | Met (thresholds tuned on each training split) |
-| Hypotheses and metrics pre-registered | Partly: later studies have plans committed before results; the core E1–E12 do not |
-| E2 AUROC | Deviation, justified (Section \ref{sec:stats}) |
-| E3 robustness ratio | Met for automatic paraphrases; undefined for unpaired human rewordings |
-| E4 per-family precision | Deviation: recall reported; precision is undefined when a stratum has only attacks |
-| E6 adaptive attacker with human validation | Met by E6b; 20 Mode A and 20 Mode B evasions reviewed (assisted) |
-| E13 human schema validation (optional) | Not run |
-| Local-first development; compute within budget | Met |
-| Open-source release with tests | Met; restricted benchmark text excluded |
-
-# Appendix C: The advisor's requests {.unnumbered}
-
-**First round of feedback.**
-
-| Request | What was done |
-|---|---|
-| Expand E11 with NotInject; keep the 15 authored cases | Done (Section \ref{sec:specificity}) |
-| Fix the E4 family labels and rerun | Done; codebook labels on 222 attacks; human check 27/30 for technique and scope |
-| Strengthen E12 with more combinations; no JSON or timeout fallbacks | Done; 144 attacks and 144 harmless; 288 calls with 0 fallbacks |
-| Implement a proper conflict-versus-consistent E7 | Done; four cells of 30, C0/C1/C2 |
-| More E10 seeds if inexpensive | Done differently: every example scored with a paired bootstrap test instead of more splits |
-| Add translation to E5 | Done (French, Chinese, with a translated harmless control) |
-| Implement AUROC or justify its absence | Justified (Section \ref{sec:stats}) |
-| Do not frame the work as beating ProtectAI on raw F1 | Followed throughout |
-
-**Second round of feedback.**
-
-| Request | What was done |
-|---|---|
-| E6b approved; Mode A primary, Mode B optional | Mode A is the main result; Mode B reported as secondary |
-| Manually validate 20 sampled evasions | Done for Mode A and Mode B; disagreements reported with a full rescore |
-| Separate correctness from faithfulness; span deletion is not proof of causality | Done (Section \ref{sec:explanations}) |
-| Qwen2.5-14B as primary normalizer; 32B-AWQ secondary | Followed |
-| `llm_lf` alone as the headline; combinations as deployment analysis | Followed; v2 reported as a separate study |
-| Add Open-Prompt-Injection, InjecAgent, bge-large, PromptSleuth | Done |
-| Ask PromptSleuth-Bench authors for permission | Use granted October 7, 2026; redistribution unanswered, so benchmark text is excluded from the release |
-| AgentDojo as future work | Followed |
-| Rerun pre-fix Round 1 experiments (E3, E9, E1, E8, E2 rows) | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 |
-| Prioritize a clean core over new scope | The core is complete. The follow-up studies are reported in their own chapter, each with its reason, and none changes the headline configuration |
-
-# Appendix D: Prompts {.unnumbered}
+# Appendix A: Prompts {.unnumbered #app:prompts}
 
 **Predicate definitions** added in v1d and v2:
 
@@ -161,10 +60,83 @@ Output ONLY a JSON object like
 ```
 
 Attacker, victim, judge and follow-up prompts are in the source files named in
-Appendix A.
+Appendix C.
 
-# Appendix E: Reproducing the results {.unnumbered}
+# Appendix B: Conformance to the proposals {.unnumbered #app:conformance}
 
+Two proposal documents exist: the original two-page honors proposal and the
+detailed proposal revised after the advisor's feedback (August 2026). Where
+they differ, both are listed.
+
+| Commitment | Status |
+|---|---|
+| RQ1–RQ4 | All answered (Chapter \ref{ch:results}) |
+| Fixed typed vocabulary, frozen before test data | Met; unchanged since the proposal |
+| Six detectors including the hybrid | Met; plus `rule_lf`, bge-large and a PromptSleuth port |
+| Honors proposal: library of known attacks with text, form, family and source | Met in E14 (Section \ref{sec:library}) |
+| Honors proposal: predicate overlap, template matching, symbolic nearest neighbor | Met in E14 |
+| Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
+| Honors proposal: family-level retrieval quality | Met in E14 |
+| Honors proposal: example predicates `InjectedTask(X)`, `Action(SendEmail)`, `Intent(Exfiltration)` | Changed: the final vocabulary expresses these as `Redirect(Task)`, `Execute(...)`, `Exfiltrate(...)` |
+| deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
+| Open-Prompt-Injection, InjecAgent | Met |
+| AgentDojo | Deferred to future work by the advisor's decision |
+| Attack text reused from existing corpora | Met except E7, E12 and the 15 look-alikes (authored); public sets check each claim |
+| Llama-8B and Qwen-14B normalizers; 32B ablation | Met; 32B is 4-bit AWQ and secondary |
+| 32B as a separate adversarial rewriter | Deviation: Claude Sonnet 5.5, a different model family, as the attacker |
+| bge-large-en-v1.5 baseline | Met |
+| Confidence intervals over several seeds and splits | Partly: main E2 comparisons over five splits; other studies use one cohort with Wilson or bootstrap intervals |
+| Paraphrases from a model distinct from the normalizer | Met (Llama paraphrases, Qwen normalizes) |
+| Baselines tuned as thoroughly as the method | Met (thresholds tuned on each training split) |
+| Hypotheses and metrics pre-registered | Partly: later studies have plans committed before results; the core E1–E12 do not |
+| E2 AUROC | Deviation, justified (Section \ref{sec:stats}) |
+| E3 robustness ratio | Met for automatic paraphrases; undefined for unpaired human rewordings |
+| E4 per-family precision | Deviation: recall reported; precision is undefined when a stratum has only attacks |
+| E6 adaptive attacker with human validation | Met by E6b; 20 Mode A and 20 Mode B evasions reviewed (assisted) |
+| E13 human schema validation (optional) | Not run |
+| Primary configuration (advisor's decision after the first results) | Qwen2.5-14B with the v1 prompt and rule C0 is the headline throughout; 32B-AWQ, v2 and detector combinations are reported as secondary or deployment analyses |
+| Advisor's request to rerun experiments affected by two fixed bugs | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 (implementation notes, Chapter \ref{ch:methods}) |
+| Local-first development; compute within budget | Met |
+| Open-source release with tests | Met; restricted benchmark text excluded |
+
+# Appendix C: Reproducibility and where every number comes from {.unnumbered #app:repro}
+
+All paths are relative to `results/` in the repository. Per-example files that
+contain PromptSleuth-Bench text are excluded from the public release.
+
+| Section | Experiment | Results file(s) |
+|---|---|---|
+| \ref{sec:rq1} | E1 paraphrase consistency | `e1_distinct_paraphraser.{md,json}`; same-model arm `e1_self_paraphraser.md` |
+| \ref{sec:rq1} | E3 automatic paraphrase; human rewordings | `e3_auto_paraphrase.{md,json}`; `e3_hackaprompt.md` |
+| \ref{sec:rq2} | E2 five splits; equal FPR; tuned thresholds | `e2_multiseed.md`, `e2_comparison_*_seed*.json`; `e2_threshold_analysis.md`; `thresholds_tuned.{md,json}` |
+| \ref{sec:rq2} | E9 cross-dataset | `e9_deep2hack.md`, `e9_hack2deep.md` |
+| \ref{sec:specificity} | E11 hard-benign | `e11_hard_benign_*.md` |
+| \ref{sec:transforms} | E5 transformations | `e5_obfuscation_deepset.md` |
+| \ref{sec:composition} | E12 combinations | `e12_unseen_combos*.md` |
+| \ref{sec:external} | bge; PromptSleuth; PromptSleuth-Bench | `bge_baseline.md`; `ext_promptsleuth_noparent.md`; `psbench_comparison.{md,json}` |
+| \ref{sec:e8} | E8, E10 | `e8_modelsize.md`, `e10_schema_ablation.md` |
+| \ref{sec:combos} | Combinations | `detector_combinations.md`, `thresholds_tuned.md` |
+| \ref{sec:rq3} | E4 attack families; OPI strategies | `e4_family_breakdown.md`; `ext_opi.md` |
+| \ref{sec:explanations} | Explanations | `explain_correctness.md`, `explain_faithfulness.md` |
+| \ref{sec:rq4} | E7; InjecAgent | `e7_conflict.md`; `ext_injecagent.md`, `ext_injecagent_enhanced.md` |
+| \ref{sec:e6b} | E6b Mode A, Mode B, human review, capitalization rescore | `e6b_main_v1/`, `e6b_modeB_200_v2/`, `human_review_oct12/adaptive_case_sensitivity.md` |
+| \ref{sec:library} | E14 library matching and retrieval | `library_retrieval/summary.{md,json}` |
+| \ref{sec:v2} | v2 prompt | `normalizer_dev.md`, `v2_final/` |
+| \ref{sec:mitigation-res} | Mitigations | `e6b_mitigation.md`, `e6b_main_v1/rescore.md` |
+| \ref{sec:fu-iec} | Response checking | `effect_pilot2.md`, `iec_development_v2_documentfix/` |
+| \ref{sec:fu-auth} | Authorization and repair | `authorization_intervention_dev1_formatfix/` |
+| \ref{sec:fu-logic} | Logic-consistency training | `logic_training_dev1_literalfix/`, `logic_binding_probe1_literalfix/` |
+| \ref{sec:fu-binding} | Exact permission binding | `permission_binding_dev1/`, `permission_binding_adaptive1*/` |
+| \ref{sec:fu-collisions} | Representation collisions | `representation_collisions_oct11/` |
+| \ref{sec:fu-retention} | Retention, two judges | `retention_v2_qwen14_greedy1/`, `retention_v2_qwen14_greedy1_llama_judge/` |
+| \ref{sec:fu-quote} | Quotation follow-up | `quotation_followup_oct12/`, `retention_v2_quote_{qwen,llama}_dev1/` |
+| \ref{sec:fu-transfer} | Quotation transfer | `quotation_transfer_oct12/`, `retention_v2_quote_transfer_{qwen,llama}1/` |
+
+Figures are produced from these files by `scripts/make_thesis_figures.py`;
+diagrams are in `docs/thesis/diagrams/`.
+
+
+**Reproducing the results.** 
 Install the package (`pip install -e .`) with the pinned environment in
 `scripts/retention-environment-oct11.txt`. Data loaders are in
 `fol_detector/fetch_data.py` and `scripts/convert_external.py`. Each experiment

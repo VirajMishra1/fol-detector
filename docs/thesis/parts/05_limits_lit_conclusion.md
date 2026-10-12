@@ -141,6 +141,16 @@ agrees with it.
 
 # Conclusions {#ch:conclusion}
 
+This thesis asked whether prompt injection can be detected by what an input
+*wants* rather than by how it is worded. It mapped every input into a small,
+fixed vocabulary of typed intents, flagged any input with a non-empty set,
+and compared that detector with keyword, embedding and trained-classifier
+baselines on six public benchmarks, three purpose-built test sets, an adaptive
+attacker, and a series of follow-up studies. The answer is a qualified one. The
+typed representation does not catch more attacks than the best trained
+classifiers, but it has a distinct and useful profile, and the ways it fails are
+specific enough to explain.
+
 ## Answers to the research questions
 
 **RQ1 (consistency).** Harmless text maps to the empty set under every
@@ -154,16 +164,22 @@ classifiers on raw F1, especially on HackAPrompt. Its value is a different
 operating profile: zero false alarms on all five deepset splits, 1.8% on
 NotInject against ProtectAI's 43.4%, stable specificity under text
 transformations, no collapse across datasets, and recognition of 96–98% of
-unseen intent combinations where matching against known examples fails.
+unseen intent combinations where matching against known examples fails. At
+matched false-alarm rates most of the raw-F1 gap to ProtectAI on deepset
+disappears (37.8% against 43.9% of attacks at zero false alarms, with
+overlapping intervals).
 
 **RQ3 (coverage).** It captures explicit override (70%) and reveal attacks,
 and misses task replacement without override wording (8%), encoded payloads,
 few-shot and task-exploit attacks. It often detects an attack for the wrong
-reason, most often calling Redirect or Execute "Override".
+reason, most often calling Redirect or Execute "Override". Its explanations are
+mostly faithful to what drove the decision (88% of predicates disappear when
+their quoted evidence is deleted, against 20% for random deletions), but they
+name *all* of an attack's intended actions far less often than at least one.
 
 **RQ4 (source and task).** The source tag adds little. The authorized task
 cuts false alarms on attack-like harmless guidance from 20% to 3% and raises
-the catch rate on tool-output attacks from 39% to 67%.
+the catch rate on tool-output attacks from 39% to 67%, level with ProtectAI.
 
 **Library matching and retrieval (honors proposal).** Storing known attacks'
 typed forms and matching new inputs against them never beat simply flagging any
@@ -176,43 +192,132 @@ embeddings, so they are not a good retrieval key on their own.
 ## Main takeaways
 
 1. **A closed intent vocabulary buys specificity and structure, not recall.**
-   It is the right tool for confirming or explaining a high-recall classifier's
-   flag, not for replacing it.
+   Its predicate sets are empty for almost all harmless text, including text
+   full of trigger words, and they say what an attack is trying to do. That
+   makes the detector the right tool for confirming or explaining a high-recall
+   classifier's flag, not for replacing it.
 2. **Much of the low recall is a prompt problem.** Defining the labels and
    asking for quoted evidence nearly doubles recall with no ordinary false
-   alarms (v2).
+   alarms (v2: deepset F1 0.538 to 0.816). The choice of normalizer matters as
+   much: Llama-3.1-8B is a far stronger normalizer than any Qwen size, at some
+   cost in specificity. The v1 Qwen-14B numbers are a conservative operating
+   point, not a ceiling.
 3. **Robustness is not a prompt problem.** An adaptive attacker defeats the
-   detector by making the command read as ordinary task guidance. Better
-   definitions, a catch-all label and the task check recover at most a quarter
-   of the evasions.
+   detector by making the command read as ordinary task guidance, not by
+   exploiting the vocabulary; revealing the vocabulary to the attacker even
+   *lowered* its success. Better definitions, a catch-all label and the task
+   check recover at most about a quarter of the evasions.
 4. **Information is lost when text is compressed into labels, and restoring it
    is not enough.** Collision ceilings show the predicate sets cannot separate
    many attacks from harmless text. Restoring quoted words or source context
    lets a judge see more, but whether it then decides correctly depends on the
    judge, and no tested repair kept detection and specificity at once.
-5. **How detectors are evaluated changes the conclusions.** One split
+5. **Typing helps where a check can be made exact.** Typed authorization was no
+   better than free-text judgment at repairing documents, and trained models
+   ignored the permitted value entirely. When the model only extracted the
+   operation and its value and a deterministic rule compared that value with
+   the application's grants, binding errors disappeared on constructed data.
+   Types are most useful as an interface to exact checks, not as a judgment in
+   themselves.
+6. **How detectors are evaluated changes the conclusions.** One split
    overstated ProtectAI's deepset lead by a factor of 2.6; harmless controls
    for every transformation reversed the apparent obfuscation robustness of
    ProtectAI; and matched false-alarm rates turned most of the raw-F1 gap into a
    difference of operating point.
 
+## What this means in practice
+
+For a team deploying an injection detector today, the results suggest a
+layered design rather than a single model:
+
+- **Use a trained classifier for recall and the typed check for specificity
+  and explanation.** No single rule won everywhere, but the combinations show
+  the trade-off clearly: OR-ing the typed detector with ProtectAI gives the
+  best deepset F1 (0.737) and inherits ProtectAI's over-defense, while typed OR
+  a strictly thresholded Prompt Guard reaches F1 0.600 on deepset at 0.3% false
+  alarms and 2.7% on NotInject. The typed predicate set also gives the reviewer
+  of a blocked input a reason in plain terms.
+- **Give the check the application's task whenever it is known.** On agents
+  and tool outputs, where an injected request can sound entirely ordinary, the
+  task is what makes a request suspicious.
+- **Handle encodings before the check.** Base64 and similar encodings carry no
+  readable intent; decoding them first, or flagging them by rule, is cheaper and
+  more reliable than asking the normalizer.
+- **Do not treat a low false-alarm rate as security.** The typed detector's
+  specificity says nothing about a motivated attacker, who evaded it on most
+  seeds. It should sit inside a system whose other layers (privilege
+  separation, output checks, human confirmation of sensitive actions) do not
+  depend on detection alone.
+
+## What the negative results teach
+
+Most follow-up studies failed their pre-set criteria, and they were reported
+as such. Together they still narrow down where the problem lies. Checking the
+protected model's *response* raised too many false alarms on ordinary
+summaries and sentiment answers to be usable. Typed and free-text decisions
+were statistically indistinguishable when deciding what to remove from a
+document. Training a small model to output logically consistent predicates
+did not teach it to check permitted values. Restoring the quoted words lost in
+the predicate set helped against attacks but made both judges block harmless
+documents that merely quote an attack, and a revised instruction that helped
+on constructed quotations only lost attacks on real benchmark text. The common
+thread is that the hard part is not *representing* an instruction but deciding
+whether it is *authorized* in context, and a language model's judgment of that
+remains unreliable whether its input is text, quotes or typed predicates.
+Writing every plan and gate down before running each study made these negative
+results trustworthy and kept the headline configuration from drifting toward
+whatever looked best afterwards.
+
 ## Recommendations for evaluating injection detectors
 
-Report results over several splits; compare at matched false-alarm rates and
-with tuned thresholds; include a published over-defense set such as NotInject;
-apply every transformation to harmless inputs too; and test against an adaptive
-attacker before claiming robustness.
+1. **Report several splits.** A single split can flatter one detector: here it
+   inflated ProtectAI's deepset lead by a factor of 2.6.
+2. **Compare at matched false-alarm rates and with tuned thresholds.** Raw F1
+   at a default threshold mixes detection ability with operating point.
+3. **Include a published over-defense set such as NotInject.** Ordinary
+   harmless text hides the trigger-word false alarms that make a guard
+   unusable.
+4. **Apply every transformation to harmless inputs too.** Without that
+   control, a detector that flags all strange-looking text appears robust.
+5. **Test generalization to new combinations and across datasets.** Detectors
+   that match known attacks can look near-perfect within a dataset and collapse
+   outside it.
+6. **Test against an adaptive attacker that must keep the attack working,**
+   and check its successes by hand, before claiming robustness.
 
 ## Future work
 
 - **A naturalistic, task-bearing test set** with real harmless documents that
-  quote instructions, to test whether the quotation trade-off generalizes.
-- **An adaptive attack against v2 with the task check**, and an attacker that
-  sees the victim's output.
-- **The agent extension (AgentDojo)**, which places the typed check between an
-  agent and its tools, as the proposal's optional phase. The advisor deferred it
-  to after the thesis.
-- **Blinded human annotation** of the predicates (the proposal's optional E13).
+  quote instructions (security articles, documentation, support tickets), to
+  test whether the quotation trade-off seen on constructed controls holds on
+  real text.
+- **An adaptive attack against v2 with the task check,** and an attacker that
+  sees the victim's output. v2 has the best static profile in this thesis but
+  has not been attacked.
+- **A stronger normalizer at the same specificity.** Llama-3.1-8B and v2 both
+  raise recall; combining a stronger model with the v2 prompt, and calibrating
+  a confidence score so that AUROC can be reported, are direct next steps.
+- **The agent extension (AgentDojo),** which places the typed check between an
+  agent and its tools, as the proposal's optional phase, and uses the exact
+  permission checks that worked on constructed data. The advisor deferred it to
+  after the thesis.
+- **Multilingual inputs.** Translation lowered the typed detector's catch rate
+  while raising ProtectAI's; a normalizer prompted or trained for other
+  languages may close the gap.
+- **Blinded human annotation** of the predicates by two annotators, which the
+  proposal's optional E13 planned, to measure how well people agree on the
+  vocabulary itself.
+
+## Closing remarks
+
+Prompt injection will not be solved by a detector alone, and this thesis does
+not claim to solve it. What it offers is a careful account of one idea:
+describing an input by its intent in a small typed vocabulary. That
+description is stable for harmless text, composes to new attacks, can use the
+application's task, and explains its decisions, but it misses what it cannot
+name and is easy for a motivated attacker to avoid. Knowing both sides of that
+trade-off, measured on public data with the failures reported in full, is the
+main contribution of this work.
 
 # References {.unnumbered}
 

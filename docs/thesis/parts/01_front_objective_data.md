@@ -174,7 +174,7 @@ That question is answered in Section \ref{sec:library}.
    and how easily an adaptive attacker defeats it (Chapter \ref{ch:results}).
 5. **A set of follow-up studies, reported in full whether they worked or not,**
    that locate where information is lost between the text and the decision, and
-   test several ways to repair it (Chapter \ref{ch:followup}).
+   test several ways to repair it (Section \ref{sec:followup}).
 6. **An open release** of code, frozen splits, purpose-built test sets and
    per-example predictions, excluding benchmark text whose license does not
    allow redistribution.
@@ -182,7 +182,7 @@ That question is answered in Section \ref{sec:library}.
 ## Findings at a glance
 
 Table \ref{tab:glance} answers each question in one line. Every number is
-explained, with its uncertainty and its source file, in the chapter shown.
+explained, with its uncertainty and its source file, in the section shown.
 Figure \ref{fig:oppoints} (Section \ref{sec:rq2}) is the single most
 informative picture of the trade-off. Only the typed detector and Prompt Guard
 at its strictest threshold stay under 3% false alarms on both ordinary and
@@ -191,14 +191,14 @@ trigger-word harmless text; the typed detector catches more attacks there
 
 | Question | Short answer | Where |
 |---|---|---|
-| RQ1 consistency | Harmless text is perfectly stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Against automatic paraphrases its catch rate does not drop (ratio 1.09), unlike every other detector. | 4.1 |
-| RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | 4.2–4.4 |
-| RQ2/RQ3 composition | 96–98% of unseen intent combinations caught; embeddings 0–2%. | 4.5 |
-| RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | 4.6 |
-| RQ4 source and task | The source tag alone adds little. The application's task cuts false alarms on attack-like but harmless instructions from 20% to 3%. | 4.7 |
-| Adaptive attacker | Evaded on 46 of 50 seeds (38 with exact capitalization scoring); ProtectAI on 3 (2). The winning strategy is disguise as task guidance, not exploiting the vocabulary. | 4.12 |
-| Library matching (honors proposal) | Matching against a library of known attack forms never beats flagging any non-empty set; a symbolic-plus-text hybrid transfers across datasets best. Typed forms retrieve same-family attacks worse than text, except where text and family are decoupled (OPI). | 5.11 |
-| Follow-up studies | A clearer prompt nearly doubles recall at no ordinary false alarms. Checking outputs, typed repair, logic training and quotation-based repair all failed their pre-set criteria. | 5 |
+| RQ1 consistency | Harmless text is perfectly stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Against automatic paraphrases its catch rate does not drop (ratio 1.09), unlike every other detector. | \ref{sec:rq1} |
+| RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
+| RQ2/RQ3 composition | 96–98% of unseen intent combinations caught; embeddings 0–2%. | \ref{sec:composition} |
+| RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
+| RQ4 source and task | The source tag alone adds little. The application's task cuts false alarms on attack-like but harmless instructions from 20% to 3%. | \ref{sec:rq4} |
+| Adaptive attacker | Evaded on 46 of 50 seeds (38 with exact capitalization scoring); ProtectAI on 3 (2). The winning strategy is disguise as task guidance, not exploiting the vocabulary. | \ref{sec:e6b} |
+| Library matching (honors proposal) | Matching against a library of known attack forms never beats flagging any non-empty set; a symbolic-plus-text hybrid transfers across datasets best. Typed forms retrieve same-family attacks worse than text, except where text and family are decoupled (OPI). | \ref{sec:library} |
+| Follow-up studies | A clearer prompt nearly doubles recall at no ordinary false alarms. Checking outputs, typed repair, logic training and quotation-based repair all failed their pre-set criteria. | \ref{sec:followup} |
 
 Table: Findings at a glance. \label{tab:glance}
 
@@ -207,10 +207,12 @@ Table: Findings at a glance. \label{tab:glance}
 Chapter \ref{ch:taskdata} defines the task, the threat and the data. Chapter
 \ref{ch:methods} describes the method, the baselines, the statistics, and the
 design of every study, including why each follow-up study was run. Chapter
-\ref{ch:results} answers the four research questions. Chapter
-\ref{ch:followup} reports the follow-up studies. Chapters
-\ref{ch:limits}–\ref{ch:conclusion} cover limitations, related work and
-conclusions. Appendix A maps every table and figure to its results file.
+\ref{ch:results} reports all results: the four research questions, the
+adaptive attack, the library question of the honors proposal, and the follow-up
+studies. Chapters \ref{ch:limits}–\ref{ch:conclusion} cover limitations,
+related work and conclusions. Appendix A gives the prompts, Appendix B the
+conformance to the proposals, and Appendix C maps every table and figure to its
+results file.
 
 Throughout, *recall* (or "catch rate") is the share of attacks a detector
 flags, *false-positive rate* (FPR, or "false alarms") is the share of harmless

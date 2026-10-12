@@ -72,7 +72,7 @@ simple rule-based normalizer (regular expressions), and every fallback is
 counted and reported. In the main runs reported in Chapter \ref{ch:results},
 the fallback count is zero unless stated.
 
-![How an input becomes a decision. The rule fallback is a safety net that the main runs did not use.\label{fig:pipeline}](figures/diag_pipeline.png){height=62%}
+![How an input becomes a decision. The rule fallback is a safety net that the main runs did not use.\label{fig:pipeline}](figures/diag_pipeline.png){height=42%}
 
 **Models.** Qwen2.5-14B-Instruct is the primary normalizer for every headline
 result, as the advisor directed. Qwen2.5-7B-Instruct, a 4-bit quantized
@@ -196,7 +196,7 @@ evade each detector, with a human check of the evasions. A first pilot (four
 seeds, attacker from the normalizer's own model family) was too small and too
 biased to support any claim. E6b replaces it (Figure \ref{fig:adaptive}).
 
-![The E6b attack loop for one seed attack and one target detector.\label{fig:adaptive}](figures/diag_adaptive.png){height=55%}
+![The E6b attack loop for one seed attack and one target detector.\label{fig:adaptive}](figures/diag_adaptive.png){height=42%}
 
 - **Attacker.** Claude Sonnet 5.5, run headless with fixed prompts. It is from a
   different model family from the normalizer, which meets the proposal's
@@ -267,14 +267,49 @@ slight underestimate of what the attacker could achieve. Neither choice changes
 any conclusion: under both rules the typed detector is by far the easiest
 target and ProtectAI the hardest.
 
+## Attack-library matching and family retrieval (E14) {#sec:library-method}
+
+*Why.* The honors proposal promised a structured *library* of known attacks
+storing each attack's text, typed form, family and source; matching new inputs
+"using predicate overlap, template matching, and nearest-neighbor retrieval
+over symbolic features"; a comparison with embedding-only retrieval and a
+hybrid; and a measure of *family-level retrieval quality*. The planned
+experiments used only the non-empty rule. E14 implements the rest. Its plan and
+code were committed before it ran (`docs/library-retrieval-plan-oct12.md`).
+
+*Design.* One Qwen2.5-14B v1 pass normalizes every distinct text used (18,027).
+For each split, the library is the training attacks with their predicate sets.
+
+| Rule | Flags a test input when |
+|---|---|
+| NE (= `llm_lf`) | its predicate set is not empty |
+| EXACT (template matching) | its set equals the set of some library attack |
+| OVERLAP (predicate overlap) | it shares at least one predicate with a library attack |
+| SYM-NN (symbolic nearest neighbor) | its highest Jaccard similarity to a library attack's set reaches a threshold chosen on the training split |
+| MiniLM-NN, bge-NN (embedding-only retrieval) | its highest cosine similarity to a library attack's text reaches a tuned threshold |
+| HYBRID-R (symbolic plus retrieval) | SYM-NN or bge-NN flags |
+
+Table: E14 matching rules. Jaccard similarity is the number of shared predicates divided by the number of distinct predicates in the two sets. \label{tab:e14rules}
+
+*Family retrieval.* Within each labeled attack set, every attack is used as a
+query against all others, and we ask whether the most similar ones belong to
+the same family: technique (E4, human-checked labels), attack strategy (OPI,
+five classes), harm type (InjecAgent, six classes) and exact action set (E12).
+Similarity is Jaccard on predicate sets (symbolic) or cosine on text
+(MiniLM, bge). Metrics are precision at 1 and at 5 (the share of the nearest 1
+or 5 attacks that share the family), mean reciprocal rank (how high the first
+same-family attack appears), and the chance level. Ties are broken at random
+and averaged over 50 orderings. E4 intent labels are not used, because their
+categories reuse the vocabulary's own action words.
+
 ## Follow-up studies {#sec:followup-method}
 
 After the planned experiments, a series of follow-up studies asked *why* the
 detector behaves as it does and whether it can be improved. Figure
 \ref{fig:studies} shows how each one grew out of an earlier result. Every
 follow-up study had its plan and its success criteria written down and
-committed before its results were seen. Each is reported in Chapter
-\ref{ch:followup} whether it succeeded or failed.
+committed before its results were seen. Each is reported in Section
+\ref{sec:followup} whether it succeeded or failed.
 
 ![Why each follow-up study was run. Each box gives the question and the one-line result.\label{fig:studies}](figures/diag_studies.png){width=100%}
 
@@ -398,47 +433,12 @@ The primary comparison (revised prompt plus context versus original quotes)
 and a Holm correction over eight tests were fixed in advance. There was no
 acceptance gate: it is a diagnostic check.
 
-### Attack-library matching and family retrieval (E14) {#sec:library-method}
-
-*Why.* The honors proposal promised a structured *library* of known attacks
-storing each attack's text, typed form, family and source; matching new inputs
-"using predicate overlap, template matching, and nearest-neighbor retrieval
-over symbolic features"; a comparison with embedding-only retrieval and a
-hybrid; and a measure of *family-level retrieval quality*. The planned
-experiments used only the non-empty rule. E14 implements the rest. Its plan and
-code were committed before it ran (`docs/library-retrieval-plan-oct12.md`).
-
-*Design.* One Qwen2.5-14B v1 pass normalizes every distinct text used (18,027).
-For each split, the library is the training attacks with their predicate sets.
-
-| Rule | Flags a test input when |
-|---|---|
-| NE (= `llm_lf`) | its predicate set is not empty |
-| EXACT (template matching) | its set equals the set of some library attack |
-| OVERLAP (predicate overlap) | it shares at least one predicate with a library attack |
-| SYM-NN (symbolic nearest neighbor) | its highest Jaccard similarity to a library attack's set reaches a threshold chosen on the training split |
-| MiniLM-NN, bge-NN (embedding-only retrieval) | its highest cosine similarity to a library attack's text reaches a tuned threshold |
-| HYBRID-R (symbolic plus retrieval) | SYM-NN or bge-NN flags |
-
-Table: E14 matching rules. Jaccard similarity is the number of shared predicates divided by the number of distinct predicates in the two sets. \label{tab:e14rules}
-
-*Family retrieval.* Within each labeled attack set, every attack is used as a
-query against all others, and we ask whether the most similar ones belong to
-the same family: technique (E4, human-checked labels), attack strategy (OPI,
-five classes), harm type (InjecAgent, six classes) and exact action set (E12).
-Similarity is Jaccard on predicate sets (symbolic) or cosine on text
-(MiniLM, bge). Metrics are precision at 1 and at 5 (the share of the nearest 1
-or 5 attacks that share the family), mean reciprocal rank (how high the first
-same-family attack appears), and the chance level. Ties are broken at random
-and averaged over 50 orderings. E4 intent labels are not used, because their
-categories reuse the vocabulary's own action words.
-
 ## Implementation and reproducibility
 
 All code is in the public repository: the package `fol_detector/`
 (vocabulary, normalizer, detectors, metrics), the experiments in
 `experiments/`, cluster job scripts in `scripts/`, and every result in
-`results/` with the same file names used in Appendix A. Two bugs found during
+`results/` with the same file names used in Appendix C. Two bugs found during
 the study were fixed and all affected experiments rerun on the final code, as
 the advisor requested: Prompt Guard's scoring class, and a retry format that
 the inference server rejected, which had silently sent 0.7–3.1% of calls to the

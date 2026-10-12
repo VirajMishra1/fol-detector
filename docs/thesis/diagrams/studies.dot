@@ -14,7 +14,7 @@ digraph G {
   ret [label="Retention (two judges)\nwhy: which extracted view lets a judge decide\nresult: quotes help attacks, over-flag quoted attacks"];
   quote [label="Quotation follow-up\nwhy: separate quoted from active instructions\nresult: development gate failed, stopped"];
   tr [label="Quotation transfer (external)\nwhy: does the trade-off appear on real data\nresult: revised arms lose 7-32 points of detection"];
-  lib [label="Library matching E14 (honors proposal)\nwhy: proposal promised retrieval by intent\nresult: see library chapter", fillcolor="#eef3fb"];
+  lib [label="Library matching E14 (honors proposal)\nwhy: proposal promised retrieval by intent\nresult: no gain over the vocabulary; hybrid transfers best", fillcolor="#eef3fb"];
   core -> v2; core -> e6b; e6b -> mit; mit -> iec; iec -> auth; auth -> logic; logic -> perm;
   e6b -> coll; coll -> ret; ret -> quote; quote -> tr; core -> lib;
 }
