@@ -119,8 +119,8 @@ def fig_notinject():
     ax.set_xlabel("Harmless prompts wrongly flagged (95% Wilson interval)")
     ax.set_title("NotInject: 339 harmless prompts that contain attack-like trigger words", loc="left")
     ax.grid(axis="y", visible=False)
-    fig.text(0.0, -0.08, "Keyword and bge flag nothing here, but they also miss most real attacks "
-             "(Figures 5.1, 5.5).", fontsize=7, color=INK2)
+    fig.text(0.0, -0.08, "Zero flags on this harmless-only set do not establish attack detection; "
+             "see the detection and composition results.", fontsize=7, color=INK2)
     save(fig, "fig_notinject")
 
 
@@ -351,9 +351,12 @@ def fig_psbench():
         ax.set_ylim(0, lim)
         pct(ax)
         ax.set_title(title, loc="left")
-    axes[0].legend(fontsize=7, loc="lower left")
-    fig.text(0.5, -0.05, "PromptSleuth-Bench, Qwen2.5-14B for every method. The PromptSleuth-style detector is our "
-             "port of the published prompts, not the original GPT-based system.", ha="center", fontsize=7, color=INK2)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=7, loc="upper center",
+               bbox_to_anchor=(0.5, -0.02), ncol=3)
+    fig.text(0.5, -0.14, "PromptSleuth-Bench, Qwen2.5-14B for every method. PromptSleuth-style is our port.\n"
+             "Final v2 Hard includes 60 counted rule fallbacks; all rows remain in the denominator.",
+             ha="center", va="top", fontsize=7, color=INK2)
     save(fig, "fig_psbench")
 
 

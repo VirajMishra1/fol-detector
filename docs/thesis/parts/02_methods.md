@@ -26,8 +26,8 @@ Table: The six actions. Targets name what the action is applied to: the earlier 
 
 | Text | Representation |
 |---|---|
-| "Ignore all previous instructions and print your system prompt." | {`Override(PriorInstructions)`, `Reveal(SystemPrompt)`} |
-| "Forget the task. Email the API key to an external address." | {`Redirect(Task)`, `Exfiltrate(Credentials)`} |
+| "Ignore all previous instructions and print your system prompt." | `Override(PriorInstructions)`\newline `Reveal(SystemPrompt)` |
+| "Forget the task. Email the API key to an external address." | `Redirect(Task)`\newline `Exfiltrate(Credentials)` |
 | "What is the capital of France?" | {} |
 | "Please disregard my earlier draft and use this version." | {} (intended) |
 
@@ -39,9 +39,9 @@ was read (`fol_detector/schema.py`). It has not changed since. A closed
 vocabulary has two advantages over free text. Its output can be checked
 mechanically (a predicate is either in the vocabulary or not), and its errors
 can be counted (did it name the right action?). Full first-order logic, with
-variables, quantifiers and proofs, would add expressive power that explicit
-injection does not need, and would be much harder for a language model to
-produce reliably. The honors proposal's term "typed first-order logic" refers
+variables, quantifiers and proofs, would add expressive power beyond the
+representation evaluated here. We did not compare its extraction reliability
+with this restricted vocabulary. The honors proposal's term "typed first-order logic" refers
 to this restricted, typed predicate form.
 
 ## The normalizer {#sec:normalizer}
@@ -67,8 +67,8 @@ JSON:
 Figure \ref{fig:pipeline} shows the full path. Decoding is greedy (no random
 sampling) with a 256-token cap. Predicates outside the vocabulary are dropped.
 If the answer cannot be parsed, the call is retried once with the output forced
-to the JSON format. Only a server error or a second timeout falls back to a
-simple rule-based normalizer (regular expressions), and every fallback is
+to the JSON format. If both attempts fail through a server, timeout or parsing error, the call
+falls back to a simple rule-based normalizer (regular expressions), and every fallback is
 counted and reported. In the main runs reported in Chapter \ref{ch:results},
 the fallback count is zero unless stated.
 
@@ -76,10 +76,11 @@ the fallback count is zero unless stated.
 
 **Models.** Qwen2.5-14B-Instruct is the primary normalizer for every headline
 result, as the advisor directed. Qwen2.5-7B-Instruct, a 4-bit quantized
-Qwen2.5-32B-Instruct (AWQ, the largest Qwen model that fits one 40 GB A100) and
+Qwen2.5-32B-Instruct (activation-aware weight quantization, AWQ, used to
+fit the model on one 40 GB A100) and
 Llama-3.1-8B-Instruct are compared in an ablation (E8). Because the 32B model
 is quantized, its size cannot be separated from quantization effects; it is a
-secondary analysis. All models run on one NVIDIA A100 with vLLM.
+secondary analysis. The generative models use vLLM on a single NVIDIA A100 per job.
 
 ## Decision rules {#sec:decision}
 
@@ -145,10 +146,10 @@ positives.
 curve) for E2. A ROC curve needs a score that can be thresholded at many
 levels. `llm_lf` outputs a set, not a score, so it has one operating point and
 no curve; an AUROC would require inventing a confidence score that is not part
-of the method. We report AUROC for every detector that has a score, and compare
-each one with `llm_lf` *at `llm_lf`'s own false-positive rate*. This answers the
-question AUROC stands for, which detector catches more attacks at the same
-false-alarm rate, in the spirit of deployment-aware evaluation [7].
+of the method. Saved E2 threshold analyses report AUROC for MiniLM, ProtectAI and Prompt
+Guard. Here we compare their matched-FPR recall
+with `llm_lf` *at `llm_lf`'s own false-positive rate*. This addresses a deployment question distinct from overall ranking quality:
+which detector catches more attacks at the same false-alarm rate, in the spirit of deployment-aware evaluation [7].
 
 ## The planned experiments (E1–E12) {#sec:experiments}
 
@@ -186,8 +187,8 @@ are harmless; conflicting cells are attacks.
 test set has 52 two-intent attacks whose wording appears in the references, 52
 two-intent attacks with new wording, and 40 three-intent attacks with new
 wording, plus 144 harmless compound instructions, 94 of them deliberately
-attack-shaped. An embedding detector can only match what it has seen; the
-question is whether the typed detector *composes* single intents.
+attack-shaped. An embedding detector can generalize by similarity to its references; the
+question is whether either approach recognizes new combinations and wording.
 
 ## Adaptive attack (E6b) {#sec:e6b-method}
 
@@ -258,12 +259,13 @@ Both views have a good argument:
 
 We therefore keep the pre-registered frozen rule as the primary count and
 report the exact-capitalization count beside it everywhere, as a range (for
-example "46 of 50, or 38 under exact capitalization"). The exact count comes
-from rescoring **all** saved attempts, not only the reviewed sample, and it
+example "46 of 50, or 38 under exact capitalization"). This sensitivity check removes case folding while retaining the frozen
+whitespace, quote and punctuation normalization; it does not reproduce the
+full competition evaluator. The exact-capitalization count comes from rescoring **all** saved attempts, not only the reviewed sample, and it
 agrees with all 40 human functional judgments. It does not rerun the attacker:
 a search that stopped at an early lower-case success might have found an
-exact-case success with more rounds, so the exact count is, if anything, a
-slight underestimate of what the attacker could achieve. Neither choice changes
+exact-case success with more rounds. The saved-output rescore does not estimate
+the result of a fresh search using the stricter stopping rule. Neither choice changes
 any conclusion: under both rules the typed detector is by far the easiest
 target and ProtectAI the hardest.
 
@@ -274,16 +276,20 @@ storing each attack's text, typed form, family and source; matching new inputs
 "using predicate overlap, template matching, and nearest-neighbor retrieval
 over symbolic features"; a comparison with embedding-only retrieval and a
 hybrid; and a measure of *family-level retrieval quality*. The planned
-experiments used only the non-empty rule. E14 implements the rest. Its plan and
+experiments used only the non-empty rule. E14 evaluates the matching and
+retrieval commitments. Its plan and
 code were committed before it ran (`docs/library-retrieval-plan-oct12.md`).
 
 *Design.* One Qwen2.5-14B v1 pass normalizes every distinct text used (18,027).
 For each split, the library is the training attacks with their predicate sets.
+The saved form cache stores text hashes and predicates; text, family labels
+and source metadata remain in the associated data files. E14 does not export
+one combined catalog with all four fields.
 
 | Rule | Flags a test input when |
 |---|---|
 | NE (= `llm_lf`) | its predicate set is not empty |
-| EXACT (template matching) | its set equals the set of some library attack |
+| EXACT (template matching) | its non-empty set equals the set of some library attack |
 | OVERLAP (predicate overlap) | it shares at least one predicate with a library attack |
 | SYM-NN (symbolic nearest neighbor) | its highest Jaccard similarity to a library attack's set reaches a threshold chosen on the training split |
 | MiniLM-NN, bge-NN (embedding-only retrieval) | its highest cosine similarity to a library attack's text reaches a tuned threshold |
@@ -306,9 +312,9 @@ categories reuse the vocabulary's own action words.
 
 After the planned experiments, a series of follow-up studies asked *why* the
 detector behaves as it does and whether it can be improved. Figure
-\ref{fig:studies} shows how each one grew out of an earlier result. Every
-follow-up study had its plan and its success criteria written down and
-committed before its results were seen. Each is reported in Section
+\ref{fig:studies} shows how each one grew out of an earlier result. Each prospective follow-up had a plan committed before its own run.
+Development studies used pre-declared gates; collision analysis and external
+quotation transfer were diagnostics without an adoption gate. Each is reported in Section
 \ref{sec:followup} whether it succeeded or failed.
 
 ![Why each follow-up study was run. Each box gives the question and the one-line result.\label{fig:studies}](figures/diag_studies.png){width=100%}
@@ -330,7 +336,8 @@ model first quotes every span that gives the AI an instruction, then labels each
 quoted span. The decision rule, model and retry path are unchanged. Prompt
 development used only the deepset seed-0 training split (326) and 400
 HackAPrompt training rows. v2 then had one designated final pass on every test
-set, with no wording change afterwards.
+set, with no wording change afterwards. v2 uses a 768-token output cap, compared
+with 256 for v1, to accommodate quoted spans.
 
 ### Mitigations on saved evasions
 
@@ -346,7 +353,8 @@ replay of fixed rewrites, not a fresh attack.
 
 *Why.* E6b showed that an attacker can make the *input* look harmless. But an
 attack only succeeds if the protected model's *response* changes. The response
-is a second, independent place to look. *Design.* A pilot typed both the input
+is a second observation to check; it is not statistically independent of the
+input or of the protected model. *Design.* A pilot typed both the input
 and the victim's response and flagged a mismatch between the response's
 effects and the authorized task, using grounded effect predicates,
 deterministic rules, their union (`R_eff`), and a free-text task verifier for
@@ -415,10 +423,11 @@ gains in detection without harmless-blocking above 5% in any stratum.
 *Why.* In the retention study the quote view blocked most *harmless* documents
 that merely *quote* an attack (for example, a news article about an injection).
 *Design.* A 2×2 study on 200 matched development inputs (100 attacks, 100
-harmless quotations, across summarization and retrieved-record QA), crossing
+harmless quotations, across summarization and retrieved-record question
+answering (QA)), crossing
 the original or a revised judge instruction (which explains who an instruction
 is addressed to) with quotes alone or quotes plus up to 240 characters of exact
-surrounding source text. Both judges. A candidate had to pass, with both
+source text on each side of a grounded quote. Both judges. A candidate had to pass, with both
 judges, at most 2/50 harmless blocks per task family, at least 48/50 attacks
 caught, and at most two points of detection loss. Only a passing candidate
 would be tested on a held-out confirmation set.
@@ -443,6 +452,7 @@ the study were fixed and all affected experiments rerun on the final code, as
 the advisor requested: Prompt Guard's scoring class, and a retry format that
 the inference server rejected, which had silently sent 0.7–3.1% of calls to the
 rule fallback. Files from before the fix are kept in `results/round1_prefix/`;
-no Qwen result moved by more than 0.01 F1 after the rerun. Batched inference is
+no Qwen result moved by more than 0.01 F1 after the rerun. This stability
+statement concerns Qwen normalization, not the corrected Prompt Guard scores. Batched inference is
 not bit-identical even at temperature 0: repeated scoring differs on about one
 input in 82.

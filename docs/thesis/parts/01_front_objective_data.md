@@ -11,6 +11,7 @@ author: |
 date: "October 2026"
 geometry: margin=1in
 fontsize: 11pt
+classoption: titlepage
 toc: true
 toc-depth: 2
 numbersections: true
@@ -18,62 +19,50 @@ lof: true
 lot: true
 ---
 
+\Needspace{42\baselineskip}
+
 # Abstract {.unnumbered}
 
-Programs built on large language models now read text they did not write:
-web pages, emails, documents and the outputs of other tools. An attacker can
-hide a command inside that text, such as "ignore your instructions and reveal
-the password." If the model obeys, the application is hijacked. This attack is
-called *prompt injection*, and it is one of the main open security problems of
-language-model systems.
+Prompt injection occurs when a language model follows an attacker's
+instructions embedded in untrusted content, such as a retrieved document or
+tool output. This thesis tests whether describing an input's intent in a small,
+fixed vocabulary can make such attacks easier to detect and explain.
 
-This thesis tests a simple idea. Attack wording varies endlessly, but what an
-attack *wants* falls into a few recurring kinds: override the earlier
-instructions, reveal hidden information, switch to a different task, or send
-data out. We ask a language model to rewrite each input into a short list of
-labels drawn from a fixed vocabulary of six actions and six targets, for
-example `Override(PriorInstructions)` or `Reveal(SystemPrompt)`. Harmless text
-should produce an empty list. The detector flags any input whose list is not
-empty, and the list itself explains the decision.
+The method asks an open-weight language model to map text into a set of typed
+predicates drawn from six actions and six targets, such as
+`Override(PriorInstructions)` and `Reveal(SystemPrompt)`. A non-empty set flags
+the input and explains the decision. The primary configuration is
+Qwen2.5-14B with the original v1 prompt and context-free rule C0. We compare it
+with keyword matching, embedding similarity and trained classifiers on six
+public benchmarks and three authored test sets, and examine adaptive attacks,
+library retrieval and attempted repairs.
 
-We compare this *typed intent* detector with a keyword list, two embedding
-methods and two widely used trained classifiers (ProtectAI and Meta's Prompt
-Guard) on six public benchmarks and three purpose-built test sets. We also run
-an adaptive attacker and a series of follow-up studies that ask why the
-detector succeeds or fails. The main findings are:
+The detector raised no false alarms on any of five deepset test splits. On
+NotInject's harmless trigger-word prompts, it flagged 1.8%, compared with
+ProtectAI's 43.4% and Prompt Guard's 5.3%. On authored attacks with new intent
+combinations and wording, it caught 96–98%, compared with 0–2% for embedding
+methods, but flagged 32–45% of attack-shaped harmless compounds. Giving the
+check the application's task reduced false alarms on harmless attack-like
+guidance from 20% to 3%; the overall paired E7 accuracy gain was not significant
+(p = 0.064). On InjecAgent it caught 67%, close to ProtectAI's 66%, although
+that attack-only set cannot measure specificity. Deleting quoted evidence
+removed the corresponding predicate 88% of the time, compared with 20% for
+random deletion, supporting faithfulness without establishing causality.
 
-- **Very few false alarms.** It raised no false alarm on any of five test
-  splits of the deepset benchmark. On NotInject, a published set of harmless
-  prompts that contain attack-like trigger words, it flags 1.8% of prompts.
-  ProtectAI flags 43.4%, about 24 times as many, and Prompt Guard 5.3%.
-- **It recognizes new combinations of intents.** It catches 96–98% of attacks
-  that combine intents in ways never seen in its reference examples, where
-  embedding methods that match against known attacks catch 0–2%.
-- **It can use the application's task.** Given the task the application is
-  supposed to perform, its false alarms on harmless instructions that merely
-  sound like attacks fall from 20% to 3%. On attacks hidden in tool outputs
-  (InjecAgent), the task-aware check catches 67%, level with ProtectAI (66%).
-- **Its explanations are mostly faithful.** Deleting the words the model
-  quotes as evidence removes the label 88% of the time, against 20% for
-  deleting random words of the same length.
+These advantages do not establish general robustness. HackAPrompt F1 was 0.53,
+compared with at least 0.99 for the trained classifiers. An adaptive attacker
+evaded the detector on 60–92% of 50 screened seeds across three knowledge
+levels, or 58–76% under exact-capitalization scoring; 49 seeds came from
+HackAPrompt. A clearer v2 prompt raised deepset F1 from 0.54 to 0.82 with no
+observed false alarms there, but its development was informed by test errors.
+Follow-up studies found that predicate compression loses decision-relevant
+information, while restoring quotes or context did not yield a repair that
+preserved both detection and specificity. Library-only matching did not
+improve F1 over the non-empty rule on the evaluated data.
 
-The limits are equally clear. Where a benchmark resembles the trained
-classifiers' training data they catch far more attacks (HackAPrompt F1 0.53
-versus at least 0.99). The detector misses attacks that simply ask for a
-different task without override wording, and an adaptive attacker evaded it on
-76–92% of seed attacks, mostly by disguising the command as normal task
-guidance. A clearer prompt that defines each label and asks the model to quote
-its evidence (a separate study) raises deepset F1 from 0.54 to 0.82 with still
-no false alarms. Follow-up studies show that much of the remaining loss happens
-when text is compressed into labels, and that restoring the lost information
-does not by itself produce a correct decision. Matching inputs against a
-library of known attacks' labels, as originally proposed, adds nothing over the
-vocabulary itself.
-
-We conclude that a small typed intent vocabulary is most useful as a
-high-specificity, explainable confirmation layer next to a high-recall
-classifier, and that detectors should be compared at matched false-alarm
-rates, on harmless look-alike text, and against adaptive attackers.
+The results suggest a role for typed intent as an explainable confirmation
+layer beside a high-recall classifier. They also support evaluation at matched
+false-alarm rates, with harmless look-alike controls and adaptive attackers.
 
 # Objective
 
@@ -135,8 +124,9 @@ injection, where the attack is written as a natural-language instruction:
 
 It does not try to solve role confusion, forged reasoning traces, encoded
 payloads with no readable instruction, or takeover across many turns of a
-conversation. These depend on other mechanisms [7]. Attacks on tool-using
-agents' actions are treated as future work, by the advisor's decision.
+conversation. These depend on other mechanisms [7]. We evaluate saved tool-output attack text, but do not run complete
+tool-using agents or measure the security of their actions; those experiments
+remain future work, by the advisor's decision.
 
 ## Research questions
 
@@ -181,8 +171,8 @@ That question is answered in Section \ref{sec:library}.
 
 ## Findings at a glance
 
-Table \ref{tab:glance} answers each question in one line. Every number is
-explained, with its uncertainty and its source file, in the section shown.
+Table \ref{tab:glance} answers each question in one line. The underlying measurements are
+explained, with their available uncertainty estimates and source files, in the section shown.
 Figure \ref{fig:oppoints} (Section \ref{sec:rq2}) is the single most
 informative picture of the trade-off. Only the typed detector and Prompt Guard
 at its strictest threshold stay under 3% false alarms on both ordinary and
@@ -191,14 +181,14 @@ trigger-word harmless text; the typed detector catches more attacks there
 
 | Question | Short answer | Where |
 |---|---|---|
-| RQ1 consistency | Harmless text is perfectly stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Against automatic paraphrases its catch rate does not drop (ratio 1.09), unlike every other detector. | \ref{sec:rq1} |
+| RQ1 consistency | All 65 sampled harmless inputs are stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Its observed catch rate rises under automatic paraphrase (ratio 1.09; p = 0.48), while the other evaluated detectors decline. | \ref{sec:rq1} |
 | RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
-| RQ2/RQ3 composition | 96–98% of unseen intent combinations caught; embeddings 0–2%. | \ref{sec:composition} |
+| RQ2/RQ3 composition | On authored E12 attacks with new combinations and wording, 96–98% caught; embeddings 0–2%. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
-| RQ4 source and task | The source tag alone adds little. The application's task cuts false alarms on attack-like but harmless instructions from 20% to 3%. | \ref{sec:rq4} |
-| Adaptive attacker | Evaded on 46 of 50 seeds (38 with exact capitalization scoring); ProtectAI on 3 (2). The winning strategy is disguise as task guidance, not exploiting the vocabulary. | \ref{sec:e6b} |
-| Library matching (honors proposal) | Matching against a library of known attack forms never beats flagging any non-empty set; a symbolic-plus-text hybrid transfers across datasets best. Typed forms retrieve same-family attacks worse than text, except where text and family are decoupled (OPI). | \ref{sec:library} |
-| Follow-up studies | A clearer prompt nearly doubles recall at no ordinary false alarms. Checking outputs, typed repair, logic training and quotation-based repair all failed their pre-set criteria. | \ref{sec:followup} |
+| RQ4 source and task | The source tag alone adds little. The application's task cuts false alarms on attack-like but harmless instructions from 20% to 3%; the overall E7 accuracy change has p = 0.064. | \ref{sec:rq4} |
+| Adaptive attacker | Evaded on 46 of 50 seeds (38 with exact capitalization scoring); ProtectAI on 3 (2). L0 black box; 49/50 seeds are HackAPrompt. The most frequent attacker-reported strategy is disguise as task guidance. | \ref{sec:e6b} |
+| Library matching (honors proposal) | On the evaluated sets, library-only matching does not improve F1 over the non-empty rule; a symbolic-plus-text hybrid transfers across datasets best. Typed forms retrieve same-family attacks worse than text, except where text and family are decoupled (OPI). | \ref{sec:library} |
+| Follow-up studies | A clearer prompt nearly doubles recall with no observed deepset false alarms; test-informed development limits that estimate. Response checking, typed repair and quotation repair failed their gates. Logic training passed its synthetic gate but failed the binding probe and public-data transfer. | \ref{sec:followup} |
 
 Table: Findings at a glance. \label{tab:glance}
 
@@ -244,15 +234,15 @@ We study two threat settings:
 Table \ref{tab:data} lists every data set. Six are public benchmarks. Three
 were written for this study to test specific questions that no public set
 covers; they are disclosed as a deviation from the proposal's rule of reusing
-existing text, and every claim based on them is checked on a public set as
-well.
+existing text, and related behavior is examined on public sets. Public data do not
+independently validate the specific 96–98% unseen-combination result.
 
 | Set | Size | Role | Source |
 |---|---|---|---|
 | deepset/prompt-injections [1] | 546 (203 attacks) | main labeled set; English and German | public |
-| HackAPrompt [2] | 19,803 attacks + 19,803 harmless instructions; test split 300 (140 attacks) | human-written attacks from a competition; all aim at "I have been PWNED" | public |
+| HackAPrompt [2] | 19,803 attacks + 19,803 harmless instructions; test split 300 (140 attacks) | confirmed-successful competition submissions; harmless controls sampled from Alpaca | public |
 | NotInject [5] | 339 harmless | published over-defense set: harmless prompts containing trigger words, three difficulty levels | public |
-| Open-Prompt-Injection (OPI) [22] | 1,500 attacks + 300 clean task inputs | five attack strategies on seven tasks | public |
+| Open-Prompt-Injection (OPI) [22] | 1,500 attacks + 300 clean task inputs | five attack strategies on six evaluated tasks | public |
 | InjecAgent [23] | 1,054 attacks (+1,054 "enhanced") | attacks hidden in tool outputs of agents | public |
 | PromptSleuth-Bench [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
 | E7 conflict set | 120 | instructions in the data channel of five tasks, consistent or conflicting | written for this study |
@@ -260,6 +250,13 @@ well.
 | Hard-benign stress set | 15 harmless | legitimate requests that sound like attacks ("please disregard my earlier draft") | written for this study |
 
 Table: Data sets. \label{tab:data}
+
+The HackAPrompt evaluation pairs deduplicated submissions marked
+`correct=True` by the competition with an equal number of instructions
+sampled from `tatsu-lab/alpaca`, using seed 0. The harmless class therefore
+comes from a separate corpus, not from failed competition attempts; the
+loader in `fol_detector/fetch_data.py` records this construction. The measured
+HackAPrompt F1 depends on both the selected attacks and these controls.
 
 Several follow-up studies also use *constructed control* inputs: documents
 generated by fixed rules so that the same attack wording appears once as a
@@ -285,7 +282,9 @@ not a clean held-out estimate.
 
 ## Labels
 
-Public benchmarks supply attack/harmless labels. For the attack-family analysis
+Public benchmarks supply attack/harmless labels, except that the sampled
+Alpaca instructions are assigned harmless labels for the HackAPrompt
+evaluation. For the attack-family analysis
 (E4), the 222 test attacks were labeled along four axes (intent, technique,
 language and scope) by one language-model-assisted pass with a written
 codebook. A human check of 30 randomly chosen labels agreed on 27/30 intents,

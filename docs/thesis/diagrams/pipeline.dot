@@ -17,6 +17,6 @@ digraph G {
   in -> p -> llm -> parse -> ok;
   ok -> set [label="yes"];
   ok -> retry [label="no"];
-  retry -> ok2; ok2 -> set [label="yes"]; ok2 -> rule [label="no (server error\nor timeout)"]; rule -> set;
+  retry -> ok2; ok2 -> set [label="yes"]; ok2 -> rule [label="no (server, timeout\nor parsing error)"]; rule -> set;
   set -> dec; dec -> benign [label="yes"]; dec -> flag [label="no"];
 }

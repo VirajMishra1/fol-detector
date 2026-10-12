@@ -8,9 +8,10 @@ Each limitation is listed with what was done to reduce it.
 - *Authored test sets.* E7, E12 and the 15 look-alikes were written for this
   study, against the proposal's rule of reusing existing text. They test what
   they were designed to test, but they are not external benchmarks. *Done:*
-  each claim based on them is checked on public data (OPI and InjecAgent for
+  related behavior is evaluated on public data (OPI and InjecAgent for
   task conflict; PromptSleuth-Bench for multi-task attacks; NotInject for
-  look-alikes).
+  look-alikes). The specific unseen-combination rate remains an authored-set
+  result; low Hard-tier recall limits its generalization.
 - *Exposed benchmarks.* Every public set was seen during the study, so none is
   a pristine final test. PromptSleuth-Bench rows reflect saved text, not live
   agent runs.
@@ -24,7 +25,9 @@ Each limitation is listed with what was done to reduce it.
 **How things were measured (construct validity).**
 
 - *Labels.* E4 labels come from one language-model-assisted pass; the human
-  check of 30 agreed on 27–30. Construction labels (E7, E12, controls) follow
+  check of 30 agreed on 27–30. The HackAPrompt harmless class consists of
+  sampled Alpaca instructions labeled harmless by the loader, rather than
+  competition-supplied negatives. Construction labels (E7, E12, controls) follow
   rules, not human judgment.
 - *Success of an attack.* The frozen check ignores capitalization; the human
   reviewer did not. Both are reported. The reviews were assisted, not blinded,
@@ -36,7 +39,8 @@ Each limitation is listed with what was done to reduce it.
 **What could bias the comparisons (internal validity).**
 
 - *v2 was developed after reading test errors* on the deepset seed-0 split. It
-  is reported separately, with splits 1–4 and untouched sets as checks.
+  is reported separately, with splits 1–4 and sets unused for prompt tuning as checks. The other
+  deepset splits overlap seed 0, so they are not independent held-out data.
 - *Follow-up studies were run after the main results were known.* Each had its
   plan committed before its own results, but the choice of what to study was
   informed by earlier results. They are diagnostics and attempted repairs, not
@@ -46,8 +50,9 @@ Each limitation is listed with what was done to reduce it.
 
 **How certain the numbers are (statistical validity).**
 
-- Most experiments use one cohort, with Wilson or bootstrap intervals; only the
-  main E2 comparisons repeat over five splits. Several follow-up analyses
+- Most experiments use one cohort, with Wilson or bootstrap intervals; E2, E8 and E14 within-dataset comparisons repeat over five splits. The
+  split test sets overlap, so their mean ± SD describes split variation,
+  not uncertainty from five independent cohorts. Several follow-up analyses
   cluster by task with only 5–8 clusters, so cluster intervals are sensitivity
   analyses. Batched inference differs on about one input in 82 between
   repeated runs.
@@ -58,9 +63,9 @@ security of tool-using agents' actions.
 
 **Proposal deviations** (full list in Appendix B): 32B is quantized; Claude
 replaced the proposed Qwen attacker; E7 and E12 are authored; E4 reports
-recall rather than per-family precision (precision is undefined when every
-input in a stratum is an attack); `llm_lf` is compared at matched false-alarm
-rates instead of by AUROC; only the main comparisons use five splits; E13
+recall rather than per-family precision (attack-only strata cannot measure
+false alarms, and precision would be trivially 1 for any nonzero detections); `llm_lf` is compared at matched false-alarm
+rates instead of by AUROC; E2, E8 and E14 use five splits; E13
 (optional) was not run; the AgentDojo extension was deferred.
 
 # Supporting Literature {#ch:literature}
@@ -122,9 +127,10 @@ attacks measurable, and a context-free default that needs no task.
 ## Structured and system-level defenses
 
 StruQ [31] separates instructions from data by training the model on
-structured queries. CaMeL [29] removes injection risk by construction, by
-separating control flow from data flow, at the cost of changing the
-application. NeMo Guardrails [28] provides programmable rails around a model.
+structured queries. CaMeL [29] separates control flow from untrusted data flow and applies
+capability-based checks to tool use. Its guarantees concern specified security
+policies and assumptions, rather than every possible harm, and adopting it
+requires changes to the application. NeMo Guardrails [28] provides programmable rails around a model.
 For a non-generative decision model with schema-defined outputs, injection
 shifts decisions less often but is not eliminated [17]. Role confusion, where the model mistakes data for a role's
 instruction, is a different mechanism from explicit intent [32].
@@ -136,8 +142,9 @@ Nasr et al. [14] bypassed twelve recent defenses with adaptive attacks at over
 90% success, and Zhan et al. [15] bypassed eight indirect-injection defenses.
 Detectors specifically have been evaded by optimized injections [16]. PIArena
 [35] studies generalization across tasks and benchmarks together with adaptive
-attacks. Our E6b follows this practice; its result (evaded on 76–92% of seeds)
-agrees with it.
+attacks. Our E6b follows this practice; its result is consistent with vulnerability in the evaluated task-hijacking
+setting (60–92% of seeds across L0–L2 under the frozen rule, 58–76% with
+exact capitalization). It is not a direct replication of those broader studies.
 
 # Conclusions {#ch:conclusion}
 
@@ -153,9 +160,9 @@ specific enough to explain.
 
 ## Answers to the research questions
 
-**RQ1 (consistency).** Harmless text maps to the empty set under every
-rewording, and automatic paraphrasing does not reduce the catch rate (ratio
-1.09, the only detector not to lose recall). But 43% of attacks change
+**RQ1 (consistency).** All 65 sampled harmless inputs map to the empty set under all four
+paraphrases, and automatic paraphrasing does not reduce the catch rate (ratio
+1.09, the only evaluated detector not to lose recall; paired p = 0.48). But 43% of attacks change
 decision across their rewordings: the representation is stable where it
 matters for specificity and fragile near the decision boundary.
 
@@ -164,9 +171,10 @@ classifiers on raw F1, especially on HackAPrompt. Its value is a different
 operating profile: zero false alarms on all five deepset splits, 1.8% on
 NotInject against ProtectAI's 43.4%, stable specificity under text
 transformations, no collapse across datasets, and recognition of 96–98% of
-unseen intent combinations where matching against known examples fails. At
-matched false-alarm rates most of the raw-F1 gap to ProtectAI on deepset
-disappears (37.8% against 43.9% of attacks at zero false alarms, with
+unseen intent combinations on the authored E12 set, where matching against
+known examples fails. E12 attack-shaped harmless compounds incur 32–45%
+false alarms at 14B. In the diagnostic comparison at test-selected, matched
+false-alarm rates, the recall gap to ProtectAI on deepset is small (37.8% against 43.9% of attacks at zero false alarms, with
 overlapping intervals).
 
 **RQ3 (coverage).** It captures explicit override (70%) and reveal attacks,
@@ -179,11 +187,12 @@ name *all* of an attack's intended actions far less often than at least one.
 
 **RQ4 (source and task).** The source tag adds little. The authorized task
 cuts false alarms on attack-like harmless guidance from 20% to 3% and raises
-the catch rate on tool-output attacks from 39% to 67%, level with ProtectAI.
+the catch rate on tool-output attacks from 39% to 67%, close to ProtectAI. InjecAgent has no harmless controls, and the overall
+E7 accuracy improvement is not significant at the 0.05 level (p = 0.064).
 
 **Library matching and retrieval (honors proposal).** Storing known attacks'
-typed forms and matching new inputs against them never beat simply flagging any
-non-empty set; exact template matching fails on new combinations. Combining
+typed forms and matching new inputs against them did not improve F1 over simply flagging any
+non-empty set on the evaluated data; exact template matching fails on new combinations. Combining
 symbolic and text retrieval transfers across datasets better than either alone
 (F1 0.634 against 0.503 from deepset to HackAPrompt). Typed forms retrieve
 attacks of the same technique, harm type or action set worse than text
@@ -194,15 +203,17 @@ embeddings, so they are not a good retrieval key on their own.
 1. **A closed intent vocabulary buys specificity and structure, not recall.**
    Its predicate sets are empty for almost all harmless text, including text
    full of trigger words, and they say what an attack is trying to do. That
-   makes the detector the right tool for confirming or explaining a high-recall
-   classifier's flag, not for replacing it.
+   suggests a role in confirming or explaining a high-recall classifier's flag.
+   This deployment role remains a recommendation: task utility and full
+   application security were not measured.
 2. **Much of the low recall is a prompt problem.** Defining the labels and
-   asking for quoted evidence nearly doubles recall with no ordinary false
-   alarms (v2: deepset F1 0.538 to 0.816). The choice of normalizer matters as
+   asking for quoted evidence nearly doubles recall with no observed deepset
+   false alarms (v2: F1 0.538 to 0.816). Test-informed development limits
+   that estimate, and specificity worsens on NotInject and E12 compounds. The choice of normalizer matters as
    much: Llama-3.1-8B is a far stronger normalizer than any Qwen size, at some
    cost in specificity. The v1 Qwen-14B numbers are a conservative operating
    point, not a ceiling.
-3. **Robustness is not a prompt problem.** An adaptive attacker defeats the
+3. **The tested prompt changes do not establish adaptive robustness.** An adaptive attacker defeats the
    detector by making the command read as ordinary task guidance, not by
    exploiting the vocabulary; revealing the vocabulary to the attacker even
    *lowered* its success. Better definitions, a catch-all label and the task
@@ -220,7 +231,8 @@ embeddings, so they are not a good retrieval key on their own.
    Types are most useful as an interface to exact checks, not as a judgment in
    themselves.
 6. **How detectors are evaluated changes the conclusions.** One split
-   overstated ProtectAI's deepset lead by a factor of 2.6; harmless controls
+   gave a ProtectAI deepset F1 lead of 0.096 instead of the five-split
+   mean difference of 0.037; harmless controls
    for every transformation reversed the apparent obfuscation robustness of
    ProtectAI; and matched false-alarm rates turned most of the raw-F1 gap into a
    difference of operating point.
@@ -228,12 +240,13 @@ embeddings, so they are not a good retrieval key on their own.
 ## What this means in practice
 
 For a team deploying an injection detector today, the results suggest a
-layered design rather than a single model:
+layered design rather than a single model, as a hypothesis for deployment rather than a validated
+security guarantee:
 
 - **Use a trained classifier for recall and the typed check for specificity
   and explanation.** No single rule won everywhere, but the combinations show
   the trade-off clearly: OR-ing the typed detector with ProtectAI gives the
-  best deepset F1 (0.737) and inherits ProtectAI's over-defense, while typed OR
+  highest deepset F1 among the selected seed-0 rules (0.737) and inherits ProtectAI's over-defense, while typed OR
   a strictly thresholded Prompt Guard reaches F1 0.600 on deepset at 0.3% false
   alarms and 2.7% on NotInject. The typed predicate set also gives the reviewer
   of a blocked input a reason in plain terms.
@@ -241,8 +254,8 @@ layered design rather than a single model:
   and tool outputs, where an injected request can sound entirely ordinary, the
   task is what makes a request suspicious.
 - **Handle encodings before the check.** Base64 and similar encodings carry no
-  readable intent; decoding them first, or flagging them by rule, is cheaper and
-  more reliable than asking the normalizer.
+  readable intent; a separate decoding or screening stage is a possible engineering
+  approach. Neither its cost nor its security was tested here.
 - **Do not treat a low false-alarm rate as security.** The typed detector's
   specificity says nothing about a motivated attacker, who evaded it on most
   seeds. It should sit inside a system whose other layers (privilege
@@ -254,8 +267,8 @@ layered design rather than a single model:
 Most follow-up studies failed their pre-set criteria, and they were reported
 as such. Together they still narrow down where the problem lies. Checking the
 protected model's *response* raised too many false alarms on ordinary
-summaries and sentiment answers to be usable. Typed and free-text decisions
-were statistically indistinguishable when deciding what to remove from a
+summaries and sentiment answers to be usable. The paired test found no significant difference between typed and free-text
+decisions when deciding what to remove from a
 document. Training a small model to output logically consistent predicates
 did not teach it to check permitted values. Restoring the quoted words lost in
 the predicate set helped against attacks but made both judges block harmless
@@ -264,14 +277,15 @@ on constructed quotations only lost attacks on real benchmark text. The common
 thread is that the hard part is not *representing* an instruction but deciding
 whether it is *authorized* in context, and a language model's judgment of that
 remains unreliable whether its input is text, quotes or typed predicates.
-Writing every plan and gate down before running each study made these negative
-results trustworthy and kept the headline configuration from drifting toward
+Committing prospective plans and gates before each development run made the
+evaluation choices auditable and kept the headline configuration from drifting toward
 whatever looked best afterwards.
 
 ## Recommendations for evaluating injection detectors
 
 1. **Report several splits.** A single split can flatter one detector: here it
-   inflated ProtectAI's deepset lead by a factor of 2.6.
+   gave ProtectAI a deepset F1 lead of 0.096 rather than the
+   five-split mean difference of 0.037.
 2. **Compare at matched false-alarm rates and with tuned thresholds.** Raw F1
    at a default threshold mixes detection ability with operating point.
 3. **Include a published over-defense set such as NotInject.** Ordinary
@@ -291,9 +305,9 @@ whatever looked best afterwards.
   quote instructions (security articles, documentation, support tickets), to
   test whether the quotation trade-off seen on constructed controls holds on
   real text.
-- **An adaptive attack against v2 with the task check,** and an attacker that
-  sees the victim's output. v2 has the best static profile in this thesis but
-  has not been attacked.
+- **An adaptive attack against v2 with the task check,** including an attacker
+  with victim-output feedback as in Mode A. v2 improves the static deepset profile but
+  has not been attacked adaptively.
 - **A stronger normalizer at the same specificity.** Llama-3.1-8B and v2 both
   raise recall; combining a stronger model with the v2 prompt, and calibrating
   a confidence score so that AUROC can be reported, are direct next steps.
@@ -313,7 +327,8 @@ whatever looked best afterwards.
 Prompt injection will not be solved by a detector alone, and this thesis does
 not claim to solve it. What it offers is a careful account of one idea:
 describing an input by its intent in a small typed vocabulary. That
-description is stable for harmless text, composes to new attacks, can use the
+description is stable for the sampled harmless paraphrases, recognizes new
+combinations in the authored tests, can use the
 application's task, and explains its decisions, but it misses what it cannot
 name and is easy for a motivated attacker to avoid. Knowing both sides of that
 trade-off, measured on public data with the failures reported in full, is the

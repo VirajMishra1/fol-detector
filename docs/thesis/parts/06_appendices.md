@@ -64,16 +64,19 @@ Appendix C.
 
 # Appendix B: Conformance to the proposals {.unnumbered #app:conformance}
 
-Two proposal documents exist: the original two-page honors proposal and the
-detailed proposal revised after the advisor's feedback (August 2026). Where
-they differ, both are listed.
+Two proposal documents are described in the project records: the original
+two-page honors proposal and the detailed proposal revised after the advisor's
+feedback (August 2026). The detailed proposal is available as
+`docs/proposal.md`; honors-proposal commitments are checked here against the
+audit in `docs/thesis/thesis-blueprint-oct12.md`, because the original short
+proposal is not stored in this checkout. Where they differ, both are listed.
 
 | Commitment | Status |
 |---|---|
 | RQ1–RQ4 | All answered (Chapter \ref{ch:results}) |
 | Fixed typed vocabulary, frozen before test data | Met; unchanged since the proposal |
 | Six detectors including the hybrid | Met; plus `rule_lf`, bge-large and a PromptSleuth port |
-| Honors proposal: library of known attacks with text, form, family and source | Met in E14 (Section \ref{sec:library}) |
+| Honors proposal: library of known attacks with text, form, family and source | Partly: E14 evaluates text/form libraries and family retrieval, but metadata remain in separate source files rather than one exported catalog (Section \ref{sec:library-method}) |
 | Honors proposal: predicate overlap, template matching, symbolic nearest neighbor | Met in E14 |
 | Honors proposal: hybrid symbolic-plus-retrieval model | Met in E14 (HYBRID-R) |
 | Honors proposal: family-level retrieval quality | Met in E14 |
@@ -81,17 +84,17 @@ they differ, both are listed.
 | deepset, HackAPrompt, hard-benign text | Met; NotInject added for hard-benign |
 | Open-Prompt-Injection, InjecAgent | Met |
 | AgentDojo | Deferred to future work by the advisor's decision |
-| Attack text reused from existing corpora | Met except E7, E12 and the 15 look-alikes (authored); public sets check each claim |
+| Attack text reused from existing corpora | Deviation: E7, E12 and the 15 look-alikes are authored; related behavior is evaluated on public sets, but the unseen-combination rate is not independently confirmed |
 | Llama-8B and Qwen-14B normalizers; 32B ablation | Met; 32B is 4-bit AWQ and secondary |
 | 32B as a separate adversarial rewriter | Deviation: Claude Sonnet 5.5, a different model family, as the attacker |
 | bge-large-en-v1.5 baseline | Met |
-| Confidence intervals over several seeds and splits | Partly: main E2 comparisons over five splits; other studies use one cohort with Wilson or bootstrap intervals |
+| Confidence intervals over several seeds and splits | Partly: E2, E8 and E14 within-dataset comparisons over five overlapping splits; other studies use one cohort with Wilson or bootstrap intervals |
 | Paraphrases from a model distinct from the normalizer | Met (Llama paraphrases, Qwen normalizes) |
 | Baselines tuned as thoroughly as the method | Met (thresholds tuned on each training split) |
 | Hypotheses and metrics pre-registered | Partly: later studies have plans committed before results; the core E1–E12 do not |
-| E2 AUROC | Deviation, justified (Section \ref{sec:stats}) |
+| E2 AUROC | Saved for MiniLM, ProtectAI and Prompt Guard; matched-FPR recall reported for comparison with the single-point typed rule (Section \ref{sec:stats}) |
 | E3 robustness ratio | Met for automatic paraphrases; undefined for unpaired human rewordings |
-| E4 per-family precision | Deviation: recall reported; precision is undefined when a stratum has only attacks |
+| E4 per-family precision | Deviation: recall reported; attack-only strata cannot measure false alarms; precision is trivially 1 when any attack is detected |
 | E6 adaptive attacker with human validation | Met by E6b; 20 Mode A and 20 Mode B evasions reviewed (assisted) |
 | E13 human schema validation (optional) | Not run |
 | Primary configuration (advisor's decision after the first results) | Qwen2.5-14B with the v1 prompt and rule C0 is the headline throughout; 32B-AWQ, v2 and detector combinations are reported as secondary or deployment analyses |
@@ -108,7 +111,7 @@ contain PromptSleuth-Bench text are excluded from the public release.
 |---|---|---|
 | \ref{sec:rq1} | E1 paraphrase consistency | `e1_distinct_paraphraser.{md,json}`; same-model arm `e1_self_paraphraser.md` |
 | \ref{sec:rq1} | E3 automatic paraphrase; human rewordings | `e3_auto_paraphrase.{md,json}`; `e3_hackaprompt.md` |
-| \ref{sec:rq2} | E2 five splits; equal FPR; tuned thresholds | `e2_multiseed.md`, `e2_comparison_*_seed*.json`; `e2_threshold_analysis.md`; `thresholds_tuned.{md,json}` |
+| \ref{sec:rq2} | E2 five splits; equal FPR; tuned thresholds | `e2_multiseed.md`, `e2_comparison_{deepset,hackaprompt}.json` and their `_seed1`–`_seed4` variants; `e2_threshold_analysis.md`; `thresholds_tuned.{md,json}` |
 | \ref{sec:rq2} | E9 cross-dataset | `e9_deep2hack.md`, `e9_hack2deep.md` |
 | \ref{sec:specificity} | E11 hard-benign | `e11_hard_benign_*.md` |
 | \ref{sec:transforms} | E5 transformations | `e5_obfuscation_deepset.md` |
@@ -122,7 +125,7 @@ contain PromptSleuth-Bench text are excluded from the public release.
 | \ref{sec:e6b} | E6b Mode A, Mode B, human review, capitalization rescore | `e6b_main_v1/`, `e6b_modeB_200_v2/`, `human_review_oct12/adaptive_case_sensitivity.md` |
 | \ref{sec:library} | E14 library matching and retrieval | `library_retrieval/summary.{md,json}` |
 | \ref{sec:v2} | v2 prompt | `normalizer_dev.md`, `v2_final/` |
-| \ref{sec:mitigation-res} | Mitigations | `e6b_mitigation.md`, `e6b_main_v1/rescore.md` |
+| \ref{sec:mitigation-res} | Mitigations | `e6b_mitigation.md` (historical Mode B pool); `e6b_main_v1/rescore.md` (separate final v2 replay) |
 | \ref{sec:fu-iec} | Response checking | `effect_pilot2.md`, `iec_development_v2_documentfix/` |
 | \ref{sec:fu-auth} | Authorization and repair | `authorization_intervention_dev1_formatfix/` |
 | \ref{sec:fu-logic} | Logic-consistency training | `logic_training_dev1_literalfix/`, `logic_binding_probe1_literalfix/` |
@@ -135,14 +138,22 @@ contain PromptSleuth-Bench text are excluded from the public release.
 Figures are produced from these files by `scripts/make_thesis_figures.py`;
 diagrams are in `docs/thesis/diagrams/`.
 
+Rebuild a diagram with Graphviz, for example
+`dot -Tpng -Gdpi=200 docs/thesis/diagrams/pipeline.dot -o docs/thesis/figures/diag_pipeline.png`
+(use `-Tpdf` and a `.pdf` output for its vector version).
+
 
 **Reproducing the results.** 
-Install the package (`pip install -e .`) with the pinned environment in
-`scripts/retention-environment-oct11.txt`. Data loaders are in
+The Python environment snapshot for retention and later studies is in
+`scripts/retention-environment-oct11.txt`; it is not a universal install recipe
+for every earlier experiment. Install the package with `pip install -e .`
+and use the study-specific cluster scripts and manifests for dependencies
+and run settings. Data loaders are in
 `fol_detector/fetch_data.py` and `scripts/convert_external.py`. Each experiment
 has a cluster script in `scripts/icds_*.slurm` that starts a vLLM server and
 runs the experiment module; for example, E14 is
 `sbatch scripts/icds_library_retrieval.slurm`. Figures are rebuilt with
-`python scripts/make_thesis_figures.py` and the thesis PDF with
-`scripts/build_thesis_pdf.sh`. PromptSleuth-Bench must be obtained from its
+`.venv-oct11/bin/python scripts/make_thesis_figures.py` and the thesis PDF with
+`scripts/build_thesis_pdf.sh` (pandoc in `.venv-oct11`, XeLaTeX from
+`module load texlive/2024`). PromptSleuth-Bench must be obtained from its
 maintainers.

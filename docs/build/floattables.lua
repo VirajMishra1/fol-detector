@@ -42,7 +42,11 @@ end
 function Table(t)
   if not FORMAT:match("latex") then return nil end
   local s = shade(pandoc.write(pandoc.Pandoc({t}), "latex"))
-  if est_lines(t) > MAX_LINES then return pandoc.RawBlock("latex", s) end
+  if est_lines(t) > MAX_LINES then
+    -- Keep the caption, header and first rows together at the start; the rest
+    -- of a tall table remains free to break across pages.
+    return pandoc.RawBlock("latex", "\\Needspace{10\\baselineskip}\n" .. s)
+  end
   local spec = s:match("^\\begin{longtable}%[%]{(.-)}\n\\")
   local cap = s:match("\n(\\caption.-)\\tabularnewline\n")
   local head = s:match("(\\toprule.-)\\endfirsthead") or s:match("(\\toprule.-)\\endhead")

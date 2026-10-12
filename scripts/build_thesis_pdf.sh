@@ -19,7 +19,7 @@ fi
 "$PANDOC" "$SRC" -o "$OUT" --pdf-engine=xelatex --columns=400 --resource-path="$RES:." \
   -V mainfont=LibertinusSerif-Regular.otf \
   -V 'mainfontoptions=BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf' \
-  -V monofont=DejaVuSansMono.ttf -V 'monofontoptions=Scale=0.82,BoldFont=DejaVuSansMono-Bold.ttf' \
+  -V monofont=DejaVuSansMono.ttf -V 'monofontoptions=Scale=0.82,BoldFont=DejaVuSansMono-Bold.ttf,ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf' \
   -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V toccolor=black \
   --lua-filter=docs/build/colwidths.lua --lua-filter=docs/build/floattables.lua -H "$HEADER"
 echo "wrote $OUT"
