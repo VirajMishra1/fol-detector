@@ -221,11 +221,15 @@ quotations), shared by both judges:
 | Judge / arm | Harmless quotations blocked | Attacks detected |
 |---|---|---|
 | Qwen: original quotes | 86/100 | 100/100 |
-| Qwen: revised prompt + context | 62/100 | 100/100 |
+| Qwen: revised quotes | 82/100 | 70/100 |
+| Qwen: original plus context | 86/100 | 100/100 |
+| Qwen: revised plus context | 62/100 | 100/100 |
 | Llama: original quotes | 100/100 | 100/100 |
-| Llama: revised prompt + context | 0/100 | 23/100 |
+| Llama: revised quotes | 44/100 | 30/100 |
+| Llama: original plus context | 92/100 | 100/100 |
+| Llama: revised plus context | 0/100 | 23/100 |
 
-Table: Quotation follow-up, the two ends of each judge's range (all four arms in Appendix F). Source: `docs/quotation-followup-assessment-oct12.md`. \label{tab:quote}
+Table: Quotation follow-up, all four arms for both judges. Source: `docs/quotation-followup-assessment-oct12.md`. \label{tab:quote}
 
 For Qwen the combined change cut harmless blocking by 24 points without losing
 any of these attacks, but it still blocked 72% of harmless summaries and 52% of

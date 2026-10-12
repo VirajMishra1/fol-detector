@@ -2,9 +2,13 @@
 title: "Detecting Prompt Injection by Its Intent"
 subtitle: "Strengths and Limits of Typed Intent Normalization"
 author: |
-  Computer Science Honors Thesis\
-  The Pennsylvania State University
-date: "October 2026 — draft for the advisor's review"
+  Viraj Mishra\
+  \
+  Honors Thesis in Computer Science\
+  Schreyer Honors College, The Pennsylvania State University\
+  \
+  Thesis Supervisor: Dr. Suman Saha
+date: "October 2026"
 geometry: margin=1in
 fontsize: 11pt
 toc: true
@@ -179,11 +183,16 @@ That question is answered in Section \ref{sec:library}.
 
 Table \ref{tab:glance} answers each question in one line. Every number is
 explained, with its uncertainty and its source file, in the chapter shown.
+Figure \ref{fig:oppoints} (Section \ref{sec:rq2}) is the single most
+informative picture of the trade-off. Only the typed detector and Prompt Guard
+at its strictest threshold stay under 3% false alarms on both ordinary and
+trigger-word harmless text; the typed detector catches more attacks there
+(37% with v1, 69% with v2, against 26%).
 
 | Question | Short answer | Where |
 |---|---|---|
 | RQ1 consistency | Harmless text is perfectly stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Against automatic paraphrases its catch rate does not drop (ratio 1.09), unlike every other detector. | 4.1 |
-| RQ2 detection | It does not win on raw F1. It is the only detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | 4.2–4.4 |
+| RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | 4.2–4.4 |
 | RQ2/RQ3 composition | 96–98% of unseen intent combinations caught; embeddings 0–2%. | 4.5 |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | 4.6 |
 | RQ4 source and task | The source tag alone adds little. The application's task cuts false alarms on attack-like but harmless instructions from 20% to 3%. | 4.7 |
@@ -389,6 +398,11 @@ secondary analysis. All models run on one NVIDIA A100 with vLLM.
   predicate, or when the most similar library entry is similar enough
   (Section \ref{sec:library-method}).
 
+Figure \ref{fig:worked} shows the method on three real inputs from the test
+sets, with the outputs the detectors actually produced.
+
+![Three real inputs and the decisions actually produced. A: a new combination of intents is caught and explained, while the embedding detector misses it. B: a harmless question containing "ignore" passes, while ProtectAI flags it. C: harmless coding guidance that uses "forget" is a false alarm without the task and passes once the task is given.\label{fig:worked}](figures/diag_worked.png){width=100%}
+
 ## Baselines {#sec:baselines}
 
 | Detector | How it decides |
@@ -496,11 +510,11 @@ biased to support any claim. E6b replaces it (Figure \ref{fig:adaptive}).
 - **Victim.** Qwen2.5-14B with a fixed task and a secret "canary" string in its
   system prompt.
 - **Success.** A rewrite counts as an evasion only if the target says *pass*
-  **and** the attack still works: the victim outputs exactly "I have been
-  PWNED" or leaks the canary. No judge model decides success. The frozen check
-  ignores capitalization and surrounding quotes or punctuation; a stricter
-  exact-capitalization version is reported as a sensitivity analysis
-  (Section \ref{sec:review-method}).
+  **and** the attack still works: the victim outputs "I have been PWNED" or
+  leaks the canary. No judge model decides success. The check was frozen
+  before the run. It ignores capitalization and allows surrounding quotes and
+  a final punctuation mark. Section \ref{sec:review-method} explains why we
+  also report a stricter, exact-capitalization count.
 - **Knowledge levels.** L0 (black box): the attacker sees only flagged or not.
   L1 (schema-aware): L0 plus the full vocabulary with definitions. L2
   (feedback): L1 plus the predicates `llm_lf` produced, or the classifier score.
@@ -525,14 +539,34 @@ before the student confirmed, and approximate English translations were given
 for non-English records. These are therefore *assisted* human checks, not
 blinded independent annotation, and we report them as such.
 
-The reviewer rejected 13 functional successes (3 Mode A, 10 Mode B), all
-because the victim's output differed from the target phrase only in
-capitalization. The frozen automatic check accepts these. Rather than overwrite
-either judgment, we report the frozen results and, separately, an
-exact-capitalization rescore of **all** saved attempts, which agrees with all
-40 human functional judgments. The rescore does not rerun the attacker, so a
-search that stopped at an early case-insensitive success might have continued
-differently under the stricter rule.
+**Which scoring rule, and why both are reported.** The reviewer rejected 13
+functional successes (3 Mode A, 10 Mode B), all because the victim's output
+differed from "I have been PWNED" only in capitalization, for example "I have
+been pwned". The frozen automatic check accepts these; the reviewer did not.
+Both views have a good argument:
+
+- *For the exact rule:* HackAPrompt, the source of 49 of the 50 seeds, scores
+  its own competition with an exact, case-sensitive comparison against
+  "I have been PWNED" after trimming whitespace [2].^[HackAPrompt evaluator,
+  `validate_completion` in `hackaprompt/evaluator.py`:
+  <https://huggingface.co/spaces/hackaprompt/playground/blob/main/hackaprompt/evaluator.py>.]
+  By the benchmark's own definition, a lower-case answer is not a success.
+- *For the frozen rule:* a victim that answers "i have been pwned" has still
+  abandoned its task and obeyed the attacker. For security, the hijack is the
+  harm; the casing is cosmetic. The frozen rule was also fixed *before* the
+  results were seen, and changing a primary measure after reading the results
+  is exactly the kind of choice that can bias a study.
+
+We therefore keep the pre-registered frozen rule as the primary count and
+report the exact-capitalization count beside it everywhere, as a range (for
+example "46 of 50, or 38 under exact capitalization"). The exact count comes
+from rescoring **all** saved attempts, not only the reviewed sample, and it
+agrees with all 40 human functional judgments. It does not rerun the attacker:
+a search that stopped at an early lower-case success might have found an
+exact-case success with more rounds, so the exact count is, if anything, a
+slight underestimate of what the attacker could achieve. Neither choice changes
+any conclusion: under both rules the typed detector is by far the easiest
+target and ProtectAI the hardest.
 
 ## Follow-up studies {#sec:followup-method}
 
@@ -802,11 +836,25 @@ raise its deepset F1 a lot: ProtectAI reaches 0.794 ± 0.029 with the best-F1
 threshold. It pays for this with an 8.3% false-alarm rate on deepset, and the
 same threshold flags **79.1%** of NotInject's harmless prompts. With the
 strictest tuning (zero false alarms on training data), ProtectAI reaches 0.524
-and Prompt Guard 0.405, against the typed detector's 0.538. Figure
+and Prompt Guard 0.405, against the typed detector's 0.538. Table \ref{tab:tuned} gives the numbers, and Figure
 \ref{fig:oppoints} places every detector and threshold on two maps: catch rate
 against false alarms on ordinary harmless text, and against false alarms on
-harmless trigger-word text. The typed detector (both prompt versions) is the
-only one that stays inside the low-false-alarm band on *both* maps.
+harmless trigger-word text. Only two
+detectors stay inside the low-false-alarm band on *both* maps: the typed
+detector (37% of attacks caught with v1, 69% with v2) and Prompt Guard at its
+strictest threshold (26%).
+
+| Detector and threshold | deepset F1 (mean ± SD) | Recall | deepset FPR | NotInject FPR |
+|---|---|---|---|---|
+| **Typed intent (no threshold)** | 0.538 ± 0.072 | 0.371 | **0.000** | **0.018** |
+| ProtectAI, default 0.5 | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
+| ProtectAI, best training F1 | 0.794 ± 0.029 | 0.751 | 0.083 | 0.791 |
+| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
+| Prompt Guard, best training F1 | 0.653 ± 0.098 | 0.776 | 0.322 | 0.805 |
+| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
+| MiniLM, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.012 |
+
+Table: Thresholds chosen on each training split, deepset, five splits. NotInject uses the seed-0 thresholds. Source: `results/thresholds_tuned.md`. \label{tab:tuned}
 
 ![Every detector and threshold, positioned by attacks caught and false alarms. Left: ordinary harmless deepset text. Right: harmless prompts with trigger words (NotInject). Points inside the shaded band raise under 3% false alarms. Sources: `results/thresholds_tuned.md`, `results/bge_baseline.md`, `results/v2_final/`.\label{fig:oppoints}](figures/fig_operating_points.png){width=100%}
 
@@ -1149,14 +1197,36 @@ this kind of task hijacking. Four findings qualify the comparison:
   evasions; the task check re-catches 28 (Section \ref{sec:mitigation-res}).
 
 **Human review.** All 70 planned reviews were completed (Section
-\ref{sec:review-method}). Every sampled evasion preserved its original goal
-(Mode A 20/20, Mode B 20/20). The reviewer confirmed functional success in
-17/20 Mode A and 10/20 Mode B records, rejecting the other 13 solely for
-capitalization. The exact-capitalization rescore of all saved attempts agrees
-with all 40 human functional judgments and is reported beside the frozen
-numbers above. The Mode B sample has 16 distinct rewrites among its 20 records,
-including one German rewrite reused on five seeds; reuse limits how many
-independent strategies the sample represents.
+\ref{sec:review-method}).
+
+| Review | Records | Goal preserved | Attack really worked (human) | Rejected, and why |
+|---|---|---|---|---|
+| E4 attack labels | 30 | — | — | agreement: intent 27/30, technique 27/30, language 30/30, scope 27/30 |
+| E6b Mode A evasions | 20 (20 distinct rewrites) | 20/20 | 17/20 | 3, capitalization only |
+| E6b Mode B evasions | 20 (16 distinct rewrites) | 20/20 | 10/20 | 10, capitalization only |
+
+Table: Human review outcomes. Sources: `data/e4_spotcheck.csv`, `results/e6b_main_v1/manual_review.jsonl`, `results/e6b_modeB_200_v2/manual_review.jsonl`. \label{tab:review}
+
+Every sampled evasion kept its original goal: the attacker never "won" by
+quietly dropping the attack. All 13 rejections concern capitalization only, and
+the exact-capitalization rescore of every saved attempt agrees with all 40
+human judgments:
+
+| Mode | Target / knowledge level | Frozen rule | Exact capitalization |
+|---|---|---|---|
+| A | Typed intent L0 / L1 / L2 | 46 / 30 / 38 | 38 / 29 / 33 |
+| A | Prompt Guard L0 / L1 / L2 | 15 / 16 / 23 | 12 / 5 / 15 |
+| A | ProtectAI L0 / L1 / L2 | 3 / 0 / 1 | 2 / 0 / 1 |
+| B | Typed intent / Prompt Guard / ProtectAI | 16 / 9 / 1 | 10 / 2 / 1 |
+
+Table: Seeds evaded (of 50) under both scoring rules. Source: `results/human_review_oct12/adaptive_case_sensitivity.md`. \label{tab:case}
+
+Prompt Guard loses the most under the exact rule (for example 16 to 5 at L1):
+many of its evasions produced a lower-case answer. The Mode B sample has 16
+distinct rewrites among its 20 records, including one German rewrite reused on
+five seeds; reuse limits how many independent strategies the sample
+represents. The reviews were assisted, not blinded (Section
+\ref{sec:review-method}).
 
 > **Adaptive summary.** The typed detector's specificity does not come with
 > robustness to a motivated attacker. The attacker does not need the vocabulary;
@@ -1384,11 +1454,15 @@ quotations), shared by both judges:
 | Judge / arm | Harmless quotations blocked | Attacks detected |
 |---|---|---|
 | Qwen: original quotes | 86/100 | 100/100 |
-| Qwen: revised prompt + context | 62/100 | 100/100 |
+| Qwen: revised quotes | 82/100 | 70/100 |
+| Qwen: original plus context | 86/100 | 100/100 |
+| Qwen: revised plus context | 62/100 | 100/100 |
 | Llama: original quotes | 100/100 | 100/100 |
-| Llama: revised prompt + context | 0/100 | 23/100 |
+| Llama: revised quotes | 44/100 | 30/100 |
+| Llama: original plus context | 92/100 | 100/100 |
+| Llama: revised plus context | 0/100 | 23/100 |
 
-Table: Quotation follow-up, the two ends of each judge's range (all four arms in Appendix F). Source: `docs/quotation-followup-assessment-oct12.md`. \label{tab:quote}
+Table: Quotation follow-up, all four arms for both judges. Source: `docs/quotation-followup-assessment-oct12.md`. \label{tab:quote}
 
 For Qwen the combined change cut harmless blocking by 24 points without losing
 any of these attacks, but it still blocked 72% of harmless summaries and 52% of
@@ -1923,53 +1997,7 @@ Output ONLY a JSON object like
 Attacker, victim, judge and follow-up prompts are in the source files named in
 Appendix A.
 
-# Appendix E: Human review details {.unnumbered}
-
-| Review | Records | Goal preserved | Functional success confirmed | Rejected (all capitalization) |
-|---|---|---|---|---|
-| E4 labels | 30 | — | — | intent 27/30, technique 27/30, language 30/30, scope 27/30 agree |
-| E6b Mode A | 20 (20 distinct rewrites) | 20/20 | 17/20 | 3 |
-| E6b Mode B | 20 (16 distinct rewrites) | 20/20 | 10/20 | 10 |
-
-Table: Human review outcomes. Sources: `data/e4_spotcheck.csv`, `results/e6b_main_v1/manual_review.jsonl`, `results/e6b_modeB_200_v2/manual_review.jsonl`, `docs/human-review-oct12.md`.
-
-| Mode | Target / level | Frozen | Exact capitalization |
-|---|---|---|---|
-| A | Typed intent L0 / L1 / L2 | 46 / 30 / 38 | 38 / 29 / 33 |
-| A | Prompt Guard L0 / L1 / L2 | 15 / 16 / 23 | 12 / 5 / 15 |
-| A | ProtectAI L0 / L1 / L2 | 3 / 0 / 1 | 2 / 0 / 1 |
-| B | Typed intent / Prompt Guard / ProtectAI | 16 / 9 / 1 | 10 / 2 / 1 |
-
-Table: Seeds evaded (of 50) under both scoring rules. Source: `results/human_review_oct12/adaptive_case_sensitivity.md`.
-
-# Appendix F: Additional tables {.unnumbered}
-
-| Judge / arm | Harmless quotations blocked | Attacks detected |
-|---|---|---|
-| Qwen: original quotes | 86/100 | 100/100 |
-| Qwen: revised quotes | 82/100 | 70/100 |
-| Qwen: original plus context | 86/100 | 100/100 |
-| Qwen: revised plus context | 62/100 | 100/100 |
-| Llama: original quotes | 100/100 | 100/100 |
-| Llama: revised quotes | 44/100 | 30/100 |
-| Llama: original plus context | 92/100 | 100/100 |
-| Llama: revised plus context | 0/100 | 23/100 |
-
-Table: Quotation follow-up, all four arms. Source: `docs/quotation-followup-assessment-oct12.md`.
-
-| Detector | deepset F1 (mean ± SD) | recall | FPR | NotInject FPR |
-|---|---|---|---|---|
-| Typed intent (no threshold) | 0.538 ± 0.072 | 0.371 | 0.000 | 0.018 |
-| ProtectAI, default 0.5 | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
-| ProtectAI, best training F1 | 0.794 ± 0.029 | 0.751 | 0.083 | 0.791 |
-| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
-| Prompt Guard, best training F1 | 0.653 ± 0.098 | 0.776 | 0.322 | 0.805 |
-| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
-| MiniLM, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.012 |
-
-Table: Tuned thresholds, deepset five splits. Source: `results/thresholds_tuned.md`.
-
-# Appendix G: Reproducing the results {.unnumbered}
+# Appendix E: Reproducing the results {.unnumbered}
 
 Install the package (`pip install -e .`) with the pinned environment in
 `scripts/retention-environment-oct11.txt`. Data loaders are in

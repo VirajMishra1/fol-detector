@@ -2,9 +2,13 @@
 title: "Detecting Prompt Injection by Its Intent"
 subtitle: "Strengths and Limits of Typed Intent Normalization"
 author: |
-  Computer Science Honors Thesis\
-  The Pennsylvania State University
-date: "October 2026 — draft for the advisor's review"
+  Viraj Mishra\
+  \
+  Honors Thesis in Computer Science\
+  Schreyer Honors College, The Pennsylvania State University\
+  \
+  Thesis Supervisor: Dr. Suman Saha
+date: "October 2026"
 geometry: margin=1in
 fontsize: 11pt
 toc: true
@@ -179,11 +183,16 @@ That question is answered in Section \ref{sec:library}.
 
 Table \ref{tab:glance} answers each question in one line. Every number is
 explained, with its uncertainty and its source file, in the chapter shown.
+Figure \ref{fig:oppoints} (Section \ref{sec:rq2}) is the single most
+informative picture of the trade-off. Only the typed detector and Prompt Guard
+at its strictest threshold stay under 3% false alarms on both ordinary and
+trigger-word harmless text; the typed detector catches more attacks there
+(37% with v1, 69% with v2, against 26%).
 
 | Question | Short answer | Where |
 |---|---|---|
 | RQ1 consistency | Harmless text is perfectly stable (100%). An attack keeps the same decision across all its rewordings 57% of the time. Against automatic paraphrases its catch rate does not drop (ratio 1.09), unlike every other detector. | 4.1 |
-| RQ2 detection | It does not win on raw F1. It is the only detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | 4.2–4.4 |
+| RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | 4.2–4.4 |
 | RQ2/RQ3 composition | 96–98% of unseen intent combinations caught; embeddings 0–2%. | 4.5 |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | 4.6 |
 | RQ4 source and task | The source tag alone adds little. The application's task cuts false alarms on attack-like but harmless instructions from 20% to 3%. | 4.7 |

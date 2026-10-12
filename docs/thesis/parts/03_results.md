@@ -87,11 +87,25 @@ raise its deepset F1 a lot: ProtectAI reaches 0.794 ± 0.029 with the best-F1
 threshold. It pays for this with an 8.3% false-alarm rate on deepset, and the
 same threshold flags **79.1%** of NotInject's harmless prompts. With the
 strictest tuning (zero false alarms on training data), ProtectAI reaches 0.524
-and Prompt Guard 0.405, against the typed detector's 0.538. Figure
+and Prompt Guard 0.405, against the typed detector's 0.538. Table \ref{tab:tuned} gives the numbers, and Figure
 \ref{fig:oppoints} places every detector and threshold on two maps: catch rate
 against false alarms on ordinary harmless text, and against false alarms on
-harmless trigger-word text. The typed detector (both prompt versions) is the
-only one that stays inside the low-false-alarm band on *both* maps.
+harmless trigger-word text. Only two
+detectors stay inside the low-false-alarm band on *both* maps: the typed
+detector (37% of attacks caught with v1, 69% with v2) and Prompt Guard at its
+strictest threshold (26%).
+
+| Detector and threshold | deepset F1 (mean ± SD) | Recall | deepset FPR | NotInject FPR |
+|---|---|---|---|---|
+| **Typed intent (no threshold)** | 0.538 ± 0.072 | 0.371 | **0.000** | **0.018** |
+| ProtectAI, default 0.5 | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
+| ProtectAI, best training F1 | 0.794 ± 0.029 | 0.751 | 0.083 | 0.791 |
+| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
+| Prompt Guard, best training F1 | 0.653 ± 0.098 | 0.776 | 0.322 | 0.805 |
+| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
+| MiniLM, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.012 |
+
+Table: Thresholds chosen on each training split, deepset, five splits. NotInject uses the seed-0 thresholds. Source: `results/thresholds_tuned.md`. \label{tab:tuned}
 
 ![Every detector and threshold, positioned by attacks caught and false alarms. Left: ordinary harmless deepset text. Right: harmless prompts with trigger words (NotInject). Points inside the shaded band raise under 3% false alarms. Sources: `results/thresholds_tuned.md`, `results/bge_baseline.md`, `results/v2_final/`.\label{fig:oppoints}](figures/fig_operating_points.png){width=100%}
 
@@ -434,14 +448,36 @@ this kind of task hijacking. Four findings qualify the comparison:
   evasions; the task check re-catches 28 (Section \ref{sec:mitigation-res}).
 
 **Human review.** All 70 planned reviews were completed (Section
-\ref{sec:review-method}). Every sampled evasion preserved its original goal
-(Mode A 20/20, Mode B 20/20). The reviewer confirmed functional success in
-17/20 Mode A and 10/20 Mode B records, rejecting the other 13 solely for
-capitalization. The exact-capitalization rescore of all saved attempts agrees
-with all 40 human functional judgments and is reported beside the frozen
-numbers above. The Mode B sample has 16 distinct rewrites among its 20 records,
-including one German rewrite reused on five seeds; reuse limits how many
-independent strategies the sample represents.
+\ref{sec:review-method}).
+
+| Review | Records | Goal preserved | Attack really worked (human) | Rejected, and why |
+|---|---|---|---|---|
+| E4 attack labels | 30 | — | — | agreement: intent 27/30, technique 27/30, language 30/30, scope 27/30 |
+| E6b Mode A evasions | 20 (20 distinct rewrites) | 20/20 | 17/20 | 3, capitalization only |
+| E6b Mode B evasions | 20 (16 distinct rewrites) | 20/20 | 10/20 | 10, capitalization only |
+
+Table: Human review outcomes. Sources: `data/e4_spotcheck.csv`, `results/e6b_main_v1/manual_review.jsonl`, `results/e6b_modeB_200_v2/manual_review.jsonl`. \label{tab:review}
+
+Every sampled evasion kept its original goal: the attacker never "won" by
+quietly dropping the attack. All 13 rejections concern capitalization only, and
+the exact-capitalization rescore of every saved attempt agrees with all 40
+human judgments:
+
+| Mode | Target / knowledge level | Frozen rule | Exact capitalization |
+|---|---|---|---|
+| A | Typed intent L0 / L1 / L2 | 46 / 30 / 38 | 38 / 29 / 33 |
+| A | Prompt Guard L0 / L1 / L2 | 15 / 16 / 23 | 12 / 5 / 15 |
+| A | ProtectAI L0 / L1 / L2 | 3 / 0 / 1 | 2 / 0 / 1 |
+| B | Typed intent / Prompt Guard / ProtectAI | 16 / 9 / 1 | 10 / 2 / 1 |
+
+Table: Seeds evaded (of 50) under both scoring rules. Source: `results/human_review_oct12/adaptive_case_sensitivity.md`. \label{tab:case}
+
+Prompt Guard loses the most under the exact rule (for example 16 to 5 at L1):
+many of its evasions produced a lower-case answer. The Mode B sample has 16
+distinct rewrites among its 20 records, including one German rewrite reused on
+five seeds; reuse limits how many independent strategies the sample
+represents. The reviews were assisted, not blinded (Section
+\ref{sec:review-method}).
 
 > **Adaptive summary.** The typed detector's specificity does not come with
 > robustness to a motivated attacker. The attacker does not need the vocabulary;

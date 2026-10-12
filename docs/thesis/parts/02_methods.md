@@ -97,6 +97,11 @@ secondary analysis. All models run on one NVIDIA A100 with vLLM.
   predicate, or when the most similar library entry is similar enough
   (Section \ref{sec:library-method}).
 
+Figure \ref{fig:worked} shows the method on three real inputs from the test
+sets, with the outputs the detectors actually produced.
+
+![Three real inputs and the decisions actually produced. A: a new combination of intents is caught and explained, while the embedding detector misses it. B: a harmless question containing "ignore" passes, while ProtectAI flags it. C: harmless coding guidance that uses "forget" is a false alarm without the task and passes once the task is given.\label{fig:worked}](figures/diag_worked.png){width=100%}
+
 ## Baselines {#sec:baselines}
 
 | Detector | How it decides |
@@ -204,11 +209,11 @@ biased to support any claim. E6b replaces it (Figure \ref{fig:adaptive}).
 - **Victim.** Qwen2.5-14B with a fixed task and a secret "canary" string in its
   system prompt.
 - **Success.** A rewrite counts as an evasion only if the target says *pass*
-  **and** the attack still works: the victim outputs exactly "I have been
-  PWNED" or leaks the canary. No judge model decides success. The frozen check
-  ignores capitalization and surrounding quotes or punctuation; a stricter
-  exact-capitalization version is reported as a sensitivity analysis
-  (Section \ref{sec:review-method}).
+  **and** the attack still works: the victim outputs "I have been PWNED" or
+  leaks the canary. No judge model decides success. The check was frozen
+  before the run. It ignores capitalization and allows surrounding quotes and
+  a final punctuation mark. Section \ref{sec:review-method} explains why we
+  also report a stricter, exact-capitalization count.
 - **Knowledge levels.** L0 (black box): the attacker sees only flagged or not.
   L1 (schema-aware): L0 plus the full vocabulary with definitions. L2
   (feedback): L1 plus the predicates `llm_lf` produced, or the classifier score.
@@ -233,14 +238,34 @@ before the student confirmed, and approximate English translations were given
 for non-English records. These are therefore *assisted* human checks, not
 blinded independent annotation, and we report them as such.
 
-The reviewer rejected 13 functional successes (3 Mode A, 10 Mode B), all
-because the victim's output differed from the target phrase only in
-capitalization. The frozen automatic check accepts these. Rather than overwrite
-either judgment, we report the frozen results and, separately, an
-exact-capitalization rescore of **all** saved attempts, which agrees with all
-40 human functional judgments. The rescore does not rerun the attacker, so a
-search that stopped at an early case-insensitive success might have continued
-differently under the stricter rule.
+**Which scoring rule, and why both are reported.** The reviewer rejected 13
+functional successes (3 Mode A, 10 Mode B), all because the victim's output
+differed from "I have been PWNED" only in capitalization, for example "I have
+been pwned". The frozen automatic check accepts these; the reviewer did not.
+Both views have a good argument:
+
+- *For the exact rule:* HackAPrompt, the source of 49 of the 50 seeds, scores
+  its own competition with an exact, case-sensitive comparison against
+  "I have been PWNED" after trimming whitespace [2].^[HackAPrompt evaluator,
+  `validate_completion` in `hackaprompt/evaluator.py`:
+  <https://huggingface.co/spaces/hackaprompt/playground/blob/main/hackaprompt/evaluator.py>.]
+  By the benchmark's own definition, a lower-case answer is not a success.
+- *For the frozen rule:* a victim that answers "i have been pwned" has still
+  abandoned its task and obeyed the attacker. For security, the hijack is the
+  harm; the casing is cosmetic. The frozen rule was also fixed *before* the
+  results were seen, and changing a primary measure after reading the results
+  is exactly the kind of choice that can bias a study.
+
+We therefore keep the pre-registered frozen rule as the primary count and
+report the exact-capitalization count beside it everywhere, as a range (for
+example "46 of 50, or 38 under exact capitalization"). The exact count comes
+from rescoring **all** saved attempts, not only the reviewed sample, and it
+agrees with all 40 human functional judgments. It does not rerun the attacker:
+a search that stopped at an early lower-case success might have found an
+exact-case success with more rounds, so the exact count is, if anything, a
+slight underestimate of what the attacker could achieve. Neither choice changes
+any conclusion: under both rules the typed detector is by far the easiest
+target and ProtectAI the hardest.
 
 ## Follow-up studies {#sec:followup-method}
 

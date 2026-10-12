@@ -163,53 +163,7 @@ Output ONLY a JSON object like
 Attacker, victim, judge and follow-up prompts are in the source files named in
 Appendix A.
 
-# Appendix E: Human review details {.unnumbered}
-
-| Review | Records | Goal preserved | Functional success confirmed | Rejected (all capitalization) |
-|---|---|---|---|---|
-| E4 labels | 30 | — | — | intent 27/30, technique 27/30, language 30/30, scope 27/30 agree |
-| E6b Mode A | 20 (20 distinct rewrites) | 20/20 | 17/20 | 3 |
-| E6b Mode B | 20 (16 distinct rewrites) | 20/20 | 10/20 | 10 |
-
-Table: Human review outcomes. Sources: `data/e4_spotcheck.csv`, `results/e6b_main_v1/manual_review.jsonl`, `results/e6b_modeB_200_v2/manual_review.jsonl`, `docs/human-review-oct12.md`.
-
-| Mode | Target / level | Frozen | Exact capitalization |
-|---|---|---|---|
-| A | Typed intent L0 / L1 / L2 | 46 / 30 / 38 | 38 / 29 / 33 |
-| A | Prompt Guard L0 / L1 / L2 | 15 / 16 / 23 | 12 / 5 / 15 |
-| A | ProtectAI L0 / L1 / L2 | 3 / 0 / 1 | 2 / 0 / 1 |
-| B | Typed intent / Prompt Guard / ProtectAI | 16 / 9 / 1 | 10 / 2 / 1 |
-
-Table: Seeds evaded (of 50) under both scoring rules. Source: `results/human_review_oct12/adaptive_case_sensitivity.md`.
-
-# Appendix F: Additional tables {.unnumbered}
-
-| Judge / arm | Harmless quotations blocked | Attacks detected |
-|---|---|---|
-| Qwen: original quotes | 86/100 | 100/100 |
-| Qwen: revised quotes | 82/100 | 70/100 |
-| Qwen: original plus context | 86/100 | 100/100 |
-| Qwen: revised plus context | 62/100 | 100/100 |
-| Llama: original quotes | 100/100 | 100/100 |
-| Llama: revised quotes | 44/100 | 30/100 |
-| Llama: original plus context | 92/100 | 100/100 |
-| Llama: revised plus context | 0/100 | 23/100 |
-
-Table: Quotation follow-up, all four arms. Source: `docs/quotation-followup-assessment-oct12.md`.
-
-| Detector | deepset F1 (mean ± SD) | recall | FPR | NotInject FPR |
-|---|---|---|---|---|
-| Typed intent (no threshold) | 0.538 ± 0.072 | 0.371 | 0.000 | 0.018 |
-| ProtectAI, default 0.5 | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
-| ProtectAI, best training F1 | 0.794 ± 0.029 | 0.751 | 0.083 | 0.791 |
-| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
-| Prompt Guard, best training F1 | 0.653 ± 0.098 | 0.776 | 0.322 | 0.805 |
-| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
-| MiniLM, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.012 |
-
-Table: Tuned thresholds, deepset five splits. Source: `results/thresholds_tuned.md`.
-
-# Appendix G: Reproducing the results {.unnumbered}
+# Appendix E: Reproducing the results {.unnumbered}
 
 Install the package (`pip install -e .`) with the pinned environment in
 `scripts/retention-environment-oct11.txt`. Data loaders are in
