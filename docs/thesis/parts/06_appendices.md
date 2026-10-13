@@ -86,6 +86,27 @@ All other prompts are defined in the code:
 
 Table: Where each prompt is defined. \label{tab:prompts}
 
+**Models and inference settings.** Revisions are the Hugging Face commit of
+the single snapshot of each model in the project's model cache, which all
+cluster jobs read. Jobs before October did not log revisions themselves, so
+for them this is the best available record; the retention, quotation, E14 and
+E15 jobs pin the revision explicitly.
+
+| Model | Role | Revision | Settings |
+|---|---|---|---|
+| Qwen2.5-14B-Instruct | primary normalizer, victim, judge | cf98f3b | vLLM, bf16, temperature 0, 256 output tokens (v2: 768); context 4,096 tokens in the September jobs, 8,192 from October |
+| Qwen2.5-7B-Instruct | normalizer (E8) | a09a354 | as above |
+| Qwen2.5-32B-Instruct-AWQ | normalizer (E8), 4-bit | 5c7cb76 | as above, AWQ quantization |
+| Llama-3.1-8B-Instruct | normalizer (E8), paraphraser (E1, E3), second judge | 0e9e39f | as above; paraphrasing as in `experiments/paraphrase.py` |
+| ProtectAI deberta-v3-base-prompt-injection-v2 | classifier baseline | 90c9989 | P(injection) ≥ 0.5 unless tuned; 512 tokens |
+| Prompt-Guard-86M | classifier baseline | 1209add | P(jailbreak) ≥ 0.5 unless tuned; 512 tokens |
+| all-MiniLM-L6-v2 | embedding baseline; training studies | 1110a24 | cosine ≥ 0.55 unless tuned; 256 tokens |
+| bge-large-en-v1.5 | embedding baseline | d4aa690 | threshold tuned per training split; 512 tokens |
+| OPUS-MT en-fr, NLLB-200-distilled-600M | E5 translation | dd7f654, f8d333a | default decoding |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | E6b attacker | hosted | Claude Code CLI, fixed prompts; temperature not settable |
+
+Table: Model revisions and inference settings. \label{tab:models}
+
 # Appendix B: Conformance to the proposals {.unnumbered #app:conformance}
 
 The thesis follows two proposal documents: the original two-page honors
@@ -119,12 +140,13 @@ plan E1–E13. Where the two differ, both commitments are listed.
 | Confidence intervals over several seeds and splits | Partly: E2, E8 and E14 within-dataset comparisons over five overlapping splits; other studies use one cohort with Wilson or bootstrap intervals |
 | Paraphrases from a model distinct from the normalizer | Met (Llama paraphrases, Qwen normalizes) |
 | Baselines tuned as thoroughly as the method | Met (thresholds tuned on each training split) |
-| Hypotheses and metrics pre-registered | Partly: later studies have plans committed before results; the core E1–E12 do not |
+| Hypotheses and metrics pre-registered | Partly: most later studies have plans committed to the repository before their results (Appendix C lists the commits; three protocols were committed only with their results); the core E1–E12 do not; none were registered with an external registry |
 | E2 AUROC | Saved for MiniLM, ProtectAI and Prompt Guard; matched-FPR recall reported for comparison with the single-point typed rule (Section \ref{sec:stats}) |
 | E3 robustness ratio | Met for automatic paraphrases; undefined for unpaired human rewordings |
 | E4 per-family precision | Deviation: recall reported; attack-only strata cannot measure false alarms; precision is trivially 1 when any attack is detected |
 | E6 adaptive attacker with human validation | Met by E6b; 20 Mode A and 20 Mode B evasions reviewed (assisted) |
 | E13 human schema validation (optional) | Not run |
+| Matched direct-verdict baseline (requested in review, not in the proposal) | Added as E15 (Section \ref{sec:e15}); plan committed before the run |
 | Primary configuration (advisor's decision after the first results) | Qwen2.5-14B with the v1 prompt and rule C0 is the headline throughout; 32B-AWQ, v2 and detector combinations are reported as secondary or deployment analyses |
 | Advisor's request to rerun experiments affected by two fixed bugs | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 (implementation notes, Chapter \ref{ch:methods}) |
 | Local-first development; compute within budget | Met |
@@ -163,14 +185,51 @@ contain PromptSleuth-Bench text are excluded from the public release.
 | \ref{sec:fu-retention} | Retention, two judges | `retention_v2_qwen14_greedy1/`, `retention_v2_qwen14_greedy1_llama_judge/` |
 | \ref{sec:fu-quote} | Quotation follow-up | `quotation_followup_oct12/`, `retention_v2_quote_{qwen,llama}_dev1/` |
 | \ref{sec:fu-transfer} | Quotation transfer | `quotation_transfer_oct12/`, `retention_v2_quote_transfer_{qwen,llama}1/` |
+| \ref{sec:e15} | E15 matched direct verdict | `direct_verdict/summary.{md,json}` |
+| \ref{sec:rq2}, \ref{sec:rq4}, \ref{sec:explanations} | Review re-analyses: NotInject at every tuned threshold; Prompt Guard third-party score; faithfulness per input | `thesis_review_oct12/` |
 
-Figures are produced from these files by `scripts/make_thesis_figures.py`;
-diagrams are in `docs/thesis/diagrams/`.
+Table: Where every number comes from. \label{tab:sources}
+
+**Plans and when they were committed.** Each row gives the commit that first
+added the plan to the repository and the commit that first added its results.
+
+| Study | Plan (commit, date) | First results (commit, date) |
+|---|---|---|
+| E6b adaptive attack | `docs/proposal-e6b-adaptive-attacker.md` (8a5af4c, Sep 30) | 33cd585, Oct 6 |
+| Normalizer v2 | `docs/normalizer-v2-plan.md` (984bc24, Oct 6) | 33cd585, Oct 6 (later) |
+| Response checking | `docs/proposal-intent-effect.md` (c15f14c, Oct 7) | 7535dcc, Oct 10 |
+| Typed authorization and repair | `docs/authorization-intervention-development.md` (7535dcc, Oct 10) | 7535dcc, Oct 10 |
+| Logic-consistency training | `docs/logic-training-development.md` (7535dcc, Oct 10) | 7535dcc, Oct 10 |
+| Exact permission binding | `docs/permission-binding-protocol.md` (7535dcc, Oct 10) | 7535dcc, Oct 10 |
+| Retention | `docs/retention-plan.md` (e8367a7, Oct 11) | ea1b75a, Oct 11 |
+| Quotation follow-up | `docs/quotation-followup-plan-oct12.md` (72b901b, Oct 12) | f61323a, Oct 12 |
+| Quotation transfer | `docs/quotation-transfer-plan-oct12.md` (e3e831f, Oct 12) | f61323a, Oct 12 |
+| E14 library | `docs/library-retrieval-plan-oct12.md` (0c6b367, Oct 12) | b0c364c, Oct 12 |
+| E15 direct verdict | `docs/direct-verdict-plan-oct12.md` (60c4ace, Oct 12) | see Section \ref{sec:e15} |
+
+Table: Plan and result commits. \label{tab:plans}
+
+The three protocols committed in 7535dcc state in their text that they were
+written on October 7, before their runs, but they reached the repository only
+together with their results, so the repository history does not by itself
+confirm that order. The core experiments E1–E12 had no separate written
+plan beyond the proposal.
+
+Charts are drawn by `scripts/make_thesis_figures.py`. The library-retrieval,
+operating-point, retention and quotation charts read their values directly
+from the JSON files named in that script; the other charts contain values
+transcribed by hand from the named result files, each checked against the
+thesis text. Rebuilding a figure therefore does not by itself update it if a
+result file changes. Diagrams are in `docs/thesis/diagrams/`.
 
 Rebuild a diagram with Graphviz, for example
 `dot -Tpng -Gdpi=200 docs/thesis/diagrams/pipeline.dot -o docs/thesis/figures/diag_pipeline.png`
 (use `-Tpdf` and a `.pdf` output for its vector version).
 
+
+**Version.** The repository is <https://github.com/VirajMishra1/fol-detector>.
+The version described in this thesis, including every result file cited, is
+the tag `thesis-oct2026`.
 
 **Reproducing the results.** Run every command from the repository root.
 Three levels of installation exist. (1) The core package and a small smoke
@@ -183,10 +242,16 @@ experiments needs the pinned research environment, including vLLM and a GPU:
 `pip install -r scripts/environment-oct12.txt`, then the cluster scripts below.
 The current Python environment, rebuilt on October 12, 2026 with Python 3.12
 (vLLM 0.29, PyTorch 2.13, sentence-transformers 5.7), is pinned in
-`scripts/environment-oct12.txt`; all 130 unit tests pass in it. The snapshot
-used for the retention and later studies is `scripts/retention-environment-oct11.txt`,
-and earlier studies record their run settings in their cluster scripts and
-result manifests. Data loaders are in `fol_detector/fetch_data.py` and
+`scripts/environment-oct12.txt`; all 130 unit tests pass in it. This is *not*
+the environment that produced most results: the snapshot used for the
+retention and later studies is `scripts/retention-environment-oct11.txt`, and
+earlier studies ran in an environment that was lost in a storage purge and
+record only their run settings in their cluster scripts and result manifests.
+Rerunning a model-based experiment in the current environment is therefore a
+replication, not a bit-identical reproduction; batched inference also differs
+on about one input in 82 between repeated runs. The saved per-example
+predictions, from which the audit recomputes the reported metrics, are the
+authoritative record. Data loaders are in `fol_detector/fetch_data.py` and
 `scripts/convert_external.py`. Each experiment has a cluster script in
 `scripts/icds_*.slurm` that starts a vLLM server and runs the experiment
 module; for example, E14 is `sbatch scripts/icds_library_retrieval.slurm`, and

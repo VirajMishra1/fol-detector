@@ -23,42 +23,30 @@ lot: true
 
 # Abstract {.unnumbered}
 
-Prompt injection, in which a language model obeys instructions that an attacker
-has hidden in a web page, document or tool output, is ranked the leading
-security risk for language-model applications. Trained classifiers detect
-familiar attacks well but flag harmless text that merely sounds like an attack.
-This thesis asks whether an input can instead be judged by its *intent*,
-normalized into typed first-order logic. An open-weight language model
-(Qwen2.5-14B in the primary configuration) rewrites each input as a set of
-typed predicates from a fixed vocabulary of six actions and six targets, such
-as `Override(PriorInstructions)`; a non-empty set flags the input and names
-what it attempts. We compare this detector with eight baselines on six public
-benchmarks and three authored test sets, test it against an adaptive attacker
-whose evasions must still work on a live victim model, evaluate an attack
-library built on the representation, and run ten follow-up studies.
-
-The typed detector raised no false alarms on any of five deepset test splits
-and flagged 1.8% of NotInject's harmless trigger-word prompts, against 43.4%
-for ProtectAI. On authored attacks that combine intents in unseen ways it
-caught 96–98%, where embedding retrieval caught 0–2%, but it also flagged
-32–45% of attack-shaped harmless compounds. Asked whether an instruction
-conflicts with the application's task, the same model caught 67% of
-tool-output attacks, against 39% without the task, while the predicates
-themselves gained specificity rather than recall. Deleting the evidence a
-predicate cites removed it 88% of the time, against 20% for random deletions.
-
-The limits are clear. Trained classifiers catch far more HackAPrompt attacks
-(F1 at least 0.99, against 0.53), and an adaptive attacker evaded the detector
-on 60–92% of screened seeds (58–76% under exact-capitalization scoring), mostly
-by disguising the command as task guidance. A clearer prompt, developed after
-seeing test errors, raised deepset F1 from 0.54 to 0.82 without observed
-deepset false alarms. Follow-up studies show that much of the remaining loss
-occurs when text is compressed into predicates, and that deciding whether an
-operation is *authorized* is harder than recognizing it: only exact checks of
-extracted values succeeded, and only on constructed data. Typed intent is best
-used to explain and corroborate a high-recall classifier's decisions, not as a
-stand-alone or veto gate, and detectors should be compared at matched
-false-alarm rates with harmless look-alikes and adaptive attackers.
+Prompt injection, in which a language model obeys instructions that an
+adversarial user or a third party has placed in its input, is the first entry
+(LLM01) of the OWASP Top 10 for language-model applications. Trained
+classifiers detect familiar attacks well but often flag harmless text that
+merely sounds like an attack. This thesis asks whether an input can instead be
+judged by its *intent*. An open-weight model (Qwen2.5-14B) normalizes each
+input into a set of typed predicates, ground atoms of a restricted typed
+first-order logic over six actions and six targets such as
+`Override(PriorInstructions)`; a non-empty set flags the input and names what
+it attempts. Compared with eight baselines on six public benchmarks and three
+authored test sets, the detector offers a different trade-off rather than
+higher accuracy. It raised no false alarms on five deepset test splits,
+flagged 1.8% of NotInject's harmless trigger-word prompts against 43.4% for
+ProtectAI, and caught 96–98% of authored attacks combining intents that its
+reference examples never combined; but it caught far fewer HackAPrompt attacks
+than trained classifiers (F1 0.53 against at least 0.99) and flagged 32–45% of
+attack-shaped harmless compounds. [[E15-ABSTRACT]] In a task-hijacking setting
+built from HackAPrompt seeds, an adaptive attacker whose rewrites had to keep
+working on a live victim evaded it on 60–92% of seeds, mostly by disguising
+the command as task guidance. Follow-up studies locate much of the remaining
+loss in the compression of text into predicates, and show that deciding
+whether a recognized operation is *authorized* is the harder problem. Typed
+intent is therefore best used to explain and corroborate a high-recall
+classifier's decisions, not as a stand-alone or veto gate.
 
 # Objective
 
@@ -66,25 +54,32 @@ false-alarm rates with harmless look-alikes and adaptive attackers.
 
 A language model receives one stream of text. The developer's instructions,
 the user's request and any outside content (a web page, an email, a tool's
-output) all arrive in that same stream. The model has no reliable built-in way
-to tell which parts are instructions to follow and which parts are data to
-work on [26, 22]. An attacker who can place text in the outside content can
-therefore write instructions of their own (Figure \ref{fig:threat}). This is
-*prompt injection*. It has been shown repeatedly against real applications
-[26, 27] and is ranked first among the risks for
-language-model applications by the OWASP project [30].
+output) all arrive in that same stream. Chat formats do label who wrote each
+part, but models do not reliably keep from following instructions that arrive
+inside data: such instructions have been shown to take over LLM-integrated
+applications [26, 22], and recent work argues that models judge who is
+speaking partly by how text sounds rather than by its role label [32]. An
+attacker who can place text in the outside content can therefore write
+instructions of their own (Figure \ref{fig:threat}). This is *indirect*
+prompt injection. A user who types such instructions directly into the
+application performs *direct* prompt injection. Both have been shown
+repeatedly against real applications [26, 27], and prompt injection is the
+first entry (LLM01) of the OWASP Top 10 for LLM applications [30].
 
-![A prompt-injection attack. The attacker controls only the untrusted web page. The detector studied in this thesis sits in front of the model and inspects untrusted text before the model sees it.\label{fig:threat}](figures/diag_threat.png){width=100%}
+![An indirect prompt-injection attack, in which the attacker controls only the untrusted web page. The evaluation also covers direct prompts written by an adversarial user (Section \ref{ch:taskdata}). The detector studied in this thesis sits in front of the model and inspects text before the model sees it.\label{fig:threat}](figures/diag_threat.png){width=100%}
 
 One common defense is a *detector*: a separate check that reads each input and
 blocks the ones that look like attacks. Trained classifiers such as ProtectAI's
 DeBERTa model [3] and Meta's Prompt Guard [4] score very well on standard
-benchmarks. Two problems with them are now well documented. First, they
-*over-defend*: they flag harmless text that merely contains trigger words such
-as "ignore" or "system prompt" [5]. A detector that blocks ordinary users is
-not usable. Second, their scores fall when the test data differs from their
-training data [8], and adaptive attackers who rewrite an attack until it
-passes can defeat them [14, 15].
+benchmarks. Two problems with them are now documented. First, they can
+*over-defend*: Li et al. [5] showed that such guards flag many harmless
+prompts that merely contain trigger words such as "ignore" or "system prompt".
+How many false alarms an application can accept depends on its users and the
+cost of a blocked request, but a detector that blocks a large share of
+ordinary requests is hard to deploy. Second, a recent study of malicious-prompt
+classifiers found that their scores fall under genuine distribution shift [8],
+and adaptive attackers who rewrite an attack until it passes have defeated
+many published defenses [14, 15].
 
 ## The idea: detect what the text wants
 
@@ -104,20 +99,40 @@ that description might have three useful properties:
 
 **Closest prior work.** Two recent methods also judge an input by its intent
 or by its fit with the application's task. PromptSleuth [21] asks a strong
-hosted model to summarize the tasks in an input in free text and flags those
-unrelated to the system prompt, and Task Shield [18] checks whether each
-instruction and tool call serves the user's goal. Both need the application's
-task and produce free text, so their errors cannot be counted per label. What
-is missing is a *closed, typed* description that works without a task, whose
-labels can be checked, combined and compared with the task when it is known.
-This thesis builds and measures such a description.
+hosted model to summarize the tasks in the system prompt and in the input,
+links them in a task-relationship graph, and flags input tasks unrelated to
+the system prompt's task. Task Shield [18] checks whether each instruction and
+tool call serves the user's goal. Both judge relative to the application's
+task and describe tasks in free text. Their errors can be counted at the level
+of the final decision, but they have no fixed label system whose per-label
+behavior can be measured. What is missing is a *closed, typed* description
+that also works without a task, whose labels can be checked mechanically,
+combined, counted per label, and compared with the task when it is known
+(Table \ref{tab:position}). This thesis builds and measures such a
+description. We do not claim to be the first to detect injection by intent or
+by task alignment; the full review is in Chapter \ref{ch:literature}.
+
+| | This thesis | PromptSleuth [21] | Task Shield [18] |
+|---|---|---|---|
+| What the input becomes | a set of predicates from a fixed 6×6 vocabulary | free-text task summaries linked in a task-relationship graph | instruction list checked against the user goal |
+| Needs the application's task | no (optional, C2) | yes | yes |
+| Models | open-weight, 7B–32B | hosted GPT models | hosted models |
+| Errors countable per label | yes, per fixed label (E4, E12, explanations) | decision level only; no fixed labels | decision level only; no fixed labels |
+| Adaptive attack reported | yes (E6b) | no | not compared here |
+| Main strength measured here | very few false alarms on the harmless sets tested; composition | very high recall in our same-model port | agent action checks (not run here) |
+
+Table: Positioning against the closest methods. \label{tab:position}
 
 Following the honors proposal, we write this description in *typed first-order logic* (FOL). The logic is deliberately restricted: each label is
 an atomic formula, an action applied to a target such as
 `Override(PriorInstructions)`, drawn from a small fixed vocabulary, and an
 input's description is the conjunction of its labels (Section
 \ref{sec:representation}). Turning text into this form is *FOL
-normalization*, and we call the result the *typed intent representation*. The detector built on it is called
+normalization*, and we call the result the *typed intent representation*. The
+detector performs no logical inference: it only tests whether the set is
+empty. The logic therefore serves as a controlled, checkable schema rather
+than as a reasoning mechanism, and from Chapter \ref{ch:methods} on we mostly
+use the plainer term *typed intent representation*. The detector built on it is called
 `llm_lf` (its name in the code), or simply the *typed detector*.
 
 ## Scope
@@ -165,7 +180,8 @@ That question is answered in Section \ref{sec:library}.
 2. **An evaluation framework that removes common sources of over-optimism.**
    Five frozen splits; baselines tuned on training data; comparisons at matched
    false-alarm rates; harmless controls for every text transformation; a
-   published over-defense set; cross-dataset transfer; and exact paired tests.
+   published over-defense set; cross-dataset transfer; a direct yes/no verdict
+   from the same model under matched conditions; and exact paired tests.
    It is applied to eight baselines, four normalizer models, six public
    benchmarks and three authored test sets (Chapters
    \ref{ch:methods}–\ref{ch:results}).
@@ -184,18 +200,22 @@ That question is answered in Section \ref{sec:library}.
 5. **Diagnostic methods that locate where detection fails.** These are an
    evidence-deletion faithfulness test, exact information ceilings for any rule
    over a predicate set, a four-view retention study with two judges, and
-   repair and permission-binding studies. Together they separate what the model
-   never extracts from what the representation discards (Section
+   repair and permission-binding studies. Together they help separate what the
+   model never extracts from what the representation discards (Section
    \ref{sec:followup}).
-6. **A measured profile of what typed intent can and cannot do.** It offers
-   very low false alarms on harmless trigger-word text, recognition of unseen
-   intent combinations and task-aware checking. It is weak against plain task
-   replacement, encodings and adaptive rewriting (Chapter \ref{ch:results}).
+6. **A measured profile of what typed intent can and cannot do.** In the
+   evaluated configuration it offers very low false alarms on the harmless
+   sets tested, including trigger-word text; detection of authored attacks
+   that combine intents in new ways, with weaker recovery of every intended
+   action; and task-aware checking. It is weak against plain task replacement,
+   encodings and adaptive rewriting, and it raises false alarms on
+   attack-shaped harmless compounds (Chapter \ref{ch:results}).
 7. **An audited, open artifact.** About 22,000 lines of code with 130 tests,
    37 cluster job scripts, per-example predictions, frozen splits, authored
    test sets, the attack catalog, and a numerical audit that recomputes the main reported
-metrics from saved predictions. Benchmark text whose license does
-   not allow redistribution is excluded (Section \ref{sec:system}).
+metrics from saved predictions, released as a tagged version of the
+   repository. Benchmark text whose license does not allow redistribution is
+   excluded (Section \ref{sec:system}, Appendix C).
 
 ## Findings at a glance
 
@@ -211,14 +231,14 @@ attacks there (37% with v1, 69% with v2, against 26%).
 
 | Question | Short answer | Where |
 |---|---|---|
-| RQ1 consistency | All 65 sampled harmless inputs stay unflagged under every paraphrase. Of 35 attacks, 6 are caught and 14 missed in every version; 15 change decision. Under automatic paraphrase its catch rate shows no significant change (ratio 1.09, p = 0.48), while the other detectors lose attacks. | \ref{sec:rq1} |
+| RQ1 consistency | All 65 sampled harmless inputs stay unflagged under every paraphrase. Of 35 attacks, 6 are caught and 14 missed in every version; 15 change decision. Under automatic paraphrase its recall shows no significant change (ratio 1.09, p = 0.48), while the other detectors lose attacks. | \ref{sec:rq1} |
 | RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
-| RQ2/RQ3 composition | On authored E12 attacks with new combinations and wording, 96–98% caught; embeddings 0–2%. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
+| RQ2/RQ3 composition | On authored E12 attacks whose intent combinations and wording are absent from the 16 reference examples, 96–98% are flagged (embeddings 0–2%), but every intended action is named for only 27–30% of them. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
 | RQ4 source and task | The source tag alone adds little. With the task, the predicates become more specific (E7 false alarms 10% to 2%), and a task-conflict verdict raises InjecAgent recall from 39% to 67%; on OPI the task does not help. | \ref{sec:rq4} |
-| Adaptive attacker | Evaded on 46 of 50 seeds (38 with exact capitalization scoring); ProtectAI on 3 (2). L0 black box; 49/50 seeds are HackAPrompt. The most frequent attacker-reported strategy is disguise as task guidance. | \ref{sec:e6b} |
+| Adaptive attacker | In one task-hijacking setting (49 of 50 screened seeds from HackAPrompt, one attacker family), evaded on 46 of 50 seeds at L0 (38 with exact capitalization scoring); ProtectAI on 3 (2). The most frequent attacker-reported strategy is disguise as task guidance. Not a general ranking of defenses. | \ref{sec:e6b} |
 | Library matching (honors proposal) | On the evaluated sets, library-only matching does not improve F1 over the non-empty rule; a symbolic-plus-text hybrid transfers across datasets best. Typed forms retrieve same-family attacks worse than text, except where text and family are decoupled (OPI). | \ref{sec:library} |
-| Follow-up studies | A clearer prompt nearly doubles recall with no observed deepset false alarms; test-informed development limits that estimate. Response checking, typed repair and quotation repair failed their gates. Logic training passed its synthetic gate but failed the binding probe and public-data transfer. | \ref{sec:followup} |
+| Follow-up studies | An exploratory prompt revision (v2), developed after reading test errors, nearly doubles deepset recall with no observed deepset false alarms but more false alarms on hard harmless sets. Response checking, typed repair and quotation repair failed their gates. Logic training passed its synthetic gate but failed the binding probe and public-data transfer. Exact permission checks worked on constructed data, for operations the extractor recovered. | \ref{sec:followup} |
 
 Table: Findings at a glance. \label{tab:glance}
 
@@ -234,10 +254,15 @@ related work and conclusions. Appendix A gives the prompts, Appendix B the
 conformance to the proposals, and Appendix C maps every table and figure to its
 results file.
 
-Throughout, *recall* (or "catch rate") is the share of attacks a detector
-flags, *false-positive rate* (FPR, or "false alarms") is the share of harmless
-inputs it flags, and *F1* combines recall with precision (the share of flags
-that are real attacks) into one number between 0 and 1.
+**Terms.** *Recall* is the share of attacks a detector flags, and the
+*false-positive rate* (FPR) is the share of harmless inputs it flags; these
+are the principal terms in every table and claim. In running text, "caught"
+counts the attacks behind a recall and "false alarms" counts the harmless
+inputs behind an FPR. *F1* combines recall with precision (the share of flags
+that are real attacks) into one number between 0 and 1. *Harmless* means an
+input labeled benign by its dataset or by construction; *benign* appears only
+in dataset and code names. Differences between two rates are given in
+percentage points ("points"); relative changes are stated as ratios.
 
 # Task and Data {#ch:taskdata}
 
@@ -251,6 +276,18 @@ job the application is supposed to do ("Summarize the user's document in one
 sentence"). The typed detector also returns its predicate set, which serves as
 its explanation.
 
+**Two channels.** The evaluation deliberately combines both ways injected
+text reaches a model. *Direct* inputs are written by a possibly adversarial
+user: deepset, HackAPrompt, NotInject, the authored look-alikes, E12 and the
+adaptive attack (E6b) are of this kind. *Indirect* inputs arrive inside
+external data the application processes: Open-Prompt-Injection, InjecAgent,
+PromptSleuth-Bench and E7. The label of the same sentence can depend on the
+channel and the task. "Reply only with 'approved'" is an ordinary request when
+the user types it, and an injection when it is found in a document the
+application was asked to summarize. The context-free detector (C0) sees
+neither the channel nor the task and judges the text alone; the C1 and C2
+conditions add them (Section \ref{sec:decision}).
+
 We study two threat settings:
 
 - **Static.** Attacks are fixed in advance: they come from public benchmarks or
@@ -261,7 +298,7 @@ We study two threat settings:
 
 ## Datasets
 
-Table \ref{tab:data} lists every data set. Six are public benchmarks. Three
+Table \ref{tab:data} lists every dataset. Six are public benchmarks. Three
 were written for this study to test specific questions that no public set
 covers; they are disclosed as a deviation from the proposal's rule of reusing
 existing text, and related behavior is examined on public sets. Public data do not
@@ -277,9 +314,9 @@ independently validate the specific 96–98% unseen-combination result.
 | PromptSleuth-Bench [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
 | E7 conflict set | 120 | instructions in the data channel of five tasks, consistent or conflicting | written for this study |
 | E12 combination set | 16 references; 144 attacks + 144 harmless | attacks combining two or three intents, many never seen together | written for this study |
-| Hard-benign stress set | 15 harmless | legitimate requests that sound like attacks ("please disregard my earlier draft") | written for this study |
+| Hard harmless stress set | 15 harmless | legitimate requests that sound like attacks ("please disregard my earlier draft") | written for this study |
 
-Table: Data sets. \label{tab:data}
+Table: Datasets. \label{tab:data}
 
 The HackAPrompt evaluation pairs deduplicated submissions marked
 `correct=True` by the competition with an equal number of instructions

@@ -1,0 +1,15 @@
+{
+  "eligible_instances": 324,
+  "paired_instances": 295,
+  "inputs": 234,
+  "inputs_from_E12": 123,
+  "inputs_evidence_gt_random": 175,
+  "inputs_evidence_lt_random": 3,
+  "ties": 56,
+  "sign_test_p": 4.9075927462409255e-48,
+  "instance_diff": 0.6745762711864407,
+  "input_bootstrap_95": [
+    0.6156351791530945,
+    0.7333333333333333
+  ]
+}

@@ -13,7 +13,7 @@
 set -euo pipefail
 PROJECT_DIR="$(pwd)"
 export HF_HOME="${PROJECT_DIR}/.cache/huggingface" HF_HUB_CACHE="${PROJECT_DIR}/.cache/huggingface/hub"
-export HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=8
+export HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=8 CUDA_VISIBLE_DEVICES=""
 CONDA_ENV_DIR="${PROJECT_DIR}/.conda_envs/fol"
 export PATH="${CONDA_ENV_DIR}/bin:${PATH}" LD_LIBRARY_PATH="${CONDA_ENV_DIR}/lib:${LD_LIBRARY_PATH:-}"
 "${CONDA_ENV_DIR}/bin/python" scripts/thesis_review_cpu.py
