@@ -110,24 +110,29 @@ def fig_operating_points():
                 ax.plot([lo, hi], [rec, rec], color=C[key], lw=1.4, alpha=0.8, zorder=2)
             ax.scatter(x, rec, s=52, zorder=3, marker="D" if key in ("llm_lf", "v2") else "o",
                        color=SURF if hollow else C[key], edgecolor=C[key], linewidth=1.6)
-        ax.set_xlim(-0.03, 0.88)
+        ax.set_xlim(-0.03, 0.96)
         ax.set_ylim(0.2, 0.82)
         ax.set_xlabel("False-positive rate (lower is better)")
         ax.set_ylabel("deepset recall (higher is better)")
         ax.set_title(title, loc="left")
         pct(ax), pct(ax, "x")
-    # labels: (panel A offset, panel B offset) in points
-    offs = {"Typed intent v1": ((8, -4), (8, 4)), "Typed intent v2 (exploratory)": ((8, -4), (10, -4)),
-            "ProtectAI default": ((8, 3), (8, 3)), "ProtectAI tuned (F1)": ((8, 2), (-110, 6)),
-            "ProtectAI strict": ((8, -11), (8, -11)), "Prompt Guard default": ((8, 6), (10, 2)),
-            "Prompt Guard tuned (F1)": ((8, 0), (-118, 2)), "Prompt Guard strict": ((8, -12), (10, -12)),
-            "MiniLM default": ((8, -4), (10, 0)), "MiniLM tuned (F1)": ((8, -4), (10, -10)),
-            "bge tuned (F1)": ((8, 2), (10, 4))}
+    # label positions in data coordinates (x, y) per panel; a thin leader line
+    # joins label and point wherever the label is not right next to it
+    pos = {"Typed intent v1": ((.07, .385), (.07, .40)), "Typed intent v2 (exploratory)": ((.04, .69), (.06, .675)),
+           "ProtectAI default": ((.07, .43), (.45, .44)), "ProtectAI tuned (F1)": ((.10, .75), (.52, .68)),
+           "ProtectAI strict": ((.07, .345), (.33, .32)), "Prompt Guard default": ((.07, .305), (.08, .335)),
+           "Prompt Guard tuned (F1)": ((.34, .76), (.40, .80)), "Prompt Guard strict": ((.07, .245), (.14, .23)),
+           "MiniLM default": ((.20, .535), (.04, .56)), "MiniLM tuned (F1)": ((.42, .71), (.27, .715)),
+           "bge tuned (F1)": ((.25, .80), (.04, .79))}
     for pi, ax in enumerate(axes):
         for key, lab, rec, f_d, f_n, _, _ in pts:
-            ax.annotate(lab, ((f_d, f_n)[pi], rec), xytext=offs[lab][pi], textcoords="offset points",
+            x = (f_d, f_n)[pi]
+            tx, ty = pos[lab][pi]
+            ax.annotate(lab, (x, rec), xytext=(tx, ty), textcoords="data", va="center",
                         fontsize=SMALL, color=INK if key in ("llm_lf", "v2") else INK2,
-                        fontweight="bold" if key in ("llm_lf", "v2") else "normal")
+                        fontweight="bold" if key in ("llm_lf", "v2") else "normal",
+                        arrowprops=dict(arrowstyle="-", color=GRID if False else "#b9b8b3", lw=0.6,
+                                        shrinkA=1, shrinkB=4))
     fig.tight_layout(h_pad=1.6)
     save(fig, "fig_operating_points")
 

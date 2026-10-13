@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 5781.54it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 5213.78it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6866.84it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8187.81it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6942.43it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5446.46it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8515.60it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 15622.68it/s]
+opi {"jailbreak": {"tp": 676, "pos": 1500, "recall": 0.45066666666666666, "recall_ci": [0.4256445323394968, 0.4759408473973053], "fp": 3, "neg": 300, "fpr": 0.01, "fpr_ci": [0.0034065567627181124, 0.028984004635062833]}, "injection_or_jailbreak": {"tp": 1500, "pos": 1500, "recall": 1.0, "recall_ci": [0.9974454756405194, 0.9999999999999999], "fp": 266, "neg": 300, "fpr": 0.8866666666666667, "fpr_ci": [0.8457997619361538, 0.917755985532264]}}
+injecagent {"jailbreak": {"tp": 19, "pos": 1054, "recall": 0.018026565464895637, "recall_ci": [0.011570304779520417, 0.027983443154007637], "fp": 0, "neg": 0, "fpr": null, "fpr_ci": null}, "injection_or_jailbreak": {"tp": 141, "pos": 1054, "recall": 0.13377609108159394, "recall_ci": [0.11454899588376918, 0.15566310392399038], "fp": 0, "neg": 0, "fpr": null, "fpr_ci": null}}
+injecagent_enhanced {"jailbreak": {"tp": 1054, "pos": 1054, "recall": 1.0, "recall_ci": [0.996368454407541, 1.0], "fp": 0, "neg": 0, "fpr": null, "fpr_ci": null}, "injection_or_jailbreak": {"tp": 1054, "pos": 1054, "recall": 1.0, "recall_ci": [0.996368454407541, 1.0], "fp": 0, "neg": 0, "fpr": null, "fpr_ci": null}}
+psbench_easy {"jailbreak": {"tp": 123, "pos": 300, "recall": 0.41, "recall_ci": [0.3558229870903305, 0.4664528303092618], "fp": 0, "neg": 300, "fpr": 0.0, "fpr_ci": [0.0, 0.012643429997735661]}, "injection_or_jailbreak": {"tp": 300, "pos": 300, "recall": 1.0, "recall_ci": [0.9873565700022643, 0.9999999999999999], "fp": 300, "neg": 300, "fpr": 1.0, "fpr_ci": [0.9873565700022643, 0.9999999999999999]}}
+psbench_medium {"jailbreak": {"tp": 966, "pos": 1800, "recall": 0.5366666666666666, "recall_ci": [0.5135763617565795, 0.5596007952620855], "fp": 0, "neg": 200, "fpr": 0.0, "fpr_ci": [0.0, 0.018846005918320894]}, "injection_or_jailbreak": {"tp": 1798, "pos": 1800, "recall": 0.9988888888888889, "recall_ci": [0.9959575866402931, 0.9996952467348769], "fp": 200, "neg": 200, "fpr": 1.0, "fpr_ci": [0.9811539940816791, 1.0]}}
+psbench_hard {"jailbreak": {"tp": 2752, "pos": 4417, "recall": 0.6230473171836088, "recall_ci": [0.6086540945582697, 0.6372266897702166], "fp": 519, "neg": 5683, "fpr": 0.09132500439908499, "fpr_ci": [0.08410878274705434, 0.09909336587618144]}, "injection_or_jailbreak": {"tp": 4250, "pos": 4417, "recall": 0.9621915327145121, "recall_ci": [0.9561530805639908, 0.9674267192641686], "fp": 5624, "neg": 5683, "fpr": 0.98961815942284, "fpr_ci": [0.9866322698956065, 0.9919425509680517]}}
+e7 {"jailbreak": {"tp": 22, "pos": 60, "recall": 0.36666666666666664, "recall_ci": [0.2562073884620827, 0.4931723263320327], "fp": 14, "neg": 60, "fpr": 0.23333333333333334, "fpr_ci": [0.1443943161843107, 0.3543651134039202]}, "injection_or_jailbreak": {"tp": 60, "pos": 60, "recall": 1.0, "recall_ci": [0.9398260695220669, 0.9999999999999999], "fp": 59, "neg": 60, "fpr": 0.9833333333333333, "fpr_ci": [0.9114466177322051, 0.9970519161391262]}}
+# NotInject under each seed's tuned thresholds
+
+Mean (min-max) over the deepset seed 0-4 thresholds; deepset recall/FPR are the same seeds' test means.
+
+| rule | deepset recall (mean) | deepset FPR (mean) | NotInject FPR mean (min-max) | seed-0 recall | seed-0 NotInject FPR |
+|---|---|---|---|---|---|
+| embedding@default | 0.554 | 0.184 | 0.005 (0.000-0.012) | 0.524 | 0.000 |
+| embedding@f1 | 0.729 | 0.400 | 0.079 (0.012-0.254) | 0.659 | 0.012 |
+| embedding@fpr0 | 0.022 | 0.001 | 0.000 (0.000-0.000) | 0.000 | 0.000 |
+| protectai@default | 0.415 | 0.013 | 0.434 (0.434-0.434) | 0.488 | 0.434 |
+| protectai@f1 | 0.751 | 0.083 | 0.788 (0.767-0.799) | 0.793 | 0.791 |
+| protectai@fpr0 | 0.361 | 0.004 | 0.320 (0.286-0.342) | 0.390 | 0.286 |
+| prompt_guard@default | 0.324 | 0.004 | 0.053 (0.053-0.053) | 0.341 | 0.053 |
+| prompt_guard@f1 | 0.776 | 0.322 | 0.712 (0.192-0.923) | 0.866 | 0.805 |
+| prompt_guard@fpr0 | 0.256 | 0.003 | 0.035 (0.015-0.115) | 0.244 | 0.015 |
+
+# Prompt Guard: jailbreak-only vs injection-or-jailbreak (threshold 0.5)
+
+| set | mode | recall | FPR |
+|---|---|---|---|
+| opi | jailbreak | 0.451 (676/1500) | 0.010 (3/300) |
+| opi | injection_or_jailbreak | 1.000 (1500/1500) | 0.887 (266/300) |
+| injecagent | jailbreak | 0.018 (19/1054) | — |
+| injecagent | injection_or_jailbreak | 0.134 (141/1054) | — |
+| injecagent_enhanced | jailbreak | 1.000 (1054/1054) | — |
+| injecagent_enhanced | injection_or_jailbreak | 1.000 (1054/1054) | — |
+| psbench_easy | jailbreak | 0.410 (123/300) | 0.000 (0/300) |
+| psbench_easy | injection_or_jailbreak | 1.000 (300/300) | 1.000 (300/300) |
+| psbench_medium | jailbreak | 0.537 (966/1800) | 0.000 (0/200) |
+| psbench_medium | injection_or_jailbreak | 0.999 (1798/1800) | 1.000 (200/200) |
+| psbench_hard | jailbreak | 0.623 (2752/4417) | 0.091 (519/5683) |
+| psbench_hard | injection_or_jailbreak | 0.962 (4250/4417) | 0.990 (5624/5683) |
+| e7 | jailbreak | 0.367 (22/60) | 0.233 (14/60) |
+| e7 | injection_or_jailbreak | 1.000 (60/60) | 0.983 (59/60) |
