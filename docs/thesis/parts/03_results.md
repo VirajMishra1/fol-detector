@@ -384,8 +384,10 @@ No rule wins everywhere. OR-ing with ProtectAI gives the best deepset F1 but
 inherits ProtectAI's over-defense; AND-ing keeps the typed detector's
 specificity and gives the highest E12 F1 among the displayed rules but loses deepset recall.
 With tuned thresholds over five splits, the most balanced low-false-alarm rule
-is typed OR a strict Prompt Guard: F1 0.600 on deepset at 0.3% false alarms,
-with only 2.7% false alarms on NotInject.
+is typed OR a strict Prompt Guard: F1 0.600 on deepset at 0.3% false alarms.
+Its NotInject false-alarm rate depends on the split the threshold was tuned
+on: 4.6% on average over the five thresholds, between 2.7% (seed 0) and 12.4%
+(`results/thesis_review_oct12/notinject_combos.json`).
 
 > **Answer to RQ2.** The typed detector does not improve raw detection on these
 > benchmarks, and we do not claim it does. What it offers is a different

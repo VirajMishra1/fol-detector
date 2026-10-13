@@ -336,7 +336,8 @@ security guarantee:
   evasions of the typed detector, and an AND rule would release all of them.
   Its useful roles are a second signal in an OR rule with a strictly
   thresholded classifier (typed OR a strict Prompt Guard reached deepset F1
-  0.600 at 0.3% false alarms and 2.7% on NotInject), a high-precision trigger
+  0.600 at 0.3% false alarms, with 2.7–12.4% on NotInject depending on the
+  tuning split), a high-precision trigger
   for review, and a plain-language reason for a block *when it finds one*. A
   classifier will block inputs for which the typed detector returns the empty
   set; for those the honest explanation is "no supported typed explanation",

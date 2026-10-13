@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 6763.44it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 5156.22it/s]
+llm_lf OR protectai@default: 0.437 (0.437-0.437)
+llm_lf AND protectai@default: 0.015 (0.015-0.015)
+llm_lf OR protectai@f1: 0.788 (0.767-0.799)
+llm_lf AND protectai@f1: 0.018 (0.018-0.018)
+llm_lf OR protectai@fpr0: 0.323 (0.289-0.345)
+llm_lf AND protectai@fpr0: 0.015 (0.015-0.015)
+llm_lf OR prompt_guard@default: 0.065 (0.065-0.065)
+llm_lf AND prompt_guard@default: 0.006 (0.006-0.006)
+llm_lf OR prompt_guard@f1: 0.713 (0.201-0.923)
+llm_lf AND prompt_guard@f1: 0.016 (0.009-0.018)
+llm_lf OR prompt_guard@fpr0: 0.046 (0.027-0.124)
+llm_lf AND prompt_guard@fpr0: 0.006 (0.006-0.009)
