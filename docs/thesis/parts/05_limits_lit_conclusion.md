@@ -51,11 +51,14 @@ Each limitation is listed with what was done to reduce it.
   plan committed before its own results, but the choice of what to study was
   informed by earlier results. They are diagnostics and attempted repairs, not
   confirmations.
-- [[E15-LIM]] *No matched yes/no baseline.* We did not ask the same Qwen model directly
-  whether an input is an injection. The comparisons therefore do not isolate
-  how much of the typed detector's behavior comes from producing predicates
-  rather than from the model's own judgment, and statements that the closed
-  vocabulary *causes* its specificity are interpretations, not measurements.
+- *A narrow direct-verdict comparison.* E15 compares the typed output with
+  two verdict prompts for one model. A tuned verdict prompt, another model or
+  a calibrated score could change the comparison, and the very different
+  results of two wordings show how sensitive both approaches are to the
+  prompt. Statements about what typing adds rest on these two prompts. Most
+  other comparisons in this thesis set the typed detector against *other*
+  models, so they do not by themselves isolate the contribution of the typed
+  output.
 - *Cost not measured.* A 14B generative normalizer needs a GPU and is far
   slower than the classifiers, which have about 184M (ProtectAI) and 278M
   (Prompt Guard: an 86M backbone plus 192M embedding parameters) parameters in
@@ -202,7 +205,11 @@ text transformations, and no collapse across datasets. It also flags most
 authored attacks whose intent combinations its references never contained,
 where matching against known examples fails, at the price of many false alarms
 on attack-shaped harmless compounds. At an equal false-alarm rate on deepset,
-the gap to the classifiers is small. [[E15-RQ2]]
+the gap to the classifiers is small. A matched comparison qualifies the
+result: a plain yes/no answer from the same model is equally specific on the
+direct-prompt benchmarks and catches more of their attacks, so this
+specificity belongs to the model rather than to the typed output, which adds
+explanations and much higher recall on tool-output attacks.
 
 **RQ3 (coverage).** It captures explicit override and reveal attacks, and
 misses task replacement without override wording, encoded payloads, few-shot
@@ -247,7 +254,17 @@ decomposition. Finally, whether an operation is harmful often depends on who
 granted what, which a description of the text alone cannot contain. That is
 why the task-conflict verdict helps on tool outputs, why typed repair and
 trained authorization fail, and why only an exact comparison with explicit
-grants succeeded. [[E15-WHY]]
+grants succeeded.
+
+The matched direct verdict (E15) refines the first step of this account.
+Qwen is conservative whatever output it is asked for, so the low false-alarm
+rate is the model's, not the representation's. Asking it to name an operation
+makes it commit *more* often than a bare yes/no under the same framing, and
+lets it flag ordinary-sounding requests in tool outputs that a plain injection
+verdict passes, because those requests look harmless but do name an
+operation. What the representation contributes is therefore not caution but
+a different question: *what does this text ask the model to do*, rather than
+*does this text look like an attack*.
 
 ## Main takeaways
 
@@ -260,7 +277,8 @@ grants succeeded. [[E15-WHY]]
    of NotInject's trigger-word prompts than ProtectAI. Its specificity held
    under every text transformation. It is not universal: attack-shaped
    harmless compounds (E12) and quoted attacks (retention study) are flagged
-   often.
+   often. And it is not unique to typing: a plain yes/no verdict from the same
+   model is equally specific on these direct prompts (E15).
 2. **It detects new combinations of familiar intents.** On authored attacks
    whose intent combinations and wording are absent from its 16 reference
    examples, it flagged 96–98%, where detectors that match known attacks
@@ -289,15 +307,20 @@ grants succeeded. [[E15-WHY]]
 
 **Lessons.**
 
-6. **The evaluated typed configuration trades recall for specificity and
-   structure.** [[E15-T6]] Its predicate sets are empty for almost all
-   harmless text in the sets tested, and they say what an attack is trying to
-   do. That suggests a role in confirming or explaining a high-recall
-   classifier's flag. This deployment role remains a recommendation: task
+6. **The typed output buys structure and tool-output recall, not
+   specificity.** A matched yes/no verdict from the same model is at least as
+   specific, and a plain one also catches more direct-prompt attacks (E15):
+   the caution is the model's. What typing adds is a named, checkable reason
+   for every flag, more willingness to flag than a matched yes/no, and far
+   higher recall than a plain verdict on ordinary-sounding requests in tool
+   outputs. Its predicate sets are empty for almost all harmless text in the
+   sets tested, and they say what an attack is trying to do. That suggests a
+   role in confirming or explaining a high-recall classifier's flag. This deployment role remains a recommendation: task
    utility and full application security were not measured.
-7. **Much of the low recall depends on the prompt and the model.** The
-   exploratory v2 prompt nearly doubles recall without observed deepset false
-   alarms, but test-informed development limits that estimate, and
+7. **Much of the low recall depends on the prompt and the model.** A plain
+   yes/no prompt to the same model catches more direct-prompt attacks than
+   the v1 predicates (E15), and the exploratory v2 prompt nearly doubles
+   recall without observed deepset false alarms, but test-informed development limits that estimate, and
    specificity worsens on NotInject and E12 compounds. Llama-3.1-8B is a far
    stronger normalizer than any Qwen size, at some cost in specificity. The v1
    Qwen-14B numbers are a conservative operating point, not a ceiling.
@@ -435,8 +458,10 @@ idea was built into a working detector and tested against eight baselines,
 nine datasets, a matched direct verdict, an adaptive attacker verified against
 a live victim, an attack library and ten follow-up studies, with the main
 reported metrics recomputed from saved predictions. In the evaluated
-configuration the description stays empty for the harmless text tested,
-detects new combinations of familiar intents, can use the application's task,
+configuration the description stays empty for the harmless text tested (a
+property it shares with a plain verdict from the same model), detects new
+combinations of familiar intents, catches ordinary-sounding requests in tool
+outputs that a plain verdict misses, can use the application's task,
 and is sensitive to the evidence it cites. It also misses attacks whose intent
 it fails to extract, even when that intent is in its vocabulary, and a
 motivated attacker avoided it easily. The follow-up studies go further than

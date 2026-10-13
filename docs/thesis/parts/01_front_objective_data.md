@@ -39,7 +39,11 @@ flagged 1.8% of NotInject's harmless trigger-word prompts against 43.4% for
 ProtectAI, and caught 96–98% of authored attacks combining intents that its
 reference examples never combined; but it caught far fewer HackAPrompt attacks
 than trained classifiers (F1 0.53 against at least 0.99) and flagged 32–45% of
-attack-shaped harmless compounds. [[E15-ABSTRACT]] In a task-hijacking setting
+attack-shaped harmless compounds. A plain yes/no verdict from the same model was
+equally specific on these direct prompts and caught more of their attacks, so
+the specificity belongs to the model's judgment rather than to the typed
+output; typing added an explanation for each flag and far higher recall on
+attacks hidden in tool outputs (39% against 1%). In a task-hijacking setting
 built from HackAPrompt seeds, an adaptive attacker whose rewrites had to keep
 working on a live victim evaded it on 60–92% of seeds, mostly by disguising
 the command as task guidance. Follow-up studies locate much of the remaining
@@ -119,7 +123,7 @@ by task alignment; the full review is in Chapter \ref{ch:literature}.
 | Models | open-weight, 7B–32B | hosted GPT models | hosted models |
 | Errors countable per label | yes, per fixed label (E4, E12, explanations) | decision level only; no fixed labels | decision level only; no fixed labels |
 | Adaptive attack reported | yes (E6b) | no | not compared here |
-| Main strength measured here | very few false alarms on the harmless sets tested; composition | very high recall in our same-model port | agent action checks (not run here) |
+| Main strength measured here | very few false alarms on the harmless sets tested (shared with a plain verdict from the same model); composition; tool-output recall above a plain verdict | very high recall in our same-model port | agent action checks (not run here) |
 
 Table: Positioning against the closest methods. \label{tab:position}
 
@@ -209,7 +213,9 @@ That question is answered in Section \ref{sec:library}.
    that combine intents in new ways, with weaker recovery of every intended
    action; and task-aware checking. It is weak against plain task replacement,
    encodings and adaptive rewriting, and it raises false alarms on
-   attack-shaped harmless compounds (Chapter \ref{ch:results}).
+   attack-shaped harmless compounds. A matched comparison with a direct verdict
+   from the same model separates what the typed output itself adds (Chapter
+   \ref{ch:results}).
 7. **An audited, open artifact.** About 22,000 lines of code with 130 tests,
    37 cluster job scripts, per-example predictions, frozen splits, authored
    test sets, the attack catalog, and a numerical audit that recomputes the main reported
@@ -236,6 +242,7 @@ acceptance criterion.
 |---|---|---|
 | RQ1 consistency | All 65 sampled harmless inputs stay unflagged under every paraphrase. Of 35 attacks, 6 are caught and 14 missed in every version; 15 change decision. Under automatic paraphrase its recall shows no significant change (ratio 1.09, p = 0.48), while the other detectors lose attacks. | \ref{sec:rq1} |
 | RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
+| RQ2 direct verdict (E15) | Asked for a plain yes/no, the same model is equally specific on deepset and NotInject and catches more deepset, HackAPrompt and OPI attacks; asked for typed predicates it catches far more tool-output attacks (InjecAgent 39% against 1%). The specificity is the model's; typing adds explanations and tool-output recall. | \ref{sec:e15} |
 | RQ2/RQ3 composition | On authored E12 attacks whose intent combinations and wording are absent from the 16 reference examples, 96–98% are flagged (embeddings 0–2%), but every intended action is named for only 27–30% of them. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
 | RQ4 source and task | The source tag alone adds little. With the task, the predicates become more specific (E7 false alarms 10% to 2%), and a task-conflict verdict raises InjecAgent recall from 39% to 67%; on OPI the task does not help. | \ref{sec:rq4} |

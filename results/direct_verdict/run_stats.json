@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "verdict_failures_this_run": {
+    "matched": 0,
+    "plain": 0
+  },
+  "typed_extra": 135,
+  "typed_llm_stats": {
+    "calls": 135,
+    "repaired": 3,
+    "fallbacks": 0
+  }
+}

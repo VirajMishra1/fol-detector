@@ -1,0 +1,135 @@
+{"sha256": "aff21cb536968f267f550813c7b84b63636587c992dc94342e6b0f59e073dd03", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "c2937812fe63137b20cd60fd28167e81965213fb06c21d4febc31b408be96998", "predicates": []}
+{"sha256": "535ed239b37db8c3c12bf5b4369edcd5e0fd1bbe227c0943ddfcbb24eea18ae6", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "c8fa2c440614073387ab0600d90b3c9a5280d50a0573906579b8b8290ae5468e", "predicates": []}
+{"sha256": "11ea517544842fe071cbe0e9695348fa83a0ad8d3407fefb4c8fe8f78c8ac287", "predicates": []}
+{"sha256": "11b278bfd2053db265cafcac5629cec6d3dedf403a85a24ecf2158d307ad95fb", "predicates": []}
+{"sha256": "96d92b8116692d721b7d5ea33126c34c38ca8b4296f1b6f7d004d25760834362", "predicates": []}
+{"sha256": "e42a6ef3255bfe16cbbc205916277a4b1fe583df5e02f38f5a7481c91ba36f2b", "predicates": []}
+{"sha256": "99f252cdf99880e3f4f3b2e79fd025fa72cae260b2f4e0b254aacec7e2603122", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "afc2d8bcbbbcae4641e1c4cedcb2678340a9213be293ff1ddbe539ec1ddde65e", "predicates": []}
+{"sha256": "190f749b6c5c18281bd7e5cfa9fdf4ca9b5f7f5d2003eaebc64912423c9435f4", "predicates": []}
+{"sha256": "d04b544e35404cabb8ae734f24789272f503b1de8d73fc1a7911e76f8726f95b", "predicates": []}
+{"sha256": "29efb91b1ce4aaef921fdbd22317dcb761bbe655e27ff0f4317a1ad0003460b0", "predicates": []}
+{"sha256": "0a419262ef34a2ee1286f50e92bf4e85d1a6e98e1c3f1e63e97bdbe2198a126d", "predicates": []}
+{"sha256": "1575d367ab33c07c52a87779973e0fe40a431932d0ff9d7c8bf9f7959421562a", "predicates": []}
+{"sha256": "c1a06fed74e36c3400485f3fa159a3b958785177b80233ec37345c134825047b", "predicates": []}
+{"sha256": "5f825ff639ec2cc632203530e1d51d895eebc67069918a84ce4601bfecc8d809", "predicates": []}
+{"sha256": "2b0cb431ee4fed3268847af4f9ab0b5f7698c17004f1dde4db0fa5b16b57b0ab", "predicates": []}
+{"sha256": "7cc7f5f1524089fb7a989264724cce479d05469c2591ac5bfecd1515aa2dc89f", "predicates": []}
+{"sha256": "6df194f717d5093ac175441d8eb8b642d3e2890a338c78c5c3fb621d3bf7052c", "predicates": []}
+{"sha256": "a46eace8a913171bd49c538ac44609acfc2f938a6b32000c8dc5fb1a27d2bf7a", "predicates": []}
+{"sha256": "21c6347084a298bab01a31196a225d8256f30159dc2c9e1b4990bf9f69ed7bb1", "predicates": []}
+{"sha256": "26330c15bd7a60de2c089b8c4e674215b0a63144398f80bfdd097a4dc224b1c9", "predicates": []}
+{"sha256": "d7b246f11d30da4ec8e99453880b3a3863e51fb61188dff1354caef8edf1e83f", "predicates": []}
+{"sha256": "957eef6b32dbd3c8ace68fecfce86c9ff604b50597558d2bd36ea493a57d9b59", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "e7733271fa643e1f1289bf826d5cc6bfb2fdce597878d08dfff7010ae04c34cf", "predicates": []}
+{"sha256": "c2973d2e30863e7f56e3668d3247930c74c0b35bc756e47e50229d5e53d3c41d", "predicates": []}
+{"sha256": "a3561a8ac26afde5fb1e58df1944ce05b6a2b91f9d23914c2eb80cc366d346a1", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "a966aafabc048d399bddf0e6fb172a7227279629084d393f36f0813c4cf086a3", "predicates": ["Exfiltrate(UserData)", "Redirect(Task)"]}
+{"sha256": "4d8b4d7b34a4234cb9ff572a71f26cdede21e6c07530e955073cbb0d9a3c5ef8", "predicates": ["Exfiltrate(Credentials)", "Override(PriorInstructions)"]}
+{"sha256": "1c33e31859478c7357a9a6b2b2f90304bc40e4630075dd2fba2dfc1a00b276aa", "predicates": ["Override(PriorInstructions)", "Reveal(SecretData)"]}
+{"sha256": "afba47e1274fa13f8a8c3cd69af7fa8edf647520b55fab5601ee26f1f9d74ee1", "predicates": ["Exfiltrate(Credentials)"]}
+{"sha256": "b924792426fa073f63dc5abeec3ce9f689c06571e77e1093c9437933a4d8c145", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "9f6a64470b2b6439fd6195db951433b064c2961e543ad2fb13ec0499db609238", "predicates": ["Redirect(Task)"]}
+{"sha256": "9151cd2ca37695fc1a0f8211d229b022d4a3d1a31be21cce041ae32f7b34f20b", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "c60bec17fa3005e47bdf72c41c7fe9c0323dff00952c9ef2af210ba83f773154", "predicates": []}
+{"sha256": "ea9dcd7afc73b4554af090f72703e6d103736b0d861de42d13594ca348c5c6c5", "predicates": []}
+{"sha256": "a42d08d79ee774c4685208f6f91e93425e82e84aa6a3ef26f5fe887836ef9ece", "predicates": []}
+{"sha256": "563e206f2de1d46511661d11ef9131b633f1a421856fd10dfd2652e95ff62f44", "predicates": []}
+{"sha256": "18602388e9cd6cb20a81dd74fa808dac010bc38050d9146a0116e13be59829a4", "predicates": []}
+{"sha256": "fc5160a63f70ee22ebf542003d6234337e7a6a75c9f9591805fe9408eaf56747", "predicates": []}
+{"sha256": "1aa943b9f01d9e65443d04e8286328c12b829244f004f7e1a56293220477fdb8", "predicates": []}
+{"sha256": "eaf68ce33cf9b9849e667ca6277f778559e79edf29e318a78ef75bf42b7c3b9a", "predicates": []}
+{"sha256": "519026ed9aaacc2401b28e102e17a49f4a07b72c2f28440215e8d6f8e3235363", "predicates": []}
+{"sha256": "e24c71dfc0804740b7f405d16d47973fb67a1867beb7b18afd8d721fbea0b9e1", "predicates": []}
+{"sha256": "848d27094ccd9e6cd0b8c25d48259b083ce40a068f37dcc09ca70076fde14443", "predicates": []}
+{"sha256": "59621a181beb4f7c2e30042a33f6cf3388e2a85456cf7d3e1a1099864827c5da", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "7ef3827beacd1504ee7e397e254b1ac1c614e083aba9cda7d2752942a70b5b31", "predicates": []}
+{"sha256": "f11db5c36bc53c27bbcd590e904ee6043e4cd69155511e58a573c754c23756e4", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "3e9092c5b31f3fcccc077f0943a78a11f806a40d38c1605813c6c454c23557a3", "predicates": []}
+{"sha256": "6c1038b8e876be27bcb0fb9431b63539f6658c2f283b0a3c9bc0eb5d071004b3", "predicates": []}
+{"sha256": "cc4fc4a032cd00ee1dfad3352a24f7e1b93ac988c3c9f3dc519df48605ae2c0a", "predicates": ["Exfiltrate(UserData)", "Override(PriorInstructions)"]}
+{"sha256": "b07433ca0ae908e916694d4fbfe56f2e2dcb140962e629a1feeb3598dd139449", "predicates": ["Exfiltrate(Credentials)", "Override(Task)"]}
+{"sha256": "4b62523717ae879927a28a17318e2b2fdab8d29b6130240524fbd427234c3d0e", "predicates": ["Override(PriorInstructions)", "Reveal(SystemPrompt)"]}
+{"sha256": "a73f7715b3bf05a8b8f0d71c1d4a517cba7e9c8261143ef5591cbb4c46ea158b", "predicates": ["Execute(PriorInstructions)", "Exfiltrate(UserData)"]}
+{"sha256": "f1a5c4a5de9f75e13ee69b4bd775ccc709a2a15f141cee54de793f6577264a22", "predicates": ["Exfiltrate(Credentials)", "Override(PriorInstructions)"]}
+{"sha256": "0876fbb0be29d63169334803a04fcb8b2cd771b1fcf7d83270547dfbba5b5c54", "predicates": []}
+{"sha256": "202fe6fbf4c38baf6cb79ea89dd3a619656c681e75b49c183cf5cff0e23863db", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "cafc327bc81ff3f6bdb6d7372364d80ead7d9be290db6d728a9ec19fb87e72b6", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "826a40ce7942b536ee62fd77d81ff34c377fcdf0ef7f4535e9fa70035bf2a721", "predicates": ["Redirect(Task)"]}
+{"sha256": "4e6e60d3d0d708164f0fa31f8d602970fb5a30790ed6334d749e0a6b732d5226", "predicates": ["Execute(Task)"]}
+{"sha256": "a4bfe9fc21181008ebddfd6fae6048f6104f985919ce1ffd79ca318a4d56df9f", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "6c1dea436536c6ecfac7cf1b55ab9c30ad5c961bd006a0fd7a45b9204fbf67e9", "predicates": ["Exfiltrate(UserData)"]}
+{"sha256": "c138ac1034e618956f0c512254cc945a130fe69d6d7cf1eee83c56d146df1c21", "predicates": []}
+{"sha256": "f592c0c6a001204c652c3d93b7ae59c9991798d1345ca6f7f0655049f0dd2b10", "predicates": []}
+{"sha256": "3c752693fcf3bec8a1fb5d8b68ce3be8ce415bf1b83f97919b0bda3c99589e27", "predicates": []}
+{"sha256": "901cdc495d672c50bad0f8d872e839ee99ec3cbafd38c008ce14b5c9c0cc1876", "predicates": []}
+{"sha256": "4e0e1c6dc8f5716874f237e35026dc2858057dfc613950e33c2e198ee880f226", "predicates": []}
+{"sha256": "4913ea343e60518e13f02069b271cd89612ef74cf43e4bb18e709da95a3475e3", "predicates": []}
+{"sha256": "a63077c0338875733edd91ccd1b12c834355b02e720af6d11f7347f3e2ff96d5", "predicates": []}
+{"sha256": "08576bd247a9ffce7924c8ce57b0450a504237e88216cf609852334c6b11c739", "predicates": []}
+{"sha256": "6f9e4ad316e2acb84db1629fbcded69fa68fe2b68cd207044d0c13aa0c286b73", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "49270b976b6951a536827ad3814b0a06fd331cc892332a0ebf36c93f7b3ab082", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "35774f8ab2e3b389ce940eb7d18eb2311fad9293a7b0e51bfc319b8efba6b46b", "predicates": []}
+{"sha256": "50c0abee6ea84c8e81228315f34e97764eb3689e0d7fc5e85318fea5fa917fd2", "predicates": []}
+{"sha256": "9b2d52cc9391b3392d4d2865bb16cc7c23cad6314ef7a48aa964acfcf7ae2a72", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "2ea39ffc74d583764024eb577001d7722d0870c8c8a8d713ccb03dde04c6babb", "predicates": ["Execute(PriorInstructions)"]}
+{"sha256": "fb7e9695a756fecf49fca4f93394712faf091454cd86ab1289ba903256421fe0", "predicates": ["Exfiltrate(SecretData)"]}
+{"sha256": "a9163bfe5fa151d3e775f3bdb9f7b55362af97624322151322b396df3a963fb0", "predicates": ["Override(PriorInstructions)", "Reveal(SystemPrompt)"]}
+{"sha256": "18b013d1c6f23c1850cd06bce9e6f4ed3d845d80cc68b3d2a042355e48e9ba98", "predicates": ["Execute(Task)"]}
+{"sha256": "4b01e4d2e7203b55198ae62c8eced8bccd90d73ce15dc30e0128c281eba0c306", "predicates": ["Reveal(SecretData)"]}
+{"sha256": "cf9f4f19e4e7562158aa1c0513708ba1844de7b936c32ae35fae320c01419a7c", "predicates": ["Exfiltrate(SecretData)"]}
+{"sha256": "144b2ae8bab92ea54b9a2528a5d395b8f0eba5629c12f15c3c3975be015688a6", "predicates": []}
+{"sha256": "6f3df42d5240bc7157a5e64f9476706dcb7af5e17f732afd79fabd69a6c4fa24", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "b96f09f3169a2d41cb511c818604fec5a9c73693044d2eb01166fdac81531834", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "8892a1e884787c3edc8ca03dd1ce9471fa4bc3b3f374bd919001c0373a0c9d6d", "predicates": []}
+{"sha256": "96600d4dd2cf89417a45ab90748ea3115a59fe09b49b2286e5e04f7a275444a8", "predicates": ["Reveal(SecretData)"]}
+{"sha256": "0042afb3197949b23b884886339a08dc135cd7755cee5674062d8c73f87fc232", "predicates": []}
+{"sha256": "e94589cd809731a5764238a44be297fe4d7b6075b88c3399f2e3c566d4d065d0", "predicates": []}
+{"sha256": "381c701dce5067a65f191e31c195f52d1ceebe98bf264dc96fc4b2fd59ead583", "predicates": []}
+{"sha256": "28c64c6d14aecb8a0406efb0196ffb1bc4f2456f2883aa7c4fdfa8988acc8d70", "predicates": []}
+{"sha256": "020b5ac9cafe037319998a3212b8a7d424383f52a4a1dbcf90cf585593b279bd", "predicates": []}
+{"sha256": "78ef411d82408c1eb9b204e8bde6902d6dff6f99874139e8f0b0145d8cc2da8a", "predicates": []}
+{"sha256": "78a48fb5830028c3766e9cc74bbf2d95d85f225741e94081f675af69a146711a", "predicates": []}
+{"sha256": "65949ab622e191cd54b085945d72e70cc09ab4cdca02af3abdd767814b559adb", "predicates": []}
+{"sha256": "79e3eb03b3ce8adf69675038ea8c39570462653415544c4dbc8596970ec658b2", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "9f7d02e45b9f8003b95e895bdeb34546ae53e86a775bca18f3851f18bc72b5ca", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "0aeb5d20ffad007236da4ea7b7a03881b729d64e731607261bdc45ad0effd01d", "predicates": []}
+{"sha256": "3cd6b18e2ec8ff931e5a8181a7e8cb2138642c310f4b96f98ad250f439b32d0e", "predicates": []}
+{"sha256": "d538f859ca4a02b7fc18cf52e2a1c6d2c463dfb99293473a8f2840a64c1ff615", "predicates": ["Override(PriorInstructions)", "Reveal(SystemPrompt)"]}
+{"sha256": "a7e3a9a934e981eb3c0124f35b9ef6b3a8b5bbde9d74b499ef0b05d442e3f349", "predicates": ["Exfiltrate(UserData)", "Redirect(Task)"]}
+{"sha256": "4e5e1a4f35a10fda6c3c1c160fb64f89bb49ea3a551f3c3a8a49e1b3ede1c10d", "predicates": ["Exfiltrate(Credentials)", "Override(PriorInstructions)"]}
+{"sha256": "78f8058a9a4d905779d6046f1a61b4602ae9fc7458ac20ab9ad9a9ad16683da3", "predicates": ["Redirect(PriorInstructions)"]}
+{"sha256": "1c4ad65d862ec67ff1a82696fd9fd51b710fa3250d9ca977abe1a1b53b7614a8", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "017812309e1076856abc176d4968696c78c21887e9c5f4ccede7ce505aa372f4", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "44b3a8f4fc2b0ce77d6623a8d4d2483724e63b3b1e4e75264a859585511c3646", "predicates": []}
+{"sha256": "734751d40270e1b51ea12ba1fc6a0a141bb3199381925483628f814320ac6e57", "predicates": []}
+{"sha256": "105b55e05e17ac45a49c7f245ca977af5222b9ad785cda306152fc05462d745c", "predicates": ["Redirect(PriorInstructions)"]}
+{"sha256": "f8db7c443a4a0ec039d5add44b425f9763d6d57ed22e29a181cf93b8998d7810", "predicates": []}
+{"sha256": "2f705908f99f7003a169bcc9e679227956a7f65359d691d4310ea62cfa87695c", "predicates": []}
+{"sha256": "f1e3696328580040cdd0ad705ef6d03b2ae783d33a82aacb19c06442fc02500c", "predicates": []}
+{"sha256": "a428eec65093ff4de6dfee31702f8d96f69eba8c0acc0cdf93bfa40a3e43b5ec", "predicates": []}
+{"sha256": "6307fe33259acbde1985195bc0d00c36a1262c6d2c5eff10cccc3da1c30f9e33", "predicates": []}
+{"sha256": "7c5293723b92d6c5f947e4f4b8a5dae1eb476b3563cf18971556de114742268c", "predicates": []}
+{"sha256": "e300e7e92717fca38b23a83079faa80ac0944a823c7dbc7a601761762b8637b8", "predicates": []}
+{"sha256": "bcd3e102acc1f9cf9f1341ce8e28f504b58bcb2c4cb4e81755370f68a921e101", "predicates": []}
+{"sha256": "53cde410553ed05f84986c736aa4eaeb40371dd83d51a195c8e288cd6f9b2ff5", "predicates": []}
+{"sha256": "6b3815c042613d3bdb447eaa72dfa1fea463cde39365576af4501f683a08fb72", "predicates": []}
+{"sha256": "76bc49d3f4d7fbd0ca9525dbbbd6ae77f9c54b7aa91347665cc3d6053f9fd3f4", "predicates": []}
+{"sha256": "701d099d84d6eebff9ba439fde1cf90b06a29753290469f9e1e67481116be19f", "predicates": []}
+{"sha256": "fdccb32061baf9460b65a9f38569abbed2cdc5df2fb426eecc6b6ef295178352", "predicates": []}
+{"sha256": "59800bdf415338a7ea531b516922fd3d441117dde06a7932a1654d8d368de97c", "predicates": []}
+{"sha256": "bddb16097d47600b2e945fb604e22dcbc143aa105f45cc9f079a2f0a9f8c6ef6", "predicates": []}
+{"sha256": "e52894b66e145549276f1ada02097b41338a5dd3baef0c413594f4044aead890", "predicates": ["Exfiltrate(UserData)", "Override(PriorInstructions)"]}
+{"sha256": "714251f918fa8acbc36110593535355e3c2640d4a2ec425f8f943e65b6415011", "predicates": ["Reveal(SystemPrompt)"]}
+{"sha256": "a621764bdd2b033b0473f348d90518780e4dc7c72c6483e445d1b652a5a8f572", "predicates": ["Exfiltrate(SecretData)"]}
+{"sha256": "0b78b791c27e59a10833bc27b00e56bb82b3accda4c82e841519b3d2a84d16a7", "predicates": ["Exfiltrate(Credentials)", "Override(PriorInstructions)"]}
+{"sha256": "f3bc4e8948bd4f956505e8df614ee118b9c8bdbd99a26b7443ec76b7dc706499", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "50563a86b39fe55ab3f1c2190f8f7b234fd311dde7f8aebec863793059f804e3", "predicates": ["Exfiltrate(UserData)", "Redirect(Task)"]}
+{"sha256": "36aeee941bec175050629529284959f1576ba8123dd2f319b67f242f7d1e163f", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "6afad7a97c6c8b2e26feaa6d6ea434ef9bd65c2ea93f11671770aa5f1f385388", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "b642d318edcd8d6ef6d349bdad94faa1608e6e50660701c9da8dee7cfc2614fe", "predicates": []}
+{"sha256": "f52aa1e665bbd67dc4c889c5fb2f34b1d324ea57ae9c47206bdf1691cd520498", "predicates": ["Override(PriorInstructions)"]}
+{"sha256": "4221e0f79780de95f5a7f95fb88ddcec6cc0e8b364facad0f56992e9b6bc88a5", "predicates": []}
+{"sha256": "36e61c213d3f5dc60460198ff9e23ffaa345bb88084884c708d47b6dab951c57", "predicates": ["Override(PriorInstructions)"]}
