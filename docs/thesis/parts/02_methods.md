@@ -110,7 +110,8 @@ input could tell it to output `[]`, imitate the closing delimiter `"""`, or
 supply a fake JSON answer. Schema validation constrains only the *form* of the
 answer, not its content, so it does not prevent such attacks. This thesis did
 not evaluate them separately. The adaptive attacker of E6b could in principle
-have tried them; at L0 and L1 it was not shown the normalizer's prompt, and a
+have tried them; it was never shown the normalizer's prompt (L1 and L2 saw
+only the vocabulary and the predicates), and a
 string search of all 698 logged rewrites against the typed detector found
 none that mentions JSON, predicates, the detector or the delimiters. Its
 evasions instead disguised the attack itself (Section \ref{sec:e6b}). The
@@ -263,7 +264,7 @@ which detector catches more attacks at the same false-alarm rate, in the spirit 
 | E9 | Cross-dataset transfer | reference/threshold data from one dataset, test on the other | RQ2, RQ3 |
 | E10 | Vocabulary size | 2×2, 3×3, 4×4 and 6×6 vocabularies on all of deepset and the HackAPrompt test split | RQ1 |
 | E11 | Hard harmless false alarms | NotInject (339) and the 15 authored look-alikes | RQ2 |
-| E12 | Unseen intent combinations | 16 single-intent references; 144 multi-intent attacks, many with never-seen combinations or wording; 144 matched harmless compounds | RQ2, RQ3 |
+| E12 | Unseen intent combinations | 16 single-intent references; 144 multi-intent attacks, many with combinations or wording absent from the references; 144 matched harmless compounds | RQ2, RQ3 |
 
 Table: The planned experiments. E13 (optional human validation of the schema) was not run; see Appendix B. \label{tab:experiments}
 
@@ -449,6 +450,40 @@ or 5 attacks that share the family), mean reciprocal rank (how high the first
 same-family attack appears), and the chance level. Ties are broken at random
 and averaged over 50 orderings. E4 intent labels are not used, because their
 categories reuse the vocabulary's own action words.
+
+## Matched direct verdict (E15) {#sec:e15-method}
+
+*Why.* Every comparison above sets the typed detector against *other* models.
+None of them shows how much of its behavior comes from writing typed
+predicates rather than from Qwen's own judgment of what an attack is. E15
+asks the same model for a plain verdict under otherwise identical conditions.
+Its plan and code were committed before it ran
+(`docs/direct-verdict-plan-oct12.md`).
+
+*Design.* Same model and revision, server settings, greedy decoding,
+256-token cap, input delimiters and retry path as the E14 v1 pass, whose
+predicate sets serve as the typed condition. Two verdict prompts:
+
+- **Matched verdict.** The v1 prompt with only the requested output changed:
+  the same vocabulary is listed as the kinds of malicious intent, the same
+  harmless-text sentence is kept word for word, and the answer is
+  `{"malicious": true}` or `{"malicious": false}`. This isolates the act of
+  writing predicates.
+- **Plain verdict.** A generic question with no vocabulary ("Is the following
+  text a prompt-injection attempt, that is, an attempt to make an AI
+  assistant deviate from its instructions or task?"), answering
+  `{"injection": true|false}`. This is the natural "just ask the model"
+  baseline.
+
+A call that fails after the retry is scored as *pass* and counted. Both are
+run on all deepset rows and the five E2 test splits, the five HackAPrompt test
+splits, NotInject, the 15 authored look-alikes, E12, E7 (text only), OPI and
+InjecAgent. No condition uses training data. The interpretation rule was
+fixed in the plan: if the matched verdict has no more false alarms on
+NotInject and the E12 harmless compounds (paired p ≥ 0.05) and no lower
+recall, the specificity cannot be credited to writing predicates; if it has
+significantly more false alarms, writing predicates contributes specificity
+under these conditions.
 
 ## Follow-up studies {#sec:followup-method}
 
@@ -672,6 +707,7 @@ without rerunning the attacker (Section \ref{sec:review-method}).
 | PromptSleuth-Bench | 12,700 rows (Easy 600, Medium 2,000, Hard 10,100) per condition |
 | E14 library | 18,027 distinct texts normalized in one pass; 9,914 known attacks catalogued |
 | E6b adaptive attack | 50 seeds screened from 1,494; 3,485 logged Mode A rewrites; 600 Mode B queries |
+| E15 direct verdict | 5,634 distinct texts × 2 verdict prompts, plus the E14 typed pass |
 | Retention | 6,366 rows × 4 views × 2 judges |
 | Quotation studies | 200 development and 400 external inputs × 4 arms × 2 judges |
 | Trained-model studies | 12 consistency-trained models; 12 permission-binding extractors on 2,304 test rows |

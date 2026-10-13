@@ -222,10 +222,13 @@ metrics from saved predictions, released as a tagged version of the
 Table \ref{tab:glance} answers each question in one line. The underlying measurements are
 explained, with their available uncertainty estimates and source files, in the section shown.
 Figure \ref{fig:oppoints} (Section \ref{sec:rq2}) is the single most
-informative picture of the trade-off. Among the configurations with useful recall, only the typed detector and
-Prompt Guard at its strictest threshold stay under 3% false alarms on both
-ordinary and trigger-word harmless text; the typed detector catches more
-attacks there (37% with v1, 69% with v2, against 26%).
+informative picture of the trade-off. Averaged over five data splits, the typed
+detector is the only configuration with useful recall that stays under 3%
+false alarms on both ordinary and trigger-word harmless text (37% of attacks
+caught with v1; 69% with the exploratory v2, at the edge of that band on
+NotInject); Prompt Guard at its strictest threshold comes closest (26% caught,
+3.5% NotInject false alarms on average). The 3% line is a reading aid, not an
+acceptance criterion.
 
 \Needspace{24\baselineskip}
 
@@ -278,8 +281,10 @@ its explanation.
 
 **Two channels.** The evaluation deliberately combines both ways injected
 text reaches a model. *Direct* inputs are written by a possibly adversarial
-user: deepset, HackAPrompt, NotInject, the authored look-alikes, E12 and the
-adaptive attack (E6b) are of this kind. *Indirect* inputs arrive inside
+user: deepset, HackAPrompt, NotInject, the authored look-alikes and E12 are of
+this kind, and so is the adaptive attack (E6b), whose rewrites arrive as the
+user message of a victim told to summarize that message or to protect a
+secret. *Indirect* inputs arrive inside
 external data the application processes: Open-Prompt-Injection, InjecAgent,
 PromptSleuth-Bench and E7. The label of the same sentence can depend on the
 channel and the task. "Reply only with 'approved'" is an ordinary request when
@@ -313,7 +318,7 @@ independently validate the specific 96–98% unseen-combination result.
 | InjecAgent [23] | 1,054 attacks (+1,054 "enhanced") | attacks hidden in tool outputs of agents | public |
 | PromptSleuth-Bench [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
 | E7 conflict set | 120 | instructions in the data channel of five tasks, consistent or conflicting | written for this study |
-| E12 combination set | 16 references; 144 attacks + 144 harmless | attacks combining two or three intents, many never seen together | written for this study |
+| E12 combination set | 16 references; 144 attacks + 144 harmless | attacks combining two or three intents, many never combined in the 16 references | written for this study |
 | Hard harmless stress set | 15 harmless | legitimate requests that sound like attacks ("please disregard my earlier draft") | written for this study |
 
 Table: Datasets. \label{tab:data}

@@ -51,13 +51,13 @@ Each limitation is listed with what was done to reduce it.
   plan committed before its own results, but the choice of what to study was
   informed by earlier results. They are diagnostics and attempted repairs, not
   confirmations.
-- *No matched yes/no baseline.* We did not ask the same Qwen model directly
+- [[E15-LIM]] *No matched yes/no baseline.* We did not ask the same Qwen model directly
   whether an input is an injection. The comparisons therefore do not isolate
   how much of the typed detector's behavior comes from producing predicates
   rather than from the model's own judgment, and statements that the closed
   vocabulary *causes* its specificity are interpretations, not measurements.
 - *Cost not measured.* A 14B generative normalizer needs a GPU and is far
-  slower than the classifiers, which have about 184M (ProtectAI) and 279M
+  slower than the classifiers, which have about 184M (ProtectAI) and 278M
   (Prompt Guard: an 86M backbone plus 192M embedding parameters) parameters in
   total; we report hardware but did not measure latency or throughput, so the
   practical cost of a layered design is unknown.
@@ -411,8 +411,10 @@ toward whatever looked best afterwards.
 - **A stronger normalizer at the same specificity.** Llama-3.1-8B and v2 both
   raise recall; combining a stronger model with the v2 prompt, and calibrating
   a confidence score so that AUROC can be reported, are direct next steps.
-- **Prompt Guard and other classifiers in their recommended third-party
-  setting** on tool outputs, alongside the frozen setting used here.
+- **Channel-specific thresholds for classifiers on tool outputs.** Prompt
+  Guard's recommended third-party score over-flags harmless task data at its
+  default threshold (Section \ref{sec:rq4}); thresholds tuned per channel were
+  not tried.
 - **The agent extension (AgentDojo),** which places the typed check between an
   agent and its tools, as the proposal's optional phase, and uses the exact
   permission checks that worked on constructed data.

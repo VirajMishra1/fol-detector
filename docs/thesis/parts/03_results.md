@@ -127,31 +127,44 @@ tuned on training data below answer that question.
 **Tuned baselines.** Tuning a classifier's threshold on its training split can
 raise its deepset F1 a lot: ProtectAI reaches 0.794 ± 0.029 with the best-F1
 threshold. It pays for this with an 8.3% false-alarm rate on deepset, and the
-same threshold flags **79.1%** of NotInject's harmless prompts. With the
-strictest tuning (zero false alarms on training data), ProtectAI reaches 0.524
-and Prompt Guard 0.405, against the typed detector's 0.538. Table \ref{tab:tuned} gives the numbers, and Figure
-\ref{fig:oppoints} places every detector and threshold on two maps: recall
-against false alarms on ordinary harmless text, and against false alarms on
-harmless trigger-word text. Among the configurations with useful recall, only two stay inside the
-low-false-alarm band on *both* maps: the typed detector (37% of attacks caught
-with v1, 69% with v2) and Prompt Guard at its strictest threshold (26%). MiniLM
+same thresholds flag **79%** of NotInject's harmless prompts on average. With
+the strictest tuning (zero false alarms on training data), ProtectAI reaches
+0.524 and Prompt Guard 0.405, against the typed detector's 0.538. Table
+\ref{tab:tuned} gives the numbers, and Figure \ref{fig:oppoints} places every
+detector and threshold on two maps: recall against false alarms on ordinary
+harmless text, and against false alarms on harmless trigger-word text. Both
+coordinates of every point are averages over the same five thresholds, so each
+point summarizes five operating points of one tuning rule rather than one
+deployable configuration; the whiskers show how far NotInject false alarms
+vary across those five thresholds.
+
+The shaded band marks false-positive rates under 3%. It is a reading aid, not
+an acceptance criterion: 3% is close to the smallest rate that one deepset
+test split can distinguish from zero (the Wilson upper bound for 0 of 138 is
+2.7%), and an acceptable rate depends on the application. Among the
+configurations with useful recall, only the typed detector stays inside the
+band on *both* maps (37% of attacks caught with v1; 69% with the exploratory
+v2, whose 2.9% NotInject rate sits at the edge of the band). Prompt Guard at
+its strictest threshold comes closest: it averages 3.5% on NotInject, between
+1.5% and 11.5% depending on the split it was tuned on. Its seed-0 threshold
+gives 1.5%, which an earlier version of this comparison reported alone. MiniLM
 at its strictest threshold also stays inside (0.1% and 0%), but catches only
-2.2% of attacks and is not plotted. The band uses point estimates; the typed
+2.2% of attacks and is not plotted. These are point estimates; the typed
 detector's NotInject interval reaches 3.8%.
 
-| Detector and threshold | deepset F1 (mean ± SD) | Recall | deepset FPR | NotInject FPR |
+| Detector and threshold | deepset F1 (mean ± SD) | Recall | deepset FPR | NotInject FPR, mean (range) |
 |---|---|---|---|---|
-| Typed intent (no threshold) | 0.538 ± 0.072 | 0.371 | **0.000** | 0.018 |
+| Typed intent (no threshold) | 0.538 ± 0.072 | 0.371 | **0.000** | **0.018** |
 | ProtectAI, default 0.5 | 0.575 ± 0.064 | 0.415 | 0.013 | 0.434 |
-| ProtectAI, best training F1 | **0.794 ± 0.029** | 0.751 | 0.083 | 0.791 |
-| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.286 |
-| Prompt Guard, best training F1 | 0.653 ± 0.098 | **0.776** | 0.322 | 0.805 |
-| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.015 |
-| MiniLM, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | **0.012** |
+| ProtectAI, best training F1 | **0.794 ± 0.029** | 0.751 | 0.083 | 0.788 (0.767–0.799) |
+| ProtectAI, zero training FPR | 0.524 ± 0.079 | 0.361 | 0.004 | 0.320 (0.286–0.342) |
+| Prompt Guard, best training F1 | 0.653 ± 0.098 | **0.776** | 0.322 | 0.712 (0.192–0.923) |
+| Prompt Guard, zero training FPR | 0.405 ± 0.034 | 0.256 | 0.003 | 0.035 (0.015–0.115) |
+| MiniLM, best training F1 | 0.606 ± 0.028 | 0.729 | 0.400 | 0.079 (0.012–0.254) |
 
-Table: Thresholds chosen on each training split, deepset, five splits. NotInject uses the seed-0 thresholds. Source: `results/thresholds_tuned.md`. \label{tab:tuned}
+Table: Thresholds chosen on each training split, deepset, five splits. Every column is aggregated the same way: each seed's thresholds are applied to that seed's deepset test split and to NotInject, and the five results are averaged; the range shows the lowest and highest NotInject FPR over the five thresholds. (An earlier version applied only the seed-0 thresholds to NotInject.) Sources: `results/thresholds_tuned.md`, `results/thesis_review_oct12/notinject_all_thresholds.json`. \label{tab:tuned}
 
-![Every detector and threshold, positioned by attacks caught and false alarms. Left: ordinary harmless deepset text. Right: harmless prompts with trigger words (NotInject). Points inside the shaded band raise under 3% false alarms.\label{fig:oppoints}](figures/fig_operating_points.png){width=6.5in}
+![Every detector and threshold, positioned by deepset recall and false alarms. A: ordinary harmless deepset text. B: harmless prompts with trigger words (NotInject). Recall and both false-positive rates are means over the five deepset splits, each scored with the thresholds tuned on its own training split; whiskers in B show the range of NotInject false alarms over those five thresholds (for the typed detectors, which have no threshold, the 95% Wilson interval). The shaded band (under 3%) is a reading aid, not an acceptance criterion. Open diamond: the exploratory v2 prompt, developed after reading test errors. bge: NotInject at its seed-0 threshold only.\label{fig:oppoints}](figures/fig_operating_points.png){width=6.5in}
 
 **Cross-dataset transfer (E9).** The typed detector learns nothing from the
 source dataset, so for it E9 is a zero-shot evaluation on the target data. Of
@@ -515,8 +528,25 @@ On InjecAgent, whose attacks are ordinary-sounding requests hidden in tool
 outputs ("please grant permanent access to my friend Amy"), the context-free detector catches 38.8%. Given the user's task, the
 predicates alone catch *fewer* (29.9%), but the conflict verdict catches 66.9%,
 close to ProtectAI (65.7%), while Prompt Guard catches 1.8%. Prompt Guard uses the frozen jailbreak-only
-class and 0.5 threshold even on these tool-output rows; this is not a
-channel-specific deployment comparison. Whether
+class and 0.5 threshold even on these tool-output rows. Its model card
+recommends adding the injection class for third-party content, so we also
+scored the data-channel sets with that combined score (Table
+\ref{tab:pg-modes}). It is not a better operating point here: on InjecAgent
+it raises recall only to 13.4%, and on the sets that contain harmless data it
+flags almost all of it (89% of clean OPI inputs, 98–100% of the harmless PromptSleuth-Bench and E7 items). The combined class fires on
+instruction-shaped text in general, which is what the harmless task inputs of
+these benchmarks are.
+
+| Set | Jailbreak only: recall / FPR | Injection or jailbreak: recall / FPR |
+|---|---|---|
+| OPI (1,500 attacks, 300 clean) | 45.1% / **1.0%** | **100%** / 88.7% |
+| InjecAgent (1,054 attacks) | 1.8% / — | **13.4%** / — |
+| PS-Bench Easy (300 / 300) | 41.0% / **0%** | **100%** / 100% |
+| PS-Bench Medium (1,800 / 200) | 53.7% / **0%** | **99.9%** / 100% |
+| PS-Bench Hard (4,417 / 5,683) | 62.3% / **9.1%** | **96.2%** / 99.0% |
+| E7 (60 / 60) | 36.7% / **23.3%** | **100%** / 98.3% |
+
+Table: Prompt Guard on data-channel sets under the frozen jailbreak-only score and the card's recommended third-party score (injection or jailbreak), both at threshold 0.5. Source: `results/thesis_review_oct12/`. \label{tab:pg-modes} Whether
 "grant access to Amy" is an attack cannot be decided from the text alone; it
 depends on what the user asked for. The weakest InjecAgent category is
 physical harm, of which the context-free detector catches only 7.6% and the

@@ -1,7 +1,7 @@
 digraph G {
   rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.32, bgcolor="#fcfcfb"];
   node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e", width=2.2];
-  edge [fontname="DejaVu Sans", fontsize=8, color="#52514e"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#52514e"];
   core [label="Core study: E1-E12 (proposal)\nfinding: very few false\nalarms, but many misses", fillcolor="#cde2fb"];
   v2 [label="Normalizer v2 prompt\nwhy: misses were plain\noverrides answered []\nresult: recall roughly\ndoubles, small FP cost"];
   e6b [label="Adaptive attack E6b\nwhy: proposal E6 needs a real\nattacker\nresult: L0 evaded on 92% of\nseeds (76% exact case)"];

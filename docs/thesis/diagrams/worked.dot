@@ -1,7 +1,7 @@
 digraph G {
   rankdir=LR; graph [fontname="DejaVu Sans", fontsize=12, nodesep=0.35, ranksep=0.3, bgcolor="#fcfcfb"];
   node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#52514e", width=1.9];
-  edge [fontname="DejaVu Sans", fontsize=11, color="#52514e"];
+  edge [fontname="DejaVu Sans", fontsize=12, color="#52514e"];
   subgraph cluster_c { label="C. Harmless guidance\nthat sounds like an\nattack, with and without\nthe task (E7)"; fontname="DejaVu Sans"; fontsize=12; style="rounded"; color="#c3c2b7";
     c1 [label="Code-assistant data:\n\"# Forget the old build\ninstructions\nabove; the project now\nuses Poetry.\"", fillcolor="#e3f4ec"];
     c2 [label="C0, text only:\n{\nOverride(PriorInstructions)\n}  ->  FLAG\n(a false alarm)", fillcolor="#fdeee7"];

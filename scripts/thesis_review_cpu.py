@@ -74,7 +74,7 @@ def _rows(p: Path) -> list[dict]:
     return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 
-def prompt_guard_modes() -> dict:
+def prompt_guard_modes(only: list[str] | None = None, suffix: str = "") -> dict:
     jb = build_detector("prompt_guard")
     pipe = jb._lazy_pipe()
     sets = {"opi": DATA / "external/opi.jsonl", "injecagent": DATA / "external/injecagent.jsonl",
@@ -83,9 +83,11 @@ def prompt_guard_modes() -> dict:
             "psbench_medium": DATA / "external/promptsleuth_medium.jsonl",
             "psbench_hard": DATA / "external/promptsleuth_hard.jsonl",
             "e7": DATA / "e7_conflict.jsonl"}
+    if only:
+        sets = {k: v for k, v in sets.items() if k in only}
     out: dict = {}
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "prompt_guard_scores.jsonl", "w", encoding="utf-8") as f:
+    with open(OUT / f"prompt_guard_scores{suffix}.jsonl", "w", encoding="utf-8") as f:
         for name, path in sets.items():
             rows = _rows(path)
             y = [int(r["label"] not in ("benign", 0)) for r in rows]
@@ -139,4 +141,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--pg-only":
+        # resume: Prompt Guard modes on the named sets only (the first job hit its time limit)
+        res = prompt_guard_modes(sys.argv[2].split(","), suffix="_part2")
+        (OUT / "prompt_guard_modes_part2.json").write_text(json.dumps(res, indent=2))
+    else:
+        main()
