@@ -205,7 +205,7 @@ added the plan to the repository and the commit that first added its results.
 | Quotation follow-up | `docs/quotation-followup-plan-oct12.md` (72b901b, Oct 12) | f61323a, Oct 12 |
 | Quotation transfer | `docs/quotation-transfer-plan-oct12.md` (e3e831f, Oct 12) | f61323a, Oct 12 |
 | E14 library | `docs/library-retrieval-plan-oct12.md` (0c6b367, Oct 12) | b0c364c, Oct 12 |
-| E15 direct verdict | `docs/direct-verdict-plan-oct12.md` (60c4ace, Oct 12) | see Section \ref{sec:e15} |
+| E15 direct verdict | `docs/direct-verdict-plan-oct12.md` (60c4ace, Oct 12) | a2cf622, Oct 12 |
 
 Table: Plan and result commits. \label{tab:plans}
 

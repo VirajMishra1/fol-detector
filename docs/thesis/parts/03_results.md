@@ -416,7 +416,7 @@ here, and it is small next to the differences reported below.
 | OPI: recall / FPR | 27.3% / 0.3% | 21.0% / 0.3% | **53.7%** / **0.0%** |
 | InjecAgent: recall | **39.2%** | 26.7% | 1.4% |
 
-Table: E15, the same model asked for typed predicates, for a yes/no verdict with the same prompt (matched), or for a plain yes/no verdict. Bold marks the best value in each row. Source: `results/direct_verdict/summary.md`. \label{tab:e15}
+Table: E15, the same model asked for typed predicates, for a yes/no verdict with the same prompt (matched), or for a plain yes/no verdict. Bold marks the best value in each row. Typed values come from the E14 pass, except E7 and the look-alikes, which were normalized afresh in this job (E7 FPR 11.7% here against 10.0% in Table \ref{tab:e7}, one input). Source: `results/direct_verdict/summary.md`. \label{tab:e15}
 
 The results answer the question the earlier comparisons left open, and the
 answer qualifies the thesis's main claim.
