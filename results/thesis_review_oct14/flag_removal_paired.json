@@ -1,0 +1,10 @@
+{
+  "n_all": 324,
+  "flag_removed_evidence_all": 117,
+  "n_paired": 295,
+  "flag_removed_evidence_paired": 106,
+  "flag_removed_random_paired": 19,
+  "mcnemar_b_only_evidence": 94,
+  "mcnemar_c_only_random": 7,
+  "mcnemar_exact_p": 1.4633698424991997e-20
+}

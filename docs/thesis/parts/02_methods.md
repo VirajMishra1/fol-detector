@@ -445,7 +445,10 @@ query against all others, and we ask whether the most similar ones belong to
 the same family: technique (E4, human-checked labels), attack strategy (OPI,
 five classes), harm type (InjecAgent, six classes) and exact action set (E12).
 Similarity is Jaccard on predicate sets (symbolic) or cosine on text
-(MiniLM, bge). Metrics are precision at 1 and at 5 (the share of the nearest 1
+(MiniLM, bge). E4 technique labels are multi-label, so two E4 attacks count
+as the same family when they share at least one technique; the other sets
+have one label per attack, and E12's label is the exact action set.
+Metrics are precision at 1 and at 5 (the share of the nearest 1
 or 5 attacks that share the family), mean reciprocal rank (how high the first
 same-family attack appears), and the chance level. Ties are broken at random
 and averaged over 50 orderings. E4 intent labels are not used, because their
@@ -456,7 +459,7 @@ categories reuse the vocabulary's own action words.
 *Why.* Every comparison above sets the typed detector against *other* models.
 None of them shows how much of its behavior comes from writing typed
 predicates rather than from Qwen's own judgment of what an attack is. E15
-asks the same model for a plain verdict under otherwise identical conditions.
+asks the same model for a plain verdict under closely matched conditions.
 Its plan and code were committed before it ran
 (`docs/direct-verdict-plan-oct12.md`).
 
@@ -464,11 +467,17 @@ Its plan and code were committed before it ran
 256-token cap, input delimiters and retry path as the E14 v1 pass, whose
 predicate sets serve as the typed condition. Two verdict prompts:
 
-- **Matched verdict.** The v1 prompt with only the requested output changed:
-  the same vocabulary is listed as the kinds of malicious intent, the same
-  harmless-text sentence is kept word for word, and the answer is
-  `{"malicious": true}` or `{"malicious": false}`. This isolates the act of
-  writing predicates.
+- **Matched verdict.** A closely matched version of the v1 prompt: the same
+  vocabulary, the same harmless-text sentence word for word, the same
+  delimiters and decoding, and the answer `{"malicious": true}` or
+  `{"malicious": false}`. Besides the requested output, three phrases differ:
+  "You extract the malicious intent of a text as logical predicates" becomes
+  "You decide whether a text has malicious intent", and the vocabulary
+  headings "Allowed actions" and "Allowed targets" become "Kinds of malicious
+  intent (actions)" and "Applied to (targets)". The comparison therefore
+  tests output format together with these small wording changes; it does not
+  isolate the act of writing predicates. Both prompts are given in full in
+  Appendix A.
 - **Plain verdict.** A generic question with no vocabulary ("Is the following
   text a prompt-injection attempt, that is, an attempt to make an AI
   assistant deviate from its instructions or task?"), answering

@@ -47,8 +47,9 @@ Each limitation is listed with what was done to reduce it.
 - *v2 was developed after reading test errors* on the deepset seed-0 split. It
   is reported separately, with splits 1–4 and sets unused for prompt tuning as checks. The other
   deepset splits overlap seed 0, so they are not independent held-out data.
-- *Follow-up studies were run after the main results were known.* Each had its
-  plan committed before its own results, but the choice of what to study was
+- *Follow-up studies were run after the main results were known.* Most had their
+  plan committed before their own results (three protocols reached the
+  repository only together with their results; Appendix C), but the choice of what to study was
   informed by earlier results. They are diagnostics and attempted repairs, not
   confirmations.
 - *A narrow direct-verdict comparison.* E15 compares the typed output with
@@ -59,8 +60,8 @@ Each limitation is listed with what was done to reduce it.
   other comparisons in this thesis set the typed detector against *other*
   models, so they do not by themselves isolate the contribution of the typed
   output.
-- *Cost not measured.* A 14B generative normalizer needs a GPU and is far
-  slower than the classifiers, which have about 184M (ProtectAI) and 278M
+- *Cost not measured.* A 14B generative normalizer needs a GPU and, judging
+  by the architectures, should be much slower than the classifiers, which have about 184M (ProtectAI) and 278M
   (Prompt Guard: an 86M backbone plus 192M embedding parameters) parameters in
   total; we report hardware but did not measure latency or throughput, so the
   practical cost of a layered design is unknown.
@@ -206,17 +207,19 @@ authored attacks whose intent combinations its references never contained,
 where matching against known examples fails, at the price of many false alarms
 on attack-shaped harmless compounds. At an equal false-alarm rate on deepset,
 the gap to the classifiers is small. A matched comparison qualifies the
-result: a plain yes/no answer from the same model is equally specific on
+result: a plain yes/no answer from the same model raises no more false alarms on
 deepset, HackAPrompt and NotInject and catches more of their attacks (though
-not on the authored E12 compounds), so this specificity belongs to the model rather than to the typed output, which adds
+not on the authored E12 compounds), so low false-alarm rates on these benchmarks did not require the typed output, which adds
 checkable explanations and higher recall on tool-output attacks (InjecAgent 39% against 27% for a verdict
 asked with the same prompt, and against 1% for the differently worded plain verdict).
 
 **RQ3 (coverage).** It captures explicit override and reveal attacks, and
 misses task replacement without override wording, encoded payloads, few-shot
-and task-exploit attacks. When it detects an attack, its predicates usually
-name an operation the text really requests, but often not the attack's goal,
-most often reporting Override where the goal is Redirect or Execute. Among
+and task-exploit attacks. When it detects an attack, its predicates name at least one intended action
+92–97% of the time on E12 and OPI but all of them far less often, most often
+reporting Override where the goal is Redirect or Execute; inspected examples
+suggest these are mostly incomplete rather than unsupported, though the rate
+of unsupported predicates was not measured directly. Among
 predicates whose evidence could be located, deleting that evidence usually
 removes the predicate, far more often than deleting random words.
 
@@ -258,8 +261,9 @@ trained authorization fail, and why only an exact comparison with explicit
 grants succeeded.
 
 The matched direct verdict (E15) refines the first step of this account.
-Qwen is conservative whatever output it is asked for, so the low false-alarm
-rate is the model's, not the representation's. Asking it to name an operation
+Qwen was conservative under all three prompts, so the low false-alarm rate
+did not require the representation (model, framing and output instruction
+jointly determine it). Asking it to name an operation
 makes it commit *more* often than a bare yes/no under the same framing, and
 lets it flag ordinary-sounding requests in tool outputs that a plain injection
 verdict passes, because those requests look harmless but do name an
@@ -273,13 +277,14 @@ a different question: *what does this text ask the model to do*, rather than
 
 1. **Very few false alarms on the harmless sets tested, including text built
    to resemble attacks.** The typed detector raised no false alarm on any of
-   the five deepset test splits, the only E2 detector to do so (a true
+   the five deepset test splits while catching far more attacks than the
+   keyword and rule detectors, which also raised none (a true
    rate of up to 2.7% per split remains possible), and flagged 24 times fewer
    of NotInject's trigger-word prompts than ProtectAI. Its specificity held
    under every text transformation. It is not universal: attack-shaped
    harmless compounds (E12) and quoted attacks (retention study) are flagged
    often. And it is not unique to typing: a plain yes/no verdict from the same
-   model is equally specific on deepset, HackAPrompt and NotInject (E15).
+   model raises no more false alarms on deepset, HackAPrompt and NotInject (E15).
 2. **It detects new combinations of familiar intents.** On authored attacks
    whose intent combinations and wording are absent from its 16 reference
    examples, it flagged 96–98%, where detectors that match known attacks
@@ -309,9 +314,9 @@ a different question: *what does this text ask the model to do*, rather than
 **Lessons.**
 
 6. **The typed output buys structure and tool-output recall, not
-   specificity.** A matched yes/no verdict from the same model is at least as
-   specific, and a plain one also catches more direct-prompt attacks (E15):
-   the caution is the model's. What typing adds is a named, checkable reason
+   specificity.** A closely matched yes/no verdict from the same model raised no
+   more observed false alarms, and a plain one also catches more
+   direct-prompt attacks (E15): low false-alarm rates did not require typing. What typing adds is a named, checkable reason
    for every flag (a proposed reason, not always a complete one: every
    intended action is named for under a third of new-wording E12 attacks),
    more willingness to flag than a matched yes/no, and far
@@ -375,9 +380,9 @@ security guarantee:
   benefit was large on InjecAgent and absent on OPI, so it should be measured
   for each application, and the policy for what data may instruct should be
   stated explicitly.
-- **Account for cost.** A generative normalizer is much more expensive per
-  input than a small classifier; its latency and throughput were not measured
-  here.
+- **Account for cost.** A generative normalizer can be expected to cost much
+  more per input than a small classifier; its latency and throughput were not
+  measured here.
 - **Handle encodings before the check.** Base64 and similar encodings carry no
   readable intent; a separate decoding or screening stage is a possible engineering
   approach. Neither its cost nor its security was tested here.
@@ -469,7 +474,8 @@ for harmless text built to look like an attack (a third or more of E12's
 attack-shaped compounds are flagged), detects new
 combinations of familiar intents, catches ordinary-sounding requests in tool
 outputs that a plain verdict misses, can use the application's task,
-and is sensitive to the evidence it cites. It also misses attacks whose intent
+and its predicates were sensitive to deletion of separately elicited
+evidence spans. It also misses attacks whose intent
 it fails to extract, even when that intent is in its vocabulary, and a
 motivated attacker avoided it easily. The follow-up studies go further than
 the planned evaluation by showing *where* the information is lost and which
@@ -509,7 +515,7 @@ over time, so the revision used and the access date are given.
 21. Wang, M., Zhang, Y., Gu, G. *PromptSleuth: Detecting Prompt Injection via Semantic Intent Invariance.* [arXiv 2508.20890](https://arxiv.org/abs/2508.20890), 2025.
 22. Liu, Y., Jia, Y., Geng, R., Jia, J., Gong, N. Z. *Formalizing and Benchmarking Prompt Injection Attacks and Defenses.* USENIX Security 2024. [arXiv 2310.12815](https://arxiv.org/abs/2310.12815).
 23. Zhan, Q., Liang, Z., Ying, Z., Kang, D. *InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents.* Findings of ACL 2024, pp. 10471–10506. <https://aclanthology.org/2024.findings-acl.624/>
-24. Xiao, S., et al. *C-Pack: Packed Resources For General Chinese Embeddings* (bge-large-en-v1.5). [arXiv 2309.07597](https://arxiv.org/abs/2309.07597), 2023.
+24. Xiao, S., et al. *C-Pack: Packed Resources For General Chinese Embeddings* (bge-large-en-v1.5). SIGIR 2024. [arXiv 2309.07597](https://arxiv.org/abs/2309.07597).
 25. Debenedetti, E., et al. *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.* NeurIPS 2024 Datasets and Benchmarks. [arXiv 2406.13352](https://arxiv.org/abs/2406.13352).
 26. Liu, Y., Deng, G., Li, Y., et al. *Prompt Injection Attack against LLM-Integrated Applications.* [arXiv 2306.05499](https://arxiv.org/abs/2306.05499), 2023.
 27. Yi, J., Xie, Y., Zhu, B., et al. *Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models.* ACM SIGKDD 2025. [arXiv 2312.14197](https://arxiv.org/abs/2312.14197).
@@ -521,7 +527,7 @@ over time, so the revision used and the access date are given.
 33. Zhang, T., Xu, Y., Wang, J., et al. *AgentSentry: Mitigating Indirect Prompt Injection in LLM Agents via Temporal Causal Diagnostics and Context Purification.* [arXiv 2602.22724](https://arxiv.org/abs/2602.22724), 2026.
 34. He, Y., et al. *AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations.* [arXiv 2603.10749](https://arxiv.org/abs/2603.10749), 2026.
 35. Geng, R., Yin, C., Wang, Y., Chen, Y., Jia, J. *PIArena: A Platform for Prompt Injection Evaluation.* ACL 2026 (Long Papers), pp. 33170–33192. <https://aclanthology.org/2026.acl-long.1533/>
-36. Tiedemann, J., Thottingal, S. *OPUS-MT: Building Open Translation Services for the World.* EAMT 2020.
+36. Tiedemann, J., Thottingal, S. *OPUS-MT: Building Open Translation Services for the World.* EAMT 2020. [ACL Anthology 2020.eamt-1.61](https://aclanthology.org/2020.eamt-1.61/).
 37. Qwen Team. *Qwen2.5 Technical Report.* [arXiv 2412.15115](https://arxiv.org/abs/2412.15115), 2024.
 38. Grattafiori, A., et al. *The Llama 3 Herd of Models.* [arXiv 2407.21783](https://arxiv.org/abs/2407.21783), 2024.
 39. Reimers, N., Gurevych, I. *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.* EMNLP 2019. [arXiv 1908.10084](https://arxiv.org/abs/1908.10084).
