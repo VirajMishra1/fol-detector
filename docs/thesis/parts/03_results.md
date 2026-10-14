@@ -102,7 +102,7 @@ the uncertainty of this difference, so we compare the two on the same inputs
 within each split instead: ProtectAI has the higher F1 on three splits and
 the typed detector on two (differences from −0.010 to +0.096), and no split
 shows a significant paired difference in correctness (exact McNemar p ≥ 0.27
-on every split). The typed detector is the only learned detector that raised
+on every split). The typed detector is the only E2 detector that raised
 **no false alarm on any split**. Zero
 is an observed count, not a guarantee: one split's 0/138 harmless inputs still
 allows a true rate of up to 2.7% (Wilson upper bound), and the five splits
@@ -428,11 +428,13 @@ answer qualifies the thesis's main claim.
   matched verdict, which sees the same vocabulary and the same instruction for
   harmless text, raised no more false alarms than the typed detector anywhere
   (NotInject 2 against 6, exact McNemar p = 0.13; E12 attack-shaped compounds
-  13 against 33, p < 0.001), but it also caught fewer attacks (next point), so
-  it sits at a more conservative operating point rather than matching the
-  typed detector. The plan's interpretation rule therefore applies only in
-  part: its first clause (no more false alarms *and* no lower recall) is not
-  fully met by the matched verdict, and its second clause (significantly more
+  13 against 33, p < 0.001). On the public sets it also caught fewer attacks
+  (next point), so there it sits at a more conservative operating point rather
+  than matching the typed detector; on E12 it caught one more attack (143
+  against 142) with fewer false alarms, an F1 of 0.953 against 0.890. The
+  plan's interpretation rule therefore applies only in part: its first clause
+  (no more false alarms *and* no lower recall) is met by the matched verdict
+  on E12 but not on the public sets, and its second clause (significantly more
   false alarms) is not met at all, so writing predicates cannot be credited
   with the specificity. The plain verdict, which the rule did not name, does
   meet the first clause on deepset, HackAPrompt and NotInject: it raised no
@@ -442,14 +444,16 @@ answer qualifies the thesis's main claim.
   does not meet it on E12, where it flags more harmless compounds (51 against
   33 of 144) and catches fewer attacks (136 against 142). On the public
   direct-prompt sets, Qwen2.5-14B is a conservative judge however it is asked.
-- **Writing predicates raises recall relative to the matched verdict.** With
-  the same prompt, asking for predicates instead of a verdict caught more
-  attacks on every attack set: deepset 40.4% against 26.1% of all rows
+- **Writing predicates raises recall relative to the matched verdict on the
+  public sets.** With the same prompt, asking for predicates instead of a
+  verdict caught more attacks on deepset, HackAPrompt, OPI and InjecAgent: deepset 40.4% against 26.1% of all rows
   (31 against 2 discordant, p < 10⁻⁶), HackAPrompt 37.3% against 29.8%, OPI
   27.3% against 21.0%, InjecAgent 39.2% against 26.7% (all p < 10⁻⁷). Naming a
   typed operation appears to make the model more willing to commit than a
   bare yes/no under the same framing, at the cost of more false alarms on
-  attack-shaped compounds.
+  attack-shaped compounds. The authored E12 set is the exception: there the
+  matched verdict was better on both counts (143 against 142 attacks caught,
+  13 against 33 attack-shaped harmless compounds flagged).
 - **A plain verdict beats the typed detector on the public direct-prompt sets but fails on
   tool outputs.** The plain verdict caught more deepset (57.1% against 40.4%
   of all rows; 46 against 12 discordant, p < 10⁻⁵), HackAPrompt and OPI
@@ -486,7 +490,8 @@ model, so they bound the comparison rather than settle it.
 > yes/no answer from the same model is equally specific on deepset,
 > HackAPrompt and NotInject and catches more of their attacks (though not on
 > the authored E12 compounds), while the typed output catches
-> far more tool-output attacks.
+> far more tool-output attacks than the plain verdict (39% against 1%) and more
+> than a verdict asked with the same prompt (39% against 27%).
 
 ## RQ3: Which attacks are captured {#sec:rq3-all}
 

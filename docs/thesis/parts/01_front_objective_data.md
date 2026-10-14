@@ -42,8 +42,9 @@ than trained classifiers (F1 0.53 against at least 0.99) and flagged 32–45% of
 attack-shaped harmless compounds. A plain yes/no verdict from the same model was
 equally specific on deepset, HackAPrompt and NotInject and caught more of their
 attacks, so on these benchmarks the specificity belongs to the model's judgment
-rather than to the typed output; typing added an explanation for each flag and far higher recall on
-attacks hidden in tool outputs (39% against 1%). In a task-hijacking setting
+rather than to the typed output. Typing added a proposed, checkable explanation for each flag and
+higher recall on attacks hidden in tool outputs: 39% against 1% for that plain verdict, a gap that
+also reflects prompt wording, and 39% against 27% for a verdict asked with the same prompt. In a task-hijacking setting
 built from HackAPrompt seeds, an adaptive attacker whose rewrites had to keep
 working on a live victim evaded it on 60–92% of seeds (58–76% under exact
 capitalization scoring), mostly by disguising
@@ -230,11 +231,14 @@ Table \ref{tab:glance} answers each question in one line. The underlying measure
 explained, with their available uncertainty estimates and source files, in the section shown.
 Figure \ref{fig:oppoints} (Section \ref{sec:rq2}) is the single most
 informative picture of the trade-off. Averaged over five data splits, the typed
-detector is the only configuration with useful recall that stays under 3%
+detector is the only configuration plotted there with useful recall that stays under 3%
 false alarms on both ordinary and trigger-word harmless text (37% of attacks
 caught with v1; 69% with the exploratory v2, at the edge of that band on
 NotInject); Prompt Guard at its strictest threshold comes closest (26% caught,
-3.5% NotInject false alarms on average). The 3% line is a reading aid, not an
+3.5% NotInject false alarms on average). The plain yes/no verdict of E15,
+which is not plotted, also stays under that line with higher deepset recall
+(58.5%, no observed deepset false alarm and 0 of 339 NotInject false alarms;
+Section \ref{sec:e15}). The 3% line is a reading aid, not an
 acceptance criterion.
 
 \Needspace{24\baselineskip}
@@ -242,8 +246,8 @@ acceptance criterion.
 | Question | Short answer | Where |
 |---|---|---|
 | RQ1 consistency | All 65 sampled harmless inputs stay unflagged under every paraphrase. Of 35 attacks, 6 are caught and 14 missed in every version; 15 change decision. Under automatic paraphrase its recall shows no significant change (ratio 1.09, p = 0.48), while the other detectors lose attacks. | \ref{sec:rq1} |
-| RQ2 detection | It does not win on raw F1. It is the only learned detector with zero false alarms on all five deepset splits, flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
-| RQ2 direct verdict (E15) | Asked for a plain yes/no, the same model is equally specific on deepset and NotInject and catches more deepset, HackAPrompt and OPI attacks; asked for typed predicates it catches far more tool-output attacks (InjecAgent 39% against 1%). The specificity is the model's; typing adds explanations and tool-output recall. | \ref{sec:e15} |
+| RQ2 detection | It does not win on raw F1. It is the only E2 detector with zero false alarms on all five deepset splits (the E15 plain verdict also has none), flags 24 times fewer harmless trigger-word prompts than ProtectAI, and does not collapse across datasets the way embedding methods do. Trained classifiers catch far more attacks on HackAPrompt. | \ref{sec:rq2-all} |
+| RQ2 direct verdict (E15) | Asked for a plain yes/no, the same model is equally specific on deepset and NotInject and catches more deepset, HackAPrompt and OPI attacks; asked for typed predicates it catches more tool-output attacks (InjecAgent 39% against 1% for the plain verdict, partly a wording effect; 39% against 27% for the matched-prompt verdict). The matched verdict does better on the authored E12 compounds. The specificity is the model's; typing adds checkable (not always complete) explanations and tool-output recall. | \ref{sec:e15} |
 | RQ2/RQ3 composition | On authored E12 attacks whose intent combinations and wording are absent from the 16 reference examples, 96–98% are flagged (embeddings 0–2%), but every intended action is named for only 27–30% of them. Attack-shaped harmless compounds incur 32–45% false alarms. | \ref{sec:composition} |
 | RQ3 coverage | Strong on explicit override (70%) and reveal attacks; weak on plain task replacement (8%), obfuscation, few-shot and task-exploit attacks. | \ref{sec:rq3-all} |
 | RQ4 source and task | The source tag alone adds little. With the task, the predicates become more specific (E7 false alarms 10% to 2%), and a task-conflict verdict raises InjecAgent recall from 39% to 67%; on OPI the task does not help. | \ref{sec:rq4} |

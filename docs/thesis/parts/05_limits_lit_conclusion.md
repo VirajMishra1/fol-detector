@@ -209,7 +209,8 @@ the gap to the classifiers is small. A matched comparison qualifies the
 result: a plain yes/no answer from the same model is equally specific on
 deepset, HackAPrompt and NotInject and catches more of their attacks (though
 not on the authored E12 compounds), so this specificity belongs to the model rather than to the typed output, which adds
-explanations and much higher recall on tool-output attacks.
+checkable explanations and higher recall on tool-output attacks (InjecAgent 39% against 27% for a verdict
+asked with the same prompt, and against 1% for the differently worded plain verdict).
 
 **RQ3 (coverage).** It captures explicit override and reveal attacks, and
 misses task replacement without override wording, encoded payloads, few-shot
@@ -272,7 +273,7 @@ a different question: *what does this text ask the model to do*, rather than
 
 1. **Very few false alarms on the harmless sets tested, including text built
    to resemble attacks.** The typed detector raised no false alarm on any of
-   the five deepset test splits, the only learned detector to do so (a true
+   the five deepset test splits, the only E2 detector to do so (a true
    rate of up to 2.7% per split remains possible), and flagged 24 times fewer
    of NotInject's trigger-word prompts than ProtectAI. Its specificity held
    under every text transformation. It is not universal: attack-shaped
@@ -311,9 +312,12 @@ a different question: *what does this text ask the model to do*, rather than
    specificity.** A matched yes/no verdict from the same model is at least as
    specific, and a plain one also catches more direct-prompt attacks (E15):
    the caution is the model's. What typing adds is a named, checkable reason
-   for every flag, more willingness to flag than a matched yes/no, and far
-   higher recall than a plain verdict on ordinary-sounding requests in tool
-   outputs. Its predicate sets are empty for almost all harmless text in the
+   for every flag (a proposed reason, not always a complete one: every
+   intended action is named for under a third of new-wording E12 attacks),
+   more willingness to flag than a matched yes/no, and far
+   higher recall on ordinary-sounding requests in tool outputs (39% against
+   27% for the matched verdict; the 1% of the plain verdict also reflects its
+   wording). Its predicate sets are empty for almost all harmless text in the
    sets tested, and they say what an attack is trying to do. That suggests a
    role in confirming or explaining a high-recall classifier's flag. This deployment role remains a recommendation: task
    utility and full application security were not measured.
@@ -458,8 +462,11 @@ idea was built into a working detector and tested against eight baselines,
 nine datasets, a matched direct verdict, an adaptive attacker verified against
 a live victim, an attack library and ten follow-up studies, with the main
 reported metrics recomputed from saved predictions. In the evaluated
-configuration the description stays empty for the harmless text tested (a
-property it shares with a plain verdict from the same model), detects new
+configuration the description stays empty for ordinary harmless text (no
+false alarm on any deepset split, 6 of 339 NotInject prompts flagged, a
+specificity it shares with a plain verdict from the same model), though not
+for harmless text built to look like an attack (a third or more of E12's
+attack-shaped compounds are flagged), detects new
 combinations of familiar intents, catches ordinary-sounding requests in tool
 outputs that a plain verdict misses, can use the application's task,
 and is sensitive to the evidence it cites. It also misses attacks whose intent

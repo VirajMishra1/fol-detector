@@ -254,7 +254,7 @@ which detector catches more attacks at the same false-alarm rate, in the spirit 
 | # | Experiment | What it measures | RQ |
 |---|---|---|---|
 | E1 | Consistency under paraphrase | Llama-3.1-8B writes four paraphrases of each of 100 deepset inputs; Qwen normalizes all five versions | RQ1 |
-| E2 | Six-detector comparison | deepset and HackAPrompt, five splits; equal-FPR and tuned-threshold analyses | RQ2 |
+| E2 | Detector comparison (seven configurations) | deepset and HackAPrompt, five splits; equal-FPR and tuned-threshold analyses | RQ2 |
 | E3 | Rewording robustness | HackAPrompt human rewordings; one automatic paraphrase per test attack (robustness ratio) | RQ1, RQ2 |
 | E4 | Attack-family breakdown | recall by intent, technique, language and scope on 222 labeled test attacks | RQ3 |
 | E5 | Obfuscation | leetspeak, spacing, character swaps, zero-width characters, base64, and French (OPUS-MT [36]) and Chinese (NLLB-200 [6]) machine translation, each with harmless controls | RQ2 |
