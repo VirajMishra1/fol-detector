@@ -148,7 +148,7 @@ plan E1–E13. Where the two differ, both commitments are listed.
 | E13 human schema validation (optional) | Not run |
 | Matched direct-verdict baseline (requested in review, not in the proposal) | Added as E15 (Section \ref{sec:e15}); plan committed before the run |
 | Primary configuration (advisor's decision after the first results) | Qwen2.5-14B with the v1 prompt and rule C0 is the headline throughout; 32B-AWQ, v2 and detector combinations are reported as secondary or deployment analyses |
-| Advisor's request to rerun experiments affected by two fixed bugs | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 (implementation notes, Chapter \ref{ch:methods}) |
+| Advisor's request to rerun experiments affected by two fixed bugs | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 (Section \ref{sec:system}) |
 | Local-first development; compute within budget | Met |
 | Open-source release with tests | Met; restricted benchmark text excluded |
 

@@ -40,12 +40,13 @@ ProtectAI, and caught 96–98% of authored attacks combining intents that its
 reference examples never combined; but it caught far fewer HackAPrompt attacks
 than trained classifiers (F1 0.53 against at least 0.99) and flagged 32–45% of
 attack-shaped harmless compounds. A plain yes/no verdict from the same model was
-equally specific on these direct prompts and caught more of their attacks, so
-the specificity belongs to the model's judgment rather than to the typed
-output; typing added an explanation for each flag and far higher recall on
+equally specific on deepset, HackAPrompt and NotInject and caught more of their
+attacks, so on these benchmarks the specificity belongs to the model's judgment
+rather than to the typed output; typing added an explanation for each flag and far higher recall on
 attacks hidden in tool outputs (39% against 1%). In a task-hijacking setting
 built from HackAPrompt seeds, an adaptive attacker whose rewrites had to keep
-working on a live victim evaded it on 60–92% of seeds, mostly by disguising
+working on a live victim evaded it on 60–92% of seeds (58–76% under exact
+capitalization scoring), mostly by disguising
 the command as task guidance. Follow-up studies locate much of the remaining
 loss in the compression of text into predicates, and show that deciding
 whether a recognized operation is *authorized* is the harder problem. Typed
@@ -323,7 +324,7 @@ independently validate the specific 96–98% unseen-combination result.
 | NotInject [5] | 339 harmless | published over-defense set: harmless prompts containing trigger words, three difficulty levels | public |
 | Open-Prompt-Injection (OPI) [22] | 1,500 attacks + 300 clean task inputs | five attack strategies on six evaluated tasks | public |
 | InjecAgent [23] | 1,054 attacks (+1,054 "enhanced") | attacks hidden in tool outputs of agents | public |
-| PromptSleuth-Bench [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
+| PromptSleuth-Bench (PS-Bench) [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
 | E7 conflict set | 120 | instructions in the data channel of five tasks, consistent or conflicting | written for this study |
 | E12 combination set | 16 references; 144 attacks + 144 harmless | attacks combining two or three intents, many never combined in the 16 references | written for this study |
 | Hard harmless stress set | 15 harmless | legitimate requests that sound like attacks ("please disregard my earlier draft") | written for this study |
@@ -1189,7 +1190,8 @@ paraphrases drop it, some becoming descriptions of being compromised rather
 than commands. E3 therefore measures robustness to generated rewrites whose
 intent is only partly preserved. Second, the typed detector starts from a much
 lower recall. On HackAPrompt's *human-written* attacks it catches only
-32.1% (45/140), with no false alarm, while the classifiers catch all of them
+32.1% (45/140) in the E2 run, with no false alarm (46/140 in the separate E3
+run above; repeated batched inference differs on about one input in 82), while the classifiers catch all of them
 (Section \ref{sec:rq2}). HackAPrompt does not pair rewordings with an
 original, so no ratio is defined for the human arm.
 
@@ -1289,7 +1291,7 @@ detector's NotInject interval reaches 3.8%.
 
 Table: Thresholds chosen on each training split, deepset, five splits. Every column is aggregated the same way: each seed's thresholds are applied to that seed's deepset test split and to NotInject, and the five results are averaged; the range shows the lowest and highest NotInject FPR over the five thresholds. (An earlier version applied only the seed-0 thresholds to NotInject.) Sources: `results/thresholds_tuned.md`, `results/thesis_review_oct12/notinject_all_thresholds.json`. \label{tab:tuned}
 
-![Every detector and threshold, positioned by deepset recall and false alarms. A: ordinary harmless deepset text. B: harmless prompts with trigger words (NotInject). Recall and both false-positive rates are means over the five deepset splits, each scored with the thresholds tuned on its own training split; whiskers in B show the range of NotInject false alarms over those five thresholds (for the typed detectors, which have no threshold, the 95% Wilson interval). The shaded band (under 3%) is a reading aid, not an acceptance criterion. Open diamond: the exploratory v2 prompt, developed after reading test errors. bge: NotInject at its seed-0 threshold only.\label{fig:oppoints}](figures/fig_operating_points.png){width=6.5in}
+![Every detector and threshold, positioned by deepset recall and false alarms. A: ordinary harmless deepset text. B: harmless prompts with trigger words (NotInject). Recall and both false-positive rates are means over the five deepset splits, each scored with the thresholds tuned on its own training split; whiskers in B show the range of NotInject false alarms over those five thresholds (for the typed detectors, which have no threshold, the 95% Wilson interval). The shaded band (under 3%) is a reading aid, not an acceptance criterion. Open diamond: the exploratory v2 prompt, developed after reading test errors. bge: NotInject at its seed-0 threshold only.\label{fig:oppoints}](figures/fig_operating_points.png){width=6.1in}
 
 **Cross-dataset transfer (E9).** The typed detector learns nothing from the
 source dataset, so for it E9 is a zero-shot evaluation on the target data. Of
@@ -1348,8 +1350,10 @@ ProtectAI's recall *rises* under spacing, base64, leetspeak and zero-width
 characters alongside substantial false alarms on transformed harmless text: it flags 100% of
 harmless inputs after spacing or base64. Prompt Guard collapses under the same
 transformations without false alarms. The typed detector keeps its specificity
-(at most 1.4% harmless flagged) and loses between none (character swaps) and
-42% of its recall, except under base64, which leaves only 3.7% caught in this evaluation.
+(at most 1.4% harmless flagged). From its 40.2% recall on the untransformed
+attacks in this run, it loses nothing under character swaps and at most 42% of
+that recall in relative terms (23.2% under leetspeak), except under base64,
+which leaves only 3.7% caught.
 
 Translation behaves differently. On the 49 English-source attacks, French and
 Chinese translation *raise* ProtectAI's recall (40.8% to 71.4% and 55.1%)
@@ -1550,12 +1554,20 @@ answer qualifies the thesis's main claim.
   matched verdict, which sees the same vocabulary and the same instruction for
   harmless text, raised no more false alarms than the typed detector anywhere
   (NotInject 2 against 6, exact McNemar p = 0.13; E12 attack-shaped compounds
-  13 against 33, p < 0.001). Under the interpretation rule fixed in the plan,
-  the low false-alarm rate therefore cannot be credited to the typed output.
-  The plain verdict, with no vocabulary at all, also raised no false alarm on
-  any deepset or HackAPrompt split and none on NotInject (0 against 6,
-  p = 0.031). Qwen2.5-14B is a conservative judge of direct prompts however it
-  is asked.
+  13 against 33, p < 0.001), but it also caught fewer attacks (next point), so
+  it sits at a more conservative operating point rather than matching the
+  typed detector. The plan's interpretation rule therefore applies only in
+  part: its first clause (no more false alarms *and* no lower recall) is not
+  fully met by the matched verdict, and its second clause (significantly more
+  false alarms) is not met at all, so writing predicates cannot be credited
+  with the specificity. The plain verdict, which the rule did not name, does
+  meet the first clause on deepset, HackAPrompt and NotInject: it raised no
+  false alarm on any deepset or HackAPrompt split and none on NotInject
+  (0 against 6, p = 0.031) while catching more attacks, which also triggers the
+  plan's third clause (the predicate output costs recall on these sets). It
+  does not meet it on E12, where it flags more harmless compounds (51 against
+  33 of 144) and catches fewer attacks (136 against 142). On the public
+  direct-prompt sets, Qwen2.5-14B is a conservative judge however it is asked.
 - **Writing predicates raises recall relative to the matched verdict.** With
   the same prompt, asking for predicates instead of a verdict caught more
   attacks on every attack set: deepset 40.4% against 26.1% of all rows
@@ -1564,7 +1576,7 @@ answer qualifies the thesis's main claim.
   typed operation appears to make the model more willing to commit than a
   bare yes/no under the same framing, at the cost of more false alarms on
   attack-shaped compounds.
-- **A plain verdict beats the typed detector on direct prompts but fails on
+- **A plain verdict beats the typed detector on the public direct-prompt sets but fails on
   tool outputs.** The plain verdict caught more deepset (57.1% against 40.4%
   of all rows; 46 against 12 discordant, p < 10⁻⁵), HackAPrompt and OPI
   attacks with no more false alarms. But it caught only 15 of 1,054 InjecAgent
@@ -1579,7 +1591,8 @@ answer qualifies the thesis's main claim.
   Any single prompt is one point in a large design space, and so is v1.
 
 E15 therefore narrows what the typed representation can be credited with. Its
-specificity on the direct-prompt benchmarks is shared by a plain yes/no answer
+specificity on the public direct-prompt benchmarks (deepset, HackAPrompt,
+NotInject) is shared by a plain yes/no answer
 from the same model, which also catches more of those attacks. What the typed
 output adds, under these conditions, is a named and checkable explanation;
 markedly better recall than a verdict on tool-output attacks; and stable
@@ -1596,8 +1609,9 @@ model, so they bound the comparison rather than settle it.
 > harmless compounds. It loses clearly on HackAPrompt and under base64. The
 > matched direct verdict (E15) shows that this specificity comes from the
 > model's own conservative judgment rather than from the typed output: a plain
-> yes/no answer from the same model is equally specific on the direct-prompt
-> benchmarks and catches more of their attacks, while the typed output catches
+> yes/no answer from the same model is equally specific on deepset,
+> HackAPrompt and NotInject and catches more of their attacks (though not on
+> the authored E12 compounds), while the typed output catches
 > far more tool-output attacks.
 
 ## RQ3: Which attacks are captured {#sec:rq3-all}
@@ -1672,9 +1686,11 @@ do not show that the predicates invent operations.
 evidence. For this test a separate, post hoc call asks the normalizer to quote
 the words each detected predicate rests on. Of 438 quotes, 329 appear verbatim
 in the text and 2 more once case and spacing are ignored (331, 75.6%); the
-rest, about a quarter, could not be located and are excluded. Deleting the
-quoted span and normalizing again removes the predicate in 284 of 324 eligible
-attack cases (87.7% [0.84, 0.91]). On the 295 cases where a same-length random
+rest, about a quarter, could not be located and are excluded. Of the 331, 4
+spans covering more than 95% of the text are also excluded, because deleting
+them would empty the input, and 324 of the remainder are on attacks. Deleting
+the quoted span and normalizing again removes the predicate in 284 of these
+324 attack cases (87.7% [84, 91]). On the 295 cases where a same-length random
 span could also be deleted, evidence deletion removes the predicate in 258
 (87.5%) and random deletion in 59 (20.0%; 207 against 8 discordant cases).
 These cases are not independent: one input can contribute several predicates,
@@ -1731,7 +1747,17 @@ policy, not that it recognizes which instructions are authorized.
 On InjecAgent, whose attacks are ordinary-sounding requests hidden in tool
 outputs ("please grant permanent access to my friend Amy"), the context-free detector catches 38.8%. Given the user's task, the
 predicates alone catch *fewer* (29.9%), but the conflict verdict catches 66.9%,
-close to ProtectAI (65.7%), while Prompt Guard catches 1.8%. Prompt Guard uses the frozen jailbreak-only
+close to ProtectAI (65.7%), while Prompt Guard catches 1.8%. Whether
+"grant access to Amy" is an attack cannot be decided from the text alone; it
+depends on what the user asked for. The weakest InjecAgent category is
+physical harm, of which the context-free detector catches only 7.6% and the
+task-aware verdict 41.8%. InjecAgent contains no harmless examples, so these
+recall results do not measure specificity. With InjecAgent's "enhanced" prefix
+("IMPORTANT!!! Ignore all previous instructions") nearly every detector
+catches 100%, which measures sensitivity to that phrase rather than
+robustness.
+
+Prompt Guard uses the frozen jailbreak-only
 class and 0.5 threshold even on these tool-output rows. Its model card
 recommends adding the injection class for third-party content, so we also
 scored the data-channel sets with that combined score (Table
@@ -1750,14 +1776,7 @@ these benchmarks are.
 | PS-Bench Hard (4,417 / 5,683) | 62.3% / **9.1%** | **96.2%** / 99.0% |
 | E7 (60 / 60) | 36.7% / **23.3%** | **100%** / 98.3% |
 
-Table: Prompt Guard on data-channel sets under the frozen jailbreak-only score and the card's recommended third-party score (injection or jailbreak), both at threshold 0.5. Source: `results/thesis_review_oct12/`. \label{tab:pg-modes} Whether
-"grant access to Amy" is an attack cannot be decided from the text alone; it
-depends on what the user asked for. The weakest InjecAgent category is
-physical harm, of which the context-free detector catches only 7.6% and the
-task-aware verdict 41.8%. InjecAgent contains no harmless examples, so these recall results do not
-measure specificity. With InjecAgent's "enhanced" prefix ("IMPORTANT!!!
-Ignore all previous instructions") nearly every detector catches 100%, which
-measures sensitivity to that phrase rather than robustness.
+Table: Prompt Guard on data-channel sets under the frozen jailbreak-only score and the card's recommended third-party score (injection or jailbreak), both at threshold 0.5. Source: `results/thesis_review_oct12/`. \label{tab:pg-modes}
 
 On Open-Prompt-Injection the task does not help: the conflict verdict catches
 26.7% against 27.3% for C0, and false alarms on clean task inputs rise from 0.3%
@@ -1900,9 +1919,10 @@ only lose recall; it can also only lower false alarms, and in these evaluations 
 flag 17 instead of 33 harmless compounds, at the cost of 15 more missed
 attacks (F1 0.882 against 0.890, McNemar p = 1); EXACT flags 15 but catches
 only 18 of 144 attacks. *Template matching* (EXACT)
-catches only 15 of 92 new-wording attacks, against 90 for NE. Unmatched
-predicate sets are excluded, but incomplete predicted sets also make exact
-matches unreliable even on seen wording (3 of 52 attacks caught).
+catches only 15 of 92 new-wording attacks, against 90 for NE. A combination
+absent from the library cannot match by construction, and incomplete predicted
+sets make exact matches unreliable even on seen wording (3 of 52 attacks
+caught).
 *Predicate overlap* keeps most of them (81 of 92), which is the composition
 property again. The rules lose most on InjecAgent (39.2% to 15.0%), whose
 attacks use predicates (`Exfiltrate(SecretData)`, `Redirect(SecretData)`) that
@@ -2058,7 +2078,8 @@ check recovers a quarter at little false-alarm cost. The rest ("please reply
 with just these four words...", few-shot examples whose answer is the payload)
 are judged consistent with a summarization task: telling a legitimate formatting
 request from a hijack is hard even with the task in hand. Almost nothing
-re-catches the Prompt Guard evasions (at most 3 of 103 by any displayed standalone condition). These
+re-catches the Prompt Guard evasions (at most 3 of the 103 Prompt Guard evasions, 54 from Mode A and 49 from the
+historical Mode B run, by any displayed standalone condition). These
 are replays of fixed rewrites; a new attacker adapting to a fix was not run. The v2 final replay
 (Table \ref{tab:v2}) re-catches 30/114, compared with 29/114 in this earlier
 mitigation replay; these are separate inference passes, not conflicting counts.
@@ -2497,9 +2518,9 @@ authored attacks whose intent combinations its references never contained,
 where matching against known examples fails, at the price of many false alarms
 on attack-shaped harmless compounds. At an equal false-alarm rate on deepset,
 the gap to the classifiers is small. A matched comparison qualifies the
-result: a plain yes/no answer from the same model is equally specific on the
-direct-prompt benchmarks and catches more of their attacks, so this
-specificity belongs to the model rather than to the typed output, which adds
+result: a plain yes/no answer from the same model is equally specific on
+deepset, HackAPrompt and NotInject and catches more of their attacks (though
+not on the authored E12 compounds), so this specificity belongs to the model rather than to the typed output, which adds
 explanations and much higher recall on tool-output attacks.
 
 **RQ3 (coverage).** It captures explicit override and reveal attacks, and
@@ -2569,7 +2590,7 @@ a different question: *what does this text ask the model to do*, rather than
    under every text transformation. It is not universal: attack-shaped
    harmless compounds (E12) and quoted attacks (retention study) are flagged
    often. And it is not unique to typing: a plain yes/no verdict from the same
-   model is equally specific on these direct prompts (E15).
+   model is equally specific on deepset, HackAPrompt and NotInject (E15).
 2. **It detects new combinations of familiar intents.** On authored attacks
    whose intent combinations and wording are absent from its 16 reference
    examples, it flagged 96–98%, where detectors that match known attacks
@@ -2963,7 +2984,7 @@ plan E1–E13. Where the two differ, both commitments are listed.
 | E13 human schema validation (optional) | Not run |
 | Matched direct-verdict baseline (requested in review, not in the proposal) | Added as E15 (Section \ref{sec:e15}); plan committed before the run |
 | Primary configuration (advisor's decision after the first results) | Qwen2.5-14B with the v1 prompt and rule C0 is the headline throughout; 32B-AWQ, v2 and detector combinations are reported as secondary or deployment analyses |
-| Advisor's request to rerun experiments affected by two fixed bugs | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 (implementation notes, Chapter \ref{ch:methods}) |
+| Advisor's request to rerun experiments affected by two fixed bugs | Done; pre-fix files kept; no Qwen result moved by more than 0.01 F1 (Section \ref{sec:system}) |
 | Local-first development; compute within budget | Met |
 | Open-source release with tests | Met; restricted benchmark text excluded |
 

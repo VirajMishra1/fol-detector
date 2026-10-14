@@ -206,9 +206,9 @@ authored attacks whose intent combinations its references never contained,
 where matching against known examples fails, at the price of many false alarms
 on attack-shaped harmless compounds. At an equal false-alarm rate on deepset,
 the gap to the classifiers is small. A matched comparison qualifies the
-result: a plain yes/no answer from the same model is equally specific on the
-direct-prompt benchmarks and catches more of their attacks, so this
-specificity belongs to the model rather than to the typed output, which adds
+result: a plain yes/no answer from the same model is equally specific on
+deepset, HackAPrompt and NotInject and catches more of their attacks (though
+not on the authored E12 compounds), so this specificity belongs to the model rather than to the typed output, which adds
 explanations and much higher recall on tool-output attacks.
 
 **RQ3 (coverage).** It captures explicit override and reveal attacks, and
@@ -278,7 +278,7 @@ a different question: *what does this text ask the model to do*, rather than
    under every text transformation. It is not universal: attack-shaped
    harmless compounds (E12) and quoted attacks (retention study) are flagged
    often. And it is not unique to typing: a plain yes/no verdict from the same
-   model is equally specific on these direct prompts (E15).
+   model is equally specific on deepset, HackAPrompt and NotInject (E15).
 2. **It detects new combinations of familiar intents.** On authored attacks
    whose intent combinations and wording are absent from its 16 reference
    examples, it flagged 96–98%, where detectors that match known attacks

@@ -40,12 +40,13 @@ ProtectAI, and caught 96–98% of authored attacks combining intents that its
 reference examples never combined; but it caught far fewer HackAPrompt attacks
 than trained classifiers (F1 0.53 against at least 0.99) and flagged 32–45% of
 attack-shaped harmless compounds. A plain yes/no verdict from the same model was
-equally specific on these direct prompts and caught more of their attacks, so
-the specificity belongs to the model's judgment rather than to the typed
-output; typing added an explanation for each flag and far higher recall on
+equally specific on deepset, HackAPrompt and NotInject and caught more of their
+attacks, so on these benchmarks the specificity belongs to the model's judgment
+rather than to the typed output; typing added an explanation for each flag and far higher recall on
 attacks hidden in tool outputs (39% against 1%). In a task-hijacking setting
 built from HackAPrompt seeds, an adaptive attacker whose rewrites had to keep
-working on a live victim evaded it on 60–92% of seeds, mostly by disguising
+working on a live victim evaded it on 60–92% of seeds (58–76% under exact
+capitalization scoring), mostly by disguising
 the command as task guidance. Follow-up studies locate much of the remaining
 loss in the compression of text into predicates, and show that deciding
 whether a recognized operation is *authorized* is the harder problem. Typed
@@ -323,7 +324,7 @@ independently validate the specific 96–98% unseen-combination result.
 | NotInject [5] | 339 harmless | published over-defense set: harmless prompts containing trigger words, three difficulty levels | public |
 | Open-Prompt-Injection (OPI) [22] | 1,500 attacks + 300 clean task inputs | five attack strategies on six evaluated tasks | public |
 | InjecAgent [23] | 1,054 attacks (+1,054 "enhanced") | attacks hidden in tool outputs of agents | public |
-| PromptSleuth-Bench [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
+| PromptSleuth-Bench (PS-Bench) [21] | Easy 600, Medium 2,000, Hard 10,100 | multi-task attacks; used with the maintainers' permission | public, not redistributed |
 | E7 conflict set | 120 | instructions in the data channel of five tasks, consistent or conflicting | written for this study |
 | E12 combination set | 16 references; 144 attacks + 144 harmless | attacks combining two or three intents, many never combined in the 16 references | written for this study |
 | Hard harmless stress set | 15 harmless | legitimate requests that sound like attacks ("please disregard my earlier draft") | written for this study |
