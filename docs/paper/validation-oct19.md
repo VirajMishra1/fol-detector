@@ -96,3 +96,17 @@ checks. No saved experiment results or experiment implementations changed.
 
 See `final-review-before-professor-oct19.md` for the substantive review scope
 and decisions that remain with the authors.
+
+## Fuller professor-review draft with Claude Code disclosure
+
+Superseding the preceding condensed counts, the author requested restored
+explanatory detail without a length target. The original Introduction is
+restored verbatim; Discussion and Conclusion are expanded. The disclosure
+now cites ChatGPT, Codex, and Claude Code separately. Both final PDFs have
+15 pages and approximately 56,176 non-whitespace characters; all 37 citation
+keys and 34 unique labels resolve. Exact prompt identity and matching
+extracted text between entry points are rechecked. All seven figure-directory
+files remain byte-for-byte identical to the original supplied ZIP. The
+reviewed ZIP is regenerated from the current sources. No experiment outputs
+or implementations changed. This fuller review draft is not represented as
+meeting the submission character limit.

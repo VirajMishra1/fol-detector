@@ -1,5 +1,58 @@
 # Final review before professor feedback — October 19, 2026
 
+> Latest update: the author requested a fuller review draft without a length
+> target and inclusion of Claude Code in the disclosure. The current draft
+> restores the original Introduction, expands Discussion and Conclusion,
+> and builds to 15 pages, approximately 56,176 non-whitespace characters,
+> with 37 cited bibliography entries. Earlier 13-page/49,217-character
+> figures below document the prior condensed checkpoint.
+
+## Fuller final draft requested by the author
+
+The professor's original Introduction is restored verbatim. Its fuller
+motivation, three research questions, results overview, and explicit
+contribution list provide useful context for reviewing the paper. The
+Discussion restores the original emphasis on what an operational semantic
+interface adds, why representability and adversarial extraction differ,
+and how task relevance differs from authority. It also explains the limits
+of combining detectors and the need to evaluate downstream task utility.
+
+The expanded Conclusion reconnects the question to the three principal
+findings, states the concrete InjecAgent comparison and semantic-recovery
+limits, explains the static/adaptive distinction, and identifies direct
+next tests. It retains the qualifications concerning the single Qwen
+configuration, prompting confounds, coarse semantic labels, and conditional
+adaptive cohort. The original's categorical explanation of every adaptive
+failure was not restored: the evidence supports an interpretation rather
+than proving the cause of each evasion. Unreported E7 and local PromptSleuth
+results were not reintroduced.
+
+The assistance disclosure now names ChatGPT, Codex, and Claude Code, with a
+citation adjacent to each name. The author confirmed Claude Code's inclusion.
+The added Claude Code reference uses Anthropic's official product page:
+https://claude.com/product/claude-code. The year denotes use/access in 2026,
+not a claimed release date. The experimental attacker remains separately
+specified in Methods; its identity is not the assistance-tool citation.
+
+“OpenAI, 2026a,b” was standard bibliography disambiguation of the ChatGPT and
+Codex entries, not a model version. Separate citations beside the tool names
+now make their mapping explicit. Adding Claude Code similarly distinguishes
+Anthropic's assistance-tool entry from the experimental model entry.
+
+All four graph PDFs, the diagram source, and both figure-layout snippets are
+byte-for-byte identical to their counterparts in `ICAART_TINT.zip`. Figures
+may move between pages as text reflows; no plots, values, axes, or captions
+were edited. Table reporting clarifications from the preceding review remain.
+The added `needspace` package keeps the Conclusion heading with opening text.
+
+Both entry points compile with matching extracted PDF text. All three
+prompt templates still match the implementation, all 34 labels resolve,
+and all 37 citation keys resolve. No new experiments or result edits were
+performed. The reviewer draft's length is recorded rather than optimized,
+as explicitly requested by the author.
+
+## Prior condensed-draft review record
+
 ## Assessment
 
 The paper is ready to send to the professor for substantive review. Its

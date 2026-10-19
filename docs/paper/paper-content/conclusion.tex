@@ -1,15 +1,44 @@
+\Needspace{8\baselineskip}
 \section{CONCLUSION}
 \label{sec:conclusion}
 
-For the tested Qwen2.5-14B configuration, typed intent provides a fixed,
-inspectable description of requested operations, but no consistent detection
-or specificity advantage over same-model binary verdicts. Its gain on tool-output attacks coexists with
-incomplete action recovery, harmless-compound false alarms, and frequent
-function-preserving adaptive evasion. Static recognition of authored new
-combinations therefore does not establish adaptive robustness.
+This paper asked what a typed semantic representation adds to LLM-based
+prompt-injection detection. For the tested Qwen2.5-14B configuration, the
+answer is a structured interface with measurable benefits and substantial
+limits, rather than a consistent improvement in binary detection.
 
-The contribution is an empirical separation of three properties often
-conflated in structured guardrails: binary decision quality, semantic
-recovery, and resistance to adaptive attack. Typed output can support
-inspection and future policy layers, but its presence is not evidence that
-the underlying security decision is correct or complete.
+On the direct-prompt benchmarks, a plain verdict from the same model is
+at least as selective and often detects more attacks. The pattern reverses
+on InjecAgent tool-output attacks: typed intent recovers 39.2\%, compared
+with 26.7\% for the closely matched verdict and 1.4\% for the plain verdict.
+This establishes that the tested prompting strategies lead to different
+security decisions, but it does not isolate a causal effect of output
+format or establish specificity on a dataset without harmless controls.
+
+What typed intent adds is an explicit action--target representation of the
+operations the model identifies in the input. These predicates can be
+inspected, compared across inputs, and supplied to later policy checks.
+Their availability does not establish a complete or faithful explanation:
+among detected E12 and OPI attacks, at least one intended action is
+recovered in 92--97\% of cases, while all-action recovery falls to 41\%
+and 14\%, respectively. These coverage measures also permit extra
+predictions; exact action--target agreement is a stricter requirement.
+Sensitivity to deletion of separately elicited supporting spans provides
+additional evidence about the outputs, without proving causal faithfulness.
+
+The adaptive evaluation places a further limit on the representation.
+Strong recognition of authored intent combinations coexists with
+function-preserving evasion on 46 of 50 screened seeds under the primary
+black-box success rule. A schema may describe an operation once extracted
+while the model mapping text into that schema remains vulnerable to
+adversarial framing. Static combination recognition therefore cannot
+substitute for an adaptive evaluation with a functional attack objective.
+
+The broader contribution is to evaluate structured guardrails at three
+separate levels: binary decision quality, semantic recovery, and resistance
+to adaptive attack. The evidence supports studying typed intent as an
+inspectable signal for auditing and policy integration, rather than using
+it as the sole security gate. Further work should test adaptive same-model
+verdict controls, independent semantic annotations, and downstream policy
+layers alongside user-task utility. The security value of the interface
+must be demonstrated at each level.

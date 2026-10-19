@@ -24,6 +24,7 @@
 \tcbset{promptbox/.style={colback=gray!5,colframe=gray!60,breakable,
   boxsep=1pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\small}}
 \usepackage{fvextra}
+\usepackage{needspace}
 \usepackage{url}
 \usepackage[round]{natbib}
 % With natbib loaded, \cite is textual ("Author (Year)"); every \cite in this
@@ -63,12 +64,16 @@
 
 % Proposed disclosure: authors must confirm the stated scope.
 \section*{AI-Assistance Disclosure}
-OpenAI's ChatGPT and Codex assisted with manuscript drafting and revision,
+The authors used ChatGPT \cite{openai_chatgpt}, Codex \cite{openai_codex},
+and Claude Code \cite{anthropic_claude_code} during research and manuscript
+preparation. Assistance included manuscript drafting and revision,
 experiment and analysis code, figure preparation, and guided review of
-sampled examples \cite{openai_chatgpt,openai_codex}. The authors reviewed the resulting
-material and take responsibility for the study design, reported results,
-interpretations, and final manuscript. The guided reviews are described
-in the methods and are not independent blinded annotations.
+sampled examples. The authors reviewed the resulting material and take
+responsibility for the study design, reported results, interpretations,
+and final manuscript. The guided reviews are described in the methods
+and are not independent blinded annotations. The experimental normalizer,
+victim, and adaptive attacker are specified separately in the study design.
+
 
 \bibliographystyle{apalike}
 {\small

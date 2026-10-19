@@ -13,7 +13,7 @@ so edits to `references.bib` do not automatically update this version.
 
 ## Original multi-file version
 
-The current shortened paper uses the professor's **original filenames**.
+The current professor-review draft uses the professor's **original filenames**.
 `main.tex` is the entry point and `main.pdf` is the compiled paper. There is
 no separate shortened folder; `v2main.tex` above is the consolidated alternative.
 
@@ -32,8 +32,8 @@ GitHub contents, keeping each filename and path:
 10. [paper-content/tables/table3.tex](paper-content/tables/table3.tex)
 11. [paper-content/tables/table4.tex](paper-content/tables/table4.tex)
 
-Then recompile `main.tex`. No figures, table1, template packages or
-abstract changes are required. The AI disclosure is in `main.tex`; its scope
+Then recompile `main.tex`. No figures, table1, or abstract changes are required; `needspace` is a
+standard TeX package loaded by the updated entry point. The AI disclosure is in `main.tex`; its scope
 is proposed wording for the authors to confirm.
 
 The three exact prompts are included directly in `paper-content/TINT.tex`
@@ -44,19 +44,22 @@ all eleven listed sources; earlier partial-copy instructions are superseded.
 The [reviewed ZIP](ICAART_TINT_reviewed.zip) contains the same current sources
 if a complete bundle is preferred.
 
-## What was shortened
+## Current review draft and provenance
 
-Repeated related-method explanations and findings previews in the Introduction,
-repeated numbers/attack descriptions in Discussion, and repeated summaries in
-Conclusion were condensed. **All result tables, figures, headline numerical findings,
-method clarifications and important qualifications remain.** The original
-professor-supplied source is preserved in `ICAART_TINT.zip` at the repository
-root and in Git history.
+The current version restores the professor's original Introduction and expands
+Discussion and Conclusion with the semantic-interface interpretation and
+practical implications. It retains the corrected methods, statistics, exact
+prompts, and limitations. ChatGPT, Codex, and Claude Code are named and cited
+in the assistance disclosure. All seven original files under
+`paper-content/figures/` are byte-for-byte unchanged from the professor's ZIP.
+The tables retain their underlying results with reporting clarifications.
 
-The paper, including all three exact prompts, builds to 13 pages and approximately 49,217 non-whitespace PDF
-characters. Counts from PDF extraction are estimates of the submission metric.
-The venue's 50,000-character regular-submission limit is separate from its
-publication page limit. No new experiments were run or saved results changed.
+The paper builds to 15 pages and approximately 56,176 non-whitespace PDF
+characters. Per the author's instruction, this is a fuller professor-review
+draft and is not shortened to the submission character limit. Counts from PDF
+extraction are estimates. No experiments were rerun or saved results changed.
+The original supplied source remains in `ICAART_TINT.zip` at the repository
+root, and previous condensed versions remain in Git history.
 
 For details, see [citation verification](citation-verification-oct19.md),
 [clarification answers](full-review-oct19.md), and

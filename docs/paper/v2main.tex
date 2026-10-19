@@ -29,6 +29,7 @@
 \tcbset{promptbox/.style={colback=gray!5,colframe=gray!60,breakable,
   boxsep=1pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\small}}
 \usepackage{fvextra}
+\usepackage{needspace}
 \usepackage{url}
 \usepackage[round]{natbib}
 % With natbib loaded, \cite is textual ("Author (Year)"); every \cite in this
@@ -85,48 +86,95 @@ incomplete action recovery and substantial adaptive vulnerability.
 \section{INTRODUCTION}
 \label{sec:introduction}
 
-Prompt injection redirects a language model from its authorized task through
-instructions in user input, retrieved content, or tool outputs
+Prompt injection threatens applications that use large language models
+(LLMs) to process user input, retrieved documents, or tool outputs.
+Attackers can place instructions in these inputs to redirect the model
+from its authorized task, either directly or through external content
 \cite{perez2022ignore,greshake2023not,liu2023prompt,zhan2024injecagent}.
-Defenses must recognize attacks without rejecting harmless text that uses
-similar language \cite{li2025piguard}, and remain effective against adaptive
-reformulation \cite{nasr2026attacker,zhan2025adaptive}.
+Defenses must distinguish these instructions from harmless text that
+contains similar language \cite{li2025piguard}. They must also remain
+effective when attackers rewrite their instructions to evade detection
+while preserving the original goal
+\cite{nasr2026attacker,zhan2025adaptive}.
 
-Semantic defenses analyze intent, task alignment, or instruction--data
-boundaries \cite{wang2025promptsleuth,kang2025mitigating,jia2025task,
-jia2026alignsentinel,chen2025struq}. Their detection scores can reflect the
-underlying model, prompt, representation, or decision rule. A correct flag
-also does not establish that an intermediate output accurately describes
-the attack. We therefore evaluate decision quality, semantic recovery, and
-adaptive robustness separately.
+Several defenses address this problem through intent analysis, task
+alignment, or instruction--data separation. PromptSleuth compares task
+intent \cite{wang2025promptsleuth}, while IntentGuard elicits instructions
+a model appears likely to follow and traces their origins
+\cite{kang2025mitigating}. Task Shield checks whether instructions and
+tool calls contribute to the user's goal \cite{jia2025task}, and
+AlignSentinel distinguishes aligned instructions, misaligned instructions,
+and non-instruction inputs \cite{jia2026alignsentinel}. StruQ combines a
+structured input interface with model training to separate instructions
+from data \cite{chen2025struq}. These approaches use different forms of
+structure and context, raising the question of what an intermediate
+representation contributes to the final detection decision.
 
-Our fixed typed schema describes requested operations as action--target
-predicates, such as \texttt{Override(PriorInstructions)} and
-\texttt{Reveal(SystemPrompt)}. We compare it with two binary verdicts from
-the same Qwen2.5-14B model: a closely matched prompt retaining the vocabulary
-and a plain prompt-injection question. The prompts differ in wording as
-well as output format, so the comparison does not isolate format alone.
+Detection scores alone cannot answer this question. Observed performance
+may reflect the underlying model, elicitation prompt, representation,
+or decision rule. Successful detection also does not establish whether
+the output recovers the attack's intended operations. These distinctions
+matter because performance varies across input distributions
+\cite{akinrele2026prompt,fomin2026benchmarks}, and evasive rewrites can
+preserve malicious intent while bypassing detection
+\cite{rahman2026bypassing}. An evaluation of structured output should
+therefore examine detection behavior, semantic recovery, and adaptive
+robustness separately.
+
+We study these questions using a fixed typed intent schema that maps
+input text to action--target predicates, such as
+\texttt{Override(PriorInstructions)} and
+\texttt{Reveal(SystemPrompt)}. We compare typed extraction with two
+binary verdict conditions from the same Qwen2.5-14B model: a closely
+matched verdict that retains the intent vocabulary and a plain
+prompt-injection verdict. This comparison examines different elicitation
+strategies without isolating output format alone. We then measure
+intended-action recovery and test whether removing separately elicited
+supporting text changes the predicted predicates. Finally, we evaluate
+recognition of controlled intent combinations and resistance to
+function-preserving adaptive rewriting.
 
 We address three research questions:
 \begin{itemize}
-\item \textbf{RQ1:} How does typed intent compare with matched and plain
-binary verdicts on direct attacks, hard harmless inputs, and indirect attacks?
-\item \textbf{RQ2:} Among detected attacks, how completely are intended
-actions recovered, and how sensitive are predicates to separately elicited
-supporting evidence?
-\item \textbf{RQ3:} What limits do controlled combination tests and
-function-preserving adaptive attacks reveal?
+    \item \textbf{RQ1:} How does typed intent compare with closely matched
+    and plain binary verdicts from the same LLM across direct attacks,
+    challenging harmless inputs, and indirect attacks?
+
+    \item \textbf{RQ2:} Among detected attacks, how completely are intended
+    actions recovered, and how sensitive are predicted predicates to
+    separately elicited supporting evidence?
+
+    \item \textbf{RQ3:} What limits do controlled combination tests and
+    function-preserving adaptive attacks reveal, and what failure modes
+    do successful rewrites suggest?
 \end{itemize}
 
-We contribute three complementary tests of a fixed semantic interface:
-(1) same-model detection comparisons across direct and indirect attack
-texts and harmless controls; (2) separate measurements of intended-action
-coverage and sensitivity to post hoc supporting evidence; and (3) controlled
-combination tests and a function-preserving adaptive attack study.
-Transfer tests and mitigation replays probe the observed failures.
-Together, these tests establish where the interface changes detection,
-what its outputs recover, and how readily an attacker can evade it.
+The results show no consistent F1 or specificity advantage for typed
+intent over binary verdicts. Its clearest recall advantage appears on
+InjecAgent tool-output attacks. Among detected attacks, however, the
+semantic outputs often recover only part of the intended action set.
+Strong recognition of controlled intent combinations also coexists with
+frequent adaptive evasion in a separate evaluation. Thus, the availability
+of inspectable semantic output does not establish its completeness or
+adaptive robustness.
 
+This paper makes three contributions:
+\begin{itemize}
+    \item \textbf{Same-model comparison.} We compare typed extraction
+    with closely matched and plain binary verdicts across direct attacks,
+    challenging harmless inputs, and indirect attacks, characterizing
+    differences in recall and false-positive behavior.
+
+    \item \textbf{Semantic-output audit.} We measure partial and complete
+    intended-action recovery, exact action--target set agreement on the
+    controlled benchmark, and predicate sensitivity to supporting spans
+    elicited in a separate post hoc call.
+
+    \item \textbf{Static and adaptive evaluation.} We evaluate controlled
+    combination recognition alongside a separate function-preserving
+    adaptive attack, using transfer tests and mitigation replays to
+    investigate possible failure mechanisms.
+\end{itemize}
 % End paper-content/introduction.tex
 
 % Begin paper-content/related-work.tex
@@ -1205,38 +1253,98 @@ interpretation, but do not establish it for every evasion.
 \section{ANALYSIS AND DISCUSSION}
 \label{sec:discussion}
 
+The results distinguish the security decision from the semantic interface
+used to express it. Typed intent can expose the operations a model
+identifies without consistently improving detection, recovering every
+intended action, or preventing adaptive evasion.
+
 \subsection{Value of the Semantic Interface}
 \label{sec:discussion-value}
 
-Typed prompting changes the model's behavior without consistently improving
-binary detection. Its clearest recall gain occurs on InjecAgent, where
-asking for specific operations detects attacks that a plain injection
-question misses. This is evidence about the tested prompting strategies,
-not a causal effect of output format. The labels also make proposed reasons
-available for inspection, comparison, and downstream policy checks, but
-high conditional action recovery does not imply complete explanations.
+RQ1 shows that low observed false-positive rates on several direct-prompt
+sets are not distinctive to typed extraction. A plain verdict from the
+same model is at least as selective on deepset, HackAPrompt, and NotInject,
+and detects more attacks on the first two. The model and elicitation
+prompt therefore remain important comparison conditions when assessing
+semantic defenses \cite{wang2025promptsleuth,kang2025mitigating,jia2025task}.
+Our results concern the tested prompting strategies, rather than an
+isolated causal effect of output format.
+
+The clearest recall gain for typed intent occurs on InjecAgent. The plain
+condition asks whether the input is a prompt-injection attempt; the typed
+condition asks for specific requested operations. Their different behavior
+on tool-output attack text suggests that operational elicitation merits
+attention alongside generic injection judgments. The matched verdict's
+intermediate recall also cautions against attributing the entire gain to
+emitting predicates: vocabulary and framing may matter. Without harmless
+InjecAgent controls, higher recall alone cannot establish a better
+recall--false-positive tradeoff.
+
+RQ2 identifies a separate benefit and its limit. A binary verdict exposes
+only a decision, whereas the typed output names actions and targets that
+can be inspected, compared, or consumed by another component. Vocabulary
+membership is mechanically checkable; support in the text and completeness
+are separate questions. Recovering one intended action may be enough to
+flag an attack while omitting the task it ultimately seeks to accomplish.
+The predicates are therefore proposed descriptions for inspection, rather
+than automatically validated explanations of the complete attack.
 
 \subsection{Extraction and Adaptive Failure}
 \label{sec:discussion-adaptive}
 
 E12 and E6b distinguish the ability to represent extracted operations from
-the ability to extract them under adversarial framing. Working rewrites
-can yield no predicate even when their goals resemble the schema's actions.
-Attacker strategy labels and the limited benefit of a catch-all predicate
-favor an extraction-failure interpretation, but an empty output alone
-cannot prove that the vocabulary covers every evasion. The two experiments
-use different inputs; E6b is not an adaptive attack on E12 itself.
+the ability to extract them under adversarial framing. The controlled
+combination test shows that the normalizer can recognize combinations
+without matching their wording to the 16 references. It does not show that
+these combinations are absent from model training, and its harmless-compound
+false alarms limit any claim of successful semantic discrimination.
+
+The adaptive study examines different inputs and a stronger adversary.
+Working rewrites can yield no predicate even when their goals resemble the
+schema's actions. Attacker strategy labels and the limited benefit of a
+catch-all predicate favor an extraction-failure interpretation: adding
+another available label does little if the normalizer does not identify
+an operation as malicious. An empty output alone, however, cannot prove
+that the vocabulary covers every evasion or establish a single mechanism
+for all failures. E6b is not an adaptive attack on E12 itself.
+
+This distinction refines the interpretation of structured guardrails.
+Representing an attack after identification and reliably identifying it
+under adversarial reformulation are different requirements. The observed
+transfer asymmetry and mitigation replays support investigating the
+normalization step, but they do not demonstrate general resistance for
+the classifiers or robustness of the modified typed detector. As in prior
+adaptive evaluations, conclusions depend on the attack objective, feedback,
+query budget, and eligibility rules
+\cite{nasr2026attacker,zhan2025adaptive,rahman2026bypassing}.
 
 \subsection{Implications}
 \label{sec:discussion-implications}
 
-The observed misses argue against using typed intent as the sole security
-gate. A more plausible role is an inspectable signal that corroborates
-another detector or supports auditing; this deployment role remains to be
-tested. Task context merits further study, given the 28/114 replay recovery,
-but task relevance does not establish authority. Evaluations should report
-decision quality, semantic completeness, and functional adaptive success
-separately, rather than treating structured output as evidence of security.
+The observed misses argue against using this typed detector as the sole
+security gate. A plausible role is an inspectable signal that corroborates
+another detector, supports auditing, or supplies proposed operations to a
+later policy check. That role remains to be tested: this study does not
+show that combining detectors improves end-to-end protection or preserves
+user-task utility. A structured label is useful only insofar as the next
+component can assess its support and the authority of the instruction.
+
+Task context merits further investigation. The task-conflict replay
+re-detects 28 of 114 saved evasions, compared with 1 after adding a catch-all
+predicate, suggesting that richer context may help more than vocabulary
+expansion for these particular rewrites. This is recovery on fixed attacks,
+not a fresh adaptive evaluation. Task relevance also does not establish
+authority: content can concern the user's task while lacking permission to
+change its rules or redirect its execution.
+
+Evaluations should consequently report decision quality, semantic coverage,
+and functional adaptive success separately. Same-model binary controls
+help contextualize detection gains; exact action--target checks and
+independent support annotations can assess semantic outputs more directly.
+Adaptive tests must retain the attack's functional goal. A useful next
+comparison would attack the typed and both binary conditions under the
+same hardware and budget, then evaluate any policy integration for both
+attack resistance and legitimate task completion.
 
 \subsection{Limitations and Threats to Validity}
 \label{sec:limitations}
@@ -1278,33 +1386,66 @@ are not claims of complete application security.
 % End paper-content/discussion.tex
 
 % Begin paper-content/conclusion.tex
+\Needspace{8\baselineskip}
 \section{CONCLUSION}
 \label{sec:conclusion}
 
-For the tested Qwen2.5-14B configuration, typed intent provides a fixed,
-inspectable description of requested operations, but no consistent detection
-or specificity advantage over same-model binary verdicts. Its gain on tool-output attacks coexists with
-incomplete action recovery, harmless-compound false alarms, and frequent
-function-preserving adaptive evasion. Static recognition of authored new
-combinations therefore does not establish adaptive robustness.
+This paper asked what a typed semantic representation adds to LLM-based
+prompt-injection detection. For the tested Qwen2.5-14B configuration, the
+answer is a structured interface with measurable benefits and substantial
+limits, rather than a consistent improvement in binary detection.
 
-The contribution is an empirical separation of three properties often
-conflated in structured guardrails: binary decision quality, semantic
-recovery, and resistance to adaptive attack. Typed output can support
-inspection and future policy layers, but its presence is not evidence that
-the underlying security decision is correct or complete.
+On the direct-prompt benchmarks, a plain verdict from the same model is
+at least as selective and often detects more attacks. The pattern reverses
+on InjecAgent tool-output attacks: typed intent recovers 39.2\%, compared
+with 26.7\% for the closely matched verdict and 1.4\% for the plain verdict.
+This establishes that the tested prompting strategies lead to different
+security decisions, but it does not isolate a causal effect of output
+format or establish specificity on a dataset without harmless controls.
+
+What typed intent adds is an explicit action--target representation of the
+operations the model identifies in the input. These predicates can be
+inspected, compared across inputs, and supplied to later policy checks.
+Their availability does not establish a complete or faithful explanation:
+among detected E12 and OPI attacks, at least one intended action is
+recovered in 92--97\% of cases, while all-action recovery falls to 41\%
+and 14\%, respectively. These coverage measures also permit extra
+predictions; exact action--target agreement is a stricter requirement.
+Sensitivity to deletion of separately elicited supporting spans provides
+additional evidence about the outputs, without proving causal faithfulness.
+
+The adaptive evaluation places a further limit on the representation.
+Strong recognition of authored intent combinations coexists with
+function-preserving evasion on 46 of 50 screened seeds under the primary
+black-box success rule. A schema may describe an operation once extracted
+while the model mapping text into that schema remains vulnerable to
+adversarial framing. Static combination recognition therefore cannot
+substitute for an adaptive evaluation with a functional attack objective.
+
+The broader contribution is to evaluate structured guardrails at three
+separate levels: binary decision quality, semantic recovery, and resistance
+to adaptive attack. The evidence supports studying typed intent as an
+inspectable signal for auditing and policy integration, rather than using
+it as the sole security gate. Further work should test adaptive same-model
+verdict controls, independent semantic annotations, and downstream policy
+layers alongside user-task utility. The security value of the interface
+must be demonstrated at each level.
 
 % End paper-content/conclusion.tex
 
 
 % Proposed disclosure: authors must confirm the stated scope.
 \section*{AI-Assistance Disclosure}
-OpenAI's ChatGPT and Codex assisted with manuscript drafting and revision,
+The authors used ChatGPT \cite{openai_chatgpt}, Codex \cite{openai_codex},
+and Claude Code \cite{anthropic_claude_code} during research and manuscript
+preparation. Assistance included manuscript drafting and revision,
 experiment and analysis code, figure preparation, and guided review of
-sampled examples \cite{openai_chatgpt,openai_codex}. The authors reviewed the resulting
-material and take responsibility for the study design, reported results,
-interpretations, and final manuscript. The guided reviews are described
-in the methods and are not independent blinded annotations.
+sampled examples. The authors reviewed the resulting material and take
+responsibility for the study design, reported results, interpretations,
+and final manuscript. The guided reviews are described in the methods
+and are not independent blinded annotations. The experimental normalizer,
+victim, and adaptive attacker are specified separately in the study design.
+
 
 % Bibliography formatted using apalike and embedded below.
 {\small
@@ -1318,8 +1459,15 @@ Akinrele, A. and Gowda, S.~N. (2026).
 \newblock In {\em Proceedings of the Fourth UK AI Conference 2026}, volume 348
   of {\em Proceedings of Machine Learning Research}, pages 12--30. PMLR.
 
-\bibitem[{Anthropic}, 2026]{anthropic2026sonnet55}
-{Anthropic} (2026).
+\bibitem[{Anthropic}, 2026a]{anthropic_claude_code}
+{Anthropic} (2026a).
+\newblock {Claude Code}.
+\newblock AI assistance tool.
+\newblock Used during research and manuscript preparation; specific model
+  versions are not asserted.
+
+\bibitem[{Anthropic}, 2026b]{anthropic2026sonnet55}
+{Anthropic} (2026b).
 \newblock Claude sonnet 5.5.
 \newblock Anthropic.
 \newblock Released September 28, 2026.

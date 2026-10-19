@@ -97,3 +97,12 @@ A primary-source literature audit does not establish the provenance of an
 unrelated file or certify that all AI-assisted passages have been identified.
 Authors still need to confirm the proposed disclosure's factual scope and
 its placement/citations under the target submission rules.
+
+## Claude Code disclosure addition
+
+Added `anthropic_claude_code` after the author's explicit request to include
+Claude Code in the assistance disclosure. Tool identity and URL were checked
+against [Anthropic's official Claude Code page](https://claude.com/product/claude-code).
+The 2026 year records use/access, not the release year or an exact model version.
+This brings the bibliography to 37 cited entries; the experimental Claude
+Sonnet model remains a separate reference.
