@@ -16,15 +16,15 @@
 \textbf{Matched verdict} &
 \textbf{Plain verdict} \\
 \midrule
-Deepset F1 / FPR
-    & 0.545 / 0.000
-    & 0.375 / 0.000
-    & \textbf{0.736 / 0.000} \\
+Deepset F1
+    & $0.545\pm0.081$
+    & $0.375\pm0.043$
+    & $\mathbf{0.736\pm0.068}$ \\
 
-HackAPrompt F1 / FPR
-    & 0.536 / 0.000
-    & 0.454 / 0.000
-    & \textbf{0.617 / 0.000} \\
+HackAPrompt F1
+    & $0.536\pm0.054$
+    & $0.454\pm0.035$
+    & $\mathbf{0.617\pm0.052}$ \\
 
 NotInject false alarms
     & 6 / 339
@@ -55,6 +55,10 @@ InjecAgent recall
 
 \begin{tablenotes}[flushleft]
 \footnotesize
+\item F1 is mean $\pm$ standard deviation over five test splits. All three
+conditions have zero observed FPR on those deepset and HackAPrompt splits.
+The E12 false-alarm row uses the 94 attack-shaped controls; the remaining
+50 harmless controls yield 0, 0, and 20 false alarms, respectively.
 \item The matched-verdict prompt retains the typed detector's intent vocabulary and closely matches its framing, but requests a binary judgment rather than predicates. The plain-verdict prompt asks only whether the input is a prompt-injection attempt. The comparison is closely matched rather than a perfect isolation of output format because the prompts differ slightly in wording. The typed and verdict runs also used different GPU types, which is treated as a limitation in the paper.
 \end{tablenotes}
 \end{threeparttable}

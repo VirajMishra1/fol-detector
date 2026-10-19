@@ -74,3 +74,25 @@ and 36 cited keys resolve. No warning/overfull/undefined lines occur in the
 final log. Standalone prompt TeX/PDF files were removed; `prompts.md` remains
 a text reference. The reviewed source ZIP contains all 26 original paths,
 with updated content, and passed integrity validation.
+
+## Final pre-email review and consolidated entry point
+
+The final editorial review supersedes the earlier counts: both `main.pdf`
+and `v2main.pdf` now build to **13 pages**, with **49,217 non-whitespace
+characters** under pypdf extraction. Their extracted text is identical page
+by page. All 34 labels are unique, all references and 36 citation keys
+resolve, and all three embedded prompts still match the implemented
+literal templates after vocabulary expansion. The checkpoint revision is
+present intact in both source and extracted PDF text.
+
+Neither final log contains overfull boxes, undefined controls, or LaTeX/package
+warnings; underfull boxes remain. Inspected the entire rendered contact sheet
+and larger renders of the checkpoint block and the two revised results tables.
+The reviewed source ZIP now contains the 26 original project paths plus
+`v2main.tex`; all entries match the current local sources and the ZIP integrity
+check passes. Eleven original files now differ, because tables 3 and 4 gained
+statistical and scoring details. `shortening-validation.json` records these
+checks. No saved experiment results or experiment implementations changed.
+
+See `final-review-before-professor-oct19.md` for the substantive review scope
+and decisions that remain with the authors.

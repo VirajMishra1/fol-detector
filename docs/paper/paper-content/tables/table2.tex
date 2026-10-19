@@ -5,9 +5,9 @@
 
 \begin{table*}[t]
 \centering
-\caption{Evaluation datasets used in the paper. Direct inputs are supplied
-as user messages; indirect inputs appear inside data processed by the
-application. E7 and E12 were authored for this study.}
+\caption{Datasets used in the main comparisons. Setting describes the
+attack's source context; the same-model comparison supplies candidate text
+alone in every condition. E12 was authored for this study.}
 \label{tab:datasets}
 
 \small
@@ -29,7 +29,7 @@ deepset/prompt-injections \cite{deepset_prompt_injections}
 HackAPrompt \cite{schulhoff2023ignore}
     & 19,803
     & 19,803
-    & Successful competition attacks with matched Alpaca controls; 300-row
+    & Successful competition attacks with separately sampled Alpaca controls; 300-row
       test split per seed
     & Direct \\
 
@@ -50,13 +50,6 @@ InjecAgent \cite{zhan2024injecagent}
     & 1,054
     & 0
     & Prompt injections embedded in agent tool outputs
-    & Indirect \\
-
-E7 task-consistency set
-    & 60
-    & 60
-    & Task-consistent and task-conflicting instructions across five
-      application tasks
     & Indirect \\
 
 E12 combination set

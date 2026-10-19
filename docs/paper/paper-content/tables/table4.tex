@@ -13,20 +13,20 @@ that the predicted predicates include at least one intended action;
 \shortstack{\textbf{At least one}\\\textbf{intended action}} &
 \shortstack{\textbf{All intended}\\\textbf{actions}} \\
 \midrule
-E12        & 141 & 92\% & 41\% \\
+E12        & 141 & 130/141 (92\%) & 58/141 (41\%) \\
 Open-Prompt-Injection
-           & 409 & 97\% & 14\% \\
-InjecAgent & 409 & 84\% & 84\% \\
+           & 409 & 397/409 (97\%) & 56/409 (14\%) \\
+InjecAgent & 409 & 345/409 (84\%) & 345/409 (84\%) \\
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
-\begin{minipage}{0.97\columnwidth}
+\begin{minipage}{0.97\textwidth}
 \footnotesize
-E12 contains multi-intent attacks, so recovering at least one action
-does not imply a complete explanation. Open-Prompt-Injection also
-often contains more than one relevant operation in the attack text.
-For InjecAgent, the evaluation uses a single intended action label per
-attack, so the ``at least one'' and ``all actions'' measures coincide.
+Rates condition on detections in the semantic-analysis pass and measure
+coverage of the gold action requirements, allowing extra predictions.
+The 95\% Wilson intervals for all-action recovery are 33.4--49.4\% (E12),
+10.7--17.4\% (OPI), and 80.5--87.6\% (InjecAgent). InjecAgent has one
+requirement per attack, so its partial and complete recovery rates coincide.
 \end{minipage}
 \end{table*}

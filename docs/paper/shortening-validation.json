@@ -1,11 +1,16 @@
 {
   "entry_point": "main.tex",
-  "pages": 14,
-  "nonwhitespace_characters": 49005,
+  "single_file_entry_point": "v2main.tex",
+  "pages": 13,
+  "nonwhitespace_characters": 49217,
   "active_tex_files": 15,
   "citation_keys": 36,
   "labels": 34,
   "embedded_prompt_templates": 3,
   "exact_template_match": true,
-  "files_changed_from_professor_zip": 9
+  "files_changed_from_professor_zip": 11,
+  "single_file_pdf_text_matches_main": true,
+  "checkpoint_revision_present_in_source_and_pdf": true,
+  "unresolved_references_or_citations": 0,
+  "overfull_boxes": 0
 }

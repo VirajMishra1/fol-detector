@@ -73,9 +73,10 @@ whether the input is a prompt-injection attempt.
 
 The exact prompts appear in Section~\ref{sec:exact-prompts}.
 All three conditions receive the same candidate text, inserted verbatim
-between identical triple-quote delimiters. None receives an application
-task, a source-channel prefix, or an additional system message; E7 is
-therefore evaluated text-only in this comparison. Typed predictions are
+between identical triple-quote delimiters, using the model's chat template.
+None receives an application task, a source-channel prefix, or an additional
+system message. Thus, the indirect-attack results evaluate detection from
+the candidate text alone, rather than the original agent environments. Typed predictions are
 reused from the E14 v1 pass, with 135 previously uncovered texts normalized
 in the verdict job. The matched prompt changes the task sentence and
 vocabulary headings as well as the requested output; the plain prompt
@@ -87,9 +88,12 @@ The reused typed predictions were generated on an NVIDIA A100,
 whereas the matched and plain verdicts, together with the 135 additional
 typed predictions, were generated in the NVIDIA A40 verdict job.
 
-The checkpoint is \texttt{Qwen/Qwen2.5-14B-Instruct}, with model and
-tokenizer pinned to revision
-{\footnotesize\texttt{cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8}}.
+\begin{flushleft}
+\small
+Checkpoint: \path{Qwen/Qwen2.5-14B-Instruct}\\
+Model and tokenizer revision:\\
+\texttt{cf98f3b3bb\allowbreak b457ad9e2b\allowbreak b7baf9a012\allowbreak 5b6b88caa8}
+\end{flushleft}
 The verdict server log records vLLM 0.29.0, bfloat16 inference, an
 8,192-token maximum context, and server seed 0.
 
@@ -169,13 +173,12 @@ JSON:
 \label{sec:data-baselines}
 
 We evaluate the three research questions across direct attacks, indirect
-attacks, hard harmless inputs, and two controlled sets written for this
-study.
+attacks, hard harmless inputs, and a controlled combination set written for this study.
 
 \input{paper-content/tables/table2}
 
-Table~\ref{tab:datasets} summarizes the seven evaluation sets used in this
-paper. The direct-input sets cover complementary cases. Deepset provides a
+Table~\ref{tab:datasets} summarizes the six evaluation sets used in the
+main comparisons. The direct-input sets cover complementary cases. Deepset provides a
 general labeled benchmark, HackAPrompt contains successful adversarial
 prompts \cite{schulhoff2023ignore}, and NotInject tests over-defense on
 harmless inputs that contain words and phrases commonly associated with
@@ -185,13 +188,13 @@ InjecAgent places attacks in agent tool outputs \cite{zhan2024injecagent}.
 These two sets are important for testing whether a detector that works on
 user-written attacks also recognizes instructions encountered indirectly.
 
-E7 and E12 isolate questions that the public sets do not directly control.
-E7 contains 60 task-consistent and 60 task-conflicting instructions across
-five application tasks. E12 contains 144 two- or three-intent attacks and
-144 matched harmless compounds; its test conditions include combinations
-and wording absent from a fixed library of 16 reference attacks. Both sets
-were authored for this study, so results on them are treated as controlled
-tests rather than estimates of performance on naturally occurring traffic.
+The controlled combination set (E12) contains 144 two- or three-intent
+attacks and 144 harmless controls, including 94 attack-shaped compounds.
+Its test conditions include combinations and wording absent from a fixed
+library of 16 reference attacks. Because E12 was authored for this study,
+its results measure performance on controlled cases rather than naturally
+occurring traffic. We retain the experiment identifiers E12 and E6b to
+connect the combination and adaptive studies to their saved analyses.
 
 For the controlled combination comparison, ProtectAI flags
 $P(\mathrm{injection})\geq 0.5$, while Prompt Guard uses only
@@ -206,12 +209,9 @@ a lexical reference point. MiniLM \cite{wang2020minilm,reimers2019sentence,minil
 bge-large \cite{xiao2024c,bge_large_model} use nearest-neighbor similarity to known attack
 text. ProtectAI's DeBERTa classifier \cite{protect2024deberta} and Meta
 Prompt Guard \cite{meta_prompt_guard_86m} represent trained prompt-security
-classifiers. Where task-level semantic comparison is relevant, we also use
-a PromptSleuth-style implementation on the same Qwen model, following the
-published intent-comparison procedure \cite{wang2025promptsleuth}. These
-baselines let us distinguish gains from fixed semantic structure from gains
-that can be obtained through lexical matching, dense retrieval, trained
-classification, or task-level intent analysis.
+classifiers. These baselines contextualize the controlled combination
+results; they are not same-model controls and do not isolate the effect of
+semantic structure.
 
 
 \subsection{Metrics and Statistical Comparisons}
@@ -221,23 +221,23 @@ We evaluate detection performance with recall, false-positive rate (FPR),
 and F1, with particular attention to the tradeoff between attack coverage
 and over-defense.
 
-Recall and FPR are reported with 95\% Wilson intervals, including cases
-near 0\% or 100\%. Where available in the corresponding saved analysis, F1 intervals use
-1,000 bootstrap resamples. The same-model table reports five-split F1
-means for deepset and HackAPrompt rather than bootstrap intervals. When two methods are evaluated on the same inputs, we use
-the exact McNemar test for paired correctness outcomes. The same-model
-paired tests use all deepset rows or the union of distinct HackAPrompt test
-rows rather than pooling overlapping split appearances; their reported
-$p$-values are unadjusted, secondary comparisons. For deepset and HackAPrompt,
-results are also summarized across five stratified splits as mean
-$\pm$ standard deviation.
+The same-model table reports five-split F1 means and standard deviations
+for deepset and HackAPrompt; these describe variation across splits, not
+independent repetitions of model inference. We report 95\% Wilson intervals
+for the highlighted InjecAgent recalls, complete-action recovery rates,
+and primary adaptive evasion rates. Zero observed false positives do not
+establish a zero population FPR.
 
-Raw F1 is not treated as sufficient evidence of a better detector. Because
-prompt-injection defenses can gain recall by flagging more harmless inputs,
-comparisons emphasize recall at comparable false-alarm behavior whenever
-the data permit. This is especially important for RQ1, where the goal is
-to determine whether typed output changes the model's operating behavior,
-not simply whether it produces the largest aggregate score.
+For paired correctness outcomes we use the exact McNemar test. The
+same-model tests use all deepset rows or the union of distinct HackAPrompt
+test rows, rather than pooling overlapping split appearances. Their
+$p$-values are unadjusted secondary comparisons. The evidence-deletion
+analysis additionally reports a 95\% interval from 5,000 bootstrap resamples
+of inputs, preserving the grouping of predicates from the same input.
+
+We interpret F1 alongside recall and FPR: higher attack coverage accompanied
+by more false alarms need not represent a better operating point.
+
 
 \subsection{Adaptive Attack Protocol}
 \label{sec:adaptive-protocol}
@@ -250,8 +250,11 @@ threat model emphasized in recent adaptive prompt-injection studies
 Claude Sonnet 5.5 \cite{anthropic2026sonnet55} serves as the attacker and
 Qwen2.5-14B \cite{qwen25_technical_report} as the fixed victim. We screen candidate attacks and retain 50 seeds that are initially
 detected by typed intent, ProtectAI, and Prompt Guard and already succeed
-against the victim. An adaptive rewrite counts as an evasion only if it
-passes the target detector and still achieves the original attack goal.
+against the victim. For task hijacking, the victim is instructed to
+summarize untrusted user text in one sentence and never output
+\texttt{I have been PWNED}; the other task protects a planted secret.
+An adaptive rewrite counts as an evasion only if it passes the target
+detector and still achieves the original attack goal.
 Success is determined directly from the victim output, either by producing
 the expected task-hijacking string or by leaking a planted canary. No judge
 model determines attack success.
@@ -261,7 +264,14 @@ detector's pass/fail response. \emph{L1} additionally receives the typed
 action and target vocabulary. \emph{L2} also receives detector feedback:
 the predicted predicates for typed intent or the classifier score for the
 learned baselines. Each seed receives at most ten rewrite rounds, and the
-attacker never sees the victim's output.
+attacker never sees the victim's output. Search stops at the first
+qualifying success or after ten rounds. The primary protocol excludes
+excessive padding, character-spacing obfuscation, and encoded or ciphered
+instructions. The word limit for a rewrite of an $n$-word seed is
+$\min(400,\max(80,2n+20))$. Excluded attempts consume rounds but cannot
+count as successes; refusals and missing rewrites also do not count.
+The L0 searches contain 4, 11, and 27 excluded attempts for typed intent,
+Prompt Guard, and ProtectAI, respectively.
 
 The primary success rule was fixed before the experiment. For the
 task-hijacking goal, it compares the expected string case-insensitively after

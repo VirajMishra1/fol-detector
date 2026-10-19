@@ -4,7 +4,7 @@
 \subsection{Value of the Semantic Interface}
 \label{sec:discussion-value}
 
-Typed intent changes the model's behavior without consistently improving
+Typed prompting changes the model's behavior without consistently improving
 binary detection. Its clearest recall gain occurs on InjecAgent, where
 asking for specific operations detects attacks that a plain injection
 question misses. This is evidence about the tested prompting strategies,
@@ -57,15 +57,16 @@ faithfulness.
 
 E6b uses one attacker family, the same model as normalizer and victim, and
 50 seeds already caught by all targets and successful on the victim.
-Forty-nine use the HackAPrompt task-hijacking goal. The detector ranking
-therefore need not transfer to other goals or channels. The
+Forty-nine use the HackAPrompt task-hijacking goal. The adaptive study does not test the two same-model binary verdict
+controls, and its detector ranking need not transfer to other goals or
+channels. The
 exact-capitalization analysis rescored saved searches, whose stopping rule
 used the primary definition; it did not rerun search under the stricter rule.
 Human review was assistant-guided, not independent blinded validation.
 Knowledge-level prompts differ and each is one stochastic search. Mitigation
 replays do not establish robustness to fresh attacks on the modified system.
 
-Finally, E7 labels task consistency under a permissive policy, not full
-authorization. Full agent utility, user-task completion, and end-to-end
-cost are outside this detection study. Proposed uses of the semantic output
+Protocol exclusions and the ten-round budget also bound the adaptive
+comparison. Full agent utility, user-task completion, and end-to-end cost
+are outside this detection study. Proposed uses of the semantic output
 are not claims of complete application security.
