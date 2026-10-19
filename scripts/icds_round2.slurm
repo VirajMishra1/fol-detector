@@ -8,7 +8,7 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=results/slurm-round2-%j.out
 #
-# Round 2 — the advisor's requested fixes (see docs/progress-report.md):
+# Round 2 — comparison and threshold corrections:
 #   stage A, default normalizer (Qwen2.5-14B):
 #     E4   attack-family breakdown with real per-example labels
 #     E5   obfuscation incl. the new translation condition

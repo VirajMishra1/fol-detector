@@ -225,20 +225,17 @@ review limitations remain for reporting and adjudication; review completion
 is not blanket validation of automated successes. Both separately authorized
 retention studies completed 6,366 rows and passed receipt audits, while failing
 the development and confirmation utility gates. E13 remains optional and
-unperformed; AgentDojo remains deferred. The current remaining-work and
-publication assessment is `docs/remaining-work-oct12.md`, with saved-output
-capitalization sensitivity in `results/human_review_oct12/`. No new GPU
-study was submitted for this assessment.
+unperformed; AgentDojo remains deferred. Saved-output capitalization
+sensitivity is in `results/human_review_oct12/`. Current study summaries
+are indexed in `docs/experiments.md`.
 
-## Subsequent October 12 authorized supplements
+## Subsequent October 12 supplementary studies
 
-The separate quotation/prompt/context follow-up completed with both judges and
-passing receipt audits, but failed the joint development criteria; confirmation
-was skipped. The student then authorized a bounded exploratory external transfer
-of the same frozen arms to 400 existing labeled examples, with no new annotation,
-training, attacker or live tool-agent execution. Code and protocol are frozen;
-jobs 56287918/56287919 and collector 56287920 are submitted. At the latest check,
-Qwen is running and Llama is queued; no completed two-judge transfer result is
-claimed. These supplements are not replacements for the original RQs or optional
-E13. The student can focus on the comprehensive thesis while the automatic
-collection proceeds. See `docs/quotation-transfer-execution-oct12.md`.
+The quotation/prompt/context follow-up completed with both judges and passing
+receipt audits, but failed the joint development criteria; confirmation was
+skipped. A separate bounded exploratory external transfer evaluated the same
+frozen arms on 400 existing labeled examples, without new annotation, training,
+an attacker, or live tool-agent execution. Completed results and scope limits
+are in `docs/quotation-followup-results-oct12.md` and
+`docs/quotation-transfer-results-oct12.md`. These supplements do not replace
+the original research questions or optional E13.

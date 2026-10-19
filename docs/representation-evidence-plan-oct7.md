@@ -2,12 +2,9 @@
 
 Status: research recommendation, not a frozen protocol or completed study.
 Written after examining the existing exploratory results on October 7, 2026.
-No new model run or dataset construction is authorized by this document.
-
-Subsequent user constraint: no additional human annotation work. The human
-reference/independent-author extension below is not an active task. See
-`current-remaining-work.md` for the existing requirements and a smaller,
-automatically evaluated normalizer-improvement option.
+This is a historical research-design proposal, not an executed protocol.
+The independent-annotation extension was not undertaken. Executed retention
+and quotation studies are indexed in `docs/experiments.md`.
 
 ## Central question
 

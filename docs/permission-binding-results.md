@@ -159,4 +159,5 @@ prior art in CaMeL, AuthGraph and ROPE. This architecture is not claimed as new.
 The potential contribution is measured evidence about compact extraction,
 argument binding, utility and adaptive failures, if it changes what readers know
 beyond prior work. Fixed-template perfection alone does not support a strong
-main-conference defense claim. See publication-assessment-oct7.md.
+main-conference defense claim. The limitations and development status above
+bound the contribution.

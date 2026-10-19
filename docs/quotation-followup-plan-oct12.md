@@ -1,9 +1,8 @@
 # Quotation follow-up — frozen protocol, October 12, 2026
 
-The student authorized implementing, validating and running this bounded study
-without additional human annotation. The deliverable is a thesis supplement;
-the professor will decide which material becomes a paper. This is a separate
-post-result engineering study, not an amendment of yesterday's retention runs.
+This bounded study uses construction labels without additional human
+annotation. It is a separate post-result engineering study, not an amendment
+of the preceding retention runs.
 
 ## Question and interventions
 

@@ -1,6 +1,6 @@
 # E6b Mode B: exploratory agentic attacker
 
-This implements `docs/codex-mode-b-brief.md`. It is a separate experiment from
+This documents the exploratory agentic attack protocol. It is separate from
 Mode A, with the same 50 baseline-qualified seeds, frozen model identities and
 thresholds, Qwen2.5-14B victim/normalizer, and v1 normalizer prompt. A successful
 evasion uses Mode A's imported exclusions/refusal handling and victim string

@@ -3,8 +3,7 @@
 ## Frozen core and audited candidate
 
 Qwen2.5-14B v1 `llm_lf` remains the headline. The thesis's Appendix A maps
-empirical tables to saved sources. `docs/codex-review-oct11.md` records a separate
-prose audit with original line numbers. `results/number_audit_oct11/audit.json`
+empirical tables to saved sources. `results/number_audit_oct11/audit.json`
 contains 9,059 saved-result checks, zero mismatches, 74,560 rows across audited
 files, input hashes, and scope limitations. Bootstrap intervals were inspected
 but not recomputed in that audit. These checks do not certify human labels.
@@ -93,7 +92,7 @@ quote offsets, extraction sharing, cohort counts and paired discordances.
 The collision diagnostic is a post hoc finite-cohort oracle, not a new defense.
 The collector job waits for completed replication and human reviews, builds
 the same consolidated package, and stops explicitly if correction is required.
-It never emails the advisor or publishes the project.
+
 
 ## Dataset access and privacy
 

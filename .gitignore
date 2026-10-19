@@ -20,14 +20,8 @@ dist/
 # Re-fetch with: python -m fol_detector.fetch_data --dataset hackaprompt
 /data/hackaprompt.jsonl
 
-# icds_e2_e8.slurm loops over several models and has each one write E2/E12
-# to these same fixed filenames before copying to a per-model-tagged name
-# (results/e2_deepset_<model>.json, results/e12_<model>.json — those ARE
-# tracked and are what docs/progress-report.md actually cites). The
-# untagged ones just hold "whichever model ran last in the most recent
-# job" — no stable identity, so tracking them in git is pure diff noise on
-# every rerun. Not deleted, just untracked: the script still needs to write
-# them as its working file.
+# Working outputs reused by multi-model launchers. Stable model-tagged artifacts
+# remain tracked; these untagged paths can change identity between runs.
 /results/e2_comparison_deepset.json
 /results/e2_comparison_deepset.md
 /results/e2_comparison_hackaprompt.json
@@ -48,9 +42,8 @@ dist/
 # External benchmarks (cloned by scripts/convert_external.py; PromptSleuth has no license, never redistribute)
 /data/external/
 
-# PromptSleuth-Bench per-row predictions contain raw benchmark text (use-only
-# permission, no redistribution). Aggregate .json/.md stay tracked; a private
-# copy of these files is kept in ~/fol-detector-private-backup/.
+# PromptSleuth-Bench per-row predictions contain restricted source text.
+# Aggregate reports remain tracked; raw examples are not redistributed.
 /results/**/ext_promptsleuth_*_examples.jsonl
 
 # Retention experiment: raw extractor responses and quotes contain benchmark text.
@@ -60,3 +53,19 @@ dist/
 /results/vllm-retention-v2-*.log
 /results/retention_v2_dry_smoke/
 /results/vllm-library-*.log
+
+# Transient scheduler/server logs (existing tracked provenance is retained).
+/results/slurm-*.out
+/results/vllm-*.log
+/results/local-reproduction/
+
+# Local assistant/editor state and personal drafting notes.
+.codex/
+AGENTS.md
+CLAUDE.md
+docs/drafts/
+
+# Generated historical review packages.
+/docs/advisor-package-*.md
+/docs/advisor-package-*.pdf
+/docs/advisor-package-*.manifest.json

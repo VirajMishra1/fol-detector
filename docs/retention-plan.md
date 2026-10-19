@@ -1,9 +1,8 @@
 # Retention experiment: plan and decision rule (written before results)
 
-October 11, 2026. Implements the experiment recommended in
-`docs/codex-review-plan-oct10.md` ("Recommended next experiment"). This is
-paper-track work. It does not change the thesis headline (`llm_lf` v1,
-Qwen2.5-14B), which stays frozen.
+Protocol recorded October 11, 2026, before inference. This exploratory
+retention study does not change the primary thesis configuration (`llm_lf` v1,
+Qwen2.5-14B). The original committed protocol remains in Git history.
 
 ## Question
 
@@ -70,13 +69,12 @@ Secondary readings, fixed in advance:
 - perinst vs union: does instruction structure alone help?
 - raw vs quotes: if raw is much better on attacks at an acceptable benign
   rate, the loss happens during extraction (omission), not in projection, and
-  the next step is the extractor (Claude's v3 enumerator), not more retention.
+  the next intervention concerns extraction rather than additional retention.
 - E6b: unique texts and unique seeds caught per view.
 - Cost: prompt tokens per view.
 
-If retention is useful, the next step is a small fresh adaptive study
-(Codex review, same section) against predicate-only, quote-retaining and raw
-judges. If it is not, the representation-loss result stands as a negative
+If retention is useful, a subsequent adaptive study would compare
+predicate-only, quote-retaining and raw judges. If it is not, the representation-loss result stands as a negative
 finding and the paper reports it as such.
 
 ## Known limits

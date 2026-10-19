@@ -1,71 +1,75 @@
-# Running on ICDS ROAR Collab
+# Research scripts
 
-This directory holds the cluster job for the large-model normalizer runs. The
-laptop handles development and the small-model results; the cluster is only for
-the experiments that need a model larger than 18 GB of RAM can hold.
+This directory contains data preparation, analysis and audit tools, manuscript
+builders, and the Slurm launchers used for recorded experiments.
 
-## One-time setup
+## Manuscripts
 
-**Clone into `/scratch/$USER`, not `/storage/home`.** Home quota on ROAR
-Collab is small (single-digit GB free is typical); the conda env + pip cache
-+ HuggingFace model cache together need tens of GB. `icds_setup.sh` puts all
-caches under the repo directory itself (`.conda_envs/`, `.cache/`), so as
-long as the repo lives on scratch, everything does.
+| Command, from the repository root | Output |
+|---|---|
+| `bash scripts/build_thesis_pdf.sh` | Current thesis assembled from `docs/thesis/parts/` |
+| `python3 scripts/consolidate_paper.py` | Single-file paper, after compiling `docs/paper/main.tex` to refresh its bibliography |
+| `python3 scripts/build_advisor_package.py` | Optional historical review package from the retained draft and saved artifacts |
 
-```bash
-# on a ROAR Collab login/submit node
-cd /scratch/$USER
-git clone https://github.com/VirajMishra1/fol-detector.git
-cd fol-detector
-bash scripts/icds_setup.sh   # creates .conda_envs/fol, installs deps, fetches data
-```
+Paper compilation instructions are in [docs/paper/README.md](../docs/paper/README.md).
+Thesis builds require Pandoc, XeLaTeX, and the fonts named in the build script.
+Manuscript generation does not require model calls.
 
-`icds_setup.sh` uses the `miniforge` module (modern conda/mamba) rather than
-`anaconda3` — the `anaconda3` module on this cluster ships conda 4.10, which
-is unreliable for solving a fresh Python 3.11 + vLLM environment.
+## Data and analysis
 
-## Submit a run
+- `convert_external.py`: external benchmark conversion, subject to dataset permissions.
+- `build_e12_combos.py`, `build_e7_conflict.py`: constructed evaluation sets.
+- `build_e4_labels.py`, `e4_spotcheck.py`: label preparation and review accounting.
+- `e2_multiseed.py`: aggregation across core comparison splits.
+- `faithfulness_by_input.py`: input-grouped evidence-deletion analysis.
+- `adaptive_capitalization_sensitivity.py`: sensitivity analysis of saved searches.
+- `audit_*.py`: study-specific receipt and metric audits.
+- `make_thesis_figures.py`: thesis visualizations from saved results.
 
-```bash
-sbatch scripts/icds_e2_e8.slurm          # core comparison + size ladder (7B/14B/32B)
-sbatch scripts/icds_e5.slurm             # obfuscation + hard-benign rerun
-sbatch scripts/icds_e3_e4_e9.slurm       # HackAPrompt + family + cross-dataset
-sbatch scripts/icds_e1_e7_e10.slurm      # consistency + task-relative + schema ablation
-sbatch scripts/icds_e6.slurm             # adaptive attacker (then manually validate)
-```
+Read a script's command help or module documentation before running it. Some
+analyses overwrite their named output; some audits require private receipts
+that are intentionally absent from Git.
 
-Each job:
-1. requests one A100 (`--gres=gpu:a100:1 --partition=standard --account=open`),
-2. serves a model with vLLM on an OpenAI-compatible endpoint,
-3. runs its experiments against it (`--llm-api openai`),
-4. writes tables to `results/`.
+## Recorded Slurm workflow
 
-`icds_normalize.slurm` is deprecated — use the per-experiment scripts above.
+The `icds_*.slurm` files target Penn State ICDS ROAR Collab. Their account,
+partition, GPU, module, cache, and wall-time settings describe the recorded
+workflow and may need adaptation for another allocation or cluster.
 
-## A100 memory — why 32B uses an AWQ checkpoint
+Typical launchers include:
 
-This cluster's `standard` partition A100s are the **40GB PCIe** variant, not
-80GB. Full-precision (bf16) weights alone need ~14GB for a 7B model, ~28GB
-for 14B, and ~65GB for 32B — the 32B case does not fit on one 40GB GPU.
-`icds_e2_e8.slurm` therefore defaults its size ladder to
-`Qwen/Qwen2.5-32B-Instruct-AWQ` (4-bit, ~19GB) for the top of the ladder
-instead of the full-precision 32B model. Override with `MODELS=...` if you
-have access to an 80GB part or want to run 32B across 2 GPUs instead.
+| Launcher | Study |
+|---|---|
+| `icds_e2_e8.slurm` | Core comparisons and normalizer size ladder |
+| `icds_e1_e7_e10.slurm` | Paraphrase consistency, task context, schema ablation |
+| `icds_e6b_full.slurm` | Function-preserving scripted adaptive attack |
+| `icds_e6b_modeB.slurm` | Exploratory agentic adaptive attack |
+| `icds_library_retrieval.slurm` | Attack-library analysis |
+| `icds_direct_verdict.slurm` | Same-model verdict controls |
+| `icds_retention_v2.slurm` | Representation-retention study |
+| `icds_quotation_followup.slurm` | Quotation / context development study |
+| `icds_quotation_transfer.slurm` | Exploratory external transfer |
 
-## Cost
+Historical round/pilot launchers remain for provenance. `icds_normalize.slurm`
+is an earlier launcher; the study-specific scripts describe later runs.
 
-This job set runs under the `open` account (`--account=open`), the
-shared/lower-priority ROAR Collab pool. This session did not find a
-`roar-balance` command or another local way to check a credit balance —
-confirm your account's billing model and any balance directly in the
-[ICDS portal](https://www.icds.psu.edu) before running many jobs back to
-back. Each job here defaults to a 2-4 hour wall-clock ceiling; wall time is
-the number worth watching regardless of how the account is billed.
+## Environment and hardware
 
-## Why vLLM and not Ollama on the cluster
+`icds_setup.sh` provisions the original environment with caches inside the
+checkout; place large environments and model caches on storage with sufficient
+capacity. The later recorded environments are
+[environment-oct12.txt](environment-oct12.txt) and
+[retention-environment-oct11.txt](retention-environment-oct11.txt).
+See [reproducibility documentation](../docs/reproducibility.md) for their scope.
 
-The same `normalize_llm()` code targets either backend. Locally we use Ollama
-(`--llm-api ollama`); on the cluster vLLM gives batched, high-throughput
-inference and a standard OpenAI endpoint. The prompt and the predicate parser
-are identical, so laptop and cluster numbers are directly comparable — only the
-model size changes.
+The size-ladder launcher uses an AWQ-quantized Qwen-32B checkpoint because its
+full bfloat16 weights do not fit on the recorded single 40 GB A100. Quantization,
+actual GPU hardware, tokenizer/model revisions, decoding, and retry counters
+must remain part of the result identity. Reusing the same prompt with another
+backend does not by itself establish equivalent predictions.
+
+Model-serving endpoints use an OpenAI-compatible API; this describes the
+interface, not the model provider. Adaptive attacker runs have additional
+provider dependencies and recorded budgets. Scheduler submission can start
+new inference and consume allocated compute; analysis and build commands are
+separate from those launchers.

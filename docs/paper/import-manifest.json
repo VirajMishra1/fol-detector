@@ -1,6 +1,6 @@
 {
-  "archive": "ICAART_TINT.zip",
+  "archive": "original-source.zip",
   "sha256": "b9be7dd3e74f1f8908225a32ccf605efdd0ac202fe67926e417f48515b4fb731",
   "imported_entries": 26,
-  "note": "Original archive retained at repository root; local paper includes documented clarification edits."
+  "note": "Original supplied Overleaf export retained for provenance; current manuscript sources include documented corrections and editorial revisions."
 }

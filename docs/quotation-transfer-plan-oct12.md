@@ -1,8 +1,7 @@
 # Frozen exploratory quotation transfer — October 12, 2026
 
-The student explicitly authorized this bounded no-new-annotation study while
-drafting the comprehensive thesis. This is a separate exploratory external
-evaluation of the already frozen quotation/prompt/context intervention. It
+This bounded study uses no new annotation and is a separate exploratory
+external evaluation of the frozen quotation/prompt/context intervention. It
 does not reopen the failed development selection or skipped confirmation.
 
 ## Question and fixed methods

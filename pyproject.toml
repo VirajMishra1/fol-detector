@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fol-detector"
 version = "0.1.0"
-description = "Detecting prompt injection through typed logical-form normalization"
+description = "Evaluating typed intent representations for prompt-injection detection"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
 authors = [{ name = "Viraj Mishra" }]
-keywords = ["prompt-injection", "llm-security", "detection", "first-order-logic"]
+keywords = ["prompt-injection", "llm-security", "detection", "typed-intent"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",

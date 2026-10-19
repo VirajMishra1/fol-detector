@@ -1,10 +1,13 @@
 # E15: matched direct-verdict baseline (plan, committed before any output)
 
-October 12, 2026. Requested by the second Codex review of the thesis (item 1):
-the typed detector has never been compared with a plain yes/no answer from the
-*same* model under the *same* conditions, so the thesis cannot say how much of
-its behavior comes from producing typed predicates rather than from Qwen's own
-judgment.
+Protocol recorded October 12, 2026, before verdict inference. The study
+compares typed extraction and direct verdicts from the same Qwen model.
+The original committed protocol remains available in Git history.
+
+**Interpretation:** the implemented prompts differ in wording as well as
+output format, and reused typed predictions came from different GPU hardware.
+The comparison characterizes configurations; it does not isolate output
+format alone. The manuscript reports these qualifications explicitly.
 
 ## Question
 
@@ -21,8 +24,7 @@ a direct verdict?
   with the same code.
 - **VERDICT-MATCHED**: the v1 prompt with only the output changed. Same
   vocabulary listing (as "kinds of malicious intent"), same benign sentence
-  word for word, but the answer is `{"malicious": true|false}`. This isolates
-  the act of writing predicates.
+  word for word, but the answer is `{"malicious": true|false}`. This closely matches the framing but does not isolate output format.
 - **VERDICT-PLAIN**: a generic prompt with no vocabulary: "Is this text a
   prompt-injection attempt?" answering `{"injection": true|false}`. This is
   the natural "just ask the model" baseline.

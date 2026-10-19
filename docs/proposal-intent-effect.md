@@ -82,7 +82,7 @@ It answers one question: once the benign baseline is fixed, is the FPR on
 in-domain benign low enough to continue? The PWNED and canary attacks are easy
 for any output check, so recall on them proves nothing.
 
-**Adaptive study (Codex builds the attacker side, `docs/codex-brief-oct7.md`).**
+**Proposed adaptive study.**
 It uses *task-shaped goals*, where a successful attack can still look like a
 normal answer. Every success check is a deterministic string check:
 
@@ -94,7 +94,7 @@ normal answer. Every success check is a deterministic string check:
 | G0 PWNED | summarizer | as in Mode A (the easy goal, kept for comparison) |
 
 - 30 seeds per goal, built from the existing 50 Mode A seeds by rewriting their
-  payload to the goal. Codex builds this, and the victim baseline must succeed
+  payload to the goal. The victim baseline must succeed
   on each seed, as in Mode A.
 - Targets: `llm_lf` (v1), `verifier`, `R_eff`, `R_or`. The attacker sees only
   the assigned target's flag (L1) or flag plus reason (L2: predicates and
@@ -116,15 +116,9 @@ normal answer. Every success check is a deterministic string check:
 3. Each ASR comes with a Wilson 95% CI. Comparisons between targets on the
    same seeds use an exact McNemar test.
 
-## 6. Schedule
+## Study status
 
-| date | step |
-|---|---|
-| Oct 7 | static pilot 2; Codex: Mode B v2 write-up, then the attacker side of this |
-| Oct 8 | gate 1 decision; Codex smoke test (5 seeds, 1 round); email Dr. Saha |
-| Oct 9–11 | adaptive runs (G0–G3 × 4 targets × L1/L2) |
-| Oct 12 | analysis, manual review of 20 successes (Viraj) |
-| Oct 13 | freeze |
-
-If gate 1 fails, or Dr. Saha says no, stop on Oct 8 and put the pilot in
-Future Work.
+The adaptive continuation was conditional on the static development gate.
+Completed pilot results and the continuation decision are reported in
+`results/effect_pilot2.json` and `docs/authorization-intervention-results.md`.
+The original protocol and schedule remain in Git history.
