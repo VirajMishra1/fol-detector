@@ -1,0 +1,20 @@
+\abstract{
+Prompt-injection defenses use structured semantic outputs, but detection
+scores alone do not establish what these representations add beyond the
+underlying model. Using Qwen2.5-14B, we compare typed action--target
+predicates with closely matched and plain binary verdicts, then evaluate
+action recovery and adaptive robustness. Typed intent shows no consistent
+F1 or specificity advantage: a plain verdict is at least as selective and
+often detects more direct attacks. On InjecAgent tool-output attacks,
+however, recall is 39.2\% for typed intent, 26.7\% for the matched verdict,
+and 1.4\% for the plain verdict. Among detected attacks in our controlled
+combination benchmark and Open-Prompt-Injection, typed outputs recover
+at least one intended action in 92--97\% of cases, while recovery of all
+intended actions is substantially lower. On the controlled benchmark,
+detection reaches 96.2\% and 97.5\% for two- and three-intent attacks,
+respectively, whose wording is absent from 16 reference examples.
+In a separate black-box adaptive evaluation, rewrites evade typed intent
+while preserving attack success for 46 of 50 initially detected seeds.
+These findings show that inspectable semantic outputs can coexist with
+incomplete action recovery and substantial adaptive vulnerability.
+}

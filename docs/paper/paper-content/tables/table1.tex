@@ -1,0 +1,52 @@
+\begin{table*}[t]
+\centering
+\caption{Representations and evaluation scope of closely related
+prompt-injection defenses.}
+\label{tab:closest_work}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.32\textwidth}p{0.43\textwidth}@{}}
+\hline
+\textbf{Method} &
+\textbf{Representation or decision basis} &
+\textbf{Relevant evaluation} \\
+\hline
+
+PromptSleuth
+\cite{wang2025promptsleuth} &
+Free-text task summaries organized through a task-relationship graph &
+Detection across varied injection strategies and attack scenarios. \\
+
+IntentGuard
+\cite{kang2025mitigating} &
+Elicited instruction-following intent and instruction-origin tracing &
+Agent utility, adaptive attacks, instruction-following fidelity,
+and origin-tracing accuracy. \\
+
+Task Shield
+\cite{jia2025task} &
+Alignment of instructions and tool calls with the user's goal &
+Attack success and task utility on AgentDojo. \\
+
+AlignSentinel
+\cite{jia2026alignsentinel} &
+Attention-based classification of aligned, misaligned, and
+non-instruction inputs &
+Detection across input settings and adaptive optimization targeting
+both detector confidence and an attacker-selected response. \\
+
+StruQ
+\cite{chen2025struq} &
+Separate instruction and data channels with specialized model training &
+Attack resistance and task utility under structured instruction tuning. \\
+
+\textbf{This work} &
+Fixed action--target predicates describing requested operations &
+Closely matched same-model verdict comparisons, intended-action
+recovery, evidence sensitivity, and function-preserving adaptive
+rewriting. \\
+
+\hline
+\end{tabular}
+\end{table*}

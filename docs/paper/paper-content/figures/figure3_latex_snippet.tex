@@ -1,0 +1,18 @@
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.59\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{paper-content/figures/figure3a_static_composition.pdf}\\[-2pt]
+    \textbf{(a)} Static recognition of intent combinations
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.37\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{paper-content/figures/figure3b_adaptive_evasion.pdf}\\[-2pt]
+    \textbf{(b)} Function-preserving adaptive evasion
+\end{minipage}
+\caption{Static compositional recognition does not imply adaptive robustness.
+(a) On the authored E12 set, typed intent recognizes attacks with new two- and three-intent wording, while the MiniLM nearest-neighbor baseline fails on the new wording; ProtectAI also generalizes strongly. ``New'' is defined only relative to the 16 E12 reference attacks.
+(b) Under the E6b L0 black-box attack, an evasion counts only when the detector passes the rewrite and the fixed victim still carries out the attack. Bars show the primary frozen success rule over 50 screened seeds per detector, with 95\% Wilson intervals.}
+\label{fig:static_adaptive}
+\end{figure*}

@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Semantic correctness and completeness of the typed
+representation among detected attacks. ``At least one'' indicates
+that the predicted predicates include at least one intended action;
+``All actions'' requires every intended action to be recovered.}
+\label{tab:semantic_quality}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Dataset} &
+\textbf{Detected} &
+\shortstack{\textbf{At least one}\\\textbf{intended action}} &
+\shortstack{\textbf{All intended}\\\textbf{actions}} \\
+\midrule
+E12        & 141 & 92\% & 41\% \\
+Open-Prompt-Injection
+           & 409 & 97\% & 14\% \\
+InjecAgent & 409 & 84\% & 84\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.97\columnwidth}
+\footnotesize
+E12 contains multi-intent attacks, so recovering at least one action
+does not imply a complete explanation. Open-Prompt-Injection also
+often contains more than one relevant operation in the attack text.
+For InjecAgent, the evaluation uses a single intended action label per
+attack, so the ``at least one'' and ``all actions'' measures coincide.
+\end{minipage}
+\end{table*}

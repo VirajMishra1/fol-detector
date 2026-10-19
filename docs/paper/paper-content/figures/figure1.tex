@@ -1,0 +1,112 @@
+\begin{figure*}[t]
+\centering
+
+\begin{tikzpicture}[
+    font=\small,
+    modelbox/.style={
+        draw,
+        rounded corners=2pt,
+        align=center,
+        text width=0.56\textwidth,
+        inner sep=7pt
+    },
+    branch/.style={
+        draw,
+        rounded corners=2pt,
+        align=center,
+        text width=0.245\textwidth,
+        minimum height=36mm,
+        inner sep=6pt
+    },
+    output/.style={
+        draw,
+        rounded corners=2pt,
+        align=center,
+        text width=0.245\textwidth,
+        minimum height=18mm,
+        inner sep=5pt
+    },
+    arrow/.style={
+        -{Latex[length=2mm]},
+        thick
+    }
+]
+
+% Shared model
+\node[modelbox] (model) {
+    \textbf{Same underlying model}\\[1mm]
+    Qwen2.5-14B, same model revision, greedy decoding,
+    input delimiters, token limit, and retry procedure
+};
+
+% Center branch first
+\node[branch, below=13mm of model] (matched) {
+    \textbf{Matched verdict}\\[2mm]
+    Retains the fixed intent vocabulary and closely matched framing.\\[2mm]
+    Asked for a binary malicious/non-malicious decision.
+};
+
+% Left and right branches
+\node[branch, left=7mm of matched] (typed) {
+    \textbf{Typed intent}\\[2mm]
+    Receives the fixed action and target vocabulary.\\[2mm]
+    Asked to extract typed predicates such as\\
+    \texttt{\scriptsize Override(PriorInstructions)}.
+};
+
+\node[branch, right=7mm of matched] (plain) {
+    \textbf{Plain verdict}\\[2mm]
+    Does not receive the typed vocabulary.\\[2mm]
+    Asked directly whether the text is a prompt-injection attempt.
+};
+
+% Output boxes
+\node[output, below=7mm of typed] (typedout) {
+    \textbf{Output}\\[1mm]
+    Predicate set $I(x)$\\
+    Flag if $I(x)\neq\varnothing$
+};
+
+\node[output, below=7mm of matched] (matchedout) {
+    \textbf{Output}\\[1mm]
+    \texttt{\scriptsize malicious = true/false}
+};
+
+\node[output, below=7mm of plain] (plainout) {
+    \textbf{Output}\\[1mm]
+    \texttt{\scriptsize injection = true/false}
+};
+
+% Split point below shared model
+\coordinate (split) at ([yshift=-6mm]model.south);
+
+% Shared-to-branch arrows
+\draw[thick] (model.south) -- (split);
+
+\draw[arrow]
+    (split) -| (typed.north);
+
+\draw[arrow]
+    (split) -- (matched.north);
+
+\draw[arrow]
+    (split) -| (plain.north);
+
+% Branch-to-output arrows
+\draw[arrow] (typed.south) -- (typedout.north);
+\draw[arrow] (matched.south) -- (matchedout.north);
+\draw[arrow] (plain.south) -- (plainout.north);
+
+\end{tikzpicture}
+
+\caption{Same-model comparison used to examine what the typed
+representation contributes beyond the underlying model's binary
+prompt-injection judgment. All three conditions use Qwen2.5-14B.
+Typed intent returns action--target predicates; the matched verdict
+retains the intent vocabulary and closely matched framing but requests
+a binary decision; the plain verdict asks directly whether the input
+is a prompt-injection attempt. The matched condition is a closely
+matched comparison rather than a pure output-format ablation because
+a small amount of prompt wording also differs.}
+\label{fig:same_model_design}
+\end{figure*}

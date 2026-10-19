@@ -1,0 +1,95 @@
+\section{RELATED WORK}
+\label{sec:related-work}
+
+We review detection methods, semantic representations, and adaptive
+evaluations that inform our research questions.
+
+\subsection{Prompt-Injection Detection and Over-Defense}
+\label{sec:rw-detection}
+
+Early studies demonstrated direct prompt injection and attacks embedded
+in external content processed by LLM-integrated applications
+\cite{perez2022ignore,greshake2023not,liu2023prompt}. Subsequent work
+formalized attack settings and introduced benchmarks covering task
+deviation and malicious instructions in agent tool outputs
+\cite{liu2024formalizing,zhan2024injecagent}.
+
+Detection methods differ in their representations and decision procedures.
+ProtectAI's DeBERTa detector and Meta Prompt Guard use trained classifiers
+to identify adversarial inputs
+\cite{protect2024deberta,meta_prompt_guard_86m}. PIShield applies a linear
+classifier to internal LLM representations \cite{zou2025pishield}.
+DataSentinel trains an LLM detector against adaptive injections through
+a minimax objective \cite{liu2025datasentinel}, while PromptArmor prompts
+an LLM to identify and remove injected instructions
+\cite{shi2025promptarmor}. General-purpose sentence embeddings provide
+a basis for semantic similarity comparisons
+\cite{reimers2019sentence,xiao2024c}. Our nearest-neighbor baselines use
+such embeddings to compare inputs with reference attacks.
+
+Detection must also avoid rejecting harmless inputs. PIGuard addresses
+over-defense and introduces NotInject, a benchmark of harmless text
+containing language commonly associated with prompt injection
+\cite{li2025piguard}. Deployment-aware and distribution-shift evaluations
+further show that performance depends on the input regime, threshold
+selection, and acceptable false-positive rate
+\cite{akinrele2026prompt,fomin2026benchmarks}. These findings motivate
+examining attack recall alongside false-positive behavior across
+complementary input settings.
+
+\subsection{Intent, Task Alignment, and Structured Defenses}
+\label{sec:rw-intent}
+
+Semantic defenses represent different aspects of an instruction and its
+relationship to the authorized task. PromptSleuth summarizes tasks from
+the system prompt and candidate input, then constructs a task-relationship
+graph to identify instructions that depart from the intended task
+\cite{wang2025promptsleuth}. IntentGuard elicits instructions a model
+appears likely to follow and traces them to their origins. Its evaluation
+also examines instruction-following fidelity and origin-tracing accuracy,
+assessing properties of the intermediate representation alongside the
+final defense \cite{kang2025mitigating}.
+
+Task Shield checks whether instructions and tool calls contribute to
+the user's goal \cite{jia2025task}. AlignSentinel uses features derived
+from LLM attention maps to distinguish aligned instructions, misaligned
+instructions, and non-instruction inputs \cite{jia2026alignsentinel}.
+StruQ addresses instruction--data separation through a structured input
+interface and a model trained to follow instructions only from the
+designated instruction channel \cite{chen2025struq}.
+
+Table~\ref{tab:closest_work} summarizes the representations and evaluation
+scope of these systems. Our study focuses on a fixed action--target
+schema, comparing its detection behavior with same-model binary verdicts
+and measuring how completely its outputs recover intended actions.
+
+\input{paper-content/tables/table1}
+
+\subsection{Adaptive Evaluation and Research Gap}
+\label{sec:rw-adaptive}
+
+Adaptive evaluation tests whether a defense remains effective when an
+attacker modifies its strategy in response to that defense.
+\emph{The Attacker Moves Second} demonstrates substantial failures under
+adaptive optimization \cite{nasr2026attacker}. Similar vulnerabilities
+have been documented for indirect prompt-injection defenses in agentic
+settings \cite{zhan2025adaptive} and for detectors facing evasive rewrites
+\cite{rahman2026bypassing}. PIArena extends evaluation across attacks,
+defenses, and benchmarks, including a strategy-based attack that adapts
+to defense feedback \cite{geng2026piarena}.
+
+Semantic defenses also incorporate adaptive evaluation. IntentGuard tests
+adaptive attacks against its instruction-following analysis
+\cite{kang2025mitigating}, while AlignSentinel evaluates optimization
+that jointly targets detector confidence and an attacker-selected model
+response \cite{jia2026alignsentinel}. These studies establish the need
+to assess semantic defenses beyond their performance on fixed inputs.
+
+We extend this evaluation perspective by examining a fixed typed schema
+at three levels. Closely matched and plain binary verdicts from the same
+model provide decision-level comparisons. Intended-action recovery and
+predicate-level evidence sensitivity assess the semantic output.
+A separate function-preserving adaptive evaluation tests whether attacks
+can evade detection while retaining their original goal. This joint
+assessment characterizes the detection behavior, semantic recovery,
+and adaptive vulnerabilities of the tested configurations.

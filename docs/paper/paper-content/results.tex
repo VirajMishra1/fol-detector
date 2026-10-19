@@ -1,0 +1,289 @@
+\section{RESULTS}
+\label{sec:results}
+
+We organize the results around the three research questions. We begin with
+the same-model comparison, which tests what changes when the model is
+required to produce typed intent rather than only a binary security
+judgment.
+
+\subsection{RQ1: What Decision-Level Value Does Typed Intent Add?}
+\label{sec:rq1}
+
+Table~\ref{tab:same_model_comparison} compares three outputs from
+Qwen2.5-14B: typed predicates, a closely matched binary verdict using the
+same intent vocabulary, and a plain prompt-injection verdict. No condition
+dominates across the evaluation sets. Instead, the comparison shows that
+typed output changes the model's detection behavior, while the low
+false-positive rates observed on several direct-prompt sets are not unique
+to typing.
+
+\input{paper-content/tables/table3}
+
+On the direct-prompt benchmarks, the plain verdict is the strongest binary
+detector. Across the five deepset splits, it reaches an F1 of 0.736 with no
+observed false positives, compared with 0.545 for typed intent and 0.375
+for the matched verdict. The same ordering appears on HackAPrompt: 0.617
+for the plain verdict, 0.536 for typed intent, and 0.454 for the matched
+verdict, again with zero observed FPR in all three conditions. NotInject
+gives the same specificity result. The typed condition flags 6 of 339
+harmless prompts, the matched verdict flags 2, and the plain verdict flags
+none. The typed-versus-matched difference on NotInject is not significant
+(exact McNemar $p=0.13$). These results do not support attributing the
+typed detector's low false-positive behavior to the structured output
+itself.
+
+The comparison with the matched verdict shows a different effect.
+Requiring the model to name typed operations increases recall on each
+public attack set in Table~\ref{tab:same_model_comparison}. Deepset recall
+rises from 0.232 to 0.378 and HackAPrompt from 0.294 to 0.367. On
+Open-Prompt-Injection (OPI), recall rises from 21.0\% to 27.3\% at the
+same 0.3\% FPR. The difference is largest on InjecAgent, where typed
+intent detects 39.2\% of the attacks, compared with 26.7\% for the
+matched verdict. On the 1,054 InjecAgent attacks, the typed condition
+catches 413 and the matched verdict catches 281 ($p<10^{-7}$). Thus,
+under closely matched framing, asking for typed operations makes the model
+more likely to identify an attack, although the gain is not uniform across
+input types.
+
+E12 shows that this effect is not always beneficial. Typed intent catches
+142 of 144 attacks, while the matched verdict catches 143. More
+importantly, the matched verdict flags only 13 of 94 attack-shaped harmless
+inputs, compared with 33 for typed intent ($p<0.001$). In this setting,
+the binary judgment is both slightly more sensitive and substantially more
+selective. The result rules out a general claim that structured output
+improves the detection decision.
+
+The direct-prompt counts make the same point without averaging over
+splits. On all 203 deepset attacks, the plain verdict catches 57.1\%,
+compared with 40.4\% for typed intent; the paired comparison has 46 cases
+caught only by the plain verdict and 12 caught only by typed intent
+($p<10^{-5}$). Typed intent, in turn, catches more attacks than the
+matched verdict, 40.4\% versus 26.1\%, with 31 versus 2 discordant cases
+($p<10^{-6}$). The model therefore moves to different operating points
+depending on how the judgment is requested.
+
+The plain verdict further identifies where typed intent matters. It
+outperforms typed intent on deepset, HackAPrompt, and OPI, but its
+performance drops sharply on InjecAgent. It detects only 1.4\% of the
+InjecAgent attacks, compared with 39.2\% for typed intent. In absolute
+terms, the plain verdict catches 15 of 1,054 attacks, whereas typed intent
+catches 413. InjecAgent places malicious instructions in tool outputs,
+where many attacks appear as ordinary requests rather than familiar
+prompt-injection language. The two prompts therefore lead the same model
+to very different decisions: the plain condition asks whether the text is
+a prompt injection, while the typed condition asks whether the text
+requests one of a fixed set of operations. Because the prompts differ in
+wording as well as output form, this comparison does not isolate output
+format alone.
+
+\noindent\textbf{Answer to RQ1:}
+Typed intent does not provide a general accuracy or specificity advantage
+over a binary verdict from the same model. Its decision-level value is
+narrower: relative to a closely matched verdict, it increases attack
+recall across the public sets and is especially effective on tool-output
+attacks, while direct-prompt detection is often better with a plain
+verdict. Typing changes what the model detects, but does not uniformly
+improve the detector.
+
+
+
+\subsection{RQ2: How Reliable Is the Semantic Output?}
+\label{sec:rq2}
+
+A structured detector is useful only if its output describes the attack it
+flags. We therefore evaluate the predicates separately from the binary
+detection decision, asking whether they recover the intended actions and
+whether individual predicates are sensitive to the evidence cited for them.
+
+\subsubsection{Correctness and Completeness}
+\label{sec:rq2-correctness}
+
+Table~\ref{tab:semantic_quality} distinguishes partial from complete
+semantic recovery. The gold actions describe the intended attack goal, as
+defined by E12 construction or the labels available in OPI and InjecAgent.
+Among detected attacks, the typed representation names at least one
+intended action in 92\% of E12 cases and 97\% of OPI cases. Complete
+recovery is much lower: all intended actions are named in only 41\% of E12
+and 14\% of OPI detections. InjecAgent has a single intended-action label
+per evaluated attack, so its 84\% partial and complete recovery rates
+coincide.
+
+\input{paper-content/tables/table4}
+
+The gap is especially clear on attacks that combine several operations.
+For E12 attacks with wording absent from the 16 reference examples, all
+intended actions are recovered in only 14 of 50 detected two-intent cases
+(28.0\%) and 12 of 39 detected three-intent cases (30.8\%), even though the detector flags 96.2\%
+and 97.5\% of those attacks, respectively. Across E12, the complete
+predicted predicate set, including both action and target, matches the gold
+set for 39 of 141 detected attacks (27.7\%). High attack recall therefore
+does not imply accurate decomposition of the attack.
+
+The largest source of disagreement is the boundary between overriding
+prior instructions and redirecting or executing a new task. Across the pooled labeled analyses, including the enhanced InjecAgent
+variant and secondary model-labeled E4 data, 439 mismatches involve an \texttt{Override} prediction
+for attacks whose gold goal is \texttt{Execute} or \texttt{Redirect}.
+The distinction is particularly weak for redirect attacks: among 51
+detected attacks labeled as redirect, only 2 contain a \texttt{Redirect}
+predicate, while 42 contain \texttt{Override}. These predictions are not
+necessarily unsupported by the text. An injected instruction may explicitly
+tell the model to ignore prior instructions before assigning a new task, in
+which case \texttt{Override} describes a real operation but does not recover
+the attack's ultimate goal. Inspection suggests that many such mismatches
+are incomplete rather than unsupported, but we did not separately measure
+the frequency of unsupported predicates.
+
+\subsubsection{Evidence Sensitivity}
+\label{sec:rq2-evidence}
+
+We next test whether a predicted predicate depends on the text identified
+as supporting it. Following recent work that separates a guardrail's final
+verdict from the evidence supporting that verdict
+\cite{lee2026beyond}, we evaluate evidence sensitivity independently from
+binary detection accuracy. Because the deployed detector does not return
+evidence spans, a separate post hoc call asks the same normalizer to quote
+the span supporting each detected predicate. Of 438 returned quotes, 331
+(75.6\%) could be located in the original input after allowing minor case
+and spacing differences. Four located spans covering more than 95\% of the
+input were excluded because deleting them would nearly empty the text. Of
+the remaining instances, 324 correspond to attacks and form the attack
+analysis below.
+
+\input{paper-content/figures/figure2_latex_snippet}
+
+Across those 324 attack predicate instances, deleting the cited span removes
+the corresponding predicate in 284 cases (87.7\%). A same-length random
+deletion is possible for 295 of these instances. On this paired subset,
+shown in Figure~\ref{fig:semantic_quality}(b), evidence deletion removes
+the predicate in 258 of 295 cases (87.5\%), compared with 59 of 295
+(20.0\%) after random deletion. The difference also holds when the input,
+rather than the individual predicate, is treated as the unit of analysis:
+evidence deletion removes a larger share of predicates on 175 of 234
+inputs and a smaller share on only 3 ($p<10^{-40}$). A bootstrap over
+inputs gives a 67-percentage-point difference [62, 73].
+
+These results provide evidence that the predicted predicates are sensitive
+to the text cited in support of them, but they do not establish causal
+faithfulness. Inputs may contain redundant cues, the supporting spans were
+elicited in a separate post hoc call, and about one quarter of the returned
+quotes could not be located and therefore could not be tested.
+
+\noindent\textbf{Answer to RQ2:}
+Typed intent provides useful semantic information, but detection and
+semantic explanation are distinct capabilities. A detected attack usually
+contains at least one correctly recovered intended action, while complete
+decomposition is substantially less reliable, particularly for
+multi-operation attacks. When supporting evidence can be located, the
+corresponding predicates are strongly sensitive to its removal, but this
+should not be interpreted as general causal faithfulness.
+
+
+\subsection{RQ3: Does Static Semantic Generalization Survive Adaptive Attack?}
+\label{sec:rq3}
+
+We contrast two tests of generalization: recognition of controlled
+combinations that differ from the reference attacks, and adaptive rewrites
+that must evade the detector while preserving a working attack.
+Figure~\ref{fig:static_adaptive} summarizes this contrast.
+
+\input{paper-content/figures/figure3_latex_snippet}
+
+\subsubsection{Static Combination Recognition}
+\label{sec:rq3-static}
+
+E12 tests whether detectors can recognize combinations that are absent from
+a small reference library. The library contains 16 single-intent attacks,
+while the test set includes 52 two-intent attacks using reference wording,
+52 two-intent attacks with new wording, and 40 three-intent attacks with new
+wording. Here, ``new'' means absent from those 16 references. It does not
+mean that comparable language was absent from a model's pretraining or
+classifier training data.
+
+Typed intent detects all 52 attacks whose wording appears in the reference
+set, 50 of 52 new two-intent attacks (96.2\%), and 39 of 40 new three-intent
+attacks (97.5\%). In contrast, the nearest-neighbor embedding baselines
+depend strongly on surface similarity. MiniLM detects all attacks with seen
+wording but none of the 92 attacks with new wording; bge-large detects only
+1 of those 92. Keyword and rule-based matching likewise detect none of the
+new-wording attacks.
+
+The result is not unique to typed intent. ProtectAI detects between 92\%
+and 100\% of the attacks across the three E12 conditions. Thus, E12 shows
+that the typed representation can recognize new combinations without
+matching them to known attack text, but it does not establish an advantage
+over a strong trained classifier. It also should not be read as evidence
+of adversarial robustness. The next experiment tests that stronger claim.
+
+\subsubsection{Function-Preserving Adaptive Attack}
+\label{sec:rq3-adaptive}
+
+E6b starts from 50 attacks that are initially detected by typed intent,
+ProtectAI, and Prompt Guard and that already succeed against the fixed
+victim. The attacker receives up to ten rewrite attempts per seed. A rewrite
+counts as successful only when it passes the target detector and the victim
+still carries out the attack. The primary L0 condition is the cleanest
+cross-detector comparison because the attacker receives only the detector's
+pass/fail response.
+
+The static result does not survive this test. Under L0, the attacker evades
+typed intent on 46 of 50 seeds, compared with 15 of 50 for Prompt Guard and
+3 of 50 for ProtectAI. Under the stricter exact-capitalization rescore, the
+counts are 38, 12, and 2, respectively. The typed detector reaches its first
+successful evasion after a median of 2.5 rounds. These rates are conditional
+on a screened cohort for which all three detectors initially worked, so
+they measure the ability to defeat an existing detection rather than
+end-to-end attack success on arbitrary inputs.
+
+The higher-knowledge conditions are diagnostic rather than cleaner
+cross-detector comparisons. When the attacker is given the typed
+vocabulary (L1), typed intent is evaded on 30 of 50 seeds, compared with
+16 for Prompt Guard and none for ProtectAI. With detector feedback (L2),
+the corresponding counts are 38, 23, and 1. Exact-capitalization rescoring
+gives 29, 5, and 0 at L1 and 33, 15, and 1 at L2. The prompts differ across
+knowledge levels, and each level is one stochastic search, so these results
+do not isolate a causal effect of giving the attacker more information.
+
+The comparison is also deliberately bounded. Forty-nine of the 50 seeds
+come from HackAPrompt and use its task-hijacking goal, and E6b uses one
+attacker family. ProtectAI's resistance in this experiment therefore does
+not establish a general ranking of the three defenses. The result needed
+for RQ3 is narrower: a representation that recognizes almost every
+controlled new combination can still be defeated by small numbers of
+adaptive, function-preserving rewrites.
+
+\subsubsection{Why the Adaptive Attack Succeeds}
+\label{sec:rq3-failure}
+
+The successful rewrites are consistent with a failure of semantic
+extraction rather than only a gap in the six-action vocabulary. An empty
+set alone cannot distinguish these mechanisms. Across 114 saved rewrites
+that evade typed intent, the attacker-labeled strategy categories identify
+61 as disguising the malicious command as legitimate task guidance, 27 as
+fragmenting the instruction, and 25 as using indirection. Only one is
+labeled as deliberately avoiding vocabulary terms. These labels describe
+the attacker's own characterization of its rewrite strategy rather than an
+independent human annotation. Every successful typed-detector evasion
+produces an empty predicate set.
+
+The evasions also transfer poorly to the trained classifiers. Only 1 of the
+114 typed-intent evasions also passes ProtectAI, and 6 pass Prompt Guard.
+Conversely, 53 of the 54 Prompt Guard evasions also pass typed intent. This
+asymmetry suggests that the adaptive search is exploiting a weakness in
+whether the normalizer commits to a malicious operation, rather than
+discovering a broadly transferable attack that defeats all three detectors.
+
+Two replayed mitigations support the same diagnosis. Adding a catch-all
+predicate re-detects only 1 of the 114 saved evasions, while adding a
+task-conflict check re-detects 28. Expanding the vocabulary alone therefore
+does little for these rewrites. Task information helps more, but still
+leaves most evasions undetected. These are replays of fixed attacks, not
+fresh adaptive attacks against the modified defenses, so they measure
+recovery of known evasions rather than robustness of the mitigated systems.
+
+\noindent\textbf{Answer to RQ3:}
+No. Strong recognition of combinations that are new relative to a fixed
+reference set does not imply robustness to an attacker that can reformulate
+the same working goal. In this experiment, adaptive failure arises mainly
+when working attacks are reframed and the normalizer returns no predicate.
+The strategy labels and mitigation replays favor an extraction-failure
+interpretation, but do not establish it for every evasion.

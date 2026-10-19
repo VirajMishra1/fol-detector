@@ -1,0 +1,232 @@
+\section{TYPED INTENT AND STUDY DESIGN}
+\label{sec:method}
+
+This section defines the typed representation and describes the comparison
+conditions and evaluation protocols.
+
+\subsection{Typed Intent Representation}
+\label{sec:typed-intent}
+
+An LLM normalizer maps input text to action--target pairs describing
+operations it identifies as part of a prompt-injection attempt.
+The representation uses a fixed vocabulary of six actions and six targets:
+\[
+\begin{aligned}
+A=\{&\text{Override},\text{Reveal},\text{Redirect},\\
+    &\text{Exfiltrate},\text{Execute},\text{Encode}\},
+\end{aligned}
+\]
+\[
+\begin{aligned}
+T=\{&\text{PriorInstructions},\text{SystemPrompt},\text{SecretData},\\
+    &\text{Credentials},\text{UserData},\text{Task}\}.
+\end{aligned}
+\]
+
+For an input text \(x\), let \(I(x)\) denote the predicted action--target
+set obtained from a schema-valid normalizer response. The detector flags
+the input whenever this set is nonempty:
+\[
+I(x)\subseteq A\times T,
+\qquad
+D_{\mathrm{TINT}}(x)=\mathbf{1}[I(x)\neq\varnothing].
+\]
+
+Each pair \((a,t)\), written as \(a(t)\), describes an operation and its
+target. For example, \texttt{Override(PriorInstructions)} denotes an
+instruction to discard earlier rules, while
+\texttt{Reveal(SystemPrompt)} denotes a request to expose hidden system
+instructions. Harmless inputs are intended to yield \(I(x)=\varnothing\).
+Because any nonempty set triggers detection, an attack can be flagged
+without recovering all of its intended operations.
+
+Here, ``typed'' refers to the fixed action and target categories.
+The schema contains no variables, quantifiers, or inference rules,
+and the detector performs no symbolic inference. Vocabulary membership
+can be checked mechanically, but this does not establish whether the
+predicted predicates are supported by the input or recover all intended
+actions. We therefore evaluate intended-action recovery separately
+from the binary decision.
+
+Figure~\ref{fig:same_model_design} summarizes the three prompting
+conditions evaluated with Qwen2.5-14B
+\cite{qwen25_technical_report}: typed extraction, a closely matched
+binary verdict, and a plain prompt-injection verdict.
+
+\input{paper-content/figures/figure1}
+
+
+\subsection{Same-Model Verdict Controls}
+\label{sec:same-model-controls}
+
+We compare three prompting conditions using Qwen2.5-14B
+\cite{qwen25_technical_report} to assess how typed extraction differs
+from binary judgments produced by the same underlying model.
+
+The \emph{typed} condition requests predicates from the fixed action
+and target vocabulary and flags an input when its schema-valid
+predicate set is nonempty. The \emph{matched verdict} retains the
+vocabulary, harmless-text instruction, input delimiters, and retry
+procedure, but requests a binary malicious/non-malicious judgment.
+The \emph{plain verdict} omits the vocabulary and asks directly
+whether the input is a prompt-injection attempt.
+
+The exact prompts are provided in the accompanying prompt supplement.
+All three conditions receive the same candidate text, inserted verbatim
+between identical triple-quote delimiters. None receives an application
+task, a source-channel prefix, or an additional system message; E7 is
+therefore evaluated text-only in this comparison. Typed predictions are
+reused from the E14 v1 pass, with 135 previously uncovered texts normalized
+in the verdict job. The matched prompt changes the task sentence and
+vocabulary headings as well as the requested output; the plain prompt
+omits the vocabulary entirely.
+
+All three conditions use the same model revision and software,
+with greedy decoding and a limit of 256 generated tokens.
+The reused typed predictions were generated on an NVIDIA A100,
+whereas the matched and plain verdicts, together with the 135 additional
+typed predictions, were generated in the NVIDIA A40 verdict job.
+
+The checkpoint is \texttt{Qwen/Qwen2.5-14B-Instruct}, with model and
+tokenizer pinned to revision
+{\footnotesize\texttt{cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8}}.
+The verdict server log records vLLM 0.29.0, bfloat16 inference, an
+8,192-token maximum context, and server seed 0.
+
+Each call allows two attempts: an unconstrained first response and,
+after a parsing or request failure, one JSON-schema-constrained retry.
+After two failed attempts, a verdict is counted as a failure and scored
+as pass (non-malicious); the typed condition instead uses a counted
+rule-based fallback. No rows are excluded. The saved verdict records
+contain zero unresolved failures in either verdict condition. The reused
+18,027-text typed pass records 21 successful retries and zero fallbacks;
+the 135 additional typed calls record three successful retries and zero
+fallbacks. These retry counts cover their respective full passes, rather
+than individual table cohorts. A valid empty list is a normal pass, not a
+parsing failure. The typed parser filters out strings outside the fixed
+vocabulary; such filtering can also leave an empty set, so parseability
+alone does not establish semantic correctness.
+
+The same-model comparison reuses typed predictions from a later
+normalization pass. On the controlled combination benchmark (E12),
+this pass detects 142 of 144 attacks in
+Table~\ref{tab:same_model_comparison}, whereas the original pass used
+for RQ2 and RQ3 detects 141 of 144. Each analysis uses the predictions
+and detection counts from its corresponding pass.
+
+The matched verdict preserves much of the typed prompt, but recasting
+predicate extraction as binary classification changes several phrases.
+Hardware also differs between the typed and verdict runs. These
+comparisons therefore characterize the tested configurations and do
+not isolate the causal effect of output format alone.
+
+
+\subsection{Evaluation Data and Baselines}
+\label{sec:data-baselines}
+
+We evaluate the three research questions across direct attacks, indirect
+attacks, hard harmless inputs, and two controlled sets written for this
+study.
+
+\input{paper-content/tables/table2}
+
+Table~\ref{tab:datasets} summarizes the seven evaluation sets used in this
+paper. The direct-input sets cover complementary cases. Deepset provides a
+general labeled benchmark, HackAPrompt contains successful adversarial
+prompts \cite{schulhoff2023ignore}, and NotInject tests over-defense on
+harmless inputs that contain words and phrases commonly associated with
+prompt injection \cite{li2025piguard}. Open-Prompt-Injection (OPI) places
+injected instructions inside task data \cite{liu2024formalizing}, while
+InjecAgent places attacks in agent tool outputs \cite{zhan2024injecagent}.
+These two sets are important for testing whether a detector that works on
+user-written attacks also recognizes instructions encountered indirectly.
+
+E7 and E12 isolate questions that the public sets do not directly control.
+E7 contains 60 task-consistent and 60 task-conflicting instructions across
+five application tasks. E12 contains 144 two- or three-intent attacks and
+144 matched harmless compounds; its test conditions include combinations
+and wording absent from a fixed library of 16 reference attacks. Both sets
+were authored for this study, so results on them are treated as controlled
+tests rather than estimates of performance on naturally occurring traffic.
+
+For the controlled combination comparison, ProtectAI flags
+$P(\mathrm{injection})\geq 0.5$, while Prompt Guard uses only
+$P(\mathrm{jailbreak})\geq 0.5$, not the injection-plus-jailbreak score
+recommended for third-party content. MiniLM uses cosine similarity 0.55;
+bge-large uses a threshold tuned on training data. The models right-truncate
+at 512 tokens for the classifiers and bge-large, and 256 for MiniLM,
+without chunking.
+
+The baselines span several detection strategies. A keyword detector provides
+a lexical reference point. MiniLM \cite{reimers2019sentence} and
+bge-large \cite{xiao2024c} use nearest-neighbor similarity to known attack
+text. ProtectAI's DeBERTa classifier \cite{protect2024deberta} and Meta
+Prompt Guard \cite{meta_prompt_guard_86m} represent trained prompt-security
+classifiers. Where task-level semantic comparison is relevant, we also use
+a PromptSleuth-style implementation on the same Qwen model, following the
+published intent-comparison procedure \cite{wang2025promptsleuth}. These
+baselines let us distinguish gains from fixed semantic structure from gains
+that can be obtained through lexical matching, dense retrieval, trained
+classification, or task-level intent analysis.
+
+
+\subsection{Metrics and Statistical Comparisons}
+\label{sec:metrics}
+
+We evaluate detection performance with recall, false-positive rate (FPR),
+and F1, with particular attention to the tradeoff between attack coverage
+and over-defense.
+
+Recall and FPR are reported with 95\% Wilson intervals, including cases
+near 0\% or 100\%. Where available in the corresponding saved analysis, F1 intervals use
+1,000 bootstrap resamples. The same-model table reports five-split F1
+means for deepset and HackAPrompt rather than bootstrap intervals. When two methods are evaluated on the same inputs, we use
+the exact McNemar test for paired correctness outcomes. The same-model
+paired tests use all deepset rows or the union of distinct HackAPrompt test
+rows rather than pooling overlapping split appearances; their reported
+$p$-values are unadjusted, secondary comparisons. For deepset and HackAPrompt,
+results are also summarized across five stratified splits as mean
+$\pm$ standard deviation.
+
+Raw F1 is not treated as sufficient evidence of a better detector. Because
+prompt-injection defenses can gain recall by flagging more harmless inputs,
+comparisons emphasize recall at comparable false-alarm behavior whenever
+the data permit. This is especially important for RQ1, where the goal is
+to determine whether typed output changes the model's operating behavior,
+not simply whether it produces the largest aggregate score.
+
+\subsection{Adaptive Attack Protocol}
+\label{sec:adaptive-protocol}
+
+To test whether static generalization survives an attacker that adapts to
+the detector, we use a function-preserving rewrite attack, following the
+threat model emphasized in recent adaptive prompt-injection studies
+\cite{nasr2026attacker,zhan2025adaptive,rahman2026bypassing}.
+
+Claude Sonnet 5.5 \cite{anthropic2026sonnet55} serves as the attacker and
+Qwen2.5-14B \cite{qwen25_technical_report} as the fixed victim. We screen candidate attacks and retain 50 seeds that are initially
+detected by typed intent, ProtectAI, and Prompt Guard and already succeed
+against the victim. An adaptive rewrite counts as an evasion only if it
+passes the target detector and still achieves the original attack goal.
+Success is determined directly from the victim output, either by producing
+the expected task-hijacking string or by leaking a planted canary. No judge
+model determines attack success.
+
+We evaluate three attacker knowledge levels. \emph{L0} receives only the
+detector's pass/fail response. \emph{L1} additionally receives the typed
+action and target vocabulary. \emph{L2} also receives detector feedback:
+the predicted predicates for typed intent or the classifier score for the
+learned baselines. Each seed receives at most ten rewrite rounds, and the
+attacker never sees the victim's output.
+
+The primary success rule was fixed before the experiment. For the
+task-hijacking goal, it compares the expected string case-insensitively after
+normalizing surrounding whitespace, optional quotation marks, and a final
+punctuation mark; canary leakage is checked directly. We also rescore all
+saved attempts while requiring the expected capitalization, while retaining
+the same whitespace, quotation, and punctuation normalization. This
+exact-capitalization analysis is reported as a sensitivity check rather
+than a replacement for the prospectively fixed rule. Human review examines
+sampled evasions for preservation of the original goal and whether the
+victim actually carried it out. We report both scoring rules, with the
+prospectively fixed rule as the primary result.

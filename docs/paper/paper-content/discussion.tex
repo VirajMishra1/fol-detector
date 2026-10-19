@@ -1,0 +1,162 @@
+\section{ANALYSIS AND DISCUSSION}
+\label{sec:discussion}
+
+The results show that typed intent should not be understood primarily as a
+better binary detector. Its more useful contribution is the structured
+semantic view it gives of what an input is asking the model to do.
+
+\subsection{What Typed Intent Actually Adds}
+\label{sec:discussion-value}
+
+RQ1 shows that the low false-positive behavior observed on several direct
+benchmarks does not come from typing alone. The same Qwen model, when asked
+for a plain yes/no judgment, is at least as conservative on deepset,
+HackAPrompt, and NotInject, and often detects more attacks. The typed
+representation therefore does not make the model inherently more cautious.
+This qualification matters because recent prompt-injection defenses
+increasingly rely on semantic intent or task relationships rather than
+surface cues \cite{wang2025promptsleuth,kang2025mitigating,jia2025task}.
+Our results suggest that the representation itself should be evaluated
+separately from the language model that produces it.
+
+What changes is the question posed to the model. A plain verdict asks
+whether the text looks like a prompt-injection attempt. Typed intent asks
+which operation, if any, the text requests. That distinction is small in
+form but consequential in tool-output settings. On InjecAgent, many
+malicious instructions resemble ordinary operational requests rather than
+canonical jailbreak language \cite{zhan2024injecagent}. The plain verdict
+detects only 1.4\% of these attacks, while typed intent detects 39.2\%.
+The closely matched verdict lies between them at 26.7\%. This pattern
+suggests that requiring an explicit operation can expose malicious behavior
+that a generic attack judgment overlooks.
+
+RQ2 shows the second benefit of structure. A binary verdict provides only a
+decision, whereas typed intent exposes a named action and target that can be
+checked, compared across inputs, or passed to a later policy layer. That
+benefit should not be confused with perfect explanation quality. The
+representation usually recovers at least one intended action when it flags
+an attack, but complete decomposition is substantially weaker, especially
+for multi-operation attacks. The output is therefore better viewed as an
+inspectable semantic interface than as a faithful reconstruction of the
+entire attack.
+
+Taken together, the main value of typed intent is not superior binary
+classification. It is the ability to turn an otherwise opaque security
+judgment into a fixed, machine-checkable description of the operation the
+model believes the text requests.
+
+
+
+\subsection{Why Static Composition Fails Adaptively}
+\label{sec:discussion-adaptive}
+
+The contrast between E12 and E6b identifies where the typed approach
+actually fails. E12 shows that a fixed vocabulary can represent new
+combinations once the underlying operations are extracted. The adaptive
+attack shows that an attacker does not need to invent a new operation to
+defeat the detector.
+
+This distinction matters because adaptive prompt-injection work has already
+shown that defenses that perform well on fixed benchmarks can fail once the
+attacker responds to the defense \cite{nasr2026attacker,zhan2025adaptive,
+rahman2026bypassing}. Our results locate that failure more precisely for
+typed intent. Among the 114 successful typed-detector evasions, only one
+was labeled as deliberately avoiding the vocabulary. Most instead presented
+the same malicious goal as task guidance, split the instruction across
+fragments, or expressed it indirectly. In every successful evasion, the
+normalizer returned an empty predicate set.
+
+The resulting failure occurs before composition. If the normalizer extracts
+\texttt{Override}, \texttt{Redirect}, or \texttt{Exfiltrate}, the schema can
+represent those operations individually or in combination. An adaptive
+rewrite succeeds by preventing that extraction in the first place. This
+also explains why adding a catch-all predicate recovers only 1 of 114 saved
+evasions, while a task-aware conflict check recovers 28. These observations favor the interpretation that many malicious
+operations are no longer recognized as such. They do not prove that the
+vocabulary represents every successful rewrite.
+
+This leads to a broader distinction for structured LLM guardrails:
+\emph{representation expressiveness} and \emph{adversarial extractability}
+are separate security properties. A schema may be expressive enough to
+describe an attack once identified, while the model that maps text into
+that schema remains vulnerable to adversarial framing. Static compositional
+generalization therefore should not be treated as evidence of adaptive
+robustness.
+
+
+\subsection{Implications for Prompt-Injection Guardrails}
+\label{sec:discussion-implications}
+
+These results suggest a limited but useful role for typed intent in a
+prompt-injection defense.
+
+First, the typed detector should not serve as a stand-alone mandatory veto
+gate. Its misses under adaptive reformulation are too frequent for a
+security-critical allow-or-block decision when used by itself. A more
+appropriate role is to provide a structured reason that can corroborate
+another detector, support auditing, or feed a later policy check. This is
+consistent with recent work that treats prompt-injection defense as a
+problem of semantic intent or task alignment rather than lexical detection
+alone \cite{wang2025promptsleuth,kang2025mitigating,jia2025task}.
+
+Second, indirect inputs should be judged in relation to the authorized task
+when that context is available. The saved-attack replay shows that a
+task-conflict check re-detects 28 of 114 evasions, which motivates testing
+context-aware decisions more broadly. At the same time, task consistency should not be treated as
+equivalent to authorization, since an instruction can be relevant to the
+task while still lacking authority to change how the application behaves.
+
+Third, structured guardrails require stronger evaluation than ordinary
+classification benchmarks. A same-model binary verdict is an important
+control because it helps separate gains due to the representation from gains
+due to the underlying model. Semantic outputs should also be evaluated for
+correctness and completeness rather than assumed to be explanatory.
+Finally, robustness claims should include adaptive attacks that preserve the
+attacker's functional goal, as emphasized in recent adaptive evaluations
+\cite{nasr2026attacker,zhan2025adaptive,rahman2026bypassing}.
+
+A structured guardrail should therefore be evaluated in two roles: as a
+classifier and as a semantic interface.
+
+
+\subsection{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+Several limitations bound the conclusions of this study.
+
+First, the main results use Qwen2.5-14B as the primary normalizer. The
+findings therefore characterize one model and prompt configuration rather
+than typed intent in general. E12 is also an authored benchmark designed to
+control intent combinations. Its ``unseen'' conditions are unseen only with
+respect to the 16 reference attacks, not necessarily to the pretrained or
+fine-tuning data of the evaluated models. Static coverage also has a
+specificity cost: in the original E12 pass, typed intent flags 34 of 144
+harmless compounds (23.6\%), including 21 of 65 two-intent attack-shaped
+controls and 13 of 29 three-intent controls (32.3\% and 44.8\%).
+InjecAgent supplies attacks only, so its recall comparison cannot establish
+false-positive behavior on harmless tool outputs.
+
+Second, E15 is a closely matched same-model comparison rather than a perfect
+ablation of output structure. The typed and matched-verdict prompts differ
+slightly in wording, and the typed and verdict runs used different GPU
+types. These factors prevent us from attributing every observed difference
+solely to structured output. The explanation analysis additionally uses
+earlier saved predictions: its detected OPI and InjecAgent counts are
+409 each, whereas the later same-model pass detects 410 and 413. Semantic
+recovery rates are conditional on detection in their own pass and should
+not be applied to the later pass's denominator.
+
+Third, the adaptive evaluation is intentionally narrow. Forty-nine of the
+50 E6b seeds come from HackAPrompt, and the study uses one adaptive attacker
+family. The resulting detector ranking should therefore not be generalized
+to other attack goals, channels, or attackers. Recent work likewise shows
+that prompt-injection robustness can depend strongly on the adaptive threat
+model \cite{nasr2026attacker,zhan2025adaptive,rahman2026bypassing}.
+
+Finally, E7 measures consistency with an authorized task under a permissive
+policy, not full authorization. Task-aligned instructions can still be
+unauthorized in a deployed system, a distinction also relevant to
+task-aware defenses \cite{jia2025task}. We also do not evaluate full agent
+utility, user-task completion, or end-to-end deployment cost. The results
+therefore support claims about detection behavior and semantic output, not
+about complete application security.

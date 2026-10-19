@@ -1,0 +1,9 @@
+# Local LaTeX intermediates; keep source and reviewable PDF artifacts.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

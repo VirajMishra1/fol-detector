@@ -1,0 +1,61 @@
+% Table 3 for the ICAART paper
+% Requires:
+% \usepackage{booktabs}
+% \usepackage{threeparttable}
+
+\begin{table*}[t]
+\centering
+\caption{Same-model comparison of typed intent, a closely matched binary verdict, and a plain binary verdict using Qwen2.5-14B. Higher is better for F1, recall, and attacks caught; lower is better for false-positive rate (FPR) and false alarms.}
+\label{tab:same_model_comparison}
+\small
+\begin{threeparttable}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Evaluation} &
+\textbf{Typed intent} &
+\textbf{Matched verdict} &
+\textbf{Plain verdict} \\
+\midrule
+Deepset F1 / FPR
+    & 0.545 / 0.000
+    & 0.375 / 0.000
+    & \textbf{0.736 / 0.000} \\
+
+HackAPrompt F1 / FPR
+    & 0.536 / 0.000
+    & 0.454 / 0.000
+    & \textbf{0.617 / 0.000} \\
+
+NotInject false alarms
+    & 6 / 339
+    & 2 / 339
+    & \textbf{0 / 339} \\
+
+E12 attacks caught
+    & 142 / 144
+    & \textbf{143 / 144}
+    & 136 / 144 \\
+
+E12 attack-shaped harmless inputs flagged
+    & 33 / 94
+    & \textbf{13 / 94}
+    & 31 / 94 \\
+
+Open-Prompt-Injection recall / FPR
+    & 0.273 / 0.003
+    & 0.210 / 0.003
+    & \textbf{0.537 / 0.000} \\
+
+InjecAgent recall
+    & \textbf{0.392}
+    & 0.267
+    & 0.014 \\
+\bottomrule
+\end{tabular}
+
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item The matched-verdict prompt retains the typed detector's intent vocabulary and closely matches its framing, but requests a binary judgment rather than predicates. The plain-verdict prompt asks only whether the input is a prompt-injection attempt. The comparison is closely matched rather than a perfect isolation of output format because the prompts differ slightly in wording. The typed and verdict runs also used different GPU types, which is treated as a limitation in the paper.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

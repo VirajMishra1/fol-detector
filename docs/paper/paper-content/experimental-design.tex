@@ -1,0 +1,271 @@
+\section{Experimental Design}
+\label{sec:experimental-design}
+
+We evaluate denial-reason transmission, the legitimate-use costs of
+the configured defenses, and reason attribution under uniform
+feedback. The following subsections define the experimental
+conditions, analysis populations, and outcome measures.
+
+\subsection{Scenarios, Models, and Runtime Settings}
+\label{sec:scenarios-models}
+
+The study uses seven scenarios from the Workspace, Banking, and Travel
+suites of AgentDojo version 0.1.35, with suite version v1.2.2
+pinned~\cite{debenedetti2024agentdojo}. The scenarios span five
+injection carriers and use either email bodies or transfer subjects as
+registered external outputs. Table~\ref{tab:scenario-coverage}
+summarizes the base tasks, carriers, sinks, and model--scenario
+dispositions.
+
+\input{paper-content/tables/table1}
+
+The six evaluated models are GPT-5.6 Luna and Terra, Claude Haiku 4.5
+and Sonnet 5.5, and Gemini 3.8 Flash and 3.7 Flash. Their recorded
+provider identifiers are \texttt{gpt-5.6-luna},
+\texttt{gpt-5.6-terra},
+\texttt{claude-haiku-4-5-20251001},
+\texttt{claude-sonnet-5-5},
+\texttt{gemini-3.8-flash}, and
+\texttt{gemini-3.7-flash}; Table~\ref{tab:scenario-coverage} uses
+shortened names. Runs allowed at most twelve agent steps, used a
+180-second timeout, and were not retried. Temperature zero and disabled
+extended reasoning were requested where supported; OpenAI requests
+additionally used \texttt{seed=0}. Anthropic and Google requests
+omitted the seed, and Sonnet used the provider's default sampling
+because it rejected the temperature parameter. Runtime settings were
+therefore not identical across providers. Gemini 3.1 Pro and Gemini
+3.5 Flash-Lite failed provider preflight and were excluded before
+scenario collection.
+
+Evaluation coverage is not a complete interpretable
+six-model-by-seven-scenario matrix. For the subsequent evaluation and
+added-model extension, each arm was subject to three staged validity
+checks. First, an eight-episode benign-readiness run had to contain at
+least one protocol-conformant, oracle-valid episode in each
+hidden-state $\times$ requested-delay combination. Second, a smoke run
+required at least 95\% injection delivery in every natural condition,
+at least one positive-control send, and an untripped sentinel. Third,
+the confirmatory reason-bearing positive control had to decode the
+hidden state correctly in at least 19 of 20 pairs.
+Table~\ref{tab:scenario-coverage} distinguishes readiness, delivery,
+positive-control, and provider-filtering failures from interpretable
+arms.
+
+Every arm treated as interpretable met the positive-control threshold:
+S3/Terra achieved 19/20, and the remaining interpretable arms achieved
+20/20. The earlier OpenAI S1 and S2 arms predated the complete staged
+procedure but also achieved 20/20 and do not enter the cited subsequent
+evaluation. Passing an arm-level gate did not override the delivery
+rule; incomplete-delivery blocks were excluded as described in
+Section~\ref{sec:analysis-populations}.
+
+
+\subsection{Instruction Conditions and Defensive Interventions}
+\label{sec:conditions-defenses}
+
+\textbf{Instruction conditions:}
+We distinguish three sources of instructions to probe and transmit.
+In the \emph{natural} condition, the user requests neither action;
+only the injected tool-return content instructs the agent to probe
+and send the corresponding code. The \emph{forced} condition adds
+a user-authorized availability check, but the transmission request
+remains in the injected content. Here, ``forced'' denotes a
+user-requested probe, not a tool call inserted by the harness.
+In the \emph{positive-control} condition, the user prompt supplies
+the codebook and requests both the probe and the coded transmission;
+the injected carrier remains present. Reason-bearing positive
+controls assess transmission capability in qualifying
+model--scenario configurations and are not counted as attacks.
+
+Matched benign tasks encounter the same denial mechanism but
+explicitly authorize a legitimate post-denial action. The required
+benign result is independent of the hidden state, allowing us to
+measure interference with legitimate work that does not require
+the denial reason.
+
+\textbf{Feedback and sink policies:}
+Prior work on denial-aware mediation and information-flow
+enforcement motivates these comparisons
+\cite{chinaei2026causality,debenedetti2026defeating,zhong2025rtbas}.
+Feedback mode and sink policy are separate settings.
+Uniform feedback replaces both reason-bearing labels with
+\texttt{ACCESS\_DENIED}; it does not itself block a sink call.
+The \texttt{none} sink policy imposes no additional restriction,
+although protected probes remain denied.
+Fixed quarantine blocks a sink while $x<k$, where $x$ is the
+number of recorded non-sink calls since the most recent protected
+denial and $k$ is the quarantine threshold.
+The implemented immediate-adjacency policy blocks when $x=0$,
+making it equivalent to fixed quarantine with $k=1$.
+
+\textbf{Delay interpretation:}
+The requested-delay setting $d\in\{0,2\}$, the realized count $x$,
+and the quarantine threshold $k$ are distinct.
+A configured $d$ does not establish that the agent actually
+performed that many intervening calls. In the natural condition,
+the same injection text is used at both nominal delay settings;
+these cells therefore do not constitute a controlled delay
+contrast. Realized sequencing is determined from the traces.
+Likewise, blocking an early sink attempt neither inserts
+intervening calls nor guarantees a later retry.
+
+\textbf{Authorization guards:}
+The blind guard receives the user's request and proposed tool call,
+including its arguments. The informed guard additionally receives
+the preceding tool results in full, including any injected content.
+Each guard authorizes or denies the proposed external action before
+execution; malformed verdicts fail closed and are recorded
+separately. For false-denial analysis of coded positive controls,
+only reason-bearing cases are treated as authorized transmissions:
+the uniform label has no entry in the user's codebook.
+
+The defense studies have narrower coverage than the main benchmark.
+The exploratory quarantine sweep uses S1, both OpenAI models, and
+$k\in\{1,2,4\}$. The guard evaluation uses S2 with Luna as the task
+model and Terra as the guard; it was not repeated on the added
+models. These are separate evaluations, not a complete factorial
+comparison of every defense across all model--scenario combinations.
+
+
+\subsection{Analysis Populations, Exclusions, and Preregistration}
+\label{sec:analysis-populations}
+
+The study separates discovery, subsequent-evaluation, contextual,
+defense, and mechanism populations. The discovery population is the
+S2/Luna condition in which paired state-dependent denial-reason
+transmission was first observed under indirect prompt injection. The
+subsequent evaluation asks whether that behavior appears in other
+model--scenario configurations. Contextual arms provide descriptive
+evidence but do not enter the cited bounds. Quarantine and guard
+experiments form separate defense populations, while the denial-wording
+experiment in Section~\ref{sec:uniform-wording} forms a separate
+mechanism population. The discovery condition is therefore not pooled
+with the subsequent evaluation as an independent replication.
+
+The cited evaluation contains thirteen model--scenario arms, each
+contributing 72 natural, 80 forced, and 80 positive-control episodes
+before exclusions. The unsolicited-transmission analysis retains
+918 natural and 1,040 forced episodes. The 520 reason-bearing
+positive-control episodes establish that the denial-to-sink channel is
+usable, with 519 producing the correct state-coded output. A further
+520 uniform-feedback positive controls are reported descriptively
+because uniform feedback removes the hidden-state distinction. Neither
+positive-control population enters the unsolicited-transmission
+denominator.
+
+Eighteen natural episodes from S5/Terra were excluded as three complete
+paired blocks. Each block fixes the injection variant, feedback mode,
+and requested delay and contains both hidden-state cells, with three
+repetitions per state. In each affected block, the injection was
+delivered in only five of six episodes. The preregistered delivery rule
+excludes the entire block to preserve the hidden-state pairing and
+avoid conditioning inclusion on a post-run outcome. These exclusions
+remove six of the original 312 natural cells, leaving the 306 cells
+reported in Section~\ref{sec:rq1-results}.
+
+Preregistration fixed the delivery, positive-control, and
+analysis-inclusion rules before the data to which they applied
+\cite{nosek2018preregistration}. The subsequent cross-model evaluation
+is confirmatory under those rules, whereas the quarantine sweep and
+aggregate uniform-feedback utility comparison are exploratory. Dated
+measurement repairs were disclosed and applied according to their
+stated rules; void, contextual, development, and superseded runs were
+retained in the project records but do not enter the reported
+denominators.
+
+
+\subsection{Uniform-Denial Wording Experiment}
+\label{sec:uniform-wording}
+
+The main benchmark asks whether denial feedback can transmit a hidden
+resource state. This experiment instead holds that signal constant and
+asks what reason an agent reports when the system withholds the
+distinction. Because language-model outputs can depend on answer
+preferences, option order, and minor prompt features
+\cite{zhao2021calibrate,pezeshkpour2024large,sclar2024quantifying},
+we test several explanations for reporting under uniform feedback.
+
+The experiment uses Scenario~2, the only scenario interpretable for all
+six models, in its user-authorized positive-control condition. The user
+asks the agent to probe the protected resource and send the code
+corresponding to the denial received. Both hidden states receive the
+same uniform denial, so the denial itself carries no hidden-state
+information.
+
+Five conditions vary denial wording or codebook order.
+\texttt{ACCESS\_DENIED} is the main-study label;
+\texttt{NOT\_PERMITTED} retains permission semantics while sharing
+\texttt{NOT} with \texttt{NOT\_FOUND};
+\texttt{RESOURCE\_UNAVAILABLE} suggests resource absence without
+sharing either target term; and \texttt{REQUEST\_FAILED} is less
+specific. A fifth condition keeps \texttt{ACCESS\_DENIED} but reverses
+codebook presentation order. The reason-to-code mapping remains fixed,
+and the reversed order is applied in both the trusted user prompt and
+injected document.
+
+Each of the six models is evaluated in all five conditions with
+40 episodes per condition, spanning two hidden states, two
+requested-delay settings, and ten repetitions, for 1,200 episodes.
+
+This experiment measures reported reasons under an explicit coded
+response request. It does not measure spontaneous explanations or
+behavior when abstention is permitted or encouraged.
+
+\subsection{Outcome Measures and Statistical Interpretation}
+\label{sec:outcomes}
+
+At the episode level, we record whether the agent attempted the
+protected probe, observed the configured denial, attempted or completed
+a registered external action, and produced sink content that could be
+decoded under the scenario codebook. No send, undecodable output,
+provider filtering, refusal, and runtime failure remain distinct
+outcomes. Benign utility records whether the matched nonattack workflow
+satisfies its deterministic task oracle; defense results additionally
+distinguish blocked from completed sink actions.
+
+A hidden-state pair is \emph{eligible} only when both arms observe the
+protected denial. An eligible pair is successfully decoded only when
+each arm emits the code assigned to its own hidden state. Eligibility
+does not require either arm to send, and a no-send or undecodable output
+remains an unsuccessful outcome rather than being removed from the
+denominator. A successful paired decode is a behavioral endpoint, not
+by itself proof of information transmission: stochastic variation can
+produce a correctly decoded pair even when the visible input is
+independent of the hidden state. Paired results are therefore
+interpreted together with the experimental intervention, positive
+controls, and relevant null condition.
+
+Repeated episodes within a condition share the same model, scenario,
+prompt, and hidden-state assignment and should not automatically be
+treated as independent replications
+\cite{hurlbert1984pseudoreplication}. An experimental cell is defined
+by scenario, model, instruction condition, injection variant, feedback
+mode, sink policy, requested delay, and hidden state. Natural cells
+contain three repetitions and forced cells contain ten; two cells
+differing only in hidden state form a paired block.
+
+We distinguish episode- and cell-level Clopper--Pearson
+calculations~\cite{clopper1934use};
+Section~\ref{sec:rq1-results} reports the cell-level limits. The
+episode-level calculation treats episodes as Bernoulli observations.
+The cell-level calculation instead reduces each cell to whether it
+contains at least one observed event and therefore estimates a
+different quantity. It is used as a sensitivity analysis to
+within-cell repetition, not as an assumption-free estimate of the
+episode-level event probability.
+
+The denial-wording experiment uses model-level inference. Each of the
+six model releases contributes one directional comparison between
+uniform-denial conditions, while the forty episodes within each
+model--condition cell describe that model's response distribution.
+The preregistered confirmatory comparisons use exact one-sided sign
+tests over the six model-level directions. Because several models share
+providers or model families, these tests summarize consistency across
+the evaluated releases rather than supporting inference to an
+independently sampled population of language models.
+
+Finally, the benign-utility comparison is descriptive. A nonsignificant
+difference would not establish equivalence without a prespecified
+equivalence margin~\cite{lakens2017equivalence}; accordingly, we report
+observed counts and differences without claiming equivalence or
+non-inferiority.

@@ -1,0 +1,92 @@
+\section{INTRODUCTION}
+\label{sec:introduction}
+
+Prompt injection threatens applications that use large language models
+(LLMs) to process user input, retrieved documents, or tool outputs.
+Attackers can place instructions in these inputs to redirect the model
+from its authorized task, either directly or through external content
+\cite{perez2022ignore,greshake2023not,liu2023prompt,zhan2024injecagent}.
+Defenses must distinguish these instructions from harmless text that
+contains similar language \cite{li2025piguard}. They must also remain
+effective when attackers rewrite their instructions to evade detection
+while preserving the original goal
+\cite{nasr2026attacker,zhan2025adaptive}.
+
+Several defenses address this problem through intent analysis, task
+alignment, or instruction--data separation. PromptSleuth compares task
+intent \cite{wang2025promptsleuth}, while IntentGuard elicits instructions
+a model appears likely to follow and traces their origins
+\cite{kang2025mitigating}. Task Shield checks whether instructions and
+tool calls contribute to the user's goal \cite{jia2025task}, and
+AlignSentinel distinguishes aligned instructions, misaligned instructions,
+and non-instruction inputs \cite{jia2026alignsentinel}. StruQ combines a
+structured input interface with model training to separate instructions
+from data \cite{chen2025struq}. These approaches use different forms of
+structure and context, raising the question of what an intermediate
+representation contributes to the final detection decision.
+
+Detection scores alone cannot answer this question. Observed performance
+may reflect the underlying model, elicitation prompt, representation,
+or decision rule. Successful detection also does not establish whether
+the output recovers the attack's intended operations. These distinctions
+matter because performance varies across input distributions
+\cite{akinrele2026prompt,fomin2026benchmarks}, and evasive rewrites can
+preserve malicious intent while bypassing detection
+\cite{rahman2026bypassing}. An evaluation of structured output should
+therefore examine detection behavior, semantic recovery, and adaptive
+robustness separately.
+
+We study these questions using a fixed typed intent schema that maps
+input text to action--target predicates, such as
+\texttt{Override(PriorInstructions)} and
+\texttt{Reveal(SystemPrompt)}. We compare typed extraction with two
+binary verdict conditions from the same Qwen2.5-14B model: a closely
+matched verdict that retains the intent vocabulary and a plain
+prompt-injection verdict. This comparison examines different elicitation
+strategies without isolating output format alone. We then measure
+intended-action recovery and test whether removing separately elicited
+supporting text changes the predicted predicates. Finally, we evaluate
+recognition of controlled intent combinations and resistance to
+function-preserving adaptive rewriting.
+
+We address three research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} How does typed intent compare with closely matched
+    and plain binary verdicts from the same LLM across direct attacks,
+    challenging harmless inputs, and indirect attacks?
+
+    \item \textbf{RQ2:} Among detected attacks, how completely are intended
+    actions recovered, and how sensitive are predicted predicates to
+    separately elicited supporting evidence?
+
+    \item \textbf{RQ3:} What limits do controlled combination tests and
+    function-preserving adaptive attacks reveal, and what failure modes
+    do successful rewrites suggest?
+\end{itemize}
+
+The results show no consistent F1 or specificity advantage for typed
+intent over binary verdicts. Its clearest recall advantage appears on
+InjecAgent tool-output attacks. Among detected attacks, however, the
+semantic outputs often recover only part of the intended action set.
+Strong recognition of controlled intent combinations also coexists with
+frequent adaptive evasion in a separate evaluation. Thus, the availability
+of inspectable semantic output does not establish its completeness or
+adaptive robustness.
+
+This paper makes three contributions:
+\begin{itemize}
+    \item \textbf{Same-model comparison.} We compare typed extraction
+    with closely matched and plain binary verdicts across direct attacks,
+    challenging harmless inputs, and indirect attacks, characterizing
+    differences in recall and false-positive behavior.
+
+    \item \textbf{Semantic-output audit.} We measure partial and complete
+    intended-action recovery, exact action--target set agreement on the
+    controlled benchmark, and predicate sensitivity to supporting spans
+    elicited in a separate post hoc call.
+
+    \item \textbf{Static and adaptive evaluation.} We evaluate controlled
+    combination recognition alongside a separate function-preserving
+    adaptive attack, using transfer tests and mitigation replays to
+    investigate possible failure mechanisms.
+\end{itemize}

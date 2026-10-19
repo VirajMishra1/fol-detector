@@ -1,0 +1,30 @@
+\section{CONCLUSION}
+\label{sec:conclusion}
+
+This paper asked what a typed semantic representation actually adds to
+LLM-based prompt-injection detection. The answer is more limited, but also
+more useful, than a simple accuracy claim.
+
+Typed intent does not make the underlying model inherently more specific,
+and it does not provide adaptive robustness by itself. On several
+direct-prompt benchmarks, a plain binary verdict from the same model is at
+least as selective and often detects more attacks. Under adaptive
+reformulation, the typed detector can also be bypassed even when the attack
+goal remains functional. Strong static recognition of new intent
+combinations therefore should not be interpreted as evidence of security.
+
+What typed intent does add is a structured semantic interface. It asks the
+model to identify the operation requested by the text rather than only to
+decide whether the text looks malicious. That shift improves sensitivity to
+some indirect and tool-output attacks and produces action--target predicates
+that can be inspected, compared, and passed to later policy checks. The
+semantic output is often informative, but it is not automatically complete:
+successful detection can coexist with incomplete recovery of the attack's
+intended operations.
+
+The broader lesson is that structured guardrails should be evaluated at
+three separate levels: the quality of the binary decision, the correctness
+of the semantic representation, and robustness under function-preserving
+adaptive attack. Typed intent is valuable as a semantic interface for
+prompt-injection defense, but structured representation should not be
+conflated with improved classification or security robustness.

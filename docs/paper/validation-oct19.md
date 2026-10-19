@@ -1,0 +1,37 @@
+# Validation receipt — October 19, 2026
+
+- Original supplied project: integrity check passed; 26 archive entries;
+  no absolute or parent-traversal paths. Imported all entries.
+- Original paper built successfully to 14 pages under TeX Live 2024.
+- Revised paper built successfully to **14 pages**; exact-prompt supplement
+  built successfully to **one page**.
+- Final `main.log` and `prompts.log`: no undefined-reference, undefined-citation,
+  overfull-box or other warning lines found by the warning scan. Underfull
+  boxes remain in the main paper, including narrow related-work table cells;
+  these do not prevent compilation.
+- Recursive active-source check: 15 TeX files, 33 unique labels, 29 cited keys;
+  every active input, reference and citation resolves. No duplicate labels or
+  red author-clarification placeholders remain. The unrelated experimental
+  design is not in the active input tree.
+- Inspected contact sheets covering all 14 rendered pages. No obvious clipped
+  tables, missing graphics or overlapping page content at that scale. The PDF
+  is two-column as the publisher style defines. This is a layout overview,
+  not a full-resolution typography certification or venue-compliance check.
+- Raw verdict record check: 5,634 matched records and 5,634 plain records;
+  zero unresolved failures in each condition.
+- Prompt supplement generated from literal source constants using Python AST,
+  with action/target lists expanded in implementation order and candidate text
+  replaced by `{text}`. It contains no benchmark text.
+- Checked the saved E2/E12/E15, explanation, input-level faithfulness,
+  adaptive summary and capitalization-sensitivity evidence named in the review.
+  No new inference, numerical-result edits or experiment-code changes.
+- Before staging, `git diff --check` passed for tracked edits. The subsequent
+  staged check also inspected newly imported files and found seven trailing-
+  whitespace lines in the original vendor `article.cls` comments. Preserved
+  that template unchanged for import fidelity. Existing untracked cluster
+  logs were left untouched.
+
+The reviewed Overleaf ZIP includes the original 26 project paths with the
+three documented section edits, plus `prompts.tex` and `prompts.pdf`. It does
+not include build intermediates or private benchmark data. Full provenance,
+review and exact Markdown prompts remain beside it in the repository.

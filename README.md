@@ -23,6 +23,10 @@ says whether required results and human reviews are complete.
 See [reproducibility notes](docs/reproducibility-oct11.md) for the frozen
 retention protocol, environment, model revisions, and protected data handling.
 
+The complete October 19 Overleaf paper, compiled PDF, exact prompt supplement
+and [review with clarification answers](docs/paper/full-review-oct19.md) are in
+[docs/paper](docs/paper/README.md).
+
 ## Motivation
 
 Language models process trusted instructions and untrusted data in the same
