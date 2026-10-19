@@ -51,3 +51,13 @@ Rendered and inspected a contact sheet covering all 13 shortened-draft pages;
 no obvious clipping, missing graphics or overlapping content at that scale.
 Both updated source ZIPs passed integrity checks; the shorter bundle excludes
 the unrelated experimental-design source and selects the short entry as main.
+
+## Original-filename simplification
+
+The shortened manuscript is now the sole `main.tex` / `paper-content/`
+version. Exactly nine original export files differ. The alternative entry
+point and shortened folder were removed; the original ZIP and Git history
+preserve prior versions. Rebuilt main.pdf: 13 pages, approximately 47,827
+non-whitespace characters, 36 citation keys and 33 resolving unique labels.
+The reviewed ZIP contains the same original-path sources and passed integrity
+checks. No result tables, figures or numerical findings were removed.

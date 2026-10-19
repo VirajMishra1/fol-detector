@@ -1,5 +1,9 @@
 # Submission follow-up — checked October 19, 2026
 
+> Layout update: the shortened text now uses the original `main.tex` and
+> `paper-content/` filenames. Earlier references below to a separate short
+> entry point describe the prior layout; use the current README for copying.
+
 The professor's narrower paper structure is coherent: same-model comparison,
 semantic-output quality, and static-versus-adaptive behavior form one focused
 empirical argument. No structural rewrite or new experiment is required by the

@@ -1,5 +1,9 @@
 # Proposed shortening and disclosure — October 19, 2026
 
+> Layout update: the shortened text now uses the original `main.tex` and
+> `paper-content/` filenames. Earlier references below to a separate short
+> entry point describe the prior layout; use the current README for copying.
+
 ## Reviewable alternative
 
 `main-shortened.tex` builds a separate proposal using the same Methods,

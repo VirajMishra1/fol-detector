@@ -1,5 +1,9 @@
 # Full ICAART project review — October 19, 2026
 
+> Layout update: the shortened text now uses the original `main.tex` and
+> `paper-content/` filenames. Earlier references below to a separate short
+> entry point describe the prior layout; use the current README for copying.
+
 ## Outcome and scope
 
 Imported the complete 26-file Overleaf export, read all paper sections,

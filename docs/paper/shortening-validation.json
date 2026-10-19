@@ -1,16 +1,9 @@
 {
-  "main": {
-    "pages": 15,
-    "nonwhitespace_characters": 54623,
-    "active_tex_files": 15,
-    "citation_keys": 34,
-    "labels": 33
-  },
-  "main-shortened": {
-    "pages": 13,
-    "nonwhitespace_characters": 47827,
-    "active_tex_files": 16,
-    "citation_keys": 36,
-    "labels": 33
-  }
+  "entry_point": "main.tex",
+  "pages": 13,
+  "nonwhitespace_characters": 47827,
+  "active_tex_files": 15,
+  "citation_keys": 36,
+  "labels": 33,
+  "files_changed_from_professor_zip": 9
 }
