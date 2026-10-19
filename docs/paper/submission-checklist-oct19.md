@@ -61,3 +61,13 @@ scope; no repository visibility change was performed.
 These checks are newly added follow-up evidence. They supersede the earlier
 review's statement that venue requirements had not yet been checked. They do
 not alter the manuscript or the reviewed ZIP automatically.
+
+## Subsequent completed follow-up
+
+The citation verification is now complete; see `citation-verification-oct19.md`.
+The longer main paper with attribution and human-review additions now has
+approximately 54,623 non-whitespace characters and 15 pages. The separate
+shortened proposal has approximately 47,827 characters and 13 pages; its
+proposed disclosure awaits author confirmation. Earlier 53,230/14-page counts
+describe the prior version. Detailed cuts are in
+`shortening-and-disclosure-oct19.md`.

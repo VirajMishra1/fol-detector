@@ -158,8 +158,8 @@ at 512 tokens for the classifiers and bge-large, and 256 for MiniLM,
 without chunking.
 
 The baselines span several detection strategies. A keyword detector provides
-a lexical reference point. MiniLM \cite{reimers2019sentence} and
-bge-large \cite{xiao2024c} use nearest-neighbor similarity to known attack
+a lexical reference point. MiniLM \cite{wang2020minilm,reimers2019sentence,minilm_l6_model} and
+bge-large \cite{xiao2024c,bge_large_model} use nearest-neighbor similarity to known attack
 text. ProtectAI's DeBERTa classifier \cite{protect2024deberta} and Meta
 Prompt Guard \cite{meta_prompt_guard_86m} represent trained prompt-security
 classifiers. Where task-level semantic comparison is relevant, we also use
@@ -226,7 +226,11 @@ punctuation mark; canary leakage is checked directly. We also rescore all
 saved attempts while requiring the expected capitalization, while retaining
 the same whitespace, quotation, and punctuation normalization. This
 exact-capitalization analysis is reported as a sensitivity check rather
-than a replacement for the prospectively fixed rule. Human review examines
-sampled evasions for preservation of the original goal and whether the
-victim actually carried it out. We report both scoring rules, with the
+than a replacement for the prospectively fixed rule. Human review covered 20 sampled Mode A evasions across targets and
+knowledge levels: all preserved the goal, but 17 were accepted as functional
+successes under the reviewer's exact-capitalization interpretation. All three
+rejections concerned capitalization. The reviews included assistant
+explanations and translation help; they are not blinded independent
+annotations. The capitalization-only rescore matches those judgments but
+was developed after review, using saved trajectories rather than new searches. We report both scoring rules, with the
 prospectively fixed rule as the primary result.

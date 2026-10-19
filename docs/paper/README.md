@@ -6,6 +6,14 @@ at the repository root; [import-manifest.json](import-manifest.json) records
 its SHA-256. The entry point exported in the ZIP differed from the earlier
 pasted version only in trailing blank lines.
 
+The citation follow-up is complete: see [the citation verification ledger](citation-verification-oct19.md).
+A separate [shortened draft](main-shortened.pdf) is available, with
+[proposed cuts and disclosure](shortening-and-disclosure-oct19.md).
+The long paper remains `main.tex`; the proposal is `main-shortened.tex`.
+[Download its Overleaf bundle](ICAART_TINT_shortened.zip). The shorter draft is 13 pages and approximately 47,827 non-whitespace PDF
+characters, including references and the proposed disclosure. Authors must
+confirm the disclosure before treating it as final.
+
 Start with [the full review and clarification answers](full-review-oct19.md)
 and the [submission follow-up](submission-checklist-oct19.md), including the
 newly checked character limit and AI-disclosure requirements.

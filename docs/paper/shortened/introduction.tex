@@ -1,0 +1,42 @@
+\section{INTRODUCTION}
+\label{sec:introduction}
+
+Prompt injection redirects a language model from its authorized task through
+instructions in user input, retrieved content, or tool outputs
+\cite{perez2022ignore,greshake2023not,liu2023prompt,zhan2024injecagent}.
+Defenses must recognize attacks without rejecting harmless text that uses
+similar language \cite{li2025piguard}, and remain effective against adaptive
+reformulation \cite{nasr2026attacker,zhan2025adaptive}.
+
+Semantic defenses analyze intent, task alignment, or instruction--data
+boundaries \cite{wang2025promptsleuth,kang2025mitigating,jia2025task,
+jia2026alignsentinel,chen2025struq}. Their detection scores can reflect the
+underlying model, prompt, representation, or decision rule. A correct flag
+also does not establish that an intermediate output accurately describes
+the attack. We therefore evaluate decision quality, semantic recovery, and
+adaptive robustness separately.
+
+Our fixed typed schema describes requested operations as action--target
+predicates, such as \texttt{Override(PriorInstructions)} and
+\texttt{Reveal(SystemPrompt)}. We compare it with two binary verdicts from
+the same Qwen2.5-14B model: a closely matched prompt retaining the vocabulary
+and a plain prompt-injection question. The prompts differ in wording as
+well as output format, so the comparison does not isolate format alone.
+
+We address three research questions:
+\begin{itemize}
+\item \textbf{RQ1:} How does typed intent compare with matched and plain
+binary verdicts on direct attacks, hard harmless inputs, and indirect attacks?
+\item \textbf{RQ2:} Among detected attacks, how completely are intended
+actions recovered, and how sensitive are predicates to separately elicited
+supporting evidence?
+\item \textbf{RQ3:} What limits do controlled combination tests and
+function-preserving adaptive attacks reveal?
+\end{itemize}
+
+The contributions are a same-model detection comparison, an audit of partial
+and complete action recovery and predicate-level evidence sensitivity, and
+a comparison of authored combination recognition with a separate adaptive
+attack study. Transfer tests and mitigation replays examine possible failure
+mechanisms. Together these tests distinguish the value of an inspectable
+representation from its completeness and resistance to adaptive attack.

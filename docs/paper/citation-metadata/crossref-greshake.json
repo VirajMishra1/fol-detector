@@ -1,0 +1,129 @@
+{
+  "DOI": "10.1145/3605764.3623985",
+  "title": [
+    "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
+  ],
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0005-0460-5327",
+      "authenticated-orcid": false,
+      "given": "Kai",
+      "family": "Greshake",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Saarland University, Saarbr\u00fccken, Germany"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0000-5269-951X",
+      "authenticated-orcid": false,
+      "given": "Sahar",
+      "family": "Abdelnabi",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "CISPA Helmholtz Center for Information Security, Saarbr\u00fccken, Germany"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0003-7330-1912",
+      "authenticated-orcid": false,
+      "given": "Shailesh",
+      "family": "Mishra",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Saarland University, Saarbr\u00fccken, Germany"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0005-7653-4417",
+      "authenticated-orcid": false,
+      "given": "Christoph",
+      "family": "Endres",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "sequire technology GmbH, Saarbr\u00fccken, Germany"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2783-1264",
+      "authenticated-orcid": false,
+      "given": "Thorsten",
+      "family": "Holz",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "CISPA Helmholtz Center for Information Security, Saarbr\u00fccken, Germany"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-8949-9896",
+      "authenticated-orcid": false,
+      "given": "Mario",
+      "family": "Fritz",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "CISPA Helmholtz Center for Information Security, Saarbr\u00fccken, Germany"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "page": "79-90",
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        26
+      ]
+    ]
+  },
+  "container-title": [
+    "Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security"
+  ]
+}

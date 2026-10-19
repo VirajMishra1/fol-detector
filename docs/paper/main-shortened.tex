@@ -1,0 +1,80 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{graphicx}
+\usepackage{threeparttable}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\tcbuselibrary{breakable}
+\tcbset{promptbox/.style={colback=gray!5,colframe=gray!60,breakable,
+  boxsep=1pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\small}}
+\usepackage{url}
+\usepackage[round]{natbib}
+% With natbib loaded, \cite is textual ("Author (Year)"); every \cite in this
+% paper is parenthetical, as in the SCITEPRESS apalike style.
+\renewcommand{\cite}{\citep}
+% SCITEPRESS.sty calls \AlCapFnt / \SetAlCapHSkip / \SetAlCapNameFnt from algorithm2e.
+% This paper contains no algorithm floats, so load the package where available and
+% otherwise provide inert stubs, keeping the source portable across TeX installations.
+\IfFileExists{algorithm2e.sty}{\usepackage{algorithm2e}}{%
+  \providecommand{\AlCapFnt}{}%
+  \providecommand{\SetAlCapHSkip}[1]{}%
+  \providecommand{\SetAlCapNameFnt}[1]{}%
+}
+\usepackage[bottom]{footmisc}
+\usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
+
+\begin{document}
+
+\title{Evaluating the Value and Adaptive Limits of Typed Intent for Prompt-Injection Detection}
+
+\author{\authorname{Anonymous Submission}
+% \affiliation{Author names and affiliations have been omitted for double-blind review}
+}
+
+\keywords{prompt injection, typed intent, semantic normalization, adaptive attacks, LLM security}
+
+\input{paper-content/abstract}
+
+\onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
+
+\input{shortened/introduction}
+\input{paper-content/related-work}
+\input{paper-content/TINT}
+\input{paper-content/results}
+\input{shortened/discussion}
+\input{shortened/conclusion}
+
+% Proposed disclosure: authors must confirm the stated scope.
+\input{shortened/disclosure}
+
+\bibliographystyle{apalike}
+{\small
+\bibliography{references}}
+
+
+
+
+
+
+
+
+
+
+\end{document}

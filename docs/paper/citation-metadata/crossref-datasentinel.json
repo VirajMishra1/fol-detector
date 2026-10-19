@@ -1,0 +1,101 @@
+{
+  "DOI": "10.1109/sp61157.2025.00250",
+  "title": [
+    "DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks"
+  ],
+  "author": [
+    {
+      "given": "Yupei",
+      "family": "Liu",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "The Pennsylvania State University,USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yuqi",
+      "family": "Jia",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Duke University,USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jinyuan",
+      "family": "Jia",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "The Pennsylvania State University,USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Dawn",
+      "family": "Song",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "UC Berkeley,USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Neil Zhenqiang",
+      "family": "Gong",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Duke University,USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "page": "2190-2208",
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        5,
+        12
+      ]
+    ]
+  },
+  "container-title": [
+    "2025 IEEE Symposium on Security and Privacy (SP)"
+  ]
+}

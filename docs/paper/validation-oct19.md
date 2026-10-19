@@ -35,3 +35,19 @@ The reviewed Overleaf ZIP includes the original 26 project paths with the
 three documented section edits, plus `prompts.tex` and `prompts.pdf`. It does
 not include build intermediates or private benchmark data. Full provenance,
 review and exact Markdown prompts remain beside it in the repository.
+
+## Citation and shortening follow-up
+
+After attribution/human-review additions, `main.pdf` builds to 15 pages and
+approximately 54,623 non-whitespace characters. `main-shortened.pdf` builds
+to 13 pages and approximately 47,827 characters. Both resolve all references
+and citations, with no overfull-box, undefined-reference/citation or warning
+lines in their final logs. The bibliography has 36 verified entries; the long
+paper cites 34 and the short proposal cites 36, including the two AI tools.
+All 33 labels are unique and resolve in both entry points. Figure and result
+sources are shared. Exact counts are in `shortening-validation.json`.
+
+Rendered and inspected a contact sheet covering all 13 shortened-draft pages;
+no obvious clipping, missing graphics or overlapping content at that scale.
+Both updated source ZIPs passed integrity checks; the shorter bundle excludes
+the unrelated experimental-design source and selects the short entry as main.

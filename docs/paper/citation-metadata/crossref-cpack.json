@@ -1,0 +1,129 @@
+{
+  "DOI": "10.1145/3626772.3657878",
+  "title": [
+    "C-Pack: Packed Resources For General Chinese Embeddings"
+  ],
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0003-2567-6843",
+      "authenticated-orcid": false,
+      "given": "Shitao",
+      "family": "Xiao",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Beijing Academy of AI, Beijing, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-7765-8466",
+      "authenticated-orcid": false,
+      "given": "Zheng",
+      "family": "Liu",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Beijing Academy of AI, Beijing, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0007-1926-7433",
+      "authenticated-orcid": false,
+      "given": "Peitian",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Renmin University of China, Beijing, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0001-7157-770X",
+      "authenticated-orcid": false,
+      "given": "Niklas",
+      "family": "Muennighoff",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "HuggingFace, Beijing, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3507-9607",
+      "authenticated-orcid": false,
+      "given": "Defu",
+      "family": "Lian",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "UTSC, Hefei, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-1556-3335",
+      "authenticated-orcid": false,
+      "given": "Jian-Yun",
+      "family": "Nie",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "University of Montreal, Montreal, Canada"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "page": "641-649",
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        7,
+        10
+      ]
+    ]
+  },
+  "container-title": [
+    "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval"
+  ]
+}

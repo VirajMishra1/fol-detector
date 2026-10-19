@@ -30,7 +30,8 @@ such embeddings to compare inputs with reference attacks.
 Detection must also avoid rejecting harmless inputs. PIGuard addresses
 over-defense and introduces NotInject, a benchmark of harmless text
 containing language commonly associated with prompt injection
-\cite{li2025piguard}. Deployment-aware and distribution-shift evaluations
+\cite{li2025piguard}. Controlled analyses also document shortcut behavior
+in defenses trained on benign and malicious labels \cite{li2026defenses}. Deployment-aware and distribution-shift evaluations
 further show that performance depends on the input regime, threshold
 selection, and acceptable false-positive rate
 \cite{akinrele2026prompt,fomin2026benchmarks}. These findings motivate
@@ -73,7 +74,8 @@ attacker modifies its strategy in response to that defense.
 \emph{The Attacker Moves Second} demonstrates substantial failures under
 adaptive optimization \cite{nasr2026attacker}. Similar vulnerabilities
 have been documented for indirect prompt-injection defenses in agentic
-settings \cite{zhan2025adaptive} and for detectors facing evasive rewrites
+settings \cite{zhan2025adaptive}. Rahman and Alouani optimize suffixes to
+evade activation-based detectors while preserving the injection goal
 \cite{rahman2026bypassing}. PIArena extends evaluation across attacks,
 defenses, and benchmarks, including a strategy-based attack that adapts
 to defense feedback \cite{geng2026piarena}.
