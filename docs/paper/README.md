@@ -1,5 +1,18 @@
 # ICAART paper — copy these files into the existing Overleaf project
 
+## Single-file alternative
+
+Upload `v2main.tex` to the existing Overleaf project and select it under
+**Settings → Main document**, then recompile. This consolidates the current
+paper's sections, tables, TikZ diagram, exact prompts, and formatted bibliography;
+the nine replacements below are unnecessary when using this entry point.
+Keep the existing template files and the four PDF figures in
+`paper-content/figures/`. The bibliography is embedded as `thebibliography`,
+so edits to `references.bib` do not automatically update this version.
+`v2main.pdf` is the compiled consolidated version.
+
+## Original multi-file version
+
 The current shortened paper uses the professor's **original filenames**.
 `main.tex` is the entry point and `main.pdf` is the compiled paper. There is
 no separate shortened folder or alternative entry point to manage.
