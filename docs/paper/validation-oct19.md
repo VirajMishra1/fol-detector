@@ -61,3 +61,16 @@ preserve prior versions. Rebuilt main.pdf: 13 pages, approximately 47,827
 non-whitespace characters, 36 citation keys and 33 resolving unique labels.
 The reviewed ZIP contains the same original-path sources and passed integrity
 checks. No result tables, figures or numerical findings were removed.
+
+## Prompts integrated into the main manuscript
+
+All three exact user-message templates are now in the Methods section of
+`paper-content/TINT.tex`. `main.tex` loads fvextra for wrapped verbatim display.
+Extracted verbatim blocks match the implemented literal prompt templates
+exactly after vocabulary expansion and candidate-placeholder substitution.
+The paper builds to 14 pages and approximately 49,005 non-whitespace
+characters, including prompts, figures/tables and references. All 34 labels
+and 36 cited keys resolve. No warning/overfull/undefined lines occur in the
+final log. Standalone prompt TeX/PDF files were removed; `prompts.md` remains
+a text reference. The reviewed source ZIP contains all 26 original paths,
+with updated content, and passed integrity validation.

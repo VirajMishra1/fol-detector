@@ -21,12 +21,13 @@ Then recompile `main.tex`. No figures, other tables, template packages or
 abstract changes are required. The AI disclosure is in `main.tex`; its scope
 is proposed wording for the authors to confirm.
 
-The [exact-prompt PDF](prompts.pdf) can accompany the paper when sent to the
-professor. [prompts.tex](prompts.tex) is its standalone source; it does not need
-to be added to the main paper to compile it.
+The three exact prompts are included directly in `paper-content/TINT.tex`
+and appear in the main paper's Methods section. No separate prompt PDF or
+new Overleaf file is needed. If you already copied the previous version,
+only `main.tex` and `paper-content/TINT.tex` need to be copied again.
 
 The [reviewed ZIP](ICAART_TINT_reviewed.zip) contains the same current sources
-and prompt supplement if a complete bundle is preferred.
+if a complete bundle is preferred.
 
 ## What was shortened
 
@@ -37,7 +38,7 @@ method clarifications and important qualifications remain.** The original
 professor-supplied source is preserved in `ICAART_TINT.zip` at the repository
 root and in Git history.
 
-The paper builds to 13 pages and approximately 47,827 non-whitespace PDF
+The paper, including all three exact prompts, builds to 14 pages and approximately 49,005 non-whitespace PDF
 characters. Counts from PDF extraction are estimates of the submission metric.
 The venue's 50,000-character regular-submission limit is separate from its
 publication page limit. No new experiments were run or saved results changed.

@@ -1,5 +1,7 @@
 # Submission follow-up — checked October 19, 2026
 
+> Current update: all three exact prompts are now embedded in the Methods
+> section of `paper-content/TINT.tex`; no separate supplement is needed.
 > Layout update: the shortened text now uses the original `main.tex` and
 > `paper-content/` filenames. Earlier references below to a separate short
 > entry point describe the prior layout; use the current README for copying.
