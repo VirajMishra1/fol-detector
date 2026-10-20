@@ -3142,7 +3142,7 @@ Rebuild a diagram with Graphviz, for example
 
 **Version.** The repository is <https://github.com/VirajMishra1/fol-detector>.
 The version described in this thesis, including every result file cited, is
-the tag `thesis-oct2026`.
+the tag `thesis-2026-10-19`.
 
 **Reproducing the results.** Run every command from the repository root.
 Three levels of installation exist. (1) The core package and a small smoke

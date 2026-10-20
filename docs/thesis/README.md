@@ -5,6 +5,9 @@ source in [thesis.md](thesis.md). Chapter sources live in [parts/](parts/),
 figures in [figures/](figures/), and diagram definitions in [diagrams/](diagrams/).
 Appendix A maps empirical tables to saved result artifacts.
 
+The versioned review snapshot is
+[`thesis-2026-10-19`](https://github.com/VirajMishra1/fol-detector/tree/thesis-2026-10-19).
+
 ## Build
 
 From the repository root, with Pandoc and XeLaTeX available:
