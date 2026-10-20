@@ -58,3 +58,14 @@ The current PDFs have identical extracted text. The model revision and exact
 prompts are included in Methods. All graph PDFs and figure source snippets
 remain unchanged from the original supplied export. Experimental model roles
 and study limitations are specified in Methods.
+
+## Sharing with reviewers
+
+The parent repository identifies the author through its account, README,
+thesis, and history. It is suitable for advisor review, but its URL is not
+an anonymous artifact link. ICAART's [submission guidelines](https://icaart.scitevents.org/Guidelines.aspx)
+require anonymous review. Before linking artifacts in a submission, agree
+with the coauthors on a paper-specific package and confirm the venue's rules
+for artifact links and manuscript posting. Retain the methods, relevant frozen
+protocols, reproducible configurations, permitted results/data, and accurate
+assistance disclosure; unrelated exploratory plans are not needed for that package.

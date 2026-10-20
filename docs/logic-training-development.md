@@ -1,8 +1,8 @@
 # Logical consistency training: frozen exploratory pilot
 
-Protocol written October 7, 2026 before training. User authorized testing the
-training idea and additional experiments that could strengthen a conference
-contribution. Existing thesis experiments and their gates remain unchanged.
+Protocol written October 7, 2026 before training. This exploratory study
+tests the training intervention separately from the primary thesis experiments;
+their configurations and continuation criteria remain unchanged.
 
 ## Question and bounded implementation
 

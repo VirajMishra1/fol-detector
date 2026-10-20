@@ -1,9 +1,8 @@
 # IEC v2 development: authorization before effect attribution
 
-Written Oct 7, 2026, before running this candidate. This is a new exploratory
-development study requested by the user, not a revision of the failed pilot
-2 gate. Pilot 2 and its results remain unchanged. Human reviews are deferred
-until the final computational results, as requested.
+Protocol written October 7, 2026, before running this candidate. This is
+a separate exploratory development study, not a revision of the failed
+pilot 2 gate. Pilot 2 and its results remain unchanged.
 
 ## Diagnosis and candidate
 

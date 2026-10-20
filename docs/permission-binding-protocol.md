@@ -1,8 +1,8 @@
 # Neutral extraction and executable permission checking: bounded pilot
 
-Written October 7, 2026 before preparing/running this new candidate. User
-authorized implementation and testing of the proposed extraction/permission
-direction. Original thesis configurations and earlier failed studies stay intact.
+Protocol written October 7, 2026 before preparing or running this candidate.
+The extraction/permission study leaves the original thesis configurations
+and earlier failed studies intact.
 This is exploratory development informed by previous results, not a pristine
 confirmation or certified novel method.
 
@@ -125,4 +125,5 @@ CaMeL, AuthGraph, ROPE and CBC already cover related authorization, provenance
 and structured reasoning. Possible contribution is evidence for a compact
 extractor's argument-level generalization/robustness at measured utility and
 cost, or a careful diagnosis if it fails. Good fixed-grammar accuracy does not
-establish such a contribution. See authorization-binding-next-experiment.md.
+establish such a contribution. The completed evidence and scope limitations
+are reported in `docs/permission-binding-results.md`.

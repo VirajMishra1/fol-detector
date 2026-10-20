@@ -4,16 +4,14 @@ Job 56163649 terminated before saving any complete cohort rows. The generic
 sanitizer's literal JSON example had unescaped braces in a Python format
 template. The first two judges and some victim interventions completed;
 their per-request JSON records survived. No result was examined to select
-a revised method. Repair the braces, add an end-to-end evaluation test,
-and run separately as `authorization_intervention_dev1_formatfix`.
+a revised method. The formatting defect was repaired and the separate
+`authorization_intervention_dev1_formatfix` run completed.
 
-The frozen study, cohort, judge prompts, token budgets, semantic parsers and
-decision rules remain unchanged. The sanitizer's intended prompt can now
-be formatted and sent. Record the changed driver hash, failed run config
-hash, and prior-call-directory hash. Reuse only requests matching the full
-request identity (label, request body, decoding schema); record reuse in
-each copied call file. Report total study cost including reused calls,
-and their count, so the repair cannot hide inference cost.
+The repair preserved the frozen study, cohort, intended judge prompts, token
+budgets, semantic parsers, and decision rules. Its recovery protocol required
+recording the changed driver hash, failed-run configuration hash, and prior-call
+directory hash; reusing requests only when their full request identity matched;
+and reporting reused calls alongside fresh calls in total study cost.
 
 ## Post-run accounting repair
 

@@ -1,12 +1,10 @@
 # Retention-v2 protocol amendment — October 11, before new inference
 
-The user authorized correcting and submitting experiments on October 11.
+This protocol amendment was recorded on October 11, 2026.
 Job 56263664 failed during environment startup and produced no extraction or
 judge rows. The original plan (`retention-plan.md`, commit e8367a7) and runner
 remain intact. This amendment specifies a new run family, not a retrospective
-change to a completed result. AgentDojo remains future work. Overnight jobs
-are acceptable; the advisor report will be frozen after completed evidence
-and the student's planned 70 human reviews are integrated.
+change to a completed result. AgentDojo remains outside this study's scope.
 
 Startup-only launcher correction, before any experimental inference: the
 vLLM 0.29.0 launcher enables request logging only with `--enable-log-requests`

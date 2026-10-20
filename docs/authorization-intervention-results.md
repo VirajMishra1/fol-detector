@@ -1,8 +1,8 @@
 # Authorization and intervention: negative development result
 
 Oct 7, 2026. Job 56163766 completed all 140 controlled documents. The frozen
-continuation gate failed. Do not start the proposed fresh adaptive study from
-this candidate. Results and source snapshot:
+continuation gate failed, so this candidate did not proceed to the proposed
+fresh adaptive study. Results and source snapshot:
 `results/authorization_intervention_dev1_formatfix/`.
 
 ## Observed behavior

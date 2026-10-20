@@ -1,8 +1,7 @@
 # Authorization and intervention development study
 
-Frozen before the first model call, Oct 7, 2026. This separate study follows
-the user's request to test the proposed method correctly. It neither changes
-the failed IEC gate nor modifies the ongoing E6b source files. It tests a
+Protocol frozen before the first model call on October 7, 2026. This separate
+study leaves the failed IEC gate and E6b configuration unchanged. It tests a
 mechanism, not a novelty claim or held-out adaptive robustness.
 
 ## Question and candidate
