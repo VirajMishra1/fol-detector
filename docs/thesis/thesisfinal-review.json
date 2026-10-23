@@ -1,0 +1,226 @@
+{
+  "pdf_pages": 124,
+  "front_matter_numbered_pages": 9,
+  "body_pages": 114,
+  "checks": {
+    "US Letter and template margins": {
+      "pass": true,
+      "detail": null
+    },
+    "approval block centered in DOCX": {
+      "pass": true,
+      "detail": null
+    },
+    "approval block centered in PDF": {
+      "pass": true,
+      "detail": [
+        0.04604339599609375,
+        0.09600830078125,
+        0.05005645751953125,
+        0.0600433349609375,
+        0.0960235595703125,
+        0.05403900146484375,
+        0.08402252197265625
+      ]
+    },
+    "title unnumbered": {
+      "pass": true,
+      "detail": null
+    },
+    "front matter lower Roman sequence": {
+      "pass": true,
+      "detail": null
+    },
+    "body Arabic sequence": {
+      "pass": true,
+      "detail": null
+    },
+    "abstract one page and one paragraph": {
+      "pass": true,
+      "detail": null
+    },
+    "abstract excluded from contents": {
+      "pass": true,
+      "detail": null
+    },
+    "correct Results section numbers": {
+      "pass": true,
+      "detail": null
+    },
+    "consistent contents heading": {
+      "pass": true,
+      "detail": null
+    },
+    "all table cells preserved": {
+      "pass": true,
+      "detail": null
+    },
+    "44 tables": {
+      "pass": true,
+      "detail": 44
+    },
+    "table rows do not split": {
+      "pass": true,
+      "detail": null
+    },
+    "Table captions and list entries consecutive": {
+      "pass": true,
+      "detail": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2,
+        "20": 2,
+        "21": 2,
+        "22": 2,
+        "23": 2,
+        "24": 2,
+        "25": 2,
+        "26": 2,
+        "27": 2,
+        "28": 2,
+        "29": 2,
+        "30": 2,
+        "31": 2,
+        "32": 2,
+        "33": 2,
+        "34": 2,
+        "35": 2,
+        "36": 2,
+        "37": 2,
+        "38": 2,
+        "39": 2,
+        "40": 2,
+        "41": 2,
+        "42": 2,
+        "43": 2,
+        "44": 2
+      }
+    },
+    "Figure captions and list entries consecutive": {
+      "pass": true,
+      "detail": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2,
+        "20": 2,
+        "21": 2,
+        "22": 2
+      }
+    },
+    "all figures/tables referenced in source": {
+      "pass": true,
+      "detail": null
+    },
+    "no duplicate source labels": {
+      "pass": true,
+      "detail": null
+    },
+    "no broken field or placeholder output": {
+      "pass": true,
+      "detail": null
+    },
+    "no blank pages": {
+      "pass": true,
+      "detail": null
+    },
+    "text inside margins": {
+      "pass": true,
+      "detail": []
+    },
+    "all PDF fonts embedded": {
+      "pass": true,
+      "detail": null
+    },
+    "no tracked revisions or comments": {
+      "pass": true,
+      "detail": null
+    },
+    "43 bibliography entries": {
+      "pass": true,
+      "detail": null
+    },
+    "DOCX has 22 figure drawings": {
+      "pass": true,
+      "detail": 22
+    },
+    "Figure list page references correct": {
+      "pass": true,
+      "detail": {
+        "entries": 22,
+        "targets": 22,
+        "mismatches": []
+      }
+    },
+    "Table list page references correct": {
+      "pass": true,
+      "detail": {
+        "entries": 44,
+        "targets": 44,
+        "mismatches": []
+      }
+    }
+  },
+  "failures": [],
+  "sha256": {
+    "docs/thesis/thesisfinal.docx": "fb98d58f9110c95435ece05c2a34b5fe3dce14e12a4a806866c4cf50872b281a",
+    "docs/thesis/thesisfinal.pdf": "1c1595bf3b613f01714d345045d69a8c52a3531b108baa59c8ff7def413d5d0a"
+  },
+  "review_date": "2026-10-23",
+  "contents_entries_checked": 89,
+  "contents_page_mismatches": [],
+  "math_expressions": 10,
+  "numerical_audit": {
+    "checks": 10305,
+    "raw_prediction_rows": 74560,
+    "bootstrap_recomputed": true,
+    "mismatches": 0
+  },
+  "receipt_audits": {
+    "checks": 500651,
+    "cohort_rows": 13932,
+    "all_passed": true,
+    "quotation_source_identity": "Verified against the frozen source copies; later protocol-document edits prevent a direct current-tree identity check."
+  },
+  "bibliography": {
+    "entries": 43,
+    "all_source_urls_returned_200": true,
+    "titles_match": true
+  },
+  "limitations": [
+    "Saved-prediction and receipt audits do not independently certify human labels or scientific generalization.",
+    "Personal statements in the AI disclosure and acknowledgements remain author attestations.",
+    "Any later DOCX edit or re-export requires pagination and page-reference verification."
+  ]
+}

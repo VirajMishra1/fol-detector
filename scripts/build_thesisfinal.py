@@ -150,7 +150,9 @@ def main():
  for b in ast['blocks']:
   if b['t']=='Header':
    level,attr,inline=b['c'];title=text(inline)
-   record=next(r for r in heading_records if r[2]==title)
+   # Methods and Results deliberately reuse titles; match the unique anchor,
+   # otherwise Results headings inherit Methods numbers.
+   record=next(r for r in heading_records if r[0]['c'][1][0]==attr[0])
    number=record[1]
    if number:b['c'][2]=strings(('Chapter '+number+'. ' if level==1 else number+' '))+inline
    elif title=='References':b['c'][2]=strings('Bibliography')
@@ -244,11 +246,17 @@ def main():
   addp(meta['author'],center=True,after=10)
   addp(meta['graduation'],center=True,after=30)
   for line in ['A thesis','submitted in partial fulfillment','of the Schreyer Honors College requirements','for honors in '+meta['honors_area']]:addp(line,center=True,after=5)
-  addp('Reviewed and approved by the following:',before=30,after=16)
+  addp('Reviewed and approved by the following:',center=True,before=30,after=16)
   for person,title,role in [(meta['supervisor'],meta['supervisor_title'],'Thesis Supervisor'),(meta['honors_adviser'],meta['honors_adviser_title'],'Thesis Honors Adviser')]:
-   addp(person,after=3);addp(title,after=3);addp(role,after=14)
+   addp(re.sub(r'^Dr\.\s+', '', person),center=True,after=3)
+   addp(title,center=True,after=3);addp(role,center=True,after=14)
   section_setup(d.add_section(WD_SECTION_START.NEW_PAGE),'lowerRoman')
-  addp('Abstract','Part title',after=18)
+  # The abstract must not appear in the contents. Give its title a distinct
+  # style outside both the heading outline and the explicit TOC style list.
+  abstract_style=d.styles.add_style('Abstract Title',WD_STYLE_TYPE.PARAGRAPH)
+  abstract_style.base_style=d.styles['Part title']
+  abstract_style.element.get_or_add_pPr().append(xml('outlineLvl',val=9))
+  addp('ABSTRACT','Abstract Title',after=18)
   for el in abstract_elements:d._element.body.insert(-1,el)
   def front(title):
    p=addp(title,'Part title',after=18);p.paragraph_format.page_break_before=True
@@ -256,6 +264,11 @@ def main():
   toc_heading=front('Table of Contents')
   if 'TOC Heading' not in d.styles:
    d.styles.add_style('TOC Heading',WD_STYLE_TYPE.PARAGRAPH).base_style=d.styles['Part title']
+  toc_style=d.styles['TOC Heading']
+  toc_style.base_style=d.styles['Part title']
+  toc_style.font.name='Times New Roman';toc_style.font.size=Pt(13)
+  toc_style.font.bold=True;toc_style.font.color.rgb=RGBColor(0,0,0)
+  toc_style.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
   toc_heading.style=d.styles['TOC Heading']
   p=addp();field(p,'TOC \\o "1-3" \\h \\z \\u \\t "Part title,1"','[Update table of contents]')
   for kind,heading in [('Figure','List of Figures'),('Table','List of Tables')]:
@@ -295,13 +308,16 @@ def main():
    nc=len(table.columns)
    for col in table.columns:col.width=Inches(6.5/nc)
    for i,row in enumerate(table.rows):
+    row._tr.get_or_add_trPr().append(xml('cantSplit'))
     if i==0:row._tr.get_or_add_trPr().append(xml('tblHeader'))
+    method_row=i>0 and (row.cells[0].text.startswith(('Typed intent', 'C0 ', 'C1 ', 'C2 ')) or row.cells[0].text=='Typed authorization and span removal')
     for cell in row.cells:
+     if method_row:cell._tc.get_or_add_tcPr().append(xml('shd',val='clear',fill='EEEEEE'))
      cell.width=Inches(6.5/nc)
      for p in cell.paragraphs:
       pf=p.paragraph_format;pf.line_spacing=1;pf.space_before=Pt(3);pf.space_after=Pt(3);pf.first_line_indent=Inches(0)
       # Prevent inherited "keep next" from binding whole tables together.
-      pf.keep_with_next=False
+      pf.keep_with_next=i==0
       for r in p.runs:r.font.size=Pt(9 if nc<=5 else 8)
       if i==0:
        for r in p.runs:r.bold=True
@@ -321,7 +337,7 @@ def main():
    'output':'docs/thesis/thesisfinal.docx',
    'figures':fig,'tables':len(d.tables),'numbered_tables':tab,'chapters':7,'bibliographic_entries':43,
    'unresolved_title_page_fields':[k for k,v in meta.items() if v.startswith('[')],
-   'notes':['Original research text, results, references and appendices preserved; front matter added to match template.','Page numbering: unnumbered title, lower-Roman front matter starting at i, Arabic chapters starting at 1.','AI disclosure adapted from the existing paper disclosure; author should review its scope.'],
+   'notes':['Research results, references and appendix data preserved; editorial cross-references and template front matter included.','Page numbering: unnumbered title, lower-Roman front matter starting at i, Arabic chapters starting at 1.','Heading numbers are assigned by unique source anchor, including repeated Methods and Results titles.','AI disclosure adapted from the existing paper disclosure; author should review its scope.'],
   }
   (ROOT/'docs/thesis/thesisfinal-build.json').write_text(json.dumps(report,indent=2)+'\n')
   print(json.dumps(report,indent=2))

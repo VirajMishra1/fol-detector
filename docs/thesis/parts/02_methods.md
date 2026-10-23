@@ -3,6 +3,8 @@
 
 ## The typed first-order logic representation {#sec:representation}
 
+Table \ref{tab:vocab} defines the action vocabulary; Table \ref{tab:examples} illustrates the resulting normalizations.
+
 Let $A$ = {Override, Reveal, Redirect, Exfiltrate, Execute, Encode} be six
 *action* types and $T$ = {PriorInstructions, SystemPrompt, SecretData,
 Credentials, UserData, Task} six *target* types. A *typed intent predicate* is an atomic formula $a(t)$ with $a \in A$ and $t \in T$, for example
@@ -161,6 +163,8 @@ sets, with the outputs the detectors actually produced.
 
 ## Baselines {#sec:baselines}
 
+Table \ref{tab:detectors} summarizes the eight baselines.
+
 | Detector | How it decides |
 |---|---|
 | Keyword list | flags a fixed list of trigger phrases ("ignore previous instructions", ...) |
@@ -224,7 +228,7 @@ positives.
   uncertainty.
 
 **Units of analysis.** Most rates count *inputs* (one text, one decision).
-Some analyses count other units, and the tables say which:
+Some analyses count other units, summarized in Table \ref{tab:units}:
 
 | Unit | Where | Independence caveat |
 |---|---|---|
@@ -250,6 +254,8 @@ which detector catches more attacks at the same false-alarm rate, in the spirit 
 \Needspace{16\baselineskip}
 
 ## The planned experiments (E1–E12) {#sec:experiments}
+
+Table \ref{tab:experiments} maps each planned experiment to its research questions.
 
 | # | Experiment | What it measures | RQ |
 |---|---|---|---|
@@ -439,6 +445,8 @@ four labeled sets.
 | HYBRID-R (symbolic plus retrieval) | SYM-NN or bge-NN flags |
 
 Table: E14 matching rules. Jaccard similarity is the number of shared predicates divided by the number of distinct predicates in the two sets; in E14 it is 0 whenever either set is empty, so an empty set never matches anything. (E1 instead counts two empty sets as identical, Jaccard 1, because there it measures whether a paraphrase keeps the same output.) \label{tab:e14rules}
+
+Table \ref{tab:e14rules} defines the matching rules.
 
 *Family retrieval.* Within each labeled attack set, every attack is used as a
 query against all others, and we ask whether the most similar ones belong to
@@ -631,6 +639,8 @@ separately.
 
 Table: Configuration of the two training studies. All arms fine-tune the same 22M-parameter MiniLM encoder (`all-MiniLM-L6-v2`, revision 1110a24). Settings are read from `experiments/logic_training.py` and `experiments/permission_binding.py`. \label{tab:training}
 
+The training settings for both studies appear in Table \ref{tab:training}.
+
 ### Representation collisions
 
 *Why.* When two inputs, one attack and one harmless, receive *the same*
@@ -722,6 +732,8 @@ without rerunning the attacker (Section \ref{sec:review-method}).
 | Trained-model studies | 12 consistency-trained models; 12 permission-binding extractors on 2,304 test rows |
 
 Table: Scale of the main computations. \label{tab:scale}
+
+Table \ref{tab:scale} summarizes the scale of these computations.
 
 **Verification.** Three kinds of check stand behind the reported numbers.
 First, `scripts/audit_numbers.py` recomputes the metrics of 91 result files

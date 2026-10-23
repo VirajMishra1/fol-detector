@@ -6,23 +6,29 @@
   "output": "docs/thesis/thesisfinal.docx",
   "figures": 22,
   "tables": 44,
-  "numbered_tables": 43,
+  "numbered_tables": 44,
   "chapters": 7,
   "bibliographic_entries": 43,
   "unresolved_title_page_fields": [],
   "notes": [
-    "Original research text, results, references and appendices preserved; front matter added to match template.",
+    "Research results, references and appendix data preserved; editorial cross-references and template front matter included.",
     "Page numbering: unnumbered title, lower-Roman front matter starting at i, Arabic chapters starting at 1.",
+    "Heading numbers are assigned by unique source anchor, including repeated Methods and Results titles.",
     "AI disclosure adapted from the existing paper disclosure; author should review its scope."
   ],
   "validation": {
-    "body_paragraphs_preserved": 489,
+    "review_record": "docs/thesis/thesisfinal-review.json",
+    "pdf_pages": 124,
     "all_table_cells_preserved": true,
     "embedded_figures": 22,
     "math_expressions": 10,
-    "pdf_pages": 123,
     "no_text_outside_page_margins": true,
     "no_blank_pages": true,
-    "contents_and_page_references_updated": true
+    "contents_entries_checked": 89,
+    "figure_table_list_entries_checked": 66,
+    "contents_and_page_references_updated": true,
+    "checks_passed": 26,
+    "docx_sha256": "fb98d58f9110c95435ece05c2a34b5fe3dce14e12a4a806866c4cf50872b281a",
+    "pdf_sha256": "1c1595bf3b613f01714d345045d69a8c52a3531b108baa59c8ff7def413d5d0a"
   }
 }

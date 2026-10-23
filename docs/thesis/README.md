@@ -1,14 +1,33 @@
 # Honors thesis
 
-The current thesis is [thesis.pdf](thesis.pdf), with the assembled Markdown
-source in [thesis.md](thesis.md). Chapter sources live in [parts/](parts/),
+The final thesis files are [thesisfinal.pdf](thesisfinal.pdf) and
+[thesisfinal.docx](thesisfinal.docx), reviewed on October 23, 2026 against the
+supplied Schreyer template. See the [final review record](thesisfinal-review.md)
+for corrections, validation and scope. The assembled Markdown source is
+[thesis.md](thesis.md). Chapter sources live in [parts/](parts/),
 figures in [figures/](figures/), and diagram definitions in [diagrams/](diagrams/).
-Appendix A maps empirical tables to saved result artifacts.
+Appendix C maps empirical tables to saved result artifacts.
 
 The versioned review snapshot is
 [`thesis-2026-10-19`](https://github.com/VirajMishra1/fol-detector/tree/thesis-2026-10-19).
 
 ## Build
+
+Build the editable final Word document using the supplied template:
+
+```bash
+.venv-oct11/bin/python scripts/build_thesisfinal.py
+```
+
+After building, refresh the contents and all page-reference fields in a word
+processor, save the DOCX, and export that same document to `thesisfinal.pdf`.
+The reviewed files were saved and exported with LibreOffice Writer 25.8.2.2,
+using Times New Roman. Validate pagination after any further edits or export.
+Title-page metadata is in `thesisfinal-metadata.json`.
+
+The separate `thesis.pdf` is the earlier LaTeX export, retained as a reference;
+it is not the final template-formatted submission file. Rebuild that export
+from the chapter sources as follows.
 
 From the repository root, with Pandoc and XeLaTeX available:
 

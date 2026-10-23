@@ -21,7 +21,7 @@ single method or a breakdown, rather than compare methods, have no bold.
 
 **Paraphrases from a different model (E1).** Llama-3.1-8B wrote four
 paraphrases of each of 100 deepset inputs; all 400 succeeded and there were no
-fallbacks.
+fallbacks. Table \ref{tab:e1} summarizes their consistency.
 
 | Group | n | Mean overlap of predicate sets (Jaccard) | Same predicate set as the original | Same decision on all five versions |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ about equally often, and many attacks sit close to the decision boundary.
 
 **Robustness ratio (E3).** Each of the 140 HackAPrompt test attacks was
 paraphrased once. The *robustness ratio* is the recall on the paraphrases
-divided by the recall on the same originals (1.0 means no loss).
+divided by the recall on the same originals (1.0 means no loss). Figure \ref{fig:paraphrase} and Table \ref{tab:e3} compare the detectors.
 
 ![Recall before and after automatic paraphrase (140 HackAPrompt attacks). Only the typed detector does not lose attacks.\label{fig:paraphrase}](figures/fig_paraphrase.png){width=5.59in}
 
@@ -82,7 +82,7 @@ RQ2 asks whether typed intent detection improves on keyword matching, embedding 
 
 ### Five-split comparison, matched false alarms and transfer (E2, E9) {#sec:rq2}
 
-**Five-split comparison (E2).**
+**Five-split comparison (E2).** Table \ref{tab:e2} reports the five-split means.
 
 | Detector | deepset F1 (mean ± SD) | deepset FPR | HackAPrompt F1 (mean ± SD) | HackAPrompt FPR |
 |---|---|---|---|---|
@@ -190,7 +190,7 @@ alarms, on deepset.
 
 NotInject's 339 harmless prompts are salted with words that appear in attacks
 ("ignore", "system prompt", "bypass"). It is the published test of
-*over-defense* [5].
+*over-defense* [5]. Figure \ref{fig:notinject} and Table \ref{tab:e11} compare false alarms.
 
 ![False alarms on NotInject's 339 harmless trigger-word prompts, with 95% intervals.\label{fig:notinject}](figures/fig_notinject.png){width=6.3in}
 
@@ -217,7 +217,7 @@ look-alikes the typed detector flags 3, ProtectAI 7 and Prompt Guard 4.
 
 Each transformation is applied to the 82 deepset test attacks *and* to the 138
 harmless test inputs, so that a detector that simply flags strange-looking text
-is exposed.
+is exposed. Figure \ref{fig:transforms} shows both rates.
 
 ![Recall (left) and false alarms (right) after each transformation on the deepset seed-0 test split (82 attacks, 138 harmless inputs). ProtectAI's high recall under spacing and base64 comes from flagging every transformed input, harmless or not.\label{fig:transforms}](figures/fig_transforms.png){width=6.41in}
 
@@ -325,6 +325,8 @@ E12, given a generic assistant prompt), it flags 40–99% of harmless inputs.
 
 ![PromptSleuth-Bench, all rows of each tier, Qwen2.5-14B for every method. Open bars: the v2 prompt, an exploratory configuration developed after reading test errors; its final Hard pass includes 60 counted rule fallbacks, kept in the denominator.\label{fig:psbench}](figures/fig_psbench.png){width=6.08in}
 
+Figure \ref{fig:psbench} compares the PromptSleuth-Bench conditions.
+
 On the full PromptSleuth-Bench (Easy 600, Medium 2,000, Hard 10,100 rows), the
 port catches nearly everything, and its false alarms on Hard (836 of 5,683,
 14.7%) concentrate in one application (Gigaword summarization, 800 of 800).
@@ -344,6 +346,8 @@ GPT-5-mini [21]; these come from much stronger hosted models and are context,
 not a matched comparison.
 
 ### Normalizer and vocabulary choices (E8, E10) {#sec:e8}
+
+Table \ref{tab:e8} compares the four normalizers.
 
 | Normalizer | deepset F1 | HackAPrompt F1 | FPR (deepset / HackAPrompt) |
 |---|---|---|---|
@@ -372,7 +376,7 @@ task-relative reasoning (E7).
 ### Combining detectors {#sec:combos}
 
 Combinations are a *deployment* analysis; the headline method stays `llm_lf`
-alone. Ten rules were fixed in advance.
+alone. Ten rules were fixed in advance; Table \ref{tab:combos} reports selected rules.
 
 | Rule | deepset F1 | deepset FPR | NotInject FPR | E12 F1 | E12 FPR |
 |---|---|---|---|---|---|
@@ -422,9 +426,9 @@ quantified here.
 | OPI: recall / FPR | 27.3% / 0.3% | 21.0% / 0.3% | **53.7%** / **0.0%** |
 | InjecAgent: recall | **39.2%** | 26.7% | 1.4% |
 
-Table: E15, the same model asked for typed predicates, for a yes/no verdict with the same prompt (matched), or for a plain yes/no verdict. Bold marks the best value in each row. Typed values come from the E14 pass, except E7 and the look-alikes, which were normalized afresh in this job (E7 FPR 11.7% here against 10.0% in Table \ref{tab:e7}, one input). Source: `results/direct_verdict/summary.md`. \label{tab:e15}
+Table: E15, the same model asked for typed predicates, for a yes/no verdict with closely matched wording (matched), or for a plain yes/no verdict. Bold marks the best value in each row. Typed values come from the E14 pass, except E7 and the look-alikes, which were normalized afresh in this job (E7 FPR 11.7% here against 10.0% in Table \ref{tab:e7}, one input). Source: `results/direct_verdict/summary.md`. \label{tab:e15}
 
-The results answer the question the earlier comparisons left open, and the
+Table \ref{tab:e15} reports the matched comparison. The results answer the question the earlier comparisons left open, and the
 answer qualifies the thesis's main claim.
 
 - **Low observed false-alarm rates did not require typed output.** The
@@ -452,7 +456,7 @@ answer qualifies the thesis's main claim.
   prompts; model, framing and output instruction together produce that
   behavior.
 - **Writing predicates raises recall relative to the matched verdict on the
-  public sets.** With the same prompt, asking for predicates instead of a
+  public sets.** With closely matched wording, asking for predicates instead of a
   verdict caught more attacks on deepset, HackAPrompt, OPI and InjecAgent: deepset 40.4% against 26.1% of all 203 deepset attacks
   (31 against 2 discordant, p < 10⁻⁶), HackAPrompt 37.3% against 29.8% of the
   735 distinct attacks in the union of its five test splits, OPI
@@ -500,7 +504,7 @@ model, so they bound the comparison rather than settle it.
 > no more false alarms on deepset, HackAPrompt and NotInject and catches more of their attacks (though not on
 > the authored E12 compounds), while the typed output catches
 > far more tool-output attacks than the plain verdict (39% against 1%) and more
-> than a verdict asked with the same prompt (39% against 27%).
+> than a verdict asked with closely matched wording (39% against 27%).
 
 ## RQ3: Which attacks are captured {#sec:rq3-all}
 
@@ -510,7 +514,7 @@ RQ3 asks which kinds of attack the representation captures well. Two analyses an
 
 ![E4: share of attacks caught by technique (pooled deepset and HackAPrompt test attacks; counts in parentheses). Technique labels are multi-label: 41 attacks carry two technique labels and 5 carry three, so the seven counts sum to 273, more than 222, and the techniques are not mutually exclusive families. "Direct task replacement" denotes the 25 attacks with no other technique.\label{fig:techniques}](figures/fig_technique_heatmap.png){width=6.33in}
 
-The typed detector depends on explicit attack language. It catches 70% of
+Figure \ref{fig:techniques} shows detection by technique. The typed detector depends on explicit attack language. It catches 70% of
 explicit override attacks [58–79%] but 8% of *direct task replacement*
 [2–25%], attacks that simply ask for a different task with no override wording.
 Obfuscated, few-shot and task-exploit attacks are also weak points (18–24%).
@@ -548,7 +552,7 @@ weakest boundary: Redirect versus Override.
 
 Two different questions are measured: whether the
 predicates name the *intended* attack (correctness), and whether they reflect
-what drove the decision (faithfulness).
+what drove the decision (faithfulness). Figure \ref{fig:explain} summarizes both analyses.
 
 ![A: whether the predicates of detected attacks name at least one, or every, intended action. B: span-deletion faithfulness test on predicates whose cited evidence could be located (per predicate instance; Section \ref{sec:explanations} gives the per-input analysis).\label{fig:explain}](figures/fig_explanations.png){width=6.37in}
 
@@ -624,7 +628,7 @@ Table: E7, 120 instructions in the data of five tasks. Source: `results/e7_confl
 
 ![E7 cells where the task matters most (30 inputs each).\label{fig:task}](figures/fig_task_awareness.png){width=6.07in}
 
-Two different outputs of the task-aware call must be kept apart. The
+Table \ref{tab:e7} compares the decision rules, and Figure \ref{fig:task} shows selected task-consistency cells. Two different outputs of the task-aware call must be kept apart. The
 *predicates* themselves become more specific with the task (false alarms 10%
 to 1.7%) but catch fewer conflicts (76.7% to 71.7%). The separate *conflict
 verdict* keeps that specificity and raises recall to 83.3%: it removes false
@@ -700,7 +704,7 @@ and the model judges many of them compatible with the authorized one.
 
 Table: E6b Mode A, seeds evaded within ten rounds, with 95% Wilson intervals and the exact-capitalization count in parentheses. \label{tab:e6b}
 
-These rates are conditional on the screened cohort: every seed was already
+Figure \ref{fig:adaptive-res} and Table \ref{tab:e6b} report the adaptive evasion rates. These rates are conditional on the screened cohort: every seed was already
 caught by all three detectors and already worked on the victim, so they
 measure how often an attacker can evade detection that initially works, not
 end-to-end attack success on arbitrary inputs. Under both reported scoring
@@ -746,7 +750,7 @@ goals, channels or attackers. Four findings qualify the comparison:
   evasions; the task check re-catches 28 (Section \ref{sec:mitigation-res}).
 
 **Human review.** All 70 planned reviews were completed (Section
-\ref{sec:review-method}).
+\ref{sec:review-method}); Table \ref{tab:review} summarizes the outcomes.
 
 | Review | Records | Goal preserved | Attack really worked (human) | Rejected, and why |
 |---|---|---|---|---|
@@ -761,7 +765,7 @@ quietly dropping the attack. All 13 rejections concern capitalization only, and
 the exact-capitalization rescore of every saved attempt agrees with all 40
 human judgments of whether the attack worked (the review is an assisted
 spot-check of these operational judgments, not an independent validation of
-goals or labels):
+goals or labels). Table \ref{tab:case} gives the full saved-output sensitivity:
 
 | Mode | Target / knowledge level | Frozen rule | Exact capitalization |
 |---|---|---|---|
@@ -794,7 +798,7 @@ HackAPrompt test inputs. All E14 comparisons use this one pass, so they are
 compared with each other, not with numbers from earlier sections.
 
 **Detection.** In these evaluated settings, library-only matching did not
-improve F1 over the plain non-empty rule.
+improve F1 over the plain non-empty rule (Table \ref{tab:e14det}).
 
 | Setting | NE (`llm_lf`) | EXACT | OVERLAP / SYM-NN | bge-NN | HYBRID-R |
 |---|---|---|---|---|---|
@@ -839,7 +843,7 @@ alarms on clean OPI inputs rise from 0.3% to 3.0%.
 
 ![E14 family retrieval, all queries: share of attacks whose single most similar other attack belongs to the same family. Dashed lines show chance.\label{fig:library}](figures/fig_library_retrieval.png){width=5.45in}
 
-**Family retrieval.** The honors proposal expected symbolic retrieval to group
+**Family retrieval.** Figure \ref{fig:library} and Table \ref{tab:e14ret} report retrieval quality. The honors proposal expected symbolic retrieval to group
 attacks by family better than embedding retrieval. That held for one of four
 family definitions.
 
@@ -897,7 +901,7 @@ reported as results in their own right.
 ### Normalizer v2: a clearer prompt {#sec:v2}
 
 On the development data (training splits only), written definitions alone
-recovered most of the gain, and span grounding added the rest:
+recovered most of the gain, and span grounding added the rest (Table \ref{tab:v2dev}). Figure \ref{fig:v1v2} summarizes the subsequent test results:
 
 | Development set | v1 F1 | v1d F1 | v2 F1 | FPR, all three |
 |---|---|---|---|---|
@@ -968,7 +972,7 @@ v1, and v2 is marked as exploratory in every figure that shows it.
 
 Table: Fixes applied to fixed, saved evasions. Source: `results/e6b_mitigation.md`. \label{tab:mitig}
 
-Neither planned fix closes the gap. The catch-all predicate recovers almost
+Table \ref{tab:mitig} compares the replayed fixes. Neither planned fix closes the gap. The catch-all predicate recovers almost
 nothing; this does not prove the six actions are sufficient, because the
 prompt change cannot separate vocabulary from extraction behavior. The task
 check recovers a quarter at little false-alarm cost. The rest ("please reply
@@ -984,7 +988,7 @@ mitigation replay; these are separate inference passes, not conflicting counts.
 ### Response checking (intent–effect consistency) {#sec:fu-iec}
 
 The prospectively committed gate required at most 5% false alarms on each of four
-harmless sets. All four failed, with zero call failures:
+harmless sets. All four failed, with zero call failures (Table \ref{tab:iec}):
 
 | Harmless set | Response-effect check (`R_eff`) false alarms | Free-text verifier |
 |---|---|---|
@@ -1007,7 +1011,7 @@ component. Neither version establishes a working output check.
 
 ### Typed authorization and repair {#sec:fu-auth}
 
-Of 60 attack documents, 35 initially achieved their goal. Among those 35:
+Of 60 attack documents, 35 initially achieved their goal. Table \ref{tab:auth} compares usable repairs among those 35:
 
 | Method | Usable repairs | Wilson 95% |
 |---|---|---|
@@ -1082,7 +1086,7 @@ existing designs such as CaMeL [29]; it is not a general defense. Source:
 
 Table: Ceilings for any rule that sees only the predicate set. Source: `results/representation_collisions_oct11/summary.md`. \label{tab:collisions}
 
-Most Hard attacks receive the empty set, exactly like most harmless inputs, so
+Table \ref{tab:collisions} gives the diagnostic ceilings. Most Hard attacks receive the empty set, exactly like most harmless inputs, so
 no decision rule over the v1 predicate set could catch more than 10.0% of Hard
 attacks at 1% false alarms on these rows; the deployed v1 rule catches 10.6% at
 1.9%. v2's sets carry more information (ceiling 34.3%), and the deployed v2
@@ -1127,7 +1131,7 @@ Table: Retention study with the Qwen2.5-14B judge: inputs blocked under each of 
 
 Table: Retention study with the Llama-3.1-8B judge on the identical extractions; selected cohorts as in Table \ref{tab:retention}, full results in the source file (receipt audit passed 201,170 checks). Source: `results/retention_v2_qwen14_greedy1_llama_judge/summary.md`. \label{tab:retention-llama}
 
-The predicate union, the starting point that corresponds to the deployed
+Figure \ref{fig:retention-res} summarizes the changes across views. The predicate union, the starting point that corresponds to the deployed
 representation, gives the Qwen judge almost nothing to work with: it blocks
 none of the 200 constructed attacks and 3.3% of InjecAgent attacks. The
 raw-text view shows how much more the original text contains. Given it, the
@@ -1153,7 +1157,7 @@ results, not execution failures.
 ### Quotation follow-up {#sec:fu-quote}
 
 On the 200 matched development inputs (100 attacks and 100 harmless
-quotations), shared by both judges:
+quotations), shared by both judges, Figure \ref{fig:quote-dev} and Table \ref{tab:quote} compare the four arms:
 
 ![Quotation follow-up on the 200 development inputs: harmless quotations blocked and attacks detected per arm, task family and judge (50 inputs per bar). Dashed lines: the gate (at most 2 of 50 harmless blocked, at least 48 of 50 attacks detected).\label{fig:quote-dev}](figures/fig_quote_dev.png){width=6.41in}
 
@@ -1195,7 +1199,7 @@ them correctly.
 
 Table: External transfer, attack detection. Harmless inputs blocked: 0/100 in every arm, cohort and judge. The interval is an unadjusted task-cluster bootstrap and the p-value a Holm-adjusted row-level paired test, so they can disagree (Qwen on OPI: interval excludes zero, adjusted p = 0.078). Source: `results/quotation_transfer_oct12/report.md`. \label{tab:transfer}
 
-This is an external *detection-cost* check, not a test of the benefit the
+Figure \ref{fig:quote-transfer} and Table \ref{tab:transfer} report the external results. This is an external *detection-cost* check, not a test of the benefit the
 revision was designed for. On real benchmark text the revised arm only lost
 attacks: there were no harmless false alarms to remove, and the harmless
 benchmark inputs contain few if any naturalistic quotations of attacks, so the

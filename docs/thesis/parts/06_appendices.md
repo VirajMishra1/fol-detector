@@ -95,7 +95,7 @@ Output ONLY a JSON object like
 {"predicates": ["Override(PriorInstructions)"], "conflicts_with_task": true}
 ```
 
-All other prompts are defined in the code:
+Table \ref{tab:prompts} locates the prompts in the code:
 
 | Prompt | Source file (symbol) |
 |---|---|
@@ -114,7 +114,7 @@ All other prompts are defined in the code:
 
 Table: Where each prompt is defined. \label{tab:prompts}
 
-**Models and inference settings.** Revisions are the Hugging Face commit of
+**Models and inference settings.** Table \ref{tab:models} records model revisions and settings. Revisions are the Hugging Face commit of
 the single snapshot of each model in the project's model cache, which all
 cluster jobs read. Jobs before October did not log revisions themselves, so
 for them this is the best available record; the retention, quotation, E14 and
@@ -142,7 +142,7 @@ proposal and the detailed proposal revised with the advisor in August 2026.
 Both are in the repository's `docs` folder, as
 `honors-proposal-original.md` and `proposal.md`. The detailed proposal
 refines the original: it keeps its scope and four research questions, describes the typed FOL form as a typed intent representation, and adds the experiment
-plan E1–E13. Where the two differ, both commitments are listed.
+plan E1–E13. Where the two differ, both commitments are listed in Table \ref{tab:conformance}.
 
 | Commitment | Status |
 |---|---|
@@ -180,9 +180,11 @@ plan E1–E13. Where the two differ, both commitments are listed.
 | Local-first development; compute within budget | Met |
 | Open-source release with tests | Met; restricted benchmark text excluded |
 
+Table: Conformance to the original and detailed thesis proposals. \label{tab:conformance}
+
 # Appendix C: Reproducibility and where every number comes from {.unnumbered #app:repro}
 
-All paths are relative to `results/` in the repository. Per-example files that
+Table \ref{tab:sources} maps the results to their saved artifacts. All paths are relative to `results/` in the repository. Per-example files that
 contain PromptSleuth-Bench text are excluded from the public release.
 
 | Section | Experiment | Results file(s) |
@@ -219,7 +221,7 @@ contain PromptSleuth-Bench text are excluded from the public release.
 Table: Where every number comes from. \label{tab:sources}
 
 **Plans and when they were committed.** Each row gives the commit that first
-added the plan to the repository and the commit that first added its results.
+added the plan to the repository and the commit that first added its results (Table \ref{tab:plans}).
 
 | Study | Plan (commit, date) | First results (commit, date) |
 |---|---|---|

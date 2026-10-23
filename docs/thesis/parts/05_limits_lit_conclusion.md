@@ -211,7 +211,7 @@ result: a plain yes/no answer from the same model raises no more false alarms on
 deepset, HackAPrompt and NotInject and catches more of their attacks (though
 not on the authored E12 compounds), so low false-alarm rates on these benchmarks did not require the typed output, which adds
 checkable explanations and higher recall on tool-output attacks (InjecAgent 39% against 27% for a verdict
-asked with the same prompt, and against 1% for the differently worded plain verdict).
+asked with closely matched wording, and against 1% for the differently worded plain verdict).
 
 **RQ3 (coverage).** It captures explicit override and reveal attacks, and
 misses task replacement without override wording, encoded payloads, few-shot
