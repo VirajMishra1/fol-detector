@@ -1,0 +1,28 @@
+{
+  "source_pdf": "docs/thesis/thesis.pdf",
+  "source_pdf_sha256": "4dbdd67ee7eb8816ff3edf92596f24c2e32fcee6791c2ca49fe6527ec1bb3b04",
+  "source_markdown": "docs/thesis/thesis.md",
+  "template": "docs/thesis_template.docx",
+  "output": "docs/thesis/thesisfinal.docx",
+  "figures": 22,
+  "tables": 44,
+  "numbered_tables": 43,
+  "chapters": 7,
+  "bibliographic_entries": 43,
+  "unresolved_title_page_fields": [],
+  "notes": [
+    "Original research text, results, references and appendices preserved; front matter added to match template.",
+    "Page numbering: unnumbered title, lower-Roman front matter starting at i, Arabic chapters starting at 1.",
+    "AI disclosure adapted from the existing paper disclosure; author should review its scope."
+  ],
+  "validation": {
+    "body_paragraphs_preserved": 489,
+    "all_table_cells_preserved": true,
+    "embedded_figures": 22,
+    "math_expressions": 10,
+    "pdf_pages": 123,
+    "no_text_outside_page_margins": true,
+    "no_blank_pages": true,
+    "contents_and_page_references_updated": true
+  }
+}
