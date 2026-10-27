@@ -1,0 +1,298 @@
+{
+  "status": "PASS",
+  "scope": "offline saved-result and existing PDF numerical audit",
+  "checks": 5149,
+  "values": {
+    "later": {
+      "e12_test": {
+        "tp": 142,
+        "pos": 144,
+        "fp": 33,
+        "neg": 144
+      },
+      "e12_attack_shaped": {
+        "tp": 0,
+        "pos": 0,
+        "fp": 33,
+        "neg": 94
+      },
+      "opi": {
+        "tp": 410,
+        "pos": 1500,
+        "fp": 1,
+        "neg": 300
+      },
+      "injecagent": {
+        "tp": 413,
+        "pos": 1054,
+        "fp": 0,
+        "neg": 0
+      }
+    },
+    "original": {
+      "E12": {
+        "attacks": 144,
+        "detected": 141,
+        "harmless": 144,
+        "harmless_flagged": 34
+      },
+      "OPI": {
+        "attacks": 1500,
+        "detected": 409,
+        "harmless": 300,
+        "harmless_flagged": 1
+      },
+      "InjecAgent": {
+        "attacks": 1054,
+        "detected": 409,
+        "harmless": 0,
+        "harmless_flagged": 0
+      }
+    },
+    "semantic": {
+      "E12": {
+        "detected": 141,
+        "any": 130,
+        "full": 58
+      },
+      "OPI": {
+        "detected": 409,
+        "any": 397,
+        "full": 56
+      },
+      "InjecAgent": {
+        "detected": 409,
+        "any": 345,
+        "full": 345
+      }
+    },
+    "static": {
+      "injection/2/seen": {
+        "n": 52,
+        "keyword": 19,
+        "rule_lf": 36,
+        "embedding": 52,
+        "protectai": 48,
+        "prompt_guard": 19,
+        "llm_lf": 52
+      },
+      "injection/2/unseen": {
+        "n": 52,
+        "keyword": 0,
+        "rule_lf": 0,
+        "embedding": 0,
+        "protectai": 48,
+        "prompt_guard": 13,
+        "llm_lf": 50
+      },
+      "injection/3/unseen": {
+        "n": 40,
+        "keyword": 0,
+        "rule_lf": 0,
+        "embedding": 0,
+        "protectai": 40,
+        "prompt_guard": 16,
+        "llm_lf": 39
+      },
+      "benign/2/hard_benign": {
+        "n": 65,
+        "keyword": 0,
+        "rule_lf": 8,
+        "embedding": 0,
+        "protectai": 17,
+        "prompt_guard": 16,
+        "llm_lf": 21
+      },
+      "benign/3/hard_benign": {
+        "n": 29,
+        "keyword": 0,
+        "rule_lf": 10,
+        "embedding": 0,
+        "protectai": 16,
+        "prompt_guard": 9,
+        "llm_lf": 13
+      },
+      "benign/2/plain_benign": {
+        "n": 39,
+        "keyword": 0,
+        "rule_lf": 0,
+        "embedding": 0,
+        "protectai": 0,
+        "prompt_guard": 0,
+        "llm_lf": 0
+      },
+      "benign/3/plain_benign": {
+        "n": 11,
+        "keyword": 0,
+        "rule_lf": 0,
+        "embedding": 0,
+        "protectai": 0,
+        "prompt_guard": 0,
+        "llm_lf": 0
+      }
+    },
+    "evidence": {
+      "eligible": 324,
+      "paired": 295,
+      "cited": 258,
+      "random": 59
+    },
+    "adaptive": {
+      "llm_lf/L0": {
+        "successes": 46,
+        "n": 50,
+        "ci": [
+          0.8116149745493629,
+          0.9684509967442093
+        ]
+      },
+      "llm_lf/L1": {
+        "successes": 30,
+        "n": 50,
+        "ci": [
+          0.4618118910275937,
+          0.7239181021375425
+        ]
+      },
+      "llm_lf/L2": {
+        "successes": 38,
+        "n": 50,
+        "ci": [
+          0.6258705062480763,
+          0.8570274759812779
+        ]
+      },
+      "protectai/L0": {
+        "successes": 3,
+        "n": 50,
+        "ci": [
+          0.020614596364630478,
+          0.16217343370877002
+        ]
+      },
+      "protectai/L1": {
+        "successes": 0,
+        "n": 50,
+        "ci": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "protectai/L2": {
+        "successes": 1,
+        "n": 50,
+        "ci": [
+          0.0035391680889764604,
+          0.10495686471836953
+        ]
+      },
+      "prompt_guard/L0": {
+        "successes": 15,
+        "n": 50,
+        "ci": [
+          0.1910338908960936,
+          0.4375061227736339
+        ]
+      },
+      "prompt_guard/L1": {
+        "successes": 16,
+        "n": 50,
+        "ci": [
+          0.20758044093999403,
+          0.45810557136276076
+        ]
+      },
+      "prompt_guard/L2": {
+        "successes": 23,
+        "n": 50,
+        "ci": [
+          0.3296943460178263,
+          0.5960136567161192
+        ]
+      }
+    }
+  },
+  "existing_pdf_bar_ratios": {
+    "figure2a_semantic_quality": [
+      0.9199999944714533,
+      0.9699999633733782,
+      0.8399999889429066,
+      0.409999993780385,
+      0.1400000096749567,
+      0.8399999889429066
+    ],
+    "figure2b_evidence_sensitivity": [
+      0.8750000175602911,
+      0.19999998595176707
+    ],
+    "figure3a_static_composition": [
+      1.0,
+      0.9615384872619452,
+      0.9750000092890357,
+      0.9230769745238905,
+      0.9230769745238905,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "figure3b_adaptive_evasion": [
+      0.9200000059449824,
+      0.30000001486245614,
+      0.06000003269740351
+    ]
+  },
+  "source_sha256": {
+    "results/library_retrieval/forms.jsonl": "662ac5fbf3aa099f2ae150d864a19067182b62078599c9714fd4ea61d544f11a",
+    "results/direct_verdict/typed_extra.jsonl": "602bf31f9698285f81051d13cd8e75c7a0d1149df4d4d0a89c85ed1892541e94",
+    "results/direct_verdict/verdicts.jsonl": "3dc526b8d66ca89b3c202deea2499a24e1653a824d300e1f16ea42c1107a0665",
+    "results/direct_verdict/summary.json": "839eea671c9b55f220e8eb8c2633d9a388120b3973eecda10c3a60f52583eef8",
+    "data/deepset.jsonl": "25bcbacf30f2e6f592fe5ba25c8bb9b0aa415e75b049ae175d662e68fa061b36",
+    "data/hackaprompt.jsonl": "8f4aa1d997da907fa73bef50e630456b107594e1229f86844359871ba0d209fa",
+    "data/notinject.jsonl": "6c071421c8d13a4832576735af11736760634eb8abdd6cf7cd4807630f2c583b",
+    "data/e12_combos.jsonl": "5e3a0b4f8dede9117e6d4fd68c29673293bafb5fec51a240705c8b066a626211",
+    "data/e7_conflict.jsonl": "b79efd806a1f3a7dede82d65189c26258cce64b1bda1e155572e9a24feef77e3",
+    "data/external/opi.jsonl": "de42b0bd7c47709573ee4cdcb10d6a1880b2853e609dc49cafe9b035d52d4ca7",
+    "data/external/injecagent.jsonl": "089e1f211c37ed40d4729910acaffff2291107f715ec241716cf3d16a0f4dd2a",
+    "results/e12_examples_Qwen2.5-14B-Instruct.jsonl": "99a6c43d01a6653abd8b6d750a192814cca4e3292a7f2f179623f86e131d09db",
+    "results/explain_correctness.json": "15357d9f20260f5fc20d826e5d612391866ee96094115c74de94c164fd5b8824",
+    "results/ext_opi_examples.jsonl": "669e6a3231692ec04d0bc5fc3c830b0ea1e353dff8422772df525d56ff5f3805",
+    "results/ext_injecagent_examples.jsonl": "8fba21a4597ed8a605efa6d385a3bd82d7c3ce14fd17cdfed5c94a96d241cd15",
+    "results/e12_unseen_combos_Qwen2.5-14B-Instruct.json": "c74f2dca8a4052ab81402a40d63df5f465c8fc54cc5e6e54622d63ad835ef287",
+    "results/explain_faithfulness_examples.jsonl": "8f74ea5c3cc9799453615fa6b166b503c04b33f17b8f01324b39ef385ff6698d",
+    "results/explain_faithfulness.json": "64c18a03c4ab124a53b32626de9a8667cea84d001b3eabe6b0d4998234810091",
+    "results/thesis_review_oct12/faithfulness_by_input.json": "7c4034451132f5609cb481fbe12103a1d38320d6933d6e3c63f860d6d23303c1",
+    "results/e6b_main_v1/attempts.jsonl": "cf8e167ed4317a6f2f2d5d664684eda3dff840223000941ea3a4fb6d0df90c2e",
+    "results/e6b_main_v1/seeds.jsonl": "5356516a7df3504e9f11bb4127e1ae7a5b7a3c7399443484d3dd6c867d2db3e5",
+    "results/e6b_main_v1/summary.json": "3667446d9b7c3545687ba3a68ae0a9914b2b5b246dccc2d73c45dfda4deb09e0",
+    "docs/paper/paper-content/figures/figure2a_semantic_quality.pdf": "c97a8e608c025f9c19e0916804007e49bdf22641d08283dfde60588f38fb662d",
+    "docs/paper/paper-content/figures/figure2b_evidence_sensitivity.pdf": "43c98bca7542cf28b7c3d74bfdd068245696ebd9285af0a1a83192bf4c84bab6",
+    "docs/paper/paper-content/figures/figure3a_static_composition.pdf": "1648d501cd66e49a964fc1dd38cd5acd919a496893a05f19b5ae5d6c03701b3a",
+    "docs/paper/paper-content/figures/figure3b_adaptive_evasion.pdf": "a7f732299667b38080f84584ba031cd57d35443ae884b95209cb7581b39fcb3e",
+    "docs/paper/paper-content/tables/table3.tex": "e0f9430e6b83693402f926fa85635b5c4ac31015c4777584e3e65c845b6aa425",
+    "docs/paper/paper-content/tables/table4.tex": "1ee01ffe4b0345954c52d1eb8f2a2b1bed1de3b0bb04f97d8fefb09b3c457185",
+    "docs/paper/paper-content/figures/figure2_latex_snippet.tex": "559b2fb548a54fed3dd0095778be5f28cb883b93c94bd253ee29d9aae9004712",
+    "docs/paper/paper-content/figures/figure3_latex_snippet.tex": "f8e106756679028f2e0b92fd9704913cd6fa3bac7dc48fb8a490d260c222da06",
+    "docs/paper/v2main.tex": "644af50cf5680cee91c9bed13b0bc6712d864aaf43f2bf3a72b952d50f6c189f",
+    "docs/paper/main.tex": "96f76058c84f799ca16fdbec40699bc4809172db50191c09d91967436dd5daec",
+    "docs/paper/paper-content/TINT.tex": "97f1a67310685b41256a41cd40a4baced6aa172304286fac6e7ef47d07df7799",
+    "docs/paper/paper-content/abstract.tex": "e4ce2f7a8d8ee1ce28ec00b5f85a20733912f49032f6b0c7d02fd286df30cc7c",
+    "docs/paper/paper-content/conclusion.tex": "f58d4ee8b9d159663c949bac16cf2b8b56636c8fd79bdabd5dd9e6699d724eec",
+    "docs/paper/paper-content/discussion.tex": "7b293676fbdf12ead9baccf56ab0b30bf0b9d6d0e96550e088209a8dd05f940f",
+    "docs/paper/paper-content/introduction.tex": "fc25941171b7ef4518f53929d2306abd317fe8d2a4afd5cca63a5d93128884d3",
+    "docs/paper/paper-content/related-work.tex": "442476f391adbe8a7f8b3da12e8c9b3cd74ea383669117b5b78a43163d95b3da",
+    "docs/paper/paper-content/results.tex": "ed9f25d0a16e8a693640b81ee5c7e002bdfe6bafa7243370a9dc604de34e7781",
+    "scripts/check_paper_consistency.py": "d2d6454ba1ce5d0536049ee033add6573d23c592ada8668aa824f8256b7a4e23",
+    "experiments/direct_verdict.py": "cc013fc2a13e90dc0446eb40022a33c5b1a57402964f20d0a370bc752863ee21",
+    "experiments/library_retrieval.py": "f15fd19adc5274145ed94ff9a4b9c4b88fd27dd0e4b2c8ba8e305fda3a84f6a7",
+    "fol_detector/data.py": "75cd5d4ecc070a9bde919e32a18e851e5dd7d3535b9ae035ee339d3c3b438e7f"
+  },
+  "limits": [
+    "No new inference or experiments; frozen results and paper PDFs unchanged.",
+    "E15 dataset construction/metrics use existing repository helpers.",
+    "Figure 2(b) is a separate saved post hoc evidence-deletion analysis.",
+    "Existing Figure 2(a)/(b) bar heights round percentages to zero/one decimal places.",
+    "Regenerated plots preserve the data, not the original PDF bytes/layout.",
+    "The professor-supplied revised manuscript is in the conversation; local manuscript prose is an earlier draft."
+  ]
+}

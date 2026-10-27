@@ -25,6 +25,9 @@ Manuscript generation does not require model calls.
 - `adaptive_capitalization_sensitivity.py`: sensitivity analysis of saved searches.
 - `audit_*.py`: study-specific receipt and metric audits.
 - `make_thesis_figures.py`: thesis visualizations from saved results.
+- `check_paper_consistency.py --render-figures`: focused-paper numerical audit
+  and four paper plots from saved predictions, written separately under
+  `docs/paper/consistency-check/`; no inference or frozen-result overwrites.
 
 Read a script's command help or module documentation before running it. Some
 analyses overwrite their named output; some audits require private receipts
